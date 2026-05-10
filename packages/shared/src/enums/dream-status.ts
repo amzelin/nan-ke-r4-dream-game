@@ -1,0 +1,15 @@
+export enum DreamStatus {
+  Draft = "draft",
+  AudioUploaded = "audio_uploaded",
+  Transcribing = "transcribing",
+  Structuring = "structuring",
+  TextReady = "text_ready",
+  CoverGenerating = "cover_generating",
+  RecordReady = "record_ready",
+  KeyframesGenerating = "keyframes_generating",
+  AwaitingKeyframeReview = "awaiting_keyframe_review",
+  VideoGenerating = "video_generating",
+  Completed = "completed",
+  Failed = "failed",
+  Deleted = "deleted",
+}

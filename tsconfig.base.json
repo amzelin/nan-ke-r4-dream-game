@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@dream/shared": ["packages/shared/src/index.ts"],
+      "@dream/shared/*": ["packages/shared/src/*"],
+      "@dream/ai-contracts": ["packages/ai-contracts/src/index.ts"],
+      "@dream/ai-contracts/*": ["packages/ai-contracts/src/*"]
+    }
+  }
+}

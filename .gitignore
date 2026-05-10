@@ -1,0 +1,23 @@
+node_modules/
+.expo/
+.env
+.env.local
+dist/
+build/
+coverage/
+.turbo/
+.DS_Store
+Thumbs.db
+
+storage/local/**
+!storage/local/
+!storage/local/.gitkeep
+!storage/local/dreams/
+!storage/local/dreams/.gitkeep
+!storage/local/demo-db.example.json
+
+*.log
+
+# Local reference binaries are not needed in source control and may exceed GitHub limits.
+reference/**/*.zip
+即梦参考文件/**/*.docx

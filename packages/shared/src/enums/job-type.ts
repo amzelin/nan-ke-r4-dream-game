@@ -1,0 +1,15 @@
+export enum JobType {
+  AudioUpload = "audio_upload",
+  AudioTranscription = "audio_transcription",
+  DreamStructuring = "dream_structuring",
+  DreamTextGeneration = "dream_text_generation",
+  CoverPromptGeneration = "cover_prompt_generation",
+  CoverImageGeneration = "cover_image_generation",
+  KeyframePromptGeneration = "keyframe_prompt_generation",
+  KeyframeImageGeneration = "keyframe_image_generation",
+  KeyframeValidation = "keyframe_validation",
+  VideoPromptGeneration = "video_prompt_generation",
+  VideoGeneration = "video_generation",
+  VideoPolling = "video_polling",
+  AssetPostProcessing = "asset_post_processing",
+}

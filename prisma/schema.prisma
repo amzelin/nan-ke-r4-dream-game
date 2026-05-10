@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model DreamRecord {
+  id                 String           @id @default(uuid())
+  userId             String?
+  clientRecordId     String?
+  title              String?
+  rawAudioUrl        String?
+  processedAudioUrl  String?
+  rawTranscript      String?
+  editedTranscript   String?
+  finalInputText     String?
+  summary            String?
+  fullNarrative      String?
+  analysisText       String?
+  analysisDisclaimer String?
+  coverImageUrl      String?
+  coverImagePrompt   String?
+  coverThumbnailUrl  String?
+  emotionTags        String[]         @default([])
+  symbolTags         String[]         @default([])
+  sceneTags          String[]         @default([])
+  status             String
+  lastErrorCode      String?
+  lastErrorMessage   String?
+  generationVersion  Int              @default(1)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  deletedAt          DateTime?
+  structure          DreamStructure?
+  keyframes          DreamKeyframe[]
+  videos             DreamVideo[]
+  jobs               DreamJob[]
+  events             DreamEvent[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([deletedAt])
+  @@map("dream_records")
+}
+
+model DreamStructure {
+  id                    String      @id @default(uuid())
+  dreamRecordId         String      @unique
+  charactersJson        Json        @default("[]")
+  locationsJson         Json        @default("[]")
+  objectsJson           Json        @default("[]")
+  emotionsJson          Json        @default("[]")
+  symbolsJson           Json        @default("[]")
+  plotJson              Json        @default("[]")
+  visualStyleHintsJson  Json        @default("[]")
+  safetyFlagsJson       Json        @default("[]")
+  sourceTextHash        String
+  modelProvider         String
+  modelName             String
+  modelVersion          String?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  dreamRecord           DreamRecord @relation(fields: [dreamRecordId], references: [id], onDelete: Cascade)
+
+  @@map("dream_structures")
+}
+
+model DreamKeyframe {
+  id                   String      @id @default(uuid())
+  dreamRecordId        String
+  frameType            String
+  version              Int
+  imageUrl             String?
+  thumbnailUrl         String?
+  prompt               String
+  caption              String?
+  visualNotes          String?
+  status               String
+  isSelected           Boolean     @default(false)
+  selectedAt           DateTime?
+  provider             String?
+  modelName            String?
+  generationParamsJson Json        @default("{}")
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  dreamRecord          DreamRecord @relation(fields: [dreamRecordId], references: [id], onDelete: Cascade)
+
+  @@index([dreamRecordId])
+  @@index([dreamRecordId, frameType, isSelected])
+  @@map("dream_keyframes")
+}
+
+model DreamVideo {
+  id                   String      @id @default(uuid())
+  dreamRecordId        String
+  videoUrl             String?
+  thumbnailUrl         String?
+  status               String
+  provider             String
+  modelName            String?
+  durationSeconds      Int?
+  aspectRatio          String?
+  resolution           String?
+  prompt               String
+  selectedKeyframeIds  String[]    @default([])
+  providerGenerationId String?
+  generationParamsJson Json        @default("{}")
+  errorMessage         String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  dreamRecord          DreamRecord @relation(fields: [dreamRecordId], references: [id], onDelete: Cascade)
+
+  @@index([dreamRecordId])
+  @@index([status])
+  @@map("dream_videos")
+}
+
+model DreamJob {
+  id                 String       @id @default(uuid())
+  dreamRecordId      String
+  parentJobId        String?
+  jobType            String
+  status             String
+  attempt            Int          @default(0)
+  maxAttempts        Int          @default(1)
+  idempotencyKey     String       @unique
+  inputJson          Json         @default("{}")
+  outputJson         Json?
+  validationJson     Json?
+  provider           String?
+  modelName          String?
+  providerRequestId  String?
+  estimatedCostCents Int?
+  actualCostCents    Int?
+  errorCode          String?
+  errorMessage       String?
+  startedAt          DateTime?
+  finishedAt         DateTime?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  dreamRecord        DreamRecord  @relation(fields: [dreamRecordId], references: [id], onDelete: Cascade)
+  parentJob          DreamJob?    @relation("JobChildren", fields: [parentJobId], references: [id])
+  childJobs          DreamJob[]   @relation("JobChildren")
+
+  @@index([dreamRecordId, createdAt])
+  @@index([status, jobType])
+  @@map("dream_jobs")
+}
+
+model DreamEvent {
+  id               String      @id @default(uuid())
+  dreamRecordId    String
+  userId           String?
+  eventType        String
+  eventPayloadJson Json        @default("{}")
+  createdAt        DateTime    @default(now())
+  dreamRecord      DreamRecord @relation(fields: [dreamRecordId], references: [id], onDelete: Cascade)
+
+  @@index([dreamRecordId, createdAt])
+  @@map("dream_events")
+}
