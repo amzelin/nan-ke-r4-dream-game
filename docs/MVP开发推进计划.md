@@ -140,6 +140,14 @@ npm exec --yes pnpm@10.33.2 -- --filter @dream/mobile build
 npm exec --yes pnpm@10.33.2 -- demo:file:smoke
 ```
 
+## 2026-05-11 更新：真实视频链路已打通
+
+- 当前阶段 6B2 不再只是“框架可用”，而是已经在本地跑通真实 Veo 生成。
+- 关键前提是：API 进程必须重新启动，才能读取 `.env` 中最新的 `ENABLE_REAL_VIDEO_GENERATION=true`；否则页面仍会看到旧的 mock fallback 提示。
+- 已验证的真实输入是带有真实 PNG 三关键帧的梦境数据，最终返回 `provider=veo`、`status=succeeded` 的 mp4 资产。
+- 现在的风险点从“接口不可用”变成“是否选中了可直接用于视频的真实 PNG/JPEG 关键帧”，也就是数据质量问题，而不是基础链路问题。
+- 下一步更合理的是把视频生成改成异步任务和进度轮询，避免同步等待时长继续影响交互体验。
+
 ## 2026-05-09 阶段 6B1：真实 Veo 视频受控探针
 
 - 当前定位：不改主 demo 的视频行为，先单独做一次受控真实视频探针，确认供应商是否真的支持 Veo 异步提交、轮询和最终视频 URL 返回。
