@@ -1,0 +1,39 @@
+{
+  "dreamId": "paper-orchard",
+  "phase": "auto_enhance_simulation",
+  "scope": "local_only",
+  "structureChanged": false,
+  "applied": [
+    {
+      "rule": "ending_proximity_reveal",
+      "target": "chalk_window_light",
+      "before": "玩家进入打开的粉笔窗光区后直接 ending_fade。",
+      "after": "玩家靠近粉笔窗光区时，窗内先显出玩家剪影，再触发 ending_fade。",
+      "whyLocal": "只增强 terminal closure 的视觉反馈，不增加场景或新规则。"
+    },
+    {
+      "rule": "nearby_only_hint",
+      "target": "chalk_window_sill",
+      "before": "可能需要显眼提示引导玩家触摸黑板。",
+      "after": "只在 42px 交互范围内显示短提示：触摸窗台。",
+      "whyLocal": "仅压缩 UI 提示，不改变互动结构。"
+    },
+    {
+      "rule": "visual_focus_rebalance",
+      "target": "empty_classroom_visual_layers",
+      "before": "课桌、纸芽、公告栏、纸条都可见，可能抢走粉笔窗焦点。",
+      "after": "把黑板粉笔窗保持为最大形状，公告栏降为背景，纸条只作为前景轻遮挡。",
+      "whyLocal": "只调整层级主次，保持同一场景和同一梦核。"
+    }
+  ],
+  "notApplied": [
+    {
+      "rule": "loop_cycle_2_boost",
+      "reason": "本轮 closure 是 terminal，不是 loop/endless。"
+    },
+    {
+      "rule": "foreground_to_soft_obstacle",
+      "reason": "前景纸条只做轻遮挡与 motion，不需要实际减速。"
+    }
+  ]
+}

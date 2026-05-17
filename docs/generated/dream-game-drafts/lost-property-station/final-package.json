@@ -1,0 +1,23 @@
+{
+  "dreamId": "lost-property-station",
+  "status": "playable_draft_ready",
+  "title": "半夜失物招领处",
+  "route": "special_first",
+  "playUrl": "http://localhost:8081/pixel-dream?dream=lost-property",
+  "renderer": "PixelDream Renderer v2",
+  "gameSpec": "apps/mobile/src/game/pixel-dream-v2-spec.ts#lostPropertyStationV2Game",
+  "rendererExtensionSurface": "apps/mobile/src/components/pixel-dream-renderer-v2.tsx",
+  "mainPlayablePath": [
+    "玩家在失物招领处找到写着自己名字的湿雨伞。",
+    "拿起雨伞后，姓名标签翻面，柜台折成检票口。",
+    "玩家穿过检票口，进入无主雨伞传送带。",
+    "跟随无主雨伞，传送带尽头形成通往伞林的伞路。",
+    "玩家进入伞林，打开自己的雨伞，姓名标签折成白色票根光幕。"
+  ],
+  "qualityNotes": [
+    "保持 Stable Engine 操作手感。",
+    "视觉变化进入 dream-specific sprite/effect。",
+    "没有使用独立 canvas/HTML runtime。",
+    "候选质量接近照相馆级别，但需要用户试玩判断是否 accepted。"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "dreamId": "lost-property-station",
+  "status": "candidate",
+  "title": "半夜失物招领处",
+  "dreamCore": "写着自己名字的湿雨伞触发姓名标签系统，把失物招领处改写成检票口、传送带和伞林。",
+  "dreamMechanism": "玩家认领雨伞后，姓名标签从身份标记变成空间通行凭证，最后折成白色票根。",
+  "chosenStructure": "multi",
+  "whyThisStructure": "原梦有清晰空间推进：失物招领处 -> 检票口传送带 -> 伞林。",
+  "bestSceneMutation": {
+    "sceneId": "lost-found-office-v2",
+    "trigger": "拿起写着自己名字的湿雨伞",
+    "before": "柜台后挂满别人名字的姓名标签。",
+    "after": "姓名标签翻面，柜台折成检票口。",
+    "whyItWorked": "主物件、身份标签和空间改写绑定在一起，不靠通用传送门。"
+  },
+  "weakPoint": {
+    "sceneId": "lost-conveyor-gate-v2",
+    "problem": "第二幕可能被误读成普通传送带过场。",
+    "fix": "强化无主雨伞排序、空白行李牌和伞柄指向伞林的梦专属逻辑。"
+  },
+  "extensionCapabilities": [
+    "姓名标签翻面",
+    "柜台折成检票口",
+    "无主雨伞排成伞路",
+    "票根挂伞骨光幕"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [
+    "多场景推进应由梦内物件改写空间，而不是靠外部传送门。",
+    "终局光效必须绑定实体变化，不能退化成普通白光。"
+  ],
+  "doNotOvergeneralize": [
+    "不要把所有多场景梦都做成检票口。",
+    "不要把照相馆经验简化成固定三幕。",
+    "不要把票根光幕泛化为通用粒子结尾。"
+  ]
+}

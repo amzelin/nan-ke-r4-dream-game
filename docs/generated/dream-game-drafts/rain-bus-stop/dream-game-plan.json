@@ -1,0 +1,54 @@
+{
+  "dreamInput": "我在雨夜的公交站等车。按下站牌下的小铃后，雨停一秒，远处公交变成一排亮窗的鱼，从路面水洼里游过。我追到站台尽头，却回到同一个站牌，候车亭里多了一件不属于我的雨衣。",
+  "dreamUnderstanding": {
+    "coreExperience": "等待一辆不会真正抵达的车，并在回到原点时看见世界留下新的证据。",
+    "structureDecision": "梦的重点不是地点迁移，而是回到同一站台后的可感知差异，因此选择 loop。",
+    "patternUse": "先判断为 loop，再用模式库中的循环衰变作为翻译工具映射到 loop_shift；没有先套模板。"
+  },
+  "dreamGamePlan": {
+    "title": "雨站牌",
+    "coreEmotion": "等待、错过、回到原点但世界悄悄多了一点证据",
+    "playerRole": "雨夜里等一辆不可能停下的车的人",
+    "structure": "loop",
+    "playableClosure": {
+      "type": "loop",
+      "intent": "玩家走到站台尽头后回到同一公交站，但雨衣出现，说明循环被感知。"
+    },
+    "scenes": [
+      {
+        "id": "rain_bus_stop",
+        "name": "雨夜公交站",
+        "mainVisual": "空站台、褪色站牌、发亮水洼，远处公交像鱼一样从倒影里游过。",
+        "layers": {
+          "background": "雨夜街道和模糊路灯",
+          "midground": "候车亭、站牌、远处车灯",
+          "ground": "湿站台和连续水洼",
+          "foreground": "候车亭边缘垂下的雨帘"
+        },
+        "objects": [
+          "站牌",
+          "小铃",
+          "右侧大水洼",
+          "鱼形公交倒影",
+          "陌生雨衣",
+          "雨帘"
+        ],
+        "mainInteraction": {
+          "object": "小铃",
+          "verb": "press",
+          "beforeState": "雨声持续，站牌目的地褪色，右侧水洼只是普通倒影。",
+          "afterState": "雨停一秒，站牌文字滑落成水滴，鱼形公交倒影出现，右侧水洼成为循环入口。",
+          "visualChange": [
+            "object_swap",
+            "particle_effect",
+            "layer_reveal",
+            "loop_shift"
+          ],
+          "unlocks": "right_puddle_loop"
+        }
+      }
+    ],
+    "rendererNeeds": [],
+    "newPatternCandidate": null
+  }
+}

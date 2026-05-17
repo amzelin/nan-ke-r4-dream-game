@@ -1,0 +1,30 @@
+{
+  "dreamId": "paper-orchard",
+  "phase": "validate_simulation",
+  "fatalErrors": [],
+  "warnings": [
+    {
+      "code": "explorable_objects_low",
+      "severity": "warning",
+      "message": "单场景主线清楚，但可探索支线较少。作为 transform playable draft 可接受。"
+    },
+    {
+      "code": "asset_dependency_medium",
+      "severity": "warning",
+      "message": "纸芽到纸花、树影流入的表现依赖素材映射质量；不影响 renderer 可读性。"
+    }
+  ],
+  "hardGuardrailChecks": {
+    "hasScene": true,
+    "hasPlayerExistence": true,
+    "hasOperableSpace": true,
+    "hasVisualFeedbackAction": true,
+    "noMainlineDeadlock": true,
+    "playableClosureEstablished": true,
+    "gameSpecSchemaReadableAfterCompile": true
+  },
+  "repairDecision": {
+    "llmRepairInvoked": false,
+    "reason": "No fatal errors. Warnings do not trigger repair."
+  }
+}

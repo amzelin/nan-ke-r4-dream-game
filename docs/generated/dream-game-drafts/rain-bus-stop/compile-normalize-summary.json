@@ -1,0 +1,112 @@
+{
+  "node": "compile_normalize_node",
+  "sourcePlan": "rain_bus_stop",
+  "note": "本文件只记录关键展开结果，不输出完整 GameSpec。",
+  "generatedOrder": [
+    "background",
+    "midground",
+    "ground",
+    "world",
+    "playerSpawn",
+    "foreground",
+    "effects",
+    "ui"
+  ],
+  "normalizations": [
+    {
+      "rule": "缺出生点",
+      "result": "补默认左侧出生点"
+    },
+    {
+      "rule": "缺精确地面",
+      "result": "补湿站台 basic_platform，右侧水洼作为循环触发物而不是坑"
+    },
+    {
+      "rule": "缺交互半径",
+      "result": "小铃、水洼、雨衣交互半径均补 42px"
+    },
+    {
+      "rule": "提示太显眼",
+      "result": "提示改为 nearby-only hint"
+    },
+    {
+      "rule": "closure 为 loop",
+      "result": "右侧水洼绑定 loop_shift，同场景重入并设置 loop_once flag"
+    }
+  ],
+  "keyExpandedGameSpec": {
+    "sceneId": "rain_bus_stop",
+    "playerSpawn": {
+      "mode": "walk",
+      "position": "left_default_spawn_on_platform"
+    },
+    "space": {
+      "ground": "wet_bus_platform_basic",
+      "movement": [
+        "walk",
+        "jump"
+      ],
+      "safeBounds": "single horizontal platform"
+    },
+    "worldObjects": [
+      {
+        "id": "station_bell",
+        "label": "小铃",
+        "verb": "press",
+        "radius": 42,
+        "setsFlags": [
+          "bell_pressed",
+          "rain_pause",
+          "fish_bus_visible"
+        ],
+        "visualChanges": [
+          "object_swap:station_sign_letters_to_drips",
+          "particle_effect:rain_pause_then_return",
+          "layer_reveal:fish_bus_reflection"
+        ]
+      },
+      {
+        "id": "station_sign",
+        "before": "faded_destination_text",
+        "afterWhenFlag": "bell_pressed",
+        "after": "letters_dripping_from_sign"
+      },
+      {
+        "id": "fish_bus_reflection",
+        "visibleWhenFlag": "fish_bus_visible",
+        "effect": "slow glowing window-fish pass in puddle reflection"
+      },
+      {
+        "id": "right_puddle_loop",
+        "verb": "enter",
+        "radius": 42,
+        "requiresFlag": "bell_pressed",
+        "transition": "loop_shift_same_scene",
+        "setsFlags": [
+          "loop_once"
+        ]
+      },
+      {
+        "id": "stranger_raincoat",
+        "verb": "inspect",
+        "radius": 42,
+        "visibleWhenFlag": "loop_once"
+      }
+    ],
+    "foreground": [
+      {
+        "id": "rain_curtain",
+        "type": "visual_foreground",
+        "enhanceCandidate": "soft_obstacle"
+      }
+    ],
+    "ui": {
+      "hintStyle": "nearby-only",
+      "compressedHints": [
+        "按铃",
+        "靠近水洼",
+        "查看雨衣"
+      ]
+    }
+  }
+}

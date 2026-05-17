@@ -1,0 +1,98 @@
+{
+  "dreamId": "paper-orchard",
+  "phase": "compile_normalize_simulation",
+  "fullGameSpecEmitted": false,
+  "keyExpandedResults": {
+    "sceneCount": 1,
+    "sceneOrder": [
+      "empty_classroom"
+    ],
+    "playerExistence": {
+      "type": "side_scroller_avatar",
+      "spawn": "default_left_spawn_on_classroom_floor",
+      "movement": [
+        "walk",
+        "jump"
+      ]
+    },
+    "space": {
+      "groundGenerated": true,
+      "groundDescription": "一条从左侧到黑板前的木地板通路，课桌作为背景/中景遮挡，不阻断主线。",
+      "operableArea": "left_spawn_to_chalk_window"
+    },
+    "layerExpansionOrder": [
+      "background",
+      "midground",
+      "ground",
+      "world",
+      "playerSpawn",
+      "foreground",
+      "effects",
+      "ui"
+    ],
+    "worldObjects": [
+      {
+        "id": "chalk_window_sill",
+        "sourceObject": "粉笔窗台",
+        "interactionVerb": "touch",
+        "interactionRadiusPx": 42,
+        "nearbyHint": "触摸窗台",
+        "setsFlags": [
+          "chalk_window_touched",
+          "paper_orchard_bloomed"
+        ],
+        "visualChanges": [
+          "object_swap",
+          "layer_reveal",
+          "particle_effect",
+          "foreground_motion"
+        ]
+      },
+      {
+        "id": "chalk_window_light",
+        "sourceObject": "打开的粉笔窗光区",
+        "availableWhenFlag": "paper_orchard_bloomed",
+        "interactionVerb": "enter",
+        "interactionRadiusPx": 42,
+        "visualChanges": [
+          "proximity_reveal",
+          "ending_fade"
+        ],
+        "setsFlags": [
+          "entered_chalk_light"
+        ]
+      }
+    ],
+    "stateFlags": [
+      "cycle_initial",
+      "chalk_window_touched",
+      "paper_orchard_bloomed",
+      "entered_chalk_light"
+    ],
+    "objectSwaps": [
+      "chalk_window_closed_to_open",
+      "desk_paper_sprouts_to_white_paper_flowers"
+    ],
+    "layerReveals": [
+      "tree_shadow_on_floor_after_touch",
+      "soft_green_background_after_bloom"
+    ],
+    "effects": [
+      "chalk_dust_pollen_burst",
+      "paper_strip_foreground_motion"
+    ],
+    "closureExpansion": {
+      "type": "terminal",
+      "condition": "player enters chalk_window_light after paper_orchard_bloomed",
+      "ending": "paper flowers and classroom edges fade to white-green quiet"
+    },
+    "normalizationsApplied": [
+      "added_default_left_spawn",
+      "added_basic_ground",
+      "set_default_interaction_radius_42px",
+      "compressed_prompt_to_nearby_only_hint",
+      "bound_terminal_closure_to_scene_object"
+    ],
+    "unsupportedFeaturesDetected": []
+  }
+}

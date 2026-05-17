@@ -1,0 +1,28 @@
+{
+  "dreamId": "paper-orchard",
+  "status": "candidate",
+  "title": "Paper Orchard",
+  "dreamCore": "空教室里，黑板粉笔窗被触摸后打开，树影流入，课桌纸芽开成白色纸花。",
+  "chosenStructure": "transform",
+  "whyThisStructure": "梦的地点始终是同一间教室，核心不是旅行或循环，而是单一空间在一次触摸后逐步变形。",
+  "progressionAssessment": "terminal closure 有 initial、trigger、changed、closure 四层节拍；不需要 loop/endless 的三轮循环。",
+  "visualAssessment": "主视觉集中在黑板粉笔窗，最大形状清楚；画面变化由粉笔窗打开、树影显现、课桌开花和剪影显影组成。",
+  "bestInteraction": {
+    "sceneId": "empty_classroom",
+    "object": "粉笔窗台",
+    "whyItWorked": "粉笔窗台连接了教室和果园两个状态，touch 动作能自然触发 object_swap、layer_reveal 和最终 enter closure。"
+  },
+  "weakPoint": {
+    "sceneId": "empty_classroom",
+    "problem": "单场景 transform 的支线探索偏少，试玩时可能显得短。",
+    "fix": "保持主线不变，只把公告栏或一张课桌降为 inspect-only 支线，让它们在 bloom 后换一帧状态。"
+  },
+  "autoEnhanceUsed": [
+    "ending_proximity_reveal",
+    "nearby_only_hint",
+    "visual_focus_rebalance"
+  ],
+  "rendererNeeds": [],
+  "newPatternCandidate": null,
+  "doNotOvergeneralize": "不要把所有教室梦都做成纸花或黑板窗；只有梦的核心本身是同一空间被温柔改写时，才适合这种 single transform 结构。"
+}

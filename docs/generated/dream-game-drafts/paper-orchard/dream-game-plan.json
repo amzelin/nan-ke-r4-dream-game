@@ -1,0 +1,108 @@
+{
+  "dreamInput": "我梦见自己回到一间空教室，所有课桌都长出卷曲的纸芽。黑板上画着一扇歪斜的粉笔窗，我一碰窗台，窗外的树影就流进来，课桌依次开成白色纸花，最后整间教室变成一座安静果园。",
+  "dreamGamePlan": {
+    "title": "Paper Orchard",
+    "coreEmotion": "迟到后的安静释放：熟悉教室被温柔地改写成无人果园。",
+    "playerRole": "回到空教室的迟到学生",
+    "structure": "transform",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "玩家触摸粉笔窗后，教室完成变形；靠近打开的粉笔窗，白色纸花和树影淡出成结尾。"
+    },
+    "progressionContract": [
+      {
+        "step": "initial",
+        "playerAction": "从教室左侧进入，走过长着纸芽的课桌。",
+        "visibleChange": "纸芽轻轻抖动，但黑板上的粉笔窗仍是平面线条。",
+        "stateFlag": "cycle_initial"
+      },
+      {
+        "step": "trigger",
+        "playerAction": "靠近黑板并 touch 粉笔窗台。",
+        "visibleChange": "粉笔窗从线条 object_swap 成半开的白框，粉笔灰像花粉一样散开。",
+        "stateFlag": "chalk_window_touched"
+      },
+      {
+        "step": "changed",
+        "playerAction": "向右穿过课桌间的窄路。",
+        "visibleChange": "窗外树影 layer_reveal 到教室地面，课桌纸芽依次 object_swap 成白色纸花，前景纸条开始飘动。",
+        "stateFlag": "paper_orchard_bloomed"
+      },
+      {
+        "step": "closure",
+        "playerAction": "靠近打开的粉笔窗并 enter 窗光。",
+        "visibleChange": "粉笔窗内 proximity_reveal 出玩家剪影，随后纸花与教室边缘 ending_fade。",
+        "stateFlag": "entered_chalk_light"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "empty_classroom",
+        "name": "空教室纸芽",
+        "mainVisual": "一整面黑板占据画面右侧，上面画着巨大的粉笔窗；中景课桌长出纸芽，前景垂着松散纸条。",
+        "visualBeatSheet": {
+          "firstRead": "玩家一眼看到空教室和黑板上的巨大粉笔窗。",
+          "largestShape": "深绿色黑板与白色粉笔窗框。",
+          "mainFocus": "黑板下沿的粉笔窗台，作为唯一主交互点。",
+          "foregroundMotion": "前景纸条和粉笔灰在触摸后轻微飘动，形成 soft obstacle 式遮挡但不阻塞。",
+          "beforeAfterRead": "触摸前是干燥、平面的教室；触摸后窗框打开、树影流入、课桌开成纸花。"
+        },
+        "layers": {
+          "background": "暗淡后墙、空白公告栏、窗外不可见的浅绿色树影预备层。",
+          "midground": "黑板、巨大粉笔窗线条、三排课桌与卷曲纸芽。",
+          "ground": "可行走的木地板走廊，课桌之间留出横板通路。",
+          "foreground": "垂落纸条、粉笔尘、近景桌角形成轻遮挡。"
+        },
+        "objects": [
+          "粉笔窗台",
+          "卷曲纸芽课桌",
+          "空白公告栏",
+          "垂落纸条",
+          "粉笔灰"
+        ],
+        "mainInteraction": {
+          "object": "粉笔窗台",
+          "verb": "touch",
+          "beforeState": "黑板上只有一扇歪斜粉笔窗，课桌纸芽收拢，地面没有树影。",
+          "afterState": "粉笔窗半开，树影铺到地板，纸芽课桌变成白色纸花，窗内出现可进入的柔光。",
+          "visualChange": [
+            "object_swap",
+            "layer_reveal",
+            "particle_effect",
+            "foreground_motion",
+            "proximity_reveal",
+            "ending_fade"
+          ],
+          "unlocks": "打开右侧粉笔窗光区，靠近后触发 terminal ending。"
+        }
+      }
+    ],
+    "rendererRecipe": {
+      "recipeName": "classroom_paper_orchard_transform",
+      "whyThisRecipe": "梦没有地点迁移，核心是同一间教室从平面粉笔线条变成纸花果园，适合单场景 transform。配方改写自待补的 classroom/forest transformation 方向，但只使用 v2 已支持的 object_swap、layer_reveal、particle_effect、foreground_motion、proximity_reveal 和 ending_fade。",
+      "mustShow": [
+        "黑板上的巨大粉笔窗是最大形状",
+        "课桌纸芽到白色纸花的同物异态",
+        "树影从窗框流入教室地面",
+        "前景纸条触摸后飘动",
+        "靠近粉笔窗时出现玩家剪影"
+      ],
+      "avoid": [
+        "不要做成多场景校园旅行",
+        "不要把粉笔窗表现为显眼传送门",
+        "不要只用文字说明教室变成果园",
+        "不要加入 NPC 或自由对话"
+      ]
+    },
+    "rendererNeeds": [],
+    "newPatternCandidate": null,
+    "artDirectorSelfCheck": {
+      "notTextOnly": true,
+      "mainInteractionHasBeforeAfter": true,
+      "firstReadHasFocusAndLargestShape": true,
+      "loopOrEndlessProgressionEnough": "not_applicable_terminal_closure",
+      "visualChangesSupportedByRenderer": true,
+      "feelsLikePlayableDraft": true
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "dreamId": "lost-property-station",
+  "phase": "playable_validation",
+  "route": "special_first",
+  "fatalErrors": [],
+  "warnings": [
+    {
+      "code": "candidate_not_accepted",
+      "severity": "info",
+      "message": "本 draft 已可试玩，但仍需人工体验后再决定是否进入 accepted 经验库。"
+    },
+    {
+      "code": "middle_scene_execution_risk",
+      "severity": "warning",
+      "message": "第二幕传送带需要保持梦专属视觉锚点，避免退化成普通车站或机场行李带。"
+    }
+  ],
+  "checks": {
+    "usesStableEngine": true,
+    "doesNotTouchVideoVeoFlow": true,
+    "hasDreamMechanism": true,
+    "hasHeroMomentSpec": true,
+    "hasPersistentSceneMutations": true,
+    "hasMultiSceneProgression": true,
+    "buildPassed": true,
+    "httpRoutePassed": true
+  },
+  "commands": [
+    "npm exec --yes pnpm@10.33.2 -- --filter @dream/mobile build",
+    "Invoke-WebRequest -Uri http://localhost:8081/pixel-dream?dream=lost-property -UseBasicParsing"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "dreamId": "dream_rain_bus_stop_001",
+  "status": "candidate",
+  "title": "雨站牌",
+  "dreamCore": "雨夜等车，按铃让雨停一秒，公交像鱼从水洼经过，追到尽头又回到站牌，但世界多出陌生雨衣。",
+  "chosenStructure": "loop",
+  "whyThisStructure": "梦的重点不是抵达新地点，而是无法真正离开候车状态；回到原点后多出雨衣，让循环成为可感知闭环。",
+  "playableClosure": {
+    "type": "loop",
+    "intent": "玩家进入显影后的水洼回到同一站台，但 loop_once flag 让陌生雨衣出现。"
+  },
+  "progressionAssessment": "当前只有 cycle_0 初始等待和 cycle_1 回到原点后雨衣出现，缺少 cycle_2 或稳定循环反馈，因此属于 shallow loop。",
+  "visualAssessment": "雨夜站台、水洼、鱼形公交倒影的意象成立，但 Visual Beat Sheet 不足，主焦点和倒影公交可读性弱于午夜照相馆。",
+  "bestInteraction": {
+    "sceneId": "rain_bus_stop",
+    "object": "小铃",
+    "verb": "press",
+    "whyItWorked": "按铃是公交站自然动作，能同时触发雨停、站牌变形、鱼形公交显影和循环入口激活。"
+  },
+  "strongVisualChanges": [
+    "站牌文字从褪色目的地切换为滴落水字。",
+    "雨停一秒后以粒子效果恢复。",
+    "水洼显出鱼形公交亮窗。",
+    "循环后陌生雨衣出现。"
+  ],
+  "weakPoint": {
+    "sceneId": "rain_bus_stop",
+    "problem": "右侧水洼如果直接作为出口，会像普通传送点，循环意味偏弱。",
+    "fix": "增加靠近显影：先看到鱼形公交亮窗，再进入 loop_shift；同时把雨帘转成 soft obstacle 增加路过反馈。"
+  },
+  "autoEnhanceUsed": [
+    "closure_proximity_reveal",
+    "foreground_rain_to_soft_obstacle",
+    "nearby_only_hint"
+  ],
+  "rendererNeeds": [],
+  "newPatternCandidate": null,
+  "doNotOvergeneralize": "不要把所有雨夜、等待或公交梦都做成 loop。只有梦的核心是回到原点，并且每轮有可感知差异时才使用循环；也不要把所有水洼都当出口，水洼在这里有效是因为公交本来从倒影里经过。",
+  "acceptanceDecision": "pending_user_review",
+  "currentIssue": "loop 变化层数不足，暂不进入正式经验库。"
+}

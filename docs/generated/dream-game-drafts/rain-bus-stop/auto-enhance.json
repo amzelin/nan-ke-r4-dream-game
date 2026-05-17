@@ -1,0 +1,22 @@
+{
+  "node": "auto_enhance",
+  "llmRepairCalled": false,
+  "autoEnhanceUsed": [
+    {
+      "name": "closure_proximity_reveal",
+      "trigger": "closure 表达偏弱",
+      "change": "玩家靠近右侧水洼时，水面先显出鱼形公交亮窗，再允许 loop_shift。"
+    },
+    {
+      "name": "foreground_rain_to_soft_obstacle",
+      "trigger": "前景有雨帘且单场景互动偏少",
+      "change": "候车亭前景雨帘变成轻微 soft obstacle，穿过时短暂减速并抖落水滴。"
+    },
+    {
+      "name": "nearby_only_hint",
+      "trigger": "提示不应显眼牵引",
+      "change": "小铃、水洼、雨衣只在玩家接近时显示短提示。"
+    }
+  ],
+  "scope": "局部补强，不改变 DreamGamePlan 的结构。"
+}

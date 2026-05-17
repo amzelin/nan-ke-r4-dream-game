@@ -6,6 +6,8 @@ dist/
 build/
 coverage/
 .turbo/
+.tmp/
+test-results/
 .DS_Store
 Thumbs.db
 

@@ -1,0 +1,29 @@
+{
+  "title": "雨站牌",
+  "draftType": "playable_draft",
+  "generatedAt": "2026-05-16",
+  "sourceDream": "我在雨夜的公交站等车。按下站牌下的小铃后，雨停一秒，远处公交变成一排亮窗的鱼，从路面水洼里游过。我追到站台尽头，却回到同一个站牌，候车亭里多了一件不属于我的雨衣。",
+  "structure": "loop",
+  "closure": {
+    "type": "loop",
+    "playerExperience": "按铃后雨停、公交倒影出现；走入水洼回到同一站台，陌生雨衣出现，循环被确认。"
+  },
+  "mainLoop": [
+    "玩家从左侧站台出生。",
+    "靠近站牌小铃并按下。",
+    "站牌文字滴落，雨停一秒，鱼形公交倒影出现。",
+    "穿过雨帘，靠近右侧水洼。",
+    "水洼显影公交亮窗，进入后 loop_shift 回到站台。",
+    "陌生雨衣出现，玩家可继续探索或再次循环。"
+  ],
+  "playableDraftReadiness": {
+    "canBecomePlayableDraft": true,
+    "why": "已有出生点、可站立空间、主交互、flag、视觉反馈、循环入口和 loop closure。",
+    "weakness": "循环变化目前只有一层，若要更耐玩可增加第二轮轻微变化。"
+  },
+  "qualityWarnings": [
+    "循环变化目前只有一层，后续可加第二轮微变化。",
+    "鱼形公交倒影依赖素材可读性。"
+  ],
+  "rendererNeeds": []
+}

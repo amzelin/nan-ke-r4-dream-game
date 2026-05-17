@@ -1,0 +1,49 @@
+{
+  "dreamId": "paper-orchard",
+  "status": "playable_draft_ready",
+  "title": "Paper Orchard",
+  "sourceDream": "我梦见自己回到一间空教室，所有课桌都长出卷曲的纸芽。黑板上画着一扇歪斜的粉笔窗，我一碰窗台，窗外的树影就流进来，课桌依次开成白色纸花，最后整间教室变成一座安静果园。",
+  "chosenStructure": "transform",
+  "playableClosure": {
+    "type": "terminal",
+    "intent": "触摸粉笔窗后完成教室到纸花果园的变形，靠近窗光并淡出。"
+  },
+  "mainPlayablePath": [
+    "玩家从左侧出生在空教室地板上。",
+    "玩家走向右侧黑板，靠近粉笔窗台。",
+    "玩家 touch 粉笔窗台，触发窗框打开、树影显现和课桌纸花。",
+    "玩家穿过变形后的教室，靠近打开的粉笔窗光区。",
+    "窗内出现玩家剪影，随后 ending_fade 完成 terminal closure。"
+  ],
+  "keyVisuals": [
+    "深绿色黑板与巨大白色粉笔窗",
+    "纸芽课桌 object_swap 为白色纸花",
+    "树影 layer_reveal 到木地板",
+    "粉笔灰粒子与前景纸条 motion",
+    "粉笔窗内玩家剪影 proximity_reveal"
+  ],
+  "validation": {
+    "fatalErrors": 0,
+    "warnings": [
+      "explorable_objects_low",
+      "asset_dependency_medium"
+    ],
+    "llmRepairInvoked": false
+  },
+  "autoEnhanceUsed": [
+    "ending_proximity_reveal",
+    "nearby_only_hint",
+    "visual_focus_rebalance"
+  ],
+  "rendererNeeds": [],
+  "newPatternCandidate": null,
+  "files": [
+    "README.md",
+    "dream-game-plan.json",
+    "compile-normalize-summary.json",
+    "validate-report.json",
+    "auto-enhance.json",
+    "final-package.json",
+    "review-card.json"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "node": "validate_node",
+  "fatalErrors": [],
+  "warnings": [
+    {
+      "type": "closure_expression_weak",
+      "message": "循环入口如果只是右侧水洼，可能像普通出口。"
+    },
+    {
+      "type": "explorable_objects_low",
+      "message": "单场景可探索物件偏少，主要依赖小铃和雨衣。"
+    },
+    {
+      "type": "asset_dependency_medium",
+      "message": "鱼形公交倒影和雨幕效果需要较清楚的像素素材。"
+    }
+  ],
+  "hardGuardChecks": {
+    "hasScene": true,
+    "hasPlayerExistence": true,
+    "hasOperableSpace": true,
+    "hasVisualFeedbackAction": true,
+    "noDeadlock": true,
+    "playableClosureValid": true,
+    "schemaReadable": true
+  },
+  "repairDecision": {
+    "shouldCallLlmRepair": false,
+    "reason": "没有 fatal errors，warnings 只进入 qualityWarnings。"
+  }
+}
