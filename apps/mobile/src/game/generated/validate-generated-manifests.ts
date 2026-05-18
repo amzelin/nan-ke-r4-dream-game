@@ -1,7 +1,8 @@
 import { validateDreamGameManifest } from "../dream-game-manifest";
 import { lostPropertyStationManifest } from "./lost-property-station/manifest";
+import { midnightPhotoStudioManifest } from "./midnight-photo-studio/manifest";
 
-const generatedManifests = [lostPropertyStationManifest];
+const generatedManifests = [lostPropertyStationManifest, midnightPhotoStudioManifest];
 
 for (const manifest of generatedManifests) {
   const report = validateDreamGameManifest(manifest);

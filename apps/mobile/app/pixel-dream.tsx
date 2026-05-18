@@ -11,14 +11,13 @@ import {
 } from "../src/game/pixel-dream-game-spec";
 import {
   deepseaMallV2Game,
-  midnightPhotoStudioV2Game,
   paperOrchardV2Game,
   rainBusStopLoopV2Game,
   saturnHighwayV2Game,
   type PixelDreamV2GameSpec,
 } from "../src/game/pixel-dream-v2-spec";
 import type { DreamRendererExtension } from "../src/game/dream-renderer-extension";
-import { lostPropertyStationManifest } from "../src/game/generated";
+import { lostPropertyStationManifest, midnightPhotoStudioManifest } from "../src/game/generated";
 
 const deepseaMallVisualEntry = {
   id: deepseaMallV2Game.id,
@@ -49,10 +48,11 @@ const prototypeGameEntries = [
     spec: rainBusStopLoopV2Game,
   },
   {
-    id: midnightPhotoStudioV2Game.id,
-    label: "午夜照相馆 v2",
+    id: midnightPhotoStudioManifest.id,
+    label: midnightPhotoStudioManifest.label,
     renderer: "v2",
-    spec: midnightPhotoStudioV2Game,
+    spec: midnightPhotoStudioManifest.spec,
+    extension: midnightPhotoStudioManifest.extension,
   },
   {
     id: saturnHighwayV2Game.id,
@@ -155,7 +155,7 @@ function resolveInitialGameId(dreamParam?: string) {
   }
 
   if (dreamParam === "photo") {
-    return midnightPhotoStudioV2Game.id;
+    return midnightPhotoStudioManifest.id;
   }
 
   if (dreamParam === "trees") {
