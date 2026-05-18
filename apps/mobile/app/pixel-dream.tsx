@@ -11,13 +11,14 @@ import {
 } from "../src/game/pixel-dream-game-spec";
 import {
   deepseaMallV2Game,
-  lostPropertyStationV2Game,
   midnightPhotoStudioV2Game,
   paperOrchardV2Game,
   rainBusStopLoopV2Game,
   saturnHighwayV2Game,
   type PixelDreamV2GameSpec,
 } from "../src/game/pixel-dream-v2-spec";
+import type { DreamRendererExtension } from "../src/game/dream-renderer-extension";
+import { lostPropertyStationManifest } from "../src/game/generated";
 
 const deepseaMallVisualEntry = {
   id: deepseaMallV2Game.id,
@@ -28,10 +29,11 @@ const deepseaMallVisualEntry = {
 
 const prototypeGameEntries = [
   {
-    id: lostPropertyStationV2Game.id,
-    label: "失物招领处 v2",
+    id: lostPropertyStationManifest.id,
+    label: lostPropertyStationManifest.label,
     renderer: "v2",
-    spec: lostPropertyStationV2Game,
+    spec: lostPropertyStationManifest.spec,
+    extension: lostPropertyStationManifest.extension,
   },
   deepseaMallVisualEntry,
   {
@@ -84,6 +86,7 @@ export default function PixelDreamPrototypeScreen() {
   const [selectedGameId, setSelectedGameId] = useState(initialGameId);
   const selectedEntry = prototypeGameEntries.find((entry) => entry.id === selectedGameId) ?? prototypeGameEntries[0];
   const selectedBaseGame = selectedEntry.spec;
+  const selectedExtension = "extension" in selectedEntry ? selectedEntry.extension : undefined;
   const selectedGame =
     selectedBaseGame && params.level
       ? {
@@ -116,7 +119,7 @@ export default function PixelDreamPrototypeScreen() {
         </View>
 
         {isV2 ? (
-          <PixelDreamRendererV2 key={selectedGameKey} spec={selectedGame as PixelDreamV2GameSpec} />
+          <PixelDreamRendererV2 key={selectedGameKey} spec={selectedGame as PixelDreamV2GameSpec} extension={selectedExtension as DreamRendererExtension | undefined} />
         ) : (
           <PixelDreamSideScroller key={selectedGameKey} spec={selectedGame as PixelDreamGameSpec} />
         )}
@@ -140,7 +143,7 @@ function resolveInitialGameId(dreamParam?: string) {
   }
 
   if (dreamParam === "lost-property" || dreamParam === "umbrella" || dreamParam === "lost") {
-    return lostPropertyStationV2Game.id;
+    return lostPropertyStationManifest.id;
   }
 
   if (dreamParam === "paper-orchard" || dreamParam === "paper") {

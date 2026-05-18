@@ -293,9 +293,11 @@ Current implementation surface:
 - Route: `apps/mobile/app/pixel-dream.tsx`
 - Renderer: `apps/mobile/src/components/pixel-dream-renderer-v2.tsx`
 - Specs: `apps/mobile/src/game/pixel-dream-v2-spec.ts`
+- Extension API: `apps/mobile/src/game/dream-renderer-extension.ts`
+- Manifest/validator: `apps/mobile/src/game/dream-game-manifest.ts`
 - Draft outputs: `docs/generated/dream-game-drafts/`
 
-Future generated module surface:
+Generated module surface:
 
 - `apps/mobile/src/game/generated/[slug]/manifest.ts`
 - `apps/mobile/src/game/generated/[slug]/game-spec.ts`

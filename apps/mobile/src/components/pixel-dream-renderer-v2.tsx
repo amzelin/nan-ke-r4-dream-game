@@ -11,6 +11,7 @@ import type {
   PixelDreamV2TileLayerSpec,
   PixelDreamV2TileRectSpec,
 } from "../game/pixel-dream-v2-spec";
+import type { DreamRendererExtension, DreamRendererHelpers } from "../game/dream-renderer-extension";
 
 const viewportWidth = 960;
 const viewportHeight = 540;
@@ -22,6 +23,7 @@ const jumpVelocity = -14.2;
 
 interface PixelDreamRendererV2Props {
   spec: PixelDreamV2GameSpec;
+  extension?: DreamRendererExtension;
 }
 
 interface PlayerState {
@@ -44,7 +46,12 @@ interface KeyboardLikeEvent {
   preventDefault?: () => void;
 }
 
-export function PixelDreamRendererV2({ spec }: PixelDreamRendererV2Props) {
+const rendererHelpers: DreamRendererHelpers = {
+  rect,
+  clamp,
+};
+
+export function PixelDreamRendererV2({ spec, extension }: PixelDreamRendererV2Props) {
   const startLevelIndex = useMemo(() => {
     const foundIndex = spec.levels.findIndex((level) => level.id === spec.player.startLevelId);
     return foundIndex >= 0 ? foundIndex : 0;
@@ -262,7 +269,7 @@ export function PixelDreamRendererV2({ spec }: PixelDreamRendererV2Props) {
 
   const ending = endingId ? spec.endings.find((item) => item.id === endingId) : null;
   const cameraX = Math.min(Math.max(player.x - viewportWidth * 0.42, 0), Math.max(level.width - viewportWidth, 0));
-  const actionLabel = getActionLabel(level, player, activeFlags);
+  const actionLabel = getActionLabel(level, player, activeFlags, extension);
 
   return (
     <View style={styles.shell}>
@@ -292,8 +299,8 @@ export function PixelDreamRendererV2({ spec }: PixelDreamRendererV2Props) {
           ]}
         >
           <MemoV2Background level={level} scale={scale} />
-          <MemoV2ObjectLayer layer="backdrop" level={level} scale={scale} activeFlags={activeFlags} now={clock} playerCenterX={0} />
-          <MemoV2EffectLayer layer="backdrop" level={level} scale={scale} activeFlags={activeFlags} now={clock} />
+          <MemoV2ObjectLayer layer="backdrop" level={level} scale={scale} activeFlags={activeFlags} now={clock} playerCenterX={0} extension={extension} />
+          <MemoV2EffectLayer layer="backdrop" level={level} scale={scale} activeFlags={activeFlags} now={clock} extension={extension} />
           {level.tileLayers.map((tileLayer) => (
             <MemoV2TileLayer key={tileLayer.id} tileLayer={tileLayer} palette={level.palette} scale={scale} />
           ))}
@@ -305,13 +312,14 @@ export function PixelDreamRendererV2({ spec }: PixelDreamRendererV2Props) {
             activeFlags={activeFlags}
             now={0}
             playerCenterX={level.id === "photo-door-room-v2" ? player.x + playerWidth / 2 : 0}
+            extension={extension}
           />
           {level.collectibles.map((collectible) =>
             collectedIds.includes(collectible.id) ? null : <MemoV2Collectible key={collectible.id} collectible={collectible} scale={scale} palette={level.palette} />,
           )}
-          <MemoV2ObjectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={0} playerCenterX={0} />
+          <MemoV2ObjectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={0} playerCenterX={0} extension={extension} />
           <V2Player player={player} scale={scale} palette={level.palette} label={spec.player.label} />
-          <MemoV2EffectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={clock} />
+          <MemoV2EffectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={clock} extension={extension} />
         </View>
         <View style={styles.stageOverlay}>
           <Text style={styles.levelName} numberOfLines={1}>
@@ -478,7 +486,7 @@ function getExitReach(level: PixelDreamV2LevelSpec) {
   return level.exit.range ?? 132;
 }
 
-function getActionLabel(level: PixelDreamV2LevelSpec, player: PlayerState, activeFlags: Record<string, number>) {
+function getActionLabel(level: PixelDreamV2LevelSpec, player: PlayerState, activeFlags: Record<string, number>, extension?: DreamRendererExtension) {
   const playerCenterX = player.x + playerWidth / 2;
   const nearbyObjects = level.objects.filter((object) => isObjectVisible(object, activeFlags) && isNearObject(playerCenterX, player.y, object));
   const isNearExit = !level.exit.disabled && Math.abs(playerCenterX - level.exit.x) <= getExitReach(level);
@@ -488,7 +496,7 @@ function getActionLabel(level: PixelDreamV2LevelSpec, player: PlayerState, activ
     ? nearbyObjects.find((object) => object.interaction?.triggerFlag === level.exit.requiresFlag && activeFlags[level.exit.requiresFlag ?? ""] === undefined)
     : undefined;
   if (requiredObject) {
-    return getObjectActionLabel(requiredObject);
+    return getObjectActionLabel(requiredObject, extension);
   }
   if (isNearExit && exitRequirementMet) {
     return level.exit.label;
@@ -499,7 +507,7 @@ function getActionLabel(level: PixelDreamV2LevelSpec, player: PlayerState, activ
     if (freshInteraction.interaction?.requiresFlag && activeFlags[freshInteraction.interaction.requiresFlag] === undefined) {
       return "互动";
     }
-    return getObjectActionLabel(freshInteraction);
+    return getObjectActionLabel(freshInteraction, extension);
   }
 
   if (isNearExit && !exitRequirementMet) {
@@ -508,13 +516,18 @@ function getActionLabel(level: PixelDreamV2LevelSpec, player: PlayerState, activ
 
   const repeatedInteraction = nearbyObjects.find((object) => object.interaction && activeFlags[object.interaction.triggerFlag] !== undefined);
   if (repeatedInteraction) {
-    return getObjectActionLabel(repeatedInteraction);
+    return getObjectActionLabel(repeatedInteraction, extension);
   }
 
   return "互动";
 }
 
-function getObjectActionLabel(object: PixelDreamV2ObjectSpec) {
+function getObjectActionLabel(object: PixelDreamV2ObjectSpec, extension?: DreamRendererExtension) {
+  const extensionLabel = extension?.getActionLabel?.(object);
+  if (extensionLabel) {
+    return extensionLabel;
+  }
+
   if (object.sprite === "bus_stop") {
     return "按站牌";
   }
@@ -954,6 +967,7 @@ function V2ObjectLayer({
   activeFlags,
   now,
   playerCenterX,
+  extension,
 }: {
   layer: PixelDreamV2ObjectSpec["layer"];
   level: PixelDreamV2LevelSpec;
@@ -961,13 +975,14 @@ function V2ObjectLayer({
   activeFlags: Record<string, number>;
   now: number;
   playerCenterX: number;
+  extension?: DreamRendererExtension;
 }) {
   return (
     <>
       {level.objects
         .filter((object) => object.layer === layer && isObjectVisible(object, activeFlags))
         .map((object) => (
-          <V2Sprite key={object.id} object={object} level={level} scale={scale} activeFlags={activeFlags} now={now} playerCenterX={playerCenterX} />
+          <V2Sprite key={object.id} object={object} level={level} scale={scale} activeFlags={activeFlags} now={now} playerCenterX={playerCenterX} extension={extension} />
         ))}
     </>
   );
@@ -980,6 +995,7 @@ function V2Sprite({
   activeFlags,
   now,
   playerCenterX,
+  extension,
 }: {
   object: PixelDreamV2ObjectSpec;
   level: PixelDreamV2LevelSpec;
@@ -987,8 +1003,23 @@ function V2Sprite({
   activeFlags: Record<string, number>;
   now: number;
   playerCenterX: number;
+  extension?: DreamRendererExtension;
 }) {
   const palette = level.palette;
+  const extensionSprite = extension?.objectSprites?.[object.sprite]?.({
+    object,
+    level,
+    scale,
+    palette,
+    activeFlags,
+    now,
+    playerCenterX,
+    helpers: rendererHelpers,
+  });
+  if (extensionSprite !== undefined) {
+    return <>{extensionSprite}</>;
+  }
+
   if (object.sprite === "saturn_near" || object.sprite === "saturn_far") {
     return (
       <View style={[styles.sprite, rect(object.y, object.x, object.width, object.height, scale)]}>
@@ -2846,19 +2877,21 @@ function V2EffectLayer({
   scale,
   activeFlags,
   now,
+  extension,
 }: {
   layer: PixelDreamV2EffectSpec["layer"];
   level: PixelDreamV2LevelSpec;
   scale: number;
   activeFlags: Record<string, number>;
   now: number;
+  extension?: DreamRendererExtension;
 }) {
   return (
     <>
       {level.effects
         .filter((effect) => effect.layer === layer)
         .map((effect) => (
-          <V2Effect key={effect.id} effect={effect} scale={scale} activatedAt={activeFlags[effect.triggerFlag]} now={now} palette={level.palette} />
+          <V2Effect key={effect.id} effect={effect} level={level} scale={scale} activeFlags={activeFlags} activatedAt={activeFlags[effect.triggerFlag]} now={now} palette={level.palette} extension={extension} />
         ))}
     </>
   );
@@ -2866,16 +2899,22 @@ function V2EffectLayer({
 
 function V2Effect({
   effect,
+  level,
   scale,
+  activeFlags,
   activatedAt,
   now,
   palette,
+  extension,
 }: {
   effect: PixelDreamV2EffectSpec;
+  level: PixelDreamV2LevelSpec;
   scale: number;
+  activeFlags: Record<string, number>;
   activatedAt?: number;
   now: number;
   palette: PixelDreamV2Palette;
+  extension?: DreamRendererExtension;
 }) {
   if (activatedAt === undefined) {
     return null;
@@ -2886,6 +2925,23 @@ function V2Effect({
   const progress = Math.min(elapsed / duration, 1);
   if (progress >= 1 && effect.type !== "pulse") {
     return null;
+  }
+
+  const extensionEffect = extension?.effectTypes?.[effect.type]?.({
+    effect,
+    level,
+    scale,
+    palette,
+    activeFlags,
+    activatedAt,
+    now,
+    elapsed,
+    duration,
+    progress,
+    helpers: rendererHelpers,
+  });
+  if (extensionEffect !== undefined) {
+    return <>{extensionEffect}</>;
   }
 
   if (effect.type === "saturn_recede") {
