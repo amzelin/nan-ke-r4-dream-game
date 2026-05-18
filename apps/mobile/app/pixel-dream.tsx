@@ -3,90 +3,16 @@ import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { PixelDreamRendererV2 } from "../src/components/pixel-dream-renderer-v2";
 import { PixelDreamSideScroller } from "../src/components/pixel-dream-side-scroller";
-import {
-  type PixelDreamGameSpec,
-  samplePixelDreamGame,
-  saturnHighwayPixelDreamGame,
-  saturnHighwayPixelDreamGameLegacy,
-} from "../src/game/pixel-dream-game-spec";
-import {
-  deepseaMallV2Game,
-  paperOrchardV2Game,
-  rainBusStopLoopV2Game,
-  saturnHighwayV2Game,
-  type PixelDreamV2GameSpec,
-} from "../src/game/pixel-dream-v2-spec";
-import type { DreamRendererExtension } from "../src/game/dream-renderer-extension";
-import { lostPropertyStationManifest, midnightPhotoStudioManifest } from "../src/game/generated";
-
-const deepseaMallVisualEntry = {
-  id: deepseaMallV2Game.id,
-  label: "深海商场 v2",
-  renderer: "v2",
-  spec: deepseaMallV2Game,
-} as const;
-
-const prototypeGameEntries = [
-  {
-    id: lostPropertyStationManifest.id,
-    label: lostPropertyStationManifest.label,
-    renderer: "v2",
-    spec: lostPropertyStationManifest.spec,
-    extension: lostPropertyStationManifest.extension,
-  },
-  deepseaMallVisualEntry,
-  {
-    id: paperOrchardV2Game.id,
-    label: "纸果园 v2",
-    renderer: "v2",
-    spec: paperOrchardV2Game,
-  },
-  {
-    id: rainBusStopLoopV2Game.id,
-    label: "雨夜站牌 loop v2",
-    renderer: "v2",
-    spec: rainBusStopLoopV2Game,
-  },
-  {
-    id: midnightPhotoStudioManifest.id,
-    label: midnightPhotoStudioManifest.label,
-    renderer: "v2",
-    spec: midnightPhotoStudioManifest.spec,
-    extension: midnightPhotoStudioManifest.extension,
-  },
-  {
-    id: saturnHighwayV2Game.id,
-    label: "公路土星 v2",
-    renderer: "v2",
-    spec: saturnHighwayV2Game,
-  },
-  {
-    id: samplePixelDreamGame.id,
-    label: "树叶变鸟 v1",
-    renderer: "v1",
-    spec: samplePixelDreamGame,
-  },
-  {
-    id: saturnHighwayPixelDreamGame.id,
-    label: "公路土星 v1",
-    renderer: "v1",
-    spec: saturnHighwayPixelDreamGame,
-  },
-  {
-    id: saturnHighwayPixelDreamGameLegacy.id,
-    label: "公路土星旧版",
-    renderer: "v1",
-    spec: saturnHighwayPixelDreamGameLegacy,
-  },
-] as const;
+import { pixelDreamRegistryEntries, resolvePixelDreamEntryId } from "../src/game/dream-game-registry";
+import type { PixelDreamGameSpec } from "../src/game/pixel-dream-game-spec";
+import type { PixelDreamV2GameSpec } from "../src/game/pixel-dream-v2-spec";
 
 export default function PixelDreamPrototypeScreen() {
   const params = useLocalSearchParams<{ dream?: string; level?: string }>();
-  const initialGameId = resolveInitialGameId(params.dream);
+  const initialGameId = resolvePixelDreamEntryId(params.dream);
   const [selectedGameId, setSelectedGameId] = useState(initialGameId);
-  const selectedEntry = prototypeGameEntries.find((entry) => entry.id === selectedGameId) ?? prototypeGameEntries[0];
+  const selectedEntry = pixelDreamRegistryEntries.find((entry) => entry.id === selectedGameId) ?? pixelDreamRegistryEntries[0];
   const selectedBaseGame = selectedEntry.spec;
-  const selectedExtension = "extension" in selectedEntry ? selectedEntry.extension : undefined;
   const selectedGame =
     selectedBaseGame && params.level
       ? {
@@ -104,7 +30,7 @@ export default function PixelDreamPrototypeScreen() {
     <ScrollView style={styles.scroll} contentContainerStyle={styles.screen}>
       <View style={styles.container}>
         <View style={styles.switcher}>
-          {prototypeGameEntries.map((entry) => {
+          {pixelDreamRegistryEntries.map((entry) => {
             const isSelected = entry.id === selectedEntry.id;
             return (
               <Pressable
@@ -119,7 +45,7 @@ export default function PixelDreamPrototypeScreen() {
         </View>
 
         {isV2 ? (
-          <PixelDreamRendererV2 key={selectedGameKey} spec={selectedGame as PixelDreamV2GameSpec} extension={selectedExtension as DreamRendererExtension | undefined} />
+          <PixelDreamRendererV2 key={selectedGameKey} spec={selectedGame as PixelDreamV2GameSpec} extension={selectedEntry.renderer === "v2" ? selectedEntry.extension : undefined} />
         ) : (
           <PixelDreamSideScroller key={selectedGameKey} spec={selectedGame as PixelDreamGameSpec} />
         )}
@@ -135,46 +61,6 @@ export default function PixelDreamPrototypeScreen() {
       </View>
     </ScrollView>
   );
-}
-
-function resolveInitialGameId(dreamParam?: string) {
-  if (dreamParam === "deepsea" || dreamParam === "deepsea-mall") {
-    return deepseaMallV2Game.id;
-  }
-
-  if (dreamParam === "lost-property" || dreamParam === "umbrella" || dreamParam === "lost") {
-    return lostPropertyStationManifest.id;
-  }
-
-  if (dreamParam === "paper-orchard" || dreamParam === "paper") {
-    return paperOrchardV2Game.id;
-  }
-
-  if (dreamParam === "rain-bus-stop" || dreamParam === "rain") {
-    return rainBusStopLoopV2Game.id;
-  }
-
-  if (dreamParam === "photo") {
-    return midnightPhotoStudioManifest.id;
-  }
-
-  if (dreamParam === "trees") {
-    return samplePixelDreamGame.id;
-  }
-
-  if (dreamParam === "saturn-v1") {
-    return saturnHighwayPixelDreamGame.id;
-  }
-
-  if (dreamParam === "saturn-legacy") {
-    return saturnHighwayPixelDreamGameLegacy.id;
-  }
-
-  if (dreamParam === "saturn-v2") {
-    return saturnHighwayV2Game.id;
-  }
-
-  return deepseaMallVisualEntry.id;
 }
 
 const styles = StyleSheet.create({
