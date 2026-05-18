@@ -1,0 +1,34 @@
+{
+  "dreamMechanism": {
+    "name": "wall wake",
+    "whyThisDreamNeedsIt": "The smoke fixture verifies persistent before/after scene mutation.",
+    "playerOperates": "touches the wall switch",
+    "worldRuleChanged": "a closed wall becomes a passable seam"
+  },
+  "heroMomentSpec": {
+    "trigger": "smoke_switch_touched",
+    "firstFrameRead": "dark wall with a small switch",
+    "transformationFrames": [
+      "panel line brightens",
+      "panel opens",
+      "white seam stabilizes"
+    ],
+    "finalFrameRead": "the room has a visible exit seam",
+    "readabilityAnchors": [
+      "switch",
+      "closed panel",
+      "open seam"
+    ],
+    "assetOrSpriteRequirements": [
+      "smoke_wall_closed",
+      "smoke_wall_open",
+      "smoke_switch",
+      "smoke_seam_flash"
+    ],
+    "riskIfUnderRendered": "It would look like text-only interaction.",
+    "mustNotFallbackTo": [
+      "generic particles",
+      "text only"
+    ]
+  }
+}

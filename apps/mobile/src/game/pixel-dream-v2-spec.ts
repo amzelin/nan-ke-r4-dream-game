@@ -69,9 +69,7 @@ export interface PixelDreamV2TileRectSpec {
   rows: number;
 }
 
-export interface PixelDreamV2ObjectSpec {
-  id: string;
-  sprite:
+export type PixelDreamV2Sprite =
     | "saturn_near"
     | "saturn_far"
     | "bus_stop"
@@ -140,7 +138,12 @@ export interface PixelDreamV2ObjectSpec {
     | "umbrella_path"
     | "umbrella_forest"
     | "umbrella_forest_ticket_light"
-    | "low_umbrella_rib";
+    | "low_umbrella_rib"
+    | (string & {});
+
+export interface PixelDreamV2ObjectSpec {
+  id: string;
+  sprite: PixelDreamV2Sprite;
   layer: "backdrop" | "world" | "foreground";
   label: string;
   x: number;
@@ -171,10 +174,7 @@ export interface PixelDreamV2CollectibleSpec {
   message: string;
 }
 
-export interface PixelDreamV2EffectSpec {
-  id: string;
-  triggerFlag: string;
-  type:
+export type PixelDreamV2EffectType =
     | "bus_arrival"
     | "saturn_recede"
     | "window_streaks"
@@ -187,7 +187,13 @@ export interface PixelDreamV2EffectSpec {
     | "paper_bloom"
     | "deepsea_shift"
     | "name_tag_wave"
-    | "ticket_light";
+    | "ticket_light"
+    | (string & {});
+
+export interface PixelDreamV2EffectSpec {
+  id: string;
+  triggerFlag: string;
+  type: PixelDreamV2EffectType;
   layer: "backdrop" | "foreground";
   x: number;
   y: number;

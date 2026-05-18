@@ -1,0 +1,33 @@
+{
+  "dreamId": "assembler-smoke-v2",
+  "status": "candidate",
+  "title": "Assembler Smoke",
+  "dreamCore": "A wall wakes into a seam.",
+  "dreamMechanism": "touch switch -> wall state changes persistently",
+  "chosenStructure": "single",
+  "whyThisStructure": "This is a pipeline smoke test, not a full dream short.",
+  "bestSceneMutation": {
+    "sceneId": "smoke-room-v2",
+    "trigger": "smoke_switch_touched",
+    "before": "closed wall",
+    "after": "open seam",
+    "whyItWorked": "The interaction changes the backdrop and unlocks the exit."
+  },
+  "weakPoint": {
+    "sceneId": "smoke-room-v2",
+    "problem": "Too small to judge visual quality.",
+    "fix": "Do not promote to accepted lessons."
+  },
+  "extensionCapabilities": [
+    "custom object sprite",
+    "custom effect",
+    "manifest registration"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [
+    "Use this only to verify assembly boundaries."
+  ],
+  "doNotOvergeneralize": [
+    "Do not treat this as a dream structure template."
+  ]
+}

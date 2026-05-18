@@ -1,0 +1,11 @@
+{
+  "slug": "assembler-smoke",
+  "id": "assembler-smoke-v2",
+  "label": "Assembler Smoke v2",
+  "status": "candidate",
+  "aliases": [
+    "assembler-smoke"
+  ],
+  "appModule": "apps/mobile/src/game/generated/assembler-smoke",
+  "preview": "/pixel-dream?dream=assembler-smoke"
+}

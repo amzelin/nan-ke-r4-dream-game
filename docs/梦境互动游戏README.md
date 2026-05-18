@@ -26,7 +26,9 @@
 
 ```text
 docs/generated/dream-game-drafts/[slug]/
+  -> scripts/assemble-dream-game-bundle.mjs
   -> apps/mobile/src/game/generated/[slug]/
+  -> apps/mobile/src/game/generated/validate-generated-manifests.ts
   -> apps/mobile/src/game/dream-game-registry.ts
   -> apps/mobile/app/pixel-dream.tsx
   -> apps/mobile/src/components/pixel-dream-renderer-v2.tsx
@@ -35,10 +37,19 @@ docs/generated/dream-game-drafts/[slug]/
 含义：
 
 - `docs/generated/dream-game-drafts/[slug]/` 保存 LLM 草稿、评审和验证记录。
+- `scripts/assemble-dream-game-bundle.mjs` 把 DreamGameBundle 装配成固定 generated 模块，并刷新 generated manifest 列表。
 - `apps/mobile/src/game/generated/[slug]/` 保存正式可试玩模块。
-- `apps/mobile/src/game/dream-game-registry.ts` 是试玩入口注册表，新梦接入 `/pixel-dream` 时只改这里。
+- `apps/mobile/src/game/generated/validate-generated-manifests.ts` 汇总并校验 generated manifest。
+- `apps/mobile/src/game/dream-game-registry.ts` 从 generated manifest 自动生成试玩入口，不再为每个新梦手写页面逻辑。
 - `apps/mobile/app/pixel-dream.tsx` 是页面壳，不承载单个梦的业务逻辑。
 - `PixelDreamRendererV2` 是稳定引擎和 Base Renderer，不随单个梦改。
+
+当前最小命令：
+
+```bash
+node scripts/assemble-dream-game-bundle.mjs docs/generated/dream-game-drafts/[slug]/input-bundle.json
+npm exec --yes pnpm@10.33.2 -- --filter @dream/mobile build
+```
 
 ## 3. LLM 允许生成什么
 
@@ -62,7 +73,7 @@ README.md
 .tmp/**
 ```
 
-接入新梦时，如果需要让页面可选中，应由程序或人工把 manifest 加到 `dream-game-registry.ts`，而不是让 LLM 修改页面壳。
+接入新梦时，优先使用 `scripts/assemble-dream-game-bundle.mjs`。装配器会写入 generated 模块、刷新 `generated/index.ts` 和 `validate-generated-manifests.ts`；`dream-game-registry.ts` 只读取 generated manifest，不再按单个梦手写注册项。
 
 ## 4. 当前迁移状态
 
@@ -70,6 +81,7 @@ README.md
 
 - `midnight-photo-studio`：accepted 质量标杆。
 - `lost-property-station`：candidate，验证 Dream Extension 接入层。
+- `assembler-smoke`：candidate，只用于验证 DreamGameBundle 装配链路，不是视觉质量样板。
 
 仍在历史大 spec/fallback 中：
 

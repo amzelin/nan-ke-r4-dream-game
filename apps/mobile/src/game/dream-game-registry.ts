@@ -12,7 +12,7 @@ import {
   saturnHighwayV2Game,
   type PixelDreamV2GameSpec,
 } from "./pixel-dream-v2-spec";
-import { lostPropertyStationManifest, midnightPhotoStudioManifest } from "./generated";
+import { generatedManifests } from "./generated";
 
 export type PixelDreamRegistryEntry =
   | {
@@ -40,14 +40,16 @@ const deepseaMallVisualEntry: PixelDreamRegistryEntry = {
 };
 
 export const pixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
-  {
-    id: lostPropertyStationManifest.id,
-    label: lostPropertyStationManifest.label,
-    renderer: "v2",
-    spec: lostPropertyStationManifest.spec,
-    extension: lostPropertyStationManifest.extension,
-    aliases: ["lost-property", "umbrella", "lost"],
-  },
+  ...generatedManifests.map(
+    (manifest): PixelDreamRegistryEntry => ({
+      id: manifest.id,
+      label: manifest.label,
+      renderer: "v2",
+      spec: manifest.spec,
+      extension: manifest.extension,
+      aliases: manifest.aliases,
+    }),
+  ),
   deepseaMallVisualEntry,
   {
     id: paperOrchardV2Game.id,
@@ -62,14 +64,6 @@ export const pixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v2",
     spec: rainBusStopLoopV2Game,
     aliases: ["rain-bus-stop", "rain"],
-  },
-  {
-    id: midnightPhotoStudioManifest.id,
-    label: midnightPhotoStudioManifest.label,
-    renderer: "v2",
-    spec: midnightPhotoStudioManifest.spec,
-    extension: midnightPhotoStudioManifest.extension,
-    aliases: ["photo"],
   },
   {
     id: saturnHighwayV2Game.id,

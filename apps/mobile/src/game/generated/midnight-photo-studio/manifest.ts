@@ -10,4 +10,5 @@ export const midnightPhotoStudioManifest: DreamGameManifest = {
   status: "accepted",
   spec: gameSpec,
   extension: midnightPhotoStudioRendererExtension,
+  aliases: ["photo"],
 };

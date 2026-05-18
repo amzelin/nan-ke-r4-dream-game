@@ -10,4 +10,5 @@ export const lostPropertyStationManifest: DreamGameManifest = {
   status: "candidate",
   spec: gameSpec,
   extension: lostPropertyRendererExtension,
+  aliases: ["lost-property", "umbrella", "lost"],
 };

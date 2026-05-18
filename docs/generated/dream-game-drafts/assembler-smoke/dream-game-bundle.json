@@ -1,0 +1,121 @@
+{
+  "slug": "assembler-smoke",
+  "id": "assembler-smoke-v2",
+  "label": "Assembler Smoke v2",
+  "status": "candidate",
+  "aliases": [
+    "assembler-smoke"
+  ],
+  "dreamGamePlan": {
+    "title": "Assembler Smoke",
+    "coreEmotion": "A tiny room proves that generated dream modules can become playable without touching the stable engine.",
+    "structure": "single",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "The player changes the wall and exits through the new seam."
+    },
+    "scenes": [
+      {
+        "id": "smoke-room-v2",
+        "name": "Smoke Room",
+        "sceneRole": "core",
+        "space": "A narrow pixel room with a sleeping wall panel.",
+        "mainVisual": "The wall panel folds open into a bright seam after the switch is touched.",
+        "layers": {
+          "background": "flat night wall and quiet light band",
+          "midground": "wall panel before and after state",
+          "ground": "dark tiled floor",
+          "foreground": "thin glass scratches"
+        },
+        "mainInteraction": {
+          "object": "wall switch",
+          "verb": "touch",
+          "beforeState": "wall panel is closed",
+          "afterState": "wall panel is open and the exit seam appears",
+          "causality": "switch wakes the wall",
+          "persistentSceneChange": "closed panel is replaced by open seam",
+          "unlocks": "terminal exit"
+        }
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "wall wake",
+      "whyThisDreamNeedsIt": "The smoke fixture verifies persistent before/after scene mutation.",
+      "playerOperates": "touches the wall switch",
+      "worldRuleChanged": "a closed wall becomes a passable seam"
+    },
+    "heroMomentSpec": {
+      "trigger": "smoke_switch_touched",
+      "firstFrameRead": "dark wall with a small switch",
+      "transformationFrames": [
+        "panel line brightens",
+        "panel opens",
+        "white seam stabilizes"
+      ],
+      "finalFrameRead": "the room has a visible exit seam",
+      "readabilityAnchors": [
+        "switch",
+        "closed panel",
+        "open seam"
+      ],
+      "assetOrSpriteRequirements": [
+        "smoke_wall_closed",
+        "smoke_wall_open",
+        "smoke_switch",
+        "smoke_seam_flash"
+      ],
+      "riskIfUnderRendered": "It would look like text-only interaction.",
+      "mustNotFallbackTo": [
+        "generic particles",
+        "text only"
+      ]
+    }
+  },
+  "implementationNotes": {
+    "purpose": "Smoke-test the DreamGameBundle assembler and generated module registry."
+  },
+  "artDirectorSelfCheck": {
+    "stableEngineBoundary": "Only generated module files are produced.",
+    "notAQualityBenchmark": true
+  },
+  "reviewCardDraft": {
+    "dreamId": "assembler-smoke-v2",
+    "status": "candidate",
+    "title": "Assembler Smoke",
+    "dreamCore": "A wall wakes into a seam.",
+    "dreamMechanism": "touch switch -> wall state changes persistently",
+    "chosenStructure": "single",
+    "whyThisStructure": "This is a pipeline smoke test, not a full dream short.",
+    "bestSceneMutation": {
+      "sceneId": "smoke-room-v2",
+      "trigger": "smoke_switch_touched",
+      "before": "closed wall",
+      "after": "open seam",
+      "whyItWorked": "The interaction changes the backdrop and unlocks the exit."
+    },
+    "weakPoint": {
+      "sceneId": "smoke-room-v2",
+      "problem": "Too small to judge visual quality.",
+      "fix": "Do not promote to accepted lessons."
+    },
+    "extensionCapabilities": [
+      "custom object sprite",
+      "custom effect",
+      "manifest registration"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [
+      "Use this only to verify assembly boundaries."
+    ],
+    "doNotOvergeneralize": [
+      "Do not treat this as a dream structure template."
+    ]
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated/assembler-smoke/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated/assembler-smoke/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated/assembler-smoke/manifest.ts"
+  }
+}

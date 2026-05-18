@@ -9,6 +9,7 @@ export interface DreamGameManifest {
   status: "accepted" | "candidate";
   spec: PixelDreamV2GameSpec;
   extension?: DreamRendererExtension;
+  aliases?: string[];
 }
 
 export interface DreamGameValidationReport {
