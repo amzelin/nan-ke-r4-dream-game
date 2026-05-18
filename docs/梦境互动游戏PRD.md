@@ -39,7 +39,7 @@ MVP 阶段：
 
 1. 80% 测试梦境能生成可运行 playable draft，无 fatal error。
 2. 每个 playable draft 至少有 1 个梦专属核心机制。
-3. 每个主交互至少触发 1 个持久场景状态变化，而不是只有文字或通用粒子。
+3. 每个关键互动至少触发 1 个可感知的世界回应，而不是只有文字或通用粒子。回应可以是持久改写、运动过程、背景动态、空间变化、群体行为、玩法状态改变或明确的循环/停滞。
 4. 生成代码只落在 dream-specific extension 范围内，不污染 Stable Engine。
 5. 常规链路最多 1-2 次 LLM：主生成一次，必要时 art director patch 一次。
 6. 人工评审中，>= 60% 样例被认为“像一个可玩的梦境短篇”，而不是“梦境说明书”。
@@ -132,6 +132,7 @@ MVP 不做：
 - 不做完整商业游戏关卡编辑器。
 - 不自动把 candidate 经验写入 accepted 经验库。
 - 不要求所有梦都有传统结尾；loop/endless/sandbox 都允许。
+- 不把互动形式锁死为“物件按钮 -> 背景变化”；背景、空间、光影、角色群体和控制体验都可以成为梦的主回应。
 
 ## 3. AI System Requirements
 
@@ -194,9 +195,10 @@ LLM Output：`DreamGameBundle`
 - `plan.progressionContract`
 - `plan.scenes[].sceneRole`
 - `plan.scenes[].visualBeatSheet`
-- `plan.scenes[].mainInteraction.beforeState`
-- `plan.scenes[].mainInteraction.afterState`
-- `plan.scenes[].mainInteraction.persistentSceneChange`
+- `plan.scenes[].mainInteraction.focus`
+- `plan.scenes[].mainInteraction.worldResponse`
+- `plan.scenes[].mainInteraction.readabilityAnchors`
+- `plan.scenes[].mainInteraction.playableConsequence`
 - `extensionSpec.dreamMechanism`
 - `extensionSpec.heroMomentSpec`
 - `extensionSpec.customSprites`

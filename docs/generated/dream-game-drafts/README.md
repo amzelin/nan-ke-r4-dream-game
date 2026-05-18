@@ -6,6 +6,8 @@
 
 当前主协议以以下文件为准：
 
+- `docs/梦境互动游戏README.md`
+- `docs/梦境互动游戏文件结构规范.md`
 - `docs/梦境互动游戏生成流程.md`
 - `docs/梦境互动游戏PRD.md`
 - `docs/梦境互动游戏经验库.md`
@@ -18,6 +20,7 @@
 不可以：作为 accepted 经验自动检索
 不可以：覆盖 Special-first 路线
 不可以：证明 LLM 只需要生成 DreamGamePlan 或 GameSpec
+不可以：把 candidate 的局部做法当成固定模板
 ```
 
 如需进入正式经验库，必须先试玩验收，并转写成带 `doNotOvergeneralize` 的 Review Card。

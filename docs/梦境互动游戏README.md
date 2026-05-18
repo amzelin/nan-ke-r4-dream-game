@@ -5,6 +5,16 @@
 
 本文是“梦境文本 -> 像素横板互动游戏”这条产品线的阅读入口。现有梦境视频/Veo流程不归本文管理。
 
+当前统一原则：
+
+```text
+自由表达 + 体验底线。
+结构、场景数、结尾方式和世界回应形式都由梦决定；
+但玩家触发后必须能看见、读懂并继续体验梦的回应。
+```
+
+“世界回应”可以是物体移动、物体变形、空间改写、背景动态、角色/群体行为、光影变化、控制体验变化、循环或明确的无法改变。它不是“物件按钮 -> 背景变化”的固定模板。
+
 ## 1. 先读顺序
 
 1. `docs/梦境互动游戏文件结构规范.md`
@@ -14,7 +24,7 @@
 3. `docs/梦境互动游戏PRD.md`
    - 决定产品目标、验收标准、非目标和风险。
 4. `docs/梦境互动游戏经验库.md`
-   - 沉淀 accepted/candidate 的经验，但不是模板库。
+   - 沉淀 accepted/candidate 的判断经验，但不是模板库。
 5. `docs/梦境互动游戏渲染配方.md`
    - 提供构图、图层和画面变化参考，不决定主协议。
 6. `docs/梦境互动游戏工作日志.md`
@@ -43,6 +53,7 @@ docs/generated/dream-game-drafts/[slug]/
 - `apps/mobile/src/game/dream-game-registry.ts` 从 generated manifest 自动生成试玩入口，不再为每个新梦手写页面逻辑。
 - `apps/mobile/app/pixel-dream.tsx` 是页面壳，不承载单个梦的业务逻辑。
 - `PixelDreamRendererV2` 是稳定引擎和 Base Renderer，不随单个梦改。
+- 每个梦自己的视觉细节、世界回应和 action label 进入 generated dream extension。
 
 当前最小命令：
 
