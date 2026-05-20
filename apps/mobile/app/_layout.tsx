@@ -15,6 +15,7 @@ export default function RootLayout() {
       <Stack.Screen name="dreams/index" options={{ title: "梦境库" }} />
       <Stack.Screen name="dreams/[id]" options={{ title: "梦境详情" }} />
       <Stack.Screen name="keyframes/[dreamId]" options={{ title: "三幕分镜" }} />
+      <Stack.Screen name="pixel-dream" options={{ title: "像素梦境试玩" }} />
     </Stack>
   );
 }

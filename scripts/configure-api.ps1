@@ -87,7 +87,7 @@ function Save-EnvValues($newValues, [string[]]$orderedKeys) {
 }
 
 function Get-EnvValue($values, [string]$key, [string]$fallback = "") {
-  if ($values.ContainsKey($key)) {
+  if ($values.Contains($key)) {
     return [string]$values[$key]
   }
   return $fallback

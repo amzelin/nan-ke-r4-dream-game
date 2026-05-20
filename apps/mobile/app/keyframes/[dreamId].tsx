@@ -1,8 +1,9 @@
 import { Link, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { DreamKeyframeListResponse, DreamVideoSummary } from "../../../../packages/shared/src/index";
 import {
+  completeQuickDreamFlow,
   getKeyframes,
   getLatestVideo,
   regenerateKeyframe,
@@ -19,6 +20,7 @@ export default function KeyframeReviewScreen() {
   const [error, setError] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGeneratingVideo, setIsGeneratingVideo] = useState(false);
+  const [isCompletingFlow, setIsCompletingFlow] = useState(false);
   const [selectingFrameId, setSelectingFrameId] = useState<string | null>(null);
   const [regeneratingFrameType, setRegeneratingFrameType] = useState<string | null>(null);
   const [latestVideo, setLatestVideo] = useState<DreamVideoSummary | null>(null);
@@ -64,6 +66,11 @@ export default function KeyframeReviewScreen() {
       return;
     }
 
+    const confirmed = await confirmStandardVideoGeneration();
+    if (!confirmed) {
+      return;
+    }
+
     setIsGeneratingVideo(true);
     setError(null);
     try {
@@ -71,9 +78,31 @@ export default function KeyframeReviewScreen() {
       setLatestVideo(result.video);
       await loadKeyframes();
     } catch (videoError) {
-      setError(videoError instanceof Error ? videoError.message : "生成占位视频失败。");
+      setError(videoError instanceof Error ? videoError.message : "标准生成视频失败。");
     } finally {
       setIsGeneratingVideo(false);
+    }
+  }
+
+  async function completeFlow() {
+    if (!dreamId || isCompletingFlow) {
+      return;
+    }
+
+    setIsCompletingFlow(true);
+    setError(null);
+    try {
+      const result = await completeQuickDreamFlow(dreamId);
+      setKeyframes({
+        groups: result.groups,
+        canGenerateVideo: result.canGenerateVideo,
+        aiStatus: result.aiStatus,
+      });
+      setLatestVideo(result.latestVideo);
+    } catch (flowError) {
+      setError(flowError instanceof Error ? flowError.message : "一键完成演示失败。");
+    } finally {
+      setIsCompletingFlow(false);
     }
   }
 
@@ -130,8 +159,12 @@ export default function KeyframeReviewScreen() {
       <AiStatusCard aiStatus={keyframes?.aiStatus} />
 
       <View style={styles.actions}>
-        <Pressable style={styles.primaryButton} onPress={generateFrames}>
-          <Text style={styles.primaryText}>{isGenerating ? "生成中..." : "生成关键帧"}</Text>
+        <Pressable
+          disabled={isCompletingFlow}
+          style={[styles.primaryButton, isCompletingFlow ? styles.buttonDisabled : null]}
+          onPress={completeFlow}
+        >
+          <Text style={styles.primaryText}>{isCompletingFlow ? "处理中..." : "一键完成演示"}</Text>
         </Pressable>
         <Pressable style={styles.secondaryButton} onPress={() => void loadKeyframes()}>
           <Text style={styles.secondaryText}>刷新</Text>
@@ -141,9 +174,20 @@ export default function KeyframeReviewScreen() {
             <Text style={styles.secondaryText}>返回梦境</Text>
           </Pressable>
         </Link>
+        <Pressable
+          disabled={isGenerating}
+          style={[styles.secondaryButton, isGenerating ? styles.buttonDisabled : null]}
+          onPress={generateFrames}
+        >
+          <Text style={styles.secondaryText}>{isGenerating ? "生成中..." : "生成关键帧"}</Text>
+        </Pressable>
         {keyframes?.canGenerateVideo ? (
-          <Pressable style={styles.primaryButton} onPress={generateVideo}>
-            <Text style={styles.primaryText}>{isGeneratingVideo ? "创建视频中..." : "生成占位视频"}</Text>
+          <Pressable
+            disabled={isGeneratingVideo}
+            style={[styles.warningButton, isGeneratingVideo ? styles.buttonDisabled : null]}
+            onPress={generateVideo}
+          >
+            <Text style={styles.warningText}>{isGeneratingVideo ? "创建视频中..." : "标准生成视频"}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -251,6 +295,26 @@ function toFrameRole(frameType: string): string {
   return roles[frameType] ?? "梦境故事节点";
 }
 
+async function confirmStandardVideoGeneration(): Promise<boolean> {
+  const message = "标准生成会按当前 API 配置执行；如果真实 Veo 已开启，可能等待较久并调用外部视频服务。快速演示请使用“一键完成演示”。";
+  if (Platform.OS === "web") {
+    const confirm = (globalThis as { confirm?: (message?: string) => boolean }).confirm;
+    return confirm ? confirm(message) : false;
+  }
+
+  return await new Promise<boolean>((resolve) => {
+    Alert.alert(
+      "确认标准生成",
+      message,
+      [
+        { text: "取消", style: "cancel", onPress: () => resolve(false) },
+        { text: "继续", style: "destructive", onPress: () => resolve(true) },
+      ],
+      { cancelable: true, onDismiss: () => resolve(false) },
+    );
+  });
+}
+
 function formatProvider(provider: string): string {
   const labels: Record<string, string> = {
     mock: "本地占位",
@@ -342,6 +406,9 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontWeight: "800",
   },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
   secondaryButton: {
     borderColor: "#0f766e",
     borderRadius: 999,
@@ -351,6 +418,17 @@ const styles = StyleSheet.create({
   },
   secondaryText: {
     color: "#0f766e",
+    fontWeight: "800",
+  },
+  warningButton: {
+    borderColor: "#f97316",
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  warningText: {
+    color: "#c2410c",
     fontWeight: "800",
   },
   card: {

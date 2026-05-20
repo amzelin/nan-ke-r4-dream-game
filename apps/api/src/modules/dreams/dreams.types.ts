@@ -101,11 +101,16 @@ export interface StoredVideoEventInput {
   payload: Record<string, unknown>;
 }
 
+export interface GenerationOptions {
+  forceMock?: boolean;
+}
+
 export interface CreateDreamInput {
   clientRecordId?: string;
   inputType: "text" | "audio";
   text?: string;
   timezone?: string;
+  generationMode?: "standard" | "fast_demo";
 }
 
 export interface DreamsRepositoryPort {
@@ -126,8 +131,8 @@ export interface DreamsRepositoryPort {
   ): Promise<StoredDream | null>;
   createQueuedJob(dreamRecordId: string, jobType: JobType): Promise<StoredJobSummary | null>;
   findActiveJobs(dreamRecordId: string): Promise<StoredJobSummary[]>;
-  createKeyframes(dream: StoredDream): Promise<StoredKeyframeSummary[]>;
-  regenerateKeyframe(dream: StoredDream, frameType: string): Promise<StoredKeyframeSummary | null>;
+  createKeyframes(dream: StoredDream, options?: GenerationOptions): Promise<StoredKeyframeSummary[]>;
+  regenerateKeyframe(dream: StoredDream, frameType: string, options?: GenerationOptions): Promise<StoredKeyframeSummary | null>;
   findKeyframeGroups(dreamRecordId: string): Promise<StoredKeyframeGroup[]>;
   selectKeyframe(dreamRecordId: string, keyframeId: string): Promise<StoredKeyframeSummary | null>;
   findSelectedKeyframes(dreamRecordId: string): Promise<StoredKeyframeSummary[]>;

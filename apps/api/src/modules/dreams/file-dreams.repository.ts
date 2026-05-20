@@ -13,6 +13,7 @@ import type {
   CreateDreamInput,
   DreamsRepositoryPort,
   StoredDream,
+  GenerationOptions,
   StoredKeyframeGroup,
   StoredJobSummary,
   StoredKeyframeSummary,
@@ -66,7 +67,9 @@ export class FileDreamsRepository implements DreamsRepositoryPort {
   async create(input: CreateDreamInput): Promise<StoredDream> {
     const now = new Date().toISOString();
     const finalInputText = input.text?.trim() || null;
-    const generationResult = await generateDreamText(finalInputText);
+    const generationResult = await generateDreamText(finalInputText, {
+      forceMock: input.generationMode === "fast_demo",
+    });
     const generatedText = generationResult.text;
     const dream: StoredDream = {
       id: randomUUID(),
@@ -255,14 +258,14 @@ export class FileDreamsRepository implements DreamsRepositoryPort {
       .map((job) => this.toJobSummary(job));
   }
 
-  async createKeyframes(dream: StoredDream): Promise<StoredKeyframeSummary[]> {
+  async createKeyframes(dream: StoredDream, options: GenerationOptions = {}): Promise<StoredKeyframeSummary[]> {
     const existingGroups = await this.findKeyframeGroups(dream.id);
     const existingFrames = existingGroups.flatMap((group) => group.frames);
     if (existingFrames.length) {
       return existingFrames;
     }
 
-    const generationResult = await generateDreamKeyframes(dream);
+    const generationResult = await generateDreamKeyframes(dream, options);
     let createdFrames: StoredKeyframeSummary[] = [];
     await this.updateStore((store) => {
       const now = new Date().toISOString();
@@ -282,13 +285,17 @@ export class FileDreamsRepository implements DreamsRepositoryPort {
     return createdFrames;
   }
 
-  async regenerateKeyframe(dream: StoredDream, frameType: string): Promise<StoredKeyframeSummary | null> {
+  async regenerateKeyframe(
+    dream: StoredDream,
+    frameType: string,
+    options: GenerationOptions = {},
+  ): Promise<StoredKeyframeSummary | null> {
     const existingGroups = await this.findKeyframeGroups(dream.id);
     const existingFrames = existingGroups
       .flatMap((group) => group.frames)
       .filter((frame) => frame.frameType === frameType);
     const nextVersion = Math.max(0, ...existingFrames.map((frame) => frame.version)) + 1;
-    const generationResult = await generateDreamKeyframe(dream, frameType, nextVersion);
+    const generationResult = await generateDreamKeyframe(dream, frameType, nextVersion, options);
     const draft = generationResult.frames[0];
     if (!draft) {
       return null;

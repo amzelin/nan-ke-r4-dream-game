@@ -6,6 +6,7 @@ import type {
   DreamKeyframeSelectResponse,
   DreamLatestVideoResponse,
   DreamListResponse,
+  DreamQuickFlowResponse,
   DreamStatusResponse,
   DreamVideoRequestResponse,
 } from "../../../../packages/shared/src/index";
@@ -41,6 +42,13 @@ export function createDream(body: CreateDreamRequest) {
   return requestJson<{ dream: { id: string; status: string } }>("/dreams", {
     method: "POST",
     body: JSON.stringify(body),
+  });
+}
+
+export function createQuickDreamFlow(body: CreateDreamRequest) {
+  return requestJson<DreamQuickFlowResponse>("/dreams/quick-flow", {
+    method: "POST",
+    body: JSON.stringify({ ...body, generationMode: "fast_demo" }),
   });
 }
 
@@ -86,6 +94,12 @@ export function requestVideo(dreamId: string) {
 
 export function getLatestVideo(dreamId: string) {
   return requestJson<DreamLatestVideoResponse>(`/dreams/${dreamId}/videos/latest`);
+}
+
+export function completeQuickDreamFlow(dreamId: string) {
+  return requestJson<DreamQuickFlowResponse>(`/dreams/${dreamId}/quick-flow`, {
+    method: "POST",
+  });
 }
 
 export function deleteDream(dreamId: string) {

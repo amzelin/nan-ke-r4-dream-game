@@ -72,6 +72,23 @@ The current file demo scope is:
 Home -> Record text dream -> Dream detail -> Dream library -> Mock keyframe review -> Confirm 3 keyframes -> Generate mock video result
 ```
 
+For classroom or quick local demos, use the fast path in the web app:
+
+```text
+Record dream -> Fast full demo -> Auto keyframes -> Auto confirmation -> Local placeholder video
+```
+
+The fast path uses:
+
+```text
+POST /api/dreams/quick-flow
+POST /api/dreams/:dreamId/quick-flow
+```
+
+It deliberately forces local placeholder generation for text, keyframes, and video, so it does not call real text, image, or Veo providers even if `.env` has real keys enabled. The original step-by-step flow remains available for real provider testing and manual keyframe review.
+
+The record screen includes three sample dream buttons for quick classroom demos. Running the fast path again on an existing dream reuses the completed local placeholder video instead of creating duplicate video records.
+
 The keyframe review page now shows the full three-beat storyboard for the dream: start, middle, and end. Each generated keyframe exposes a user-facing caption, visual notes, and the image prompt that will be used for real image generation or later regeneration. If the full text LLM call fails, the API tries a smaller storyboard-only LLM call; if that also fails, the local fallback still splits the user's original text into three story beats instead of using generic middle/end templates.
 
 The keyframe review page also supports single-frame regeneration. Click `重生成这一帧` on the start, middle, or end group to create a new version while keeping older versions available. The user can then confirm any version in that group as the selected frame for video generation.
@@ -92,7 +109,7 @@ Recommended one-command startup:
 npm exec --yes pnpm@10.33.2 -- demo:file:web
 ```
 
-This starts the API first, waits for `http://localhost:3000/api/health`, then starts Expo Web.
+This starts the API first, waits for `http://localhost:3000/api/health`, then starts Expo Web and waits for `http://localhost:8081` to serve the page.
 
 To edit local AI provider settings without manually opening `.env`, double-click:
 
@@ -161,7 +178,7 @@ If the web page says `Failed to fetch` or `Cannot reach API`, the API is not rea
 
 ## Mock Video Demo
 
-After start, middle, and end keyframes are confirmed, the keyframe review page shows `Generate mock video`. This creates a local placeholder video record with a generated SVG thumbnail and `status=succeeded`; `videoUrl` remains `null` until a real video provider is confirmed and enabled.
+After start, middle, and end keyframes are confirmed, use `一键完成演示` for the fast local placeholder path. The standard video generation button remains available for provider testing, but it asks for confirmation because it follows the current `.env` video provider settings and may call real Veo when enabled.
 
 The demo reuses:
 

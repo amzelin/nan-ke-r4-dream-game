@@ -21,12 +21,25 @@ interface ImageGenerationResponse {
   }>;
 }
 
-export async function generateDreamKeyframes(dream: StoredDream): Promise<DreamKeyframeGenerationResult> {
+export async function generateDreamKeyframes(
+  dream: StoredDream,
+  options: { forceMock?: boolean } = {},
+): Promise<DreamKeyframeGenerationResult> {
   const mockFrames = generateMockKeyframes(dream).map((frame) => ({
     ...frame,
     provider: "mock",
     modelName: "local-svg-demo",
   }));
+  if (options.forceMock) {
+    return {
+      frames: mockFrames,
+      source: "mock",
+      provider: "mock",
+      modelName: "local-svg-demo",
+      fallbackReason: "Fast demo mode used local keyframe images.",
+    };
+  }
+
   const provider = process.env.IMAGE_PROVIDER?.trim().toLowerCase();
   const baseUrl = process.env.IMAGE_BASE_URL?.trim() || process.env.OPENAI_BASE_URL?.trim();
   const apiKey = process.env.IMAGE_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim();
@@ -111,12 +124,23 @@ export async function generateDreamKeyframe(
   dream: StoredDream,
   frameType: string,
   version: number,
+  options: { forceMock?: boolean } = {},
 ): Promise<DreamKeyframeGenerationResult> {
   const mockFrame: GeneratedKeyframeDraft = {
     ...generateMockKeyframe(dream, frameType, version),
     provider: "mock",
     modelName: "local-svg-demo",
   };
+  if (options.forceMock) {
+    return {
+      frames: [mockFrame],
+      source: "mock",
+      provider: "mock",
+      modelName: "local-svg-demo",
+      fallbackReason: "Fast demo mode used local keyframe images.",
+    };
+  }
+
   const provider = process.env.IMAGE_PROVIDER?.trim().toLowerCase();
   const baseUrl = process.env.IMAGE_BASE_URL?.trim() || process.env.OPENAI_BASE_URL?.trim();
   const apiKey = process.env.IMAGE_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim();

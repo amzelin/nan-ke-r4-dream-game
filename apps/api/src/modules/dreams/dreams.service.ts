@@ -3,7 +3,15 @@ import { DreamStatus, getAvailableActions, JobType } from "../../../../../packag
 import { CreateDreamDto } from "./dto/create-dream.dto";
 import { UpdateDreamDto } from "./dto/update-dream.dto";
 import { DREAMS_REPOSITORY } from "./dreams.repository";
-import type { DreamsRepositoryPort, StoredVideoEventInput } from "./dreams.types";
+import type {
+  DreamsRepositoryPort,
+  GenerationOptions,
+  StoredDream,
+  StoredKeyframeGroup,
+  StoredKeyframeSummary,
+  StoredVideoEventInput,
+  StoredVideoSummary,
+} from "./dreams.types";
 import { generateDreamVideo, type DreamVideoGenerationResult } from "./dream-video.generator";
 
 @Injectable()
@@ -22,6 +30,15 @@ export class DreamsService {
       aiStatus,
       activeJobs: job ? [job] : [],
     };
+  }
+
+  async createQuickFlow(dto: CreateDreamDto) {
+    const startedAt = Date.now();
+    const dream = await this.dreamsRepository.create({
+      ...dto,
+      generationMode: "fast_demo",
+    });
+    return this.completeQuickFlow(dream, startedAt);
   }
 
   async findAll(options: { limit?: number }) {
@@ -182,35 +199,13 @@ export class DreamsService {
   async requestVideo(dreamId: string) {
     const dream = await this.requireDream(dreamId);
     const selectedKeyframes = await this.dreamsRepository.findSelectedKeyframes(dream.id);
-    const selectedTypes = new Set(selectedKeyframes.map((keyframe) => keyframe.frameType));
-    if (!["start", "middle", "end"].every((frameType) => selectedTypes.has(frameType))) {
-      throw new BadRequestException("请先确认开场、转折和结尾三张关键帧，再生成视频。");
-    }
+    return this.generateVideoForSelectedKeyframes(dream, selectedKeyframes);
+  }
 
-    const generationResult = await generateDreamVideo(dream, selectedKeyframes);
-    await this.dreamsRepository.updateStatus(dream.id, DreamStatus.VideoGenerating, "video_requested", {
-      selectedKeyframeIds: selectedKeyframes.map((keyframe) => keyframe.id),
-      provider: generationResult.provider,
-      modelName: generationResult.modelName,
-      source: generationResult.source,
-    });
-    const video = await this.dreamsRepository.createVideo(
-      dream,
-      generationResult.draft,
-      this.createVideoGenerationEvent(generationResult),
-    );
-    const updated = await this.dreamsRepository.updateStatus(dream.id, DreamStatus.Completed, "video_completed", {
-      videoId: video.id,
-      provider: video.provider ?? "mock",
-      modelName: video.modelName ?? null,
-      source: generationResult.source,
-      fallbackReason: generationResult.fallbackReason,
-    });
-    return {
-      dream: updated,
-      video,
-      jobs: [],
-    };
+  async quickFlow(dreamId: string) {
+    const startedAt = Date.now();
+    const dream = await this.requireDream(dreamId);
+    return this.completeQuickFlow(dream, startedAt);
   }
 
   async latestVideo(dreamId: string) {
@@ -232,6 +227,99 @@ export class DreamsService {
     return dream;
   }
 
+  private async completeQuickFlow(dream: StoredDream, startedAt: number) {
+    const options: GenerationOptions = { forceMock: true };
+    await this.dreamsRepository.createKeyframes(dream, options);
+    let groups = await this.dreamsRepository.findKeyframeGroups(dream.id);
+    for (const frameType of ["start", "middle", "end"]) {
+      if (!groups.some((group) => group.frameType === frameType && group.frames.length > 0)) {
+        await this.dreamsRepository.regenerateKeyframe(dream, frameType, options);
+      }
+    }
+
+    groups = await this.dreamsRepository.findKeyframeGroups(dream.id);
+
+    for (const group of groups) {
+      if (group.frames.some((frame) => frame.isSelected)) {
+        continue;
+      }
+      const frameToSelect = group.frames[0];
+      if (frameToSelect) {
+        await this.dreamsRepository.selectKeyframe(dream.id, frameToSelect.id);
+      }
+    }
+
+    groups = await this.dreamsRepository.findKeyframeGroups(dream.id);
+    const selectedKeyframes = await this.dreamsRepository.findSelectedKeyframes(dream.id);
+    const reusableVideo = await this.findReusableQuickFlowVideo(dream, selectedKeyframes);
+    if (reusableVideo) {
+      const latestDream = await this.requireDream(dream.id);
+      return {
+        dream: latestDream,
+        aiStatus: await this.dreamsRepository.getAiStatus(dream.id),
+        groups,
+        selectedKeyframes,
+        canGenerateVideo: this.canGenerateVideo(groups),
+        latestVideo: reusableVideo,
+        elapsedMs: Date.now() - startedAt,
+        mode: "fast_demo",
+        jobs: [],
+      };
+    }
+
+    const videoResult = await this.generateVideoForSelectedKeyframes(dream, selectedKeyframes, options);
+    const latestDream = await this.requireDream(dream.id);
+    return {
+      dream: latestDream,
+      aiStatus: await this.dreamsRepository.getAiStatus(dream.id),
+      groups,
+      selectedKeyframes,
+      canGenerateVideo: this.canGenerateVideo(groups),
+      latestVideo: videoResult.video,
+      elapsedMs: Date.now() - startedAt,
+      mode: "fast_demo",
+      jobs: [],
+    };
+  }
+
+  private async generateVideoForSelectedKeyframes(
+    dream: StoredDream,
+    selectedKeyframes: StoredKeyframeSummary[],
+    options: GenerationOptions = {},
+  ) {
+    const selectedTypes = new Set(selectedKeyframes.map((keyframe) => keyframe.frameType));
+    if (!["start", "middle", "end"].every((frameType) => selectedTypes.has(frameType))) {
+      throw new BadRequestException("请先确认开场、转折和结尾三张关键帧，再生成视频。");
+    }
+
+    const generationResult = await generateDreamVideo(dream, selectedKeyframes, options);
+    await this.dreamsRepository.updateStatus(dream.id, DreamStatus.VideoGenerating, "video_requested", {
+      selectedKeyframeIds: selectedKeyframes.map((keyframe) => keyframe.id),
+      provider: generationResult.provider,
+      modelName: generationResult.modelName,
+      source: generationResult.source,
+      mode: options.forceMock ? "fast_demo" : "standard",
+    });
+    const video = await this.dreamsRepository.createVideo(
+      dream,
+      generationResult.draft,
+      this.createVideoGenerationEvent(generationResult),
+    );
+    const updated = await this.dreamsRepository.updateStatus(dream.id, DreamStatus.Completed, "video_completed", {
+      videoId: video.id,
+      provider: video.provider ?? "mock",
+      modelName: video.modelName ?? null,
+      source: generationResult.source,
+      fallbackReason: generationResult.fallbackReason,
+      mode: options.forceMock ? "fast_demo" : "standard",
+    });
+    return {
+      dream: updated,
+      video,
+      jobs: [],
+    };
+  }
+
   private toDisplayStatus(status: DreamStatus): string {
     const labels: Record<DreamStatus, string> = {
       [DreamStatus.Draft]: "草稿",
@@ -251,7 +339,44 @@ export class DreamsService {
     return labels[status];
   }
 
-  private canGenerateVideo(groups: Array<{ frameType: string; frames: Array<{ isSelected: boolean }> }>): boolean {
+  private async findReusableQuickFlowVideo(
+    dream: StoredDream,
+    selectedKeyframes: StoredKeyframeSummary[],
+  ): Promise<StoredVideoSummary | null> {
+    const latestVideo = await this.dreamsRepository.latestVideo(dream.id);
+    if (!this.canReuseQuickFlowVideo(latestVideo, selectedKeyframes)) {
+      return null;
+    }
+
+    if (dream.status !== DreamStatus.Completed) {
+      await this.dreamsRepository.updateStatus(dream.id, DreamStatus.Completed, "quick_flow_reused_video", {
+        videoId: latestVideo.id,
+        mode: "fast_demo",
+      });
+    }
+
+    return latestVideo;
+  }
+
+  private canReuseQuickFlowVideo(
+    video: StoredVideoSummary | null,
+    selectedKeyframes: StoredKeyframeSummary[],
+  ): video is StoredVideoSummary {
+    if (!video || video.status !== "succeeded") {
+      return false;
+    }
+
+    const videoKeyframeIds = video.selectedKeyframeIds ?? [];
+    if (videoKeyframeIds.length === 0) {
+      return video.provider === "mock";
+    }
+
+    const selectedIds = selectedKeyframes.map((keyframe) => keyframe.id).sort();
+    const existingIds = [...videoKeyframeIds].sort();
+    return selectedIds.length === existingIds.length && selectedIds.every((id, index) => id === existingIds[index]);
+  }
+
+  private canGenerateVideo(groups: StoredKeyframeGroup[]): boolean {
     const requiredFrameTypes = ["start", "middle", "end"];
     return requiredFrameTypes.every((frameType) =>
       groups.some((group) => group.frameType === frameType && group.frames.some((frame) => frame.isSelected)),

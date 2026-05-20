@@ -1,10 +1,10 @@
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { DreamDetailResponse, DreamStatusResponse } from "../../../../packages/shared/src/index";
 import { AiStatusCard } from "../../src/components/ai-status-card";
 import { VideoResultCard } from "../../src/components/video-result-card";
-import { deleteDream, getDream, getDreamStatus, requestKeyframes } from "../../src/api/client";
+import { completeQuickDreamFlow, deleteDream, getDream, getDreamStatus, requestKeyframes } from "../../src/api/client";
 
 export default function DreamDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -14,6 +14,7 @@ export default function DreamDetailScreen() {
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isGeneratingKeyframes, setIsGeneratingKeyframes] = useState(false);
+  const [isCompletingFlow, setIsCompletingFlow] = useState(false);
 
   const loadDetail = useCallback(async () => {
     if (!id) {
@@ -84,6 +85,23 @@ export default function DreamDetailScreen() {
     }
   }
 
+  async function completeFlow() {
+    if (!id || isCompletingFlow) {
+      return;
+    }
+
+    setIsCompletingFlow(true);
+    setError(null);
+    try {
+      await completeQuickDreamFlow(id);
+      await loadDetail();
+    } catch (flowError) {
+      setError(flowError instanceof Error ? flowError.message : "一键完成演示失败。");
+    } finally {
+      setIsCompletingFlow(false);
+    }
+  }
+
   if (!detail) {
     return (
       <View style={styles.screen}>
@@ -91,6 +109,8 @@ export default function DreamDetailScreen() {
       </View>
     );
   }
+
+  const hasLatestVideo = Boolean(detail.latestVideo);
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
@@ -100,6 +120,15 @@ export default function DreamDetailScreen() {
       <AiStatusCard aiStatus={detail.aiStatus} />
 
       <View style={styles.actions}>
+        <Pressable
+          disabled={isCompletingFlow}
+          style={[styles.primaryActionButton, isCompletingFlow ? styles.buttonDisabled : null]}
+          onPress={completeFlow}
+        >
+          <Text style={styles.primaryActionText}>
+            {isCompletingFlow ? "处理中..." : hasLatestVideo ? "补齐演示结果" : "一键完成演示"}
+          </Text>
+        </Pressable>
         <Pressable style={styles.actionButton} onPress={() => void loadDetail()}>
           <Text style={styles.actionText}>刷新</Text>
         </Pressable>
@@ -108,15 +137,43 @@ export default function DreamDetailScreen() {
             <Text style={styles.actionText}>梦境库</Text>
           </Pressable>
         </Link>
-        <Pressable style={styles.primaryActionButton} onPress={generateKeyframes}>
-          <Text style={styles.primaryActionText}>
-            {isGeneratingKeyframes ? "生成中..." : "生成关键帧"}
+        <Pressable
+          disabled={isGeneratingKeyframes}
+          style={[styles.actionButton, isGeneratingKeyframes ? styles.buttonDisabled : null]}
+          onPress={generateKeyframes}
+        >
+          <Text style={styles.actionText}>
+            {isGeneratingKeyframes ? "生成中..." : "逐步查看关键帧"}
           </Text>
         </Pressable>
+        {hasLatestVideo ? (
+          <Link href={`/keyframes/${id}`} asChild>
+            <Pressable style={styles.actionButton}>
+              <Text style={styles.actionText}>查看关键帧</Text>
+            </Pressable>
+          </Link>
+        ) : null}
         <Pressable style={styles.deleteButton} onPress={removeDream}>
           <Text style={styles.deleteText}>{isDeleting ? "删除中..." : "删除"}</Text>
         </Pressable>
       </View>
+
+      <Text style={styles.sectionTitle}>演示结果</Text>
+      {detail.latestVideo ? (
+        <>
+          <VideoResultCard
+            video={detail.latestVideo}
+            title={detail.latestVideo.videoUrl ? "真实视频结果" : "占位视频结果"}
+          />
+          <Text style={styles.body}>
+            状态：{toVideoStatusLabel(detail.latestVideo.status)}
+            {detail.latestVideo.durationSeconds ? ` · ${detail.latestVideo.durationSeconds} 秒` : ""}
+            {detail.latestVideo.provider ? ` · ${formatProvider(detail.latestVideo.provider)}` : ""}
+          </Text>
+        </>
+      ) : (
+        <Text style={styles.body}>还没有视频结果。使用“一键完成演示”会自动生成关键帧并补齐本地占位视频。</Text>
+      )}
 
       <Text style={styles.sectionTitle}>原始记录</Text>
       <Text style={styles.body}>{detail.dream.editedTranscript ?? detail.dream.rawTranscript ?? "暂无文本。"}</Text>
@@ -134,31 +191,6 @@ export default function DreamDetailScreen() {
       <TagGroup label="情绪" tags={detail.dream.emotionTags} />
       <TagGroup label="场景" tags={detail.dream.sceneTags} />
       <TagGroup label="象征" tags={detail.dream.symbolTags} />
-
-      <Text style={styles.sectionTitle}>视频结果</Text>
-      {detail.latestVideo ? (
-        <View style={styles.videoCard}>
-          <VideoResultCard
-            video={detail.latestVideo}
-            title={detail.latestVideo.videoUrl ? "真实视频结果" : "占位视频结果"}
-          />
-          {detail.latestVideo.thumbnailUrl ? (
-            <Image source={{ uri: detail.latestVideo.thumbnailUrl }} style={styles.videoImage} />
-          ) : null}
-          <Text style={styles.body}>
-            占位视频状态：{toVideoStatusLabel(detail.latestVideo.status)}
-            {detail.latestVideo.durationSeconds ? ` · ${detail.latestVideo.durationSeconds} 秒` : ""}
-            {detail.latestVideo.provider ? ` · ${formatProvider(detail.latestVideo.provider)}` : ""}
-          </Text>
-          <Link href={`/keyframes/${id}`} asChild>
-            <Pressable style={styles.actionButton}>
-              <Text style={styles.actionText}>查看关键帧</Text>
-            </Pressable>
-          </Link>
-        </View>
-      ) : (
-        <Text style={styles.body}>暂无视频结果。确认三张关键帧后可以生成占位视频。</Text>
-      )}
 
       <Text style={styles.sectionTitle}>运行中的任务</Text>
       <Text style={styles.body}>
@@ -302,6 +334,9 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontWeight: "700",
   },
+  buttonDisabled: {
+    opacity: 0.6,
+  },
   deleteButton: {
     borderColor: "#b91c1c",
     borderRadius: 999,
@@ -349,20 +384,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     paddingHorizontal: 10,
     paddingVertical: 5,
-  },
-  videoCard: {
-    borderColor: "#cbd5e1",
-    borderRadius: 18,
-    borderWidth: 1,
-    gap: 10,
-    marginTop: 8,
-    overflow: "hidden",
-    padding: 12,
-  },
-  videoImage: {
-    aspectRatio: 16 / 9,
-    borderRadius: 14,
-    width: "100%",
   },
   emptyTags: {
     color: "#94a3b8",

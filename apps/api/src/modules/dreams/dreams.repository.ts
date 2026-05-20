@@ -11,6 +11,7 @@ import { PrismaService } from "../../prisma/prisma.service";
 import type {
   CreateDreamInput,
   DreamsRepositoryPort,
+  GenerationOptions,
   StoredDream,
   StoredKeyframeGroup,
   StoredVideoDraft,
@@ -27,7 +28,9 @@ export class PrismaDreamsRepository implements DreamsRepositoryPort {
 
   async create(input: CreateDreamInput): Promise<StoredDream> {
     const finalInputText = input.text?.trim() || null;
-    const generationResult = await generateDreamText(finalInputText);
+    const generationResult = await generateDreamText(finalInputText, {
+      forceMock: input.generationMode === "fast_demo",
+    });
     const generatedText = generationResult.text;
     const status = input.inputType === "audio" ? DreamStatus.Draft : DreamStatus.RecordReady;
 
@@ -306,14 +309,14 @@ export class PrismaDreamsRepository implements DreamsRepositoryPort {
     return jobs.map((job) => this.toJobSummary(job));
   }
 
-  async createKeyframes(dream: StoredDream) {
+  async createKeyframes(dream: StoredDream, options: GenerationOptions = {}) {
     const existingGroups = await this.findKeyframeGroups(dream.id);
     const existingFrames = existingGroups.flatMap((group) => group.frames);
     if (existingFrames.length) {
       return existingFrames;
     }
 
-    const generationResult = await generateDreamKeyframes(dream);
+    const generationResult = await generateDreamKeyframes(dream, options);
     const frames = await this.prisma.$transaction(async (tx) => {
       const createdFrames = await Promise.all(
         generationResult.frames.map((draft) =>
@@ -350,7 +353,7 @@ export class PrismaDreamsRepository implements DreamsRepositoryPort {
     return frames.map((frame) => this.toKeyframeSummary(frame));
   }
 
-  async regenerateKeyframe(dream: StoredDream, frameType: string) {
+  async regenerateKeyframe(dream: StoredDream, frameType: string, options: GenerationOptions = {}) {
     const existingCount = await this.prisma.dreamKeyframe.count({
       where: {
         dreamRecordId: dream.id,
@@ -367,7 +370,7 @@ export class PrismaDreamsRepository implements DreamsRepositoryPort {
       },
     });
     const nextVersion = (latestFrame?.version ?? existingCount) + 1;
-    const generationResult = await generateDreamKeyframe(dream, frameType, nextVersion);
+    const generationResult = await generateDreamKeyframe(dream, frameType, nextVersion, options);
     const draft = generationResult.frames[0];
     if (!draft) {
       return null;

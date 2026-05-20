@@ -38,22 +38,24 @@ const defaultVeoModel = "veo-3.1-fast-generate-001";
 export async function generateDreamVideo(
   dream: StoredDream,
   selectedKeyframes: StoredKeyframeSummary[],
+  options: { forceMock?: boolean } = {},
 ): Promise<DreamVideoGenerationResult> {
   const config = resolveVideoProviderConfig();
   const prompt = buildVeoVideoPrompt(dream, selectedKeyframes);
 
-  if (config.provider === "mock") {
+  if (options.forceMock || config.provider === "mock") {
     return {
       draft: generateMockVideo(dream, selectedKeyframes, {
         prompt,
         durationSeconds: config.durationSeconds,
         aspectRatio: config.aspectRatio,
         resolution: config.resolution,
+        fallbackReason: options.forceMock ? "Fast demo mode used local video placeholder." : null,
       }),
       source: "mock",
       provider: "mock",
       modelName: "local-video-placeholder",
-      fallbackReason: null,
+      fallbackReason: options.forceMock ? "Fast demo mode used local video placeholder." : null,
     };
   }
 

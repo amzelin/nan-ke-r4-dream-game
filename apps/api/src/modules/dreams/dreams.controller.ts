@@ -12,6 +12,11 @@ export class DreamsController {
     return this.dreamsService.create(dto);
   }
 
+  @Post("quick-flow")
+  createQuickFlow(@Body() dto: CreateDreamDto) {
+    return this.dreamsService.createQuickFlow(dto);
+  }
+
   @Get()
   findAll(@Query("limit") limit?: string) {
     return this.dreamsService.findAll({ limit: limit ? Number(limit) : undefined });
@@ -65,6 +70,11 @@ export class DreamsController {
   @Post(":dreamId/videos")
   requestVideo(@Param("dreamId") dreamId: string) {
     return this.dreamsService.requestVideo(dreamId);
+  }
+
+  @Post(":dreamId/quick-flow")
+  quickFlow(@Param("dreamId") dreamId: string) {
+    return this.dreamsService.quickFlow(dreamId);
   }
 
   @Get(":dreamId/videos/latest")

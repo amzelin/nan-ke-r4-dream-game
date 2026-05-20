@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import net from "node:net";
 import process from "node:process";
 
 const isWindows = process.platform === "win32";
@@ -51,18 +52,64 @@ function stopAll() {
 async function waitForHealth() {
   for (let index = 0; index < 45; index += 1) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    try {
-      const response = await fetch("http://localhost:3000/api/health");
-      const body = await response.json();
-      if (body.ok === true) {
-        return;
-      }
-    } catch {
-      // Keep polling while the API starts.
+    if (await isApiHealthy()) {
+      return;
     }
   }
 
   throw new Error("API did not become ready at http://localhost:3000/api/health.");
+}
+
+async function waitForWeb() {
+  for (let index = 0; index < 60; index += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    if (await isWebHealthy()) {
+      return;
+    }
+  }
+
+  throw new Error("Expo Web did not become ready at http://localhost:8081.");
+}
+
+async function isApiHealthy() {
+  try {
+    const response = await fetch("http://localhost:3000/api/health", {
+      signal: AbortSignal.timeout(1_500),
+    });
+    const body = await response.json();
+    return body.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+async function isWebHealthy() {
+  try {
+    const response = await fetch("http://localhost:8081", {
+      signal: AbortSignal.timeout(1_500),
+    });
+    const body = await response.text();
+    return response.ok && body.includes("<html");
+  } catch {
+    return false;
+  }
+}
+
+async function isPortOpen(port) {
+  return await new Promise((resolve) => {
+    const socket = net.createConnection({ host: "127.0.0.1", port });
+
+    const finish = (value) => {
+      socket.removeAllListeners();
+      socket.destroy();
+      resolve(value);
+    };
+
+    socket.setTimeout(1_500);
+    socket.on("connect", () => finish(true));
+    socket.on("timeout", () => finish(false));
+    socket.on("error", () => finish(false));
+  });
 }
 
 process.on("SIGINT", () => {
@@ -76,19 +123,33 @@ process.on("SIGTERM", () => {
 });
 
 try {
-  console.log("Starting API with DATA_STORE=file...");
-  startProcess("api", ["--filter", "@dream/api", "dev"], {
-    DATA_STORE: "file",
-  });
+  if (await isApiHealthy()) {
+    console.log("API is already running at http://localhost:3000/api, reusing it.");
+  } else if (await isPortOpen(3000)) {
+    throw new Error("Port 3000 is already in use, but http://localhost:3000/api/health is not healthy. Stop the other process or change API_PORT, then rerun the demo launcher.");
+  } else {
+    console.log("Starting API with DATA_STORE=file...");
+    startProcess("api", ["--filter", "@dream/api", "dev"], {
+      DATA_STORE: "file",
+    });
 
-  await waitForHealth();
-  console.log("API is ready at http://localhost:3000/api");
-  console.log("Starting Expo Web...");
-  startProcess("web", ["--filter", "@dream/mobile", "web"], {
-    EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api",
-  });
+    await waitForHealth();
+    console.log("API is ready at http://localhost:3000/api");
+  }
 
-  console.log("Expo Web should open at http://localhost:8081");
+  if (await isWebHealthy()) {
+    console.log("Expo Web is already listening on http://localhost:8081, reusing it.");
+  } else if (await isPortOpen(8081)) {
+    throw new Error("Port 8081 is already in use, but http://localhost:8081 is not serving Expo Web. Stop the other process, then rerun the demo launcher.");
+  } else {
+    console.log("Starting Expo Web...");
+    startProcess("web", ["--filter", "@dream/mobile", "web"], {
+      EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:3000/api",
+    });
+    await waitForWeb();
+  }
+
+  console.log("Expo Web is ready at http://localhost:8081");
   console.log("Press Ctrl+C to stop both demo processes.");
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

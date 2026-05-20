@@ -128,6 +128,33 @@ try {
   apiProcess = startApi();
   await waitForHealth();
 
+  console.log("Checking quick full-flow demo endpoint...");
+  const quickFlow = await requestJson("POST", "/dreams/quick-flow", {
+    inputType: "text",
+    text: "I walk through a garden at sunrise, glass flowers open, and a blue door appears in the clouds.",
+    timezone: "Asia/Shanghai",
+  });
+  if (!quickFlow?.dream?.id) {
+    throw new Error("POST /api/dreams/quick-flow did not return a dream.");
+  }
+  if (quickFlow.mode !== "fast_demo" || quickFlow.canGenerateVideo !== true) {
+    throw new Error("Quick flow should return fast_demo mode with video unlocked.");
+  }
+  if (quickFlow.groups?.length !== 3 || !quickFlow.groups.every((group) => group.frames.some((frame) => frame.isSelected))) {
+    throw new Error("Quick flow should create and select start, middle, and end keyframes.");
+  }
+  if (quickFlow.latestVideo?.status !== "succeeded" || quickFlow.latestVideo.provider !== "mock") {
+    throw new Error("Quick flow should create a succeeded local mock video.");
+  }
+  if (quickFlow.aiStatus?.text?.source !== "mock" || quickFlow.aiStatus?.keyframes?.source !== "mock") {
+    throw new Error("Quick flow should force local mock text and keyframe generation.");
+  }
+  const repeatedQuickFlow = await requestJson("POST", `/dreams/${quickFlow.dream.id}/quick-flow`);
+  if (repeatedQuickFlow?.latestVideo?.id !== quickFlow.latestVideo.id) {
+    throw new Error("Repeated quick flow should reuse the existing completed demo video.");
+  }
+  await requestJson("DELETE", `/dreams/${quickFlow.dream.id}`);
+
   console.log("Creating text dream...");
   const smokeDreamText =
     "I enter a quiet train station at night, then the platform turns into a river and silver fish swim through the air, finally I find a red lantern on a stone bridge before waking.";

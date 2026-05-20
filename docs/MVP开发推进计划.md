@@ -27,6 +27,14 @@ E:\NJU\Course\ai lessons\Nan Ke
 文本记录梦境 -> Mock 文字整理与分析 -> 本地 JSON 文件持久化 -> 梦境库/详情 -> Mock 首中尾关键帧
 ```
 
+2026-05-14 起，Web demo 新增一条低摩擦快速路径：
+
+```text
+记录梦境 -> 快速生成完整演示 -> 自动生成三幕关键帧 -> 自动确认三帧 -> 生成本地占位视频
+```
+
+这条路径通过 `POST /api/dreams/quick-flow` 和 `POST /api/dreams/:dreamId/quick-flow` 实现，强制走本地占位生成，不触发真实文本、图片或视频供应商。重复执行快速流程会复用已完成的本地视频结果，避免无意义的重复写入。原标准流程仍保留，用于真实模型调试和逐帧审阅。
+
 当前 demo 不依赖 Supabase、Docker 或真实 PostgreSQL。临时数据存储在：
 
 ```text
@@ -67,6 +75,10 @@ FILE_DATA_STORE_PATH="./storage/local/demo-db.json"
 - 已在梦境详情页加入 `Generate keyframes` 入口。
 - 已实现 Mock 关键帧确认接口：`POST /api/dreams/:dreamId/keyframes/:keyframeId/select`。
 - 已实现关键帧页逐帧确认按钮，三帧确认后 `canGenerateVideo=true`。
+- 已新增快速完整流程：新建梦境或已有梦境都可以一键生成占位关键帧、自动确认三帧并生成占位视频。
+- 已在录入页、详情页和三幕分镜页接入“一键完成演示”能力，减少演示路径中的重复点击和等待。
+- 已在录入页加入中文样例梦境按钮，并在详情页优先展示演示结果，降低课堂演示时的输入和查找成本。
+- 已为标准视频生成增加前置确认，避免真实 Veo 开启时从审阅页误触发长耗时外部调用。
 - 已增加视频生成前置保护：未确认 start / middle / end 三帧时拒绝进入视频生成。
 - 已补齐 Expo Web 依赖：`react-native-web`。
 - 已新增一键文件版 smoke 脚本：`scripts/smoke-file-demo.mjs`。
@@ -77,11 +89,14 @@ FILE_DATA_STORE_PATH="./storage/local/demo-db.json"
 
 ## 4. 已验证结果
 
-2026-04-26 已通过：
+2026-05-14 已通过：
 
 ```powershell
 npm exec --yes pnpm@10.33.2 -- demo:file:smoke
+npm exec --yes pnpm@10.33.2 -- demo:file:web
 ```
+
+该 smoke 现在同时覆盖快速完整流程、重复快速流程复用已有视频，以及原逐步流程。`demo:file:web` 已验证能复用/等待本地 API 与 Expo Web，并输出 `http://localhost:8081`。
 
 ## 2026-05-09 补充：即梦 CLI 作为真实生成候选
 

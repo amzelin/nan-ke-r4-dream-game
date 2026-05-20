@@ -9,6 +9,7 @@ export interface CreateDreamRequest {
   inputType: "text" | "audio";
   text?: string;
   timezone?: string;
+  generationMode?: "standard" | "fast_demo";
 }
 
 export interface DreamStatusResponse {
@@ -79,4 +80,16 @@ export interface DreamVideoRequestResponse {
 
 export interface DreamLatestVideoResponse {
   video: DreamVideoSummary | null;
+}
+
+export interface DreamQuickFlowResponse {
+  dream: DreamDetail;
+  aiStatus: DreamAiStatus;
+  groups: DreamKeyframeGroup[];
+  selectedKeyframes: DreamKeyframeSummary[];
+  canGenerateVideo: boolean;
+  latestVideo: DreamVideoSummary;
+  elapsedMs: number;
+  mode: "fast_demo";
+  jobs: DreamJobSummary[];
 }

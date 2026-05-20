@@ -32,7 +32,10 @@ export interface DreamTextGenerationResult {
   fallbackReason: string | null;
 }
 
-export async function generateDreamText(inputText: string | null): Promise<DreamTextGenerationResult> {
+export async function generateDreamText(
+  inputText: string | null,
+  options: { forceMock?: boolean } = {},
+): Promise<DreamTextGenerationResult> {
   const text = inputText?.trim();
   if (!text) {
     return {
@@ -45,6 +48,16 @@ export async function generateDreamText(inputText: string | null): Promise<Dream
   }
 
   const mockText = generateMockDreamText(text);
+  if (options.forceMock) {
+    return {
+      text: mockText,
+      source: "mock",
+      provider: null,
+      modelName: "local-fast-demo",
+      fallbackReason: "Fast demo mode used local text generation.",
+    };
+  }
+
   const config = resolveTextProviderConfig();
 
   if (!config) {

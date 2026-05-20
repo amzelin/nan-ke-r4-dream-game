@@ -20,6 +20,12 @@ export default function HomeScreen() {
           <Text style={styles.secondaryText}>打开梦境库</Text>
         </Pressable>
       </Link>
+
+      <Link href="/pixel-dream" asChild>
+        <Pressable style={styles.secondaryButton}>
+          <Text style={styles.secondaryText}>试玩像素梦境</Text>
+        </Pressable>
+      </Link>
     </View>
   );
 }
