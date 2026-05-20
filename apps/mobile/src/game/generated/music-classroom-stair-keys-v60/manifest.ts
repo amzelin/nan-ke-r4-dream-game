@@ -1,0 +1,14 @@
+import type { DreamGameManifest } from "../../dream-game-manifest";
+import { dreamRendererExtension } from "./dream-renderer-extension";
+import { gameSpec } from "./game-spec";
+
+export const musicClassroomStairKeysV60Manifest: DreamGameManifest = {
+  id: gameSpec.id,
+  slug: "music-classroom-stair-keys-v60",
+  label: "Music Classroom Stair Keys v6.0",
+  renderer: "v2",
+  status: "candidate",
+  spec: gameSpec,
+  extension: dreamRendererExtension,
+  aliases: ["music-classroom-stair-keys-v60"],
+};

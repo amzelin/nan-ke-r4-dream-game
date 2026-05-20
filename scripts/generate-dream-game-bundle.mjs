@@ -1341,6 +1341,10 @@ function validateGameSpecSource(source, { director } = {}) {
   if (selfLockedInteractions.length > 0) {
     fatal.push("an object cannot be visibleWhenFlag-locked by the same flag its own interaction triggers");
   }
+  const objectLevelRequiresFlags = findObjectLevelRequiresFlags(source);
+  if (objectLevelRequiresFlags.length > 0) {
+    fatal.push(`requiresFlag/requiresMessage belongs inside interaction or exit, not directly on objects: ${objectLevelRequiresFlags.join(", ")}`);
+  }
   if (/exit\s*:\s*\{[\s\S]{0,240}?disabled\s*:\s*true[\s\S]{0,240}?nextLevelId\s*:/.test(source)) {
     fatal.push("an exit with nextLevelId must not be disabled:true; use requiresFlag instead");
   }
@@ -1555,6 +1559,21 @@ function findSelfLockedObjectFlags(source) {
     }
   }
   return result;
+}
+
+function findObjectLevelRequiresFlags(source) {
+  const result = [];
+  for (const match of source.matchAll(/\brequiresFlag\s*:\s*(["'])([^"']+)\1/g)) {
+    const block = findEnclosingBraceBlock(source, match.index);
+    if (!block) {
+      continue;
+    }
+    const blockText = source.slice(block.start, block.end);
+    if (/\bsprite\s*:/.test(blockText)) {
+      result.push(match[2]);
+    }
+  }
+  return Array.from(new Set(result));
 }
 
 function findEnclosingBraceBlock(source, index) {

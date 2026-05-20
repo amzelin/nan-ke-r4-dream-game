@@ -847,6 +847,102 @@
       "ratedBy": null,
       "ratedAt": null,
       "notes": "实验归档。"
+    },
+    {
+      "slug": "music-classroom-stair-keys-v60",
+      "label": "Music Classroom Stair Keys v6.0",
+      "userInput": "I dreamed I was alone in an old elementary school music classroom at night. The room had a dusty upright piano, a blackboard, stacked chairs, and tall windows facing a dark playground. The piano began playing by itself, one key at a time. When I touched the piano, the white keys slowly stretched forward like a narrow staircase. Chalk notes on the blackboard crawled into staff lines and pointed toward the windows. As I climbed the key-stair, the playground outside the windows rose up like a quiet theater stage, but the classroom floor stayed behind me.",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-flow-smoke-2026-05-20",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=music-classroom-stair-keys-v60",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/music-classroom-stair-keys-v60/",
+        "draftPath": "docs/generated/dream-game-drafts/music-classroom-stair-keys-v60/"
+      },
+      "visibility": "hidden",
+      "classification": "candidate",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [],
+      "issues": [
+        "Pending user playtest and scoring."
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "Flow smoke candidate. Generated and assembled successfully on the first non-stream attempt."
+    },
+    {
+      "slug": "freezer-snow-house-v60",
+      "label": "Freezer Snow House v6.0",
+      "userInput": "I dreamed I was in a tiny convenience store after midnight. The fluorescent lights flickered, and the ice cream freezer hummed louder than everything else. Inside the freezer, the wrappers had little people printed on them, and they started tapping from inside the glass. When I opened the freezer door, cold fog spilled out across the floor and became a shallow snow path between the shelves. At the far end of the freezer, behind the packages, there was a small warm house with one yellow window. The cashier counter became darker each time I looked back.",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-flow-smoke-2026-05-20",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=freezer-snow-house-v60",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/freezer-snow-house-v60/",
+        "draftPath": "docs/generated/dream-game-drafts/freezer-snow-house-v60/"
+      },
+      "visibility": "hidden",
+      "classification": "candidate",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [],
+      "issues": [
+        "Pending user playtest and scoring."
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "Flow smoke candidate. Extension stage hit one HTTP 524, then succeeded with --resume. A generated object-level requiresFlag schema issue was repaired and the generator validator was patched."
+    },
+    {
+      "slug": "hospital-drip-moon-v60",
+      "label": "Hospital Drip Moon v6.0",
+      "userInput": "I dreamed I was walking through a hospital corridor where the lights were too low. At the end of the hall, an enormous IV drip bottle hung outside the window like a pale moon, much larger than the building. Every drop fell very slowly, and each drop made the floor ripple like water. A nurse's shadow moved along the wall, but I never saw the nurse. When I touched the metal bed rail in the corridor, the drip line outside tightened, the window frame bent inward, and the corridor seemed to become part of the hanging bottle.",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-flow-smoke-2026-05-20",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=hospital-drip-moon-v60",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/hospital-drip-moon-v60/",
+        "draftPath": "docs/generated/dream-game-drafts/hospital-drip-moon-v60/"
+      },
+      "visibility": "hidden",
+      "classification": "candidate",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [],
+      "issues": [
+        "Pending user playtest and scoring."
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "Flow smoke candidate. Generated and assembled successfully on the first non-stream attempt."
     }
   ]
 }

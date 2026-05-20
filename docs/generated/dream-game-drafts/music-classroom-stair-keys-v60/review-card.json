@@ -1,0 +1,98 @@
+{
+  "dreamId": "music-classroom-stair-keys-v60-v2",
+  "status": "candidate",
+  "title": "Music Classroom Stair Keys v6.0",
+  "dreamCore": "这个梦的可玩性来自同一间夜晚音乐教室被钢琴键、黑板谱线和窗外操场连续改写成可攀爬的阈限空间。",
+  "dreamMechanism": "教室承载物逐步变成通向窗外的键梯",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩法不是抵达新地点，而是看同一教室被钢琴键和窗外空间逐步转化。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在夜晚旧小学音乐教室的木地板上，面对靠窗一侧的立式钢琴和黑板。",
+    "mainSpatialRead": "同一间教室内，钢琴在左中景作为主承载物，黑板在后墙，右侧高窗是阈限边界，玩家从教室地板走向由琴键伸出的窄楼梯。",
+    "mustRecognize": [
+      "旧音乐教室",
+      " dusty upright piano",
+      "正在变长的白色琴键楼梯",
+      "带粉笔音符和五线谱的黑板",
+      "高窗与窗外黑暗操场",
+      "留在身后的教室地板"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板缝",
+      "钢琴琴身与踏板",
+      "黑板边框",
+      "高窗窗框",
+      "堆叠椅子",
+      "窗外操场线和单杠"
+    ],
+    "visualReadingOrder": [
+      "先读到完整夜晚音乐教室壳体和高窗",
+      "再读到钢琴自奏与黑板粉笔痕迹",
+      "再读到白键伸成楼梯并连接窗户",
+      "最后读到窗外操场抬升而教室地板远离"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都由同一核心空间里的钢琴、黑板、窗户串联，适合一条可读主链而不是并列点击多个意象。",
+    "mainChangeChain": [
+      "夜晚教室建立，钢琴一键一键自奏",
+      "触摸钢琴，白键慢慢伸成窄楼梯",
+      "观察黑板，粉笔音符爬入五线谱并指向窗户",
+      "攀爬键梯，窗外操场升成安静舞台，地板留在身后"
+    ],
+    "secondaryChanges": [
+      "灰尘在琴键伸出时被推成细线",
+      "堆叠椅子只作为尺度参照轻微晃影",
+      "窗框遮挡操场上升边缘以保持内外关系"
+    ],
+    "readabilityRisk": "如果主次不清，会误读成普通解谜教室、通用逃脱房间，或把操场舞台当成突然换地图。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原梦有清楚的建立、深化和阈限抬升三段，不能压成一次点击，但也不需要扩写成多房间校园探索。",
+    "playableBeats": [
+      "建立段：在旧音乐教室中听到钢琴自奏并确认高窗外的操场",
+      "深化段：触摸钢琴后白键伸长，黑板音符爬行指窗",
+      "阈限/闭合段：沿键梯接近窗户，操场在窗外升起，教室地板留在后方"
+    ],
+    "spaceProgression": "same_level_zones",
+    "sideObservations": [
+      "停在黑板前可看粉笔音符从散点整理成五线谱方向",
+      "停在窗边可看到操场线被窗框切住后缓慢上升"
+    ],
+    "avoidCompression": "不能省略钢琴自奏、白键变楼梯、黑板指窗、操场升起和教室地板留在身后之间的连续关系。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-classroom",
+    "trigger": "piano_touched",
+    "playerAction": "靠近自奏钢琴并触摸键盘",
+    "visibleResponse": "白键慢慢伸成通向窗户的窄楼梯",
+    "whyItWorked": "触摸钢琴后白键以可见时间过程伸成楼梯，并最终让窗外操场升起而教室地板留在身后。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-classroom",
+    "trigger": "piano_touched",
+    "before": "靠近自奏钢琴并触摸键盘",
+    "after": "白键慢慢伸成通向窗户的窄楼梯",
+    "whyItWorked": "触摸钢琴后白键以可见时间过程伸成楼梯，并最终让窗外操场升起而教室地板留在身后。"
+  },
+  "weakPoint": {
+    "sceneId": "window-key-threshold",
+    "problem": "最容易失败的是把钢琴、黑板、窗户拆成普通物件点击，导致空间改写不连续。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "single_key_self_play_loop",
+    "white_key_stair_extension",
+    "chalk_notes_crawl_to_staff",
+    "playground_stage_rise",
+    "quiet_window_hold"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成学校逃脱、音乐解谜或通用梦境传送门；核心是同一间夜晚音乐教室的承载物异变。"
+  ]
+}

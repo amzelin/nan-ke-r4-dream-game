@@ -318,6 +318,40 @@
         "阈限场景判断有价值，但画面偏少、精细度不足。",
         "不作为当前 active baseline。"
       ]
+    },
+    {
+      "runId": "runtime-v6-flow-smoke-2026-05-20",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-19-runtime-v6.0-baseline.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.3-codex",
+      "qualityMode": "stable",
+      "transport": "stable-non-stream-with-resume-retry",
+      "generatedDreamSlugs": [
+        "music-classroom-stair-keys-v60",
+        "freezer-snow-house-v60",
+        "hospital-drip-moon-v60"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Flow smoke run for the current v6.0 baseline before writing the status map.",
+        "All three candidates generated, assembled, and passed mobile build after one schema repair in freezer-snow-house-v60.",
+        "One extension request returned HTTP 524 and succeeded on --resume without switching to streaming."
+      ]
     }
   ]
 }

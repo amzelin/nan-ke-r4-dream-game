@@ -135,7 +135,7 @@ export function resolvePixelDreamEntryId(dreamParam?: string) {
     return defaultPixelDreamEntryId;
   }
 
-  const matchedEntry = pixelDreamRegistryEntries.find((entry) => entry.id === dreamParam || entry.aliases?.includes(dreamParam));
+  const matchedEntry = allPixelDreamRegistryEntries.find((entry) => entry.id === dreamParam || entry.aliases?.includes(dreamParam));
   return matchedEntry?.id ?? defaultPixelDreamEntryId;
 }
 

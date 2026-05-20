@@ -1,7 +1,7 @@
 # 梦境互动游戏 README
 
 状态：当前入口文档
-最后更新：2026-05-19
+最后更新：2026-05-20
 
 本文是“梦境文本 -> 像素横板互动游戏”这条产品线的阅读入口。现有梦境视频/Veo流程不归本文管理。
 
@@ -24,6 +24,60 @@ archive: scripts/dream-game-prompt-packs/
 ```
 
 v6.2.x 目前只作为实验归档；默认生成路线回到 v6.0 baseline，并保留构建/schema/编码/传输边界等最小防护。
+
+## 0. 当前固定状态地图
+
+```text
+V = prompt 源文件 / 配方
+run = 用某个 V 做的一次实验批次
+dream = 某次 run 产出的具体 playable 样本
+score = 用户试玩后的六项质量反馈
+renderer = Base Renderer + 每梦 dream-renderer-extension
+```
+
+当前文件对应关系：
+
+```text
+V:
+  scripts/dream-game-prompt-pack.mjs
+  scripts/dream-game-prompt-packs/*.mjs
+
+run:
+  docs/generated/dream-game-evaluations/prompt-runs.json
+
+dream + score:
+  docs/generated/dream-game-evaluations/dreams.json
+
+draft:
+  docs/generated/dream-game-drafts/[slug]/
+
+playable module:
+  apps/mobile/src/game/generated/[slug]/
+
+base renderer:
+  apps/mobile/src/components/pixel-dream-renderer-v2.tsx
+
+dream-specific renderer:
+  apps/mobile/src/game/generated/[slug]/dream-renderer-extension.tsx
+```
+
+2026-05-20 已用当前 v6.0 baseline 真实跑过一次 3 梦 flow smoke：
+
+```text
+music-classroom-stair-keys-v60
+freezer-snow-house-v60
+hospital-drip-moon-v60
+```
+
+结论：
+
+```text
+主流程可以跑通：director -> game spec -> extension -> assemble -> build。
+新样本先作为 hidden candidate，不进入默认页面白名单。
+直接 URL 可用于试玩 hidden/generated 候选。
+一次 extension 请求出现 HTTP 524，使用 --resume 重跑失败阶段后成功；主流程仍保持 non-stream。
+一次 generated spec 出现 object-level requiresFlag，已补 generator schema 校验，后续应在生成阶段提前拦截。
+```
 
 ## 1. 先读顺序
 
@@ -69,7 +123,7 @@ docs/generated/dream-game-drafts/[slug]/
 - `scripts/assemble-dream-game-bundle.mjs` 把 DreamGameBundle 装配成固定 generated 模块，并刷新 generated manifest 列表。
 - `apps/mobile/src/game/generated/[slug]/` 保存正式可试玩模块。
 - `apps/mobile/src/game/generated/validate-generated-manifests.ts` 汇总并校验 generated manifest。
-- `apps/mobile/src/game/dream-game-registry.ts` 读取 generated manifest 和历史手写样例，再按当前白名单输出试玩页面入口；未入白名单的候选稿保留文件，但不挂在页面上。
+- `apps/mobile/src/game/dream-game-registry.ts` 读取 generated manifest 和历史手写样例，再按当前白名单输出试玩页面入口；未入白名单的候选稿保留文件，不挂在默认页面上，但直接 URL 可以解析。
 - `apps/mobile/app/pixel-dream.tsx` 是页面壳，不承载单个梦的业务逻辑。
 - `PixelDreamRendererV2` 是稳定引擎和 Base Renderer，不随单个梦改。
 - 每个梦自己的视觉细节、世界回应和 action label 进入 generated dream extension。

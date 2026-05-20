@@ -1,0 +1,411 @@
+{
+  "dreamMechanism": {
+    "name": "冷柜阈限铺路",
+    "playerOperates": "玩家在狭小便利店内靠近、观察并打开嗡鸣的冰淇淋冷柜，随后回望柜台或沿雪路靠近冷柜远端。",
+    "worldResponse": "冷柜不是切换场景，而是把雾、雪路、包装小人敲击和远端暖屋逐层推入同一便利店空间；收银台则在每次回望中变暗，形成无法确定身后是否仍安全的压力。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在午夜便利店的窄过道里，左侧或前景是收银台，右侧是占画面最大比例的冰淇淋玻璃冷柜，两排货架把空间夹窄。",
+    "mainSpatialRead": "核心关系是玩家在店内过道外侧，面对一台像房间边界一样的冷柜；冷柜门打开后，冷柜内部深度和店内地面连接，冷雾在货架之间铺成浅雪路径。",
+    "mustRecognize": [
+      "狭小便利店过道",
+      "巨大玻璃冰淇淋冷柜",
+      "冷柜门框与可开启玻璃门",
+      "包装纸上的小人印刷与敲击手形",
+      "从冷柜流出的低矮冷雾和雪路",
+      "远端包装后的小暖屋黄窗",
+      "每次回望更暗的收银台"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "地砖格",
+      "冷柜门框高度",
+      "货架层板",
+      "冰淇淋包装尺寸",
+      "收银台台面",
+      "暖屋黄窗与包装袋的相对大小"
+    ],
+    "visualReadingOrder": [
+      "先读懂午夜便利店过道、收银台和占主画面的玻璃冷柜",
+      "再读懂冷柜玻璃后包装上的小人正在从内侧敲击",
+      "最后读懂开门后冷雾把过道改写成雪路，并在冷柜远端露出暖屋黄窗，同时身后柜台变暗"
+    ],
+    "allowedReadabilityExpansion": [
+      "给便利店增加窄货架、价签条、地砖和冷柜压缩机格栅作为空间参照",
+      "给冷柜门增加厚边框、把手、霜边、玻璃反光和开启角度",
+      "让包装小人以重复手印、凹陷玻璃和小幅震动表达敲击",
+      "让冷雾沿地面绕过货架脚，积成薄雪而不是全屏白雾",
+      "让收银台通过灯带熄灭、阴影吞没台面和背墙变暗来表达回望变化"
+    ],
+    "forbiddenExpansion": [
+      "不能新增出口、地下室、仓库、雪国街道或其他主要地点",
+      "不能新增收银员、屋内居民、怪物追逐或对白",
+      "不能把黄窗解释成安全屋、童年家或任务目标",
+      "不能用通用传送门、漂浮按钮、图标收集或教程字覆盖梦境"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的力量来自一个普通冷柜逐步获得空间深度，并把便利店地面变成雪路；如果把柜台、包装小人、雾和小屋平均铺开，会失去“打开冷柜后空间被改写”的主因果。",
+    "mainChangeChain": [
+      "建立午夜便利店与异常响亮的冷柜嗡鸣",
+      "观察玻璃内包装小人开始敲击",
+      "打开冷柜门，冷雾外溢并在货架间形成浅雪路",
+      "沿雪路靠近冷柜远端，包装堆后露出暖屋黄窗",
+      "回望收银台，柜台比上次更暗，形成未闭合的身后压力"
+    ],
+    "secondaryChanges": [
+      "荧光灯持续轻微闪烁，节奏随冷柜嗡鸣变慢",
+      "包装袋在玻璃后成排细抖，强化内部有东西在敲",
+      "雪路边缘只积在货架脚和地砖缝，保持店内空间可读",
+      "收银台变暗只在回望或远端靠近后推进，不抢冷柜主线"
+    ],
+    "readabilityRisk": "如果没有主冷柜框架和地面连接，玩家会误读成普通雪地关卡；如果柜台变暗太强，会误读成恐怖追逐而不是梦里回望时的持续不安。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原梦有清晰的建立、开门异变、远端发现和回望阴影四个锚点，适合一个厚实主场景加一个短阈限推进，而不是三次点击压缩，也不需要扩写成多地点冒险。",
+    "playableBeats": [
+      "建立段：在窄便利店中听见冷柜压过荧光灯的嗡鸣，看到玻璃内包装小人敲击",
+      "深化段：打开冷柜门，冷雾低低涌出，地砖和货架之间被浅雪路径覆盖",
+      "阈限/闭合段：靠近冷柜远端看到包装后的暖屋黄窗，回望时收银台更暗，最终停在暖黄与黑暗之间"
+    ],
+    "spaceProgression": "same_level_zones",
+    "sideObservations": [
+      "在开门前贴近玻璃，可看到不同包装小人不是活人而是印刷图案在敲",
+      "回望收银台会推进暗度，但不会生成新人物或追逐"
+    ],
+    "avoidCompression": "不能省掉包装小人敲击、开门雾流变雪路、暖屋黄窗和回望柜台变暗；这些是同一空间异变的连续读法。"
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "同一个午夜便利店过道，核心边界是右侧冰淇淋冷柜与左侧收银台，雪路和暖屋都从冷柜阈限内向店内显现。",
+    "phaseVsSceneReason": "观察包装、打开冷柜、雾变雪路、看见远端暖屋、回望柜台都发生在同一便利店空间内，应作为状态阶段推进；暖屋是冷柜内部远端的阈限可见物，不是玩家抵达的新地点。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有变化必须由冷柜观察、打开冷柜、沿雪路靠近或回望柜台触发；不拆普通新 level，不用传送门；若实现阈限镜头，画面仍必须保留冷柜门框、货架脚和店内地砖作为来源证据。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "door",
+      "window",
+      "room",
+      "corridor",
+      "counter"
+    ],
+    "frame": "冷柜是主边界：厚玻璃门、金属门框、竖向把手、霜边和底部压缩机格栅组成可开启框架；便利店货架形成狭窄走廊，收银台形成玩家身后的暗边界。",
+    "inside": "玩家所在侧是便利店过道，有地砖、货架脚、收银台台面、荧光灯反光和冷柜外侧玻璃反射。",
+    "outside": "冷柜门后不是普通货物深度，而是被包装堆遮挡的冷柜内部远端；雾和雪路从那里流向店内，最深处露出小暖屋和一扇黄色窗。",
+    "occlusion": "冷柜门框遮住内部边缘，半透明玻璃遮住包装小人，包装堆遮住暖屋下半部，低雾遮住地砖和货架脚，前景收银台在回望时用阴影遮住台面细节。",
+    "movingParts": [
+      "玻璃门向外缓慢打开",
+      "冷雾从门缝贴地流出",
+      "浅雪沿地砖缝向货架间推进",
+      "包装小人手形在玻璃后成排敲击",
+      "黄窗光从包装后短促漏出",
+      "收银台阴影在回望时加深"
+    ],
+    "scaleReferences": [
+      "冷柜门框",
+      "货架层板",
+      "地砖格",
+      "冰淇淋包装袋",
+      "收银台台面",
+      "小屋黄窗"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "convenience_freezer_space_system",
+    "dominantFrame": "完整午夜便利店过道与右侧冰淇淋冷柜的组合主视觉，包含收银台、货架走廊、冷柜门、玻璃内部、雪路和远端暖屋。",
+    "ownsInternalSubjects": [
+      "冷柜玻璃门与把手",
+      "玻璃反光和霜边",
+      "包装纸小人敲击群",
+      "冷雾外溢和浅雪路径",
+      "冷柜深处包装堆",
+      "小暖屋黄窗",
+      "回望时逐层变暗的收银台",
+      "荧光灯闪烁对空间的照明变化"
+    ],
+    "stateFlags": [
+      "freezer_inspected",
+      "freezer_opened",
+      "snow_path_followed",
+      "counter_looked_back",
+      "window_observed"
+    ],
+    "hotspotsOnlyObjects": [
+      "freezer_handle_hotspot",
+      "glass_people_hotspot",
+      "snow_path_hotspot",
+      "counter_lookback_hotspot",
+      "yellow_window_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见的包装小人群",
+      "独立可见的冷雾粒子云",
+      "独立可见的小暖屋 sprite",
+      "独立可见的收银台变暗层",
+      "独立可见的雪路贴图"
+    ],
+    "whyOneCompositor": "这个梦的可读性依赖冷柜门框、玻璃内部、店内地面、货架和柜台同时存在；用一个主视觉组件能让雾从冷柜流到地面、暖屋被包装遮挡、柜台在身后变暗这些空间关系连续成立，避免对象散落成普通点击场景。"
+  },
+  "heroMomentSpec": {
+    "trigger": "freezer_opened",
+    "preRead": "玩家已经看见玻璃内包装小人敲击，冷柜嗡鸣压过荧光灯，门把手在画面右侧清楚可触。",
+    "responseFrames": [
+      "玻璃门向外打开一小段，门框内的霜边亮起，白雾从下缝贴地溢出",
+      "雾沿地砖格推进到两排货架之间，逐渐结成浅雪，包装小人的敲击从玻璃表面退到更深处",
+      "雪路指向冷柜远端，包装堆后露出小暖屋和一扇黄色窗，冷白光与暖黄光并存"
+    ],
+    "stateAfterOrLoop": "freezer_opened 后雪路持续存在；snow_path_followed 后黄窗更清楚；counter_looked_back 可让收银台逐级变暗但不产生新地点。",
+    "playableConsequence": "玩家从单纯观察冷柜，转为在同一过道内沿冷柜释放出的雪路探索，并被迫在暖窗和暗柜台之间来回确认。",
+    "readabilityAnchors": [
+      "冷柜门框和把手保持在前景",
+      "地砖格与货架脚显示雪路仍在便利店里",
+      "包装堆遮挡暖屋下半部，黄窗只作为远端可见点"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "freezer_inspected",
+      "movingSubject": "包装纸上的小人印刷群",
+      "pathOrChange": "包装表面的头身小图案逐个贴近玻璃，细手形在玻璃内侧轻敲并留下短暂凹亮点，不离开包装成为真实人物。",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "开始帧：包装袋整齐堆在玻璃后，小人只是印刷图案",
+        "中间帧：三到五个小人图案的手贴到玻璃上，玻璃出现小亮点",
+        "结果帧：敲击波纹散去，小人回到印刷姿势但下一排继续敲"
+      ],
+      "resultingState": "freezer_inspected",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "freezer_opened",
+      "movingSubject": "冷柜玻璃门、冷雾和浅雪路径",
+      "pathOrChange": "门板绕右侧或外侧边框慢慢打开，冷雾从门缝下沿贴地滚出，沿地砖缝和货架脚扩展成浅雪带。",
+      "timing": "smoke_flow",
+      "readableFrames": [
+        "开始帧：门缝只有一条白线，霜边增强",
+        "中间帧：雾绕过冷柜底格栅并爬过第一排地砖",
+        "结果帧：货架之间出现可行走的浅雪路，冷柜内部深度变长"
+      ],
+      "resultingState": "freezer_opened",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "snow_path_followed",
+      "movingSubject": "冷柜远端包装堆与小暖屋黄窗",
+      "pathOrChange": "画面深处的包装堆轻微错开，雪路尽头亮出小屋屋顶轮廓和单个黄色窗，暖光只短距离洒在雪面上。",
+      "timing": "light_push",
+      "readableFrames": [
+        "开始帧：雪路尽头被包装袋和霜雾挡住",
+        "中间帧：包装堆之间出现一条暖黄竖缝",
+        "结果帧：小屋上缘和一扇黄窗可见，仍被包装堆遮住大半"
+      ],
+      "resultingState": "snow_path_followed",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "counter_looked_back",
+      "movingSubject": "收银台阴影和荧光灯反射",
+      "pathOrChange": "回望时收银台区域逐层压暗，台面反光缩短，背墙货架变成更深色块，但不生成任何人物。",
+      "timing": "light_push",
+      "readableFrames": [
+        "开始帧：收银台仍有冷白灯边和收款机轮廓",
+        "中间帧：灯边断成几段，台面下方被黑色吞没",
+        "结果帧：收银台只剩前缘和一点价格牌反光，过道回头方向更窄"
+      ],
+      "resultingState": "counter_looked_back",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "window_observed",
+      "movingSubject": "黄窗暖光与冷柜嗡鸣节奏",
+      "pathOrChange": "黄窗不打开，只在包装后稳定发亮；暖光轻轻推到雪路末端后停住，冷白雾继续从两侧流过。",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "开始帧：黄窗是远端小点",
+        "中间帧：暖光扩大到窗下短短一块雪面",
+        "结果帧：暖光停止扩张，与冷雾形成固定边界"
+      ],
+      "resultingState": "window_observed",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "convenience_freezer_space_system",
+      "purpose": "主空间 compositor，绘制便利店过道、冷柜、门框、玻璃内包装、雾雪路径、黄窗和变暗柜台的所有核心视觉状态。",
+      "state": "always"
+    },
+    {
+      "id": "freezer_handle_hotspot",
+      "purpose": "透明交互热点，贴合冷柜把手位置，用于触发打开冷柜。",
+      "state": "before"
+    },
+    {
+      "id": "glass_people_hotspot",
+      "purpose": "透明观察热点，贴合玻璃内包装区域，用于触发小人敲击群。",
+      "state": "before"
+    },
+    {
+      "id": "snow_path_hotspot",
+      "purpose": "透明移动/观察热点，沿浅雪路放置，用于触发靠近冷柜远端。",
+      "state": "after"
+    },
+    {
+      "id": "counter_lookback_hotspot",
+      "purpose": "透明回望热点，位于左后方收银台读法区域，用于推进柜台变暗。",
+      "state": "always"
+    },
+    {
+      "id": "yellow_window_hotspot",
+      "purpose": "透明观察热点，位于包装后黄窗区域，用于触发暖光停顿循环。",
+      "state": "after"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "fluorescent_flicker_cold",
+      "trigger": "initial",
+      "visualJob": "让荧光灯以不规则冷白闪烁压住午夜便利店气氛，并给冷柜玻璃提供反光节奏。"
+    },
+    {
+      "id": "printed_people_tap_loop",
+      "trigger": "freezer_inspected",
+      "visualJob": "在 compositor 内部驱动包装小人贴玻璃敲击的分组循环，不把小人做成独立角色。"
+    },
+    {
+      "id": "freezer_fog_to_snow",
+      "trigger": "freezer_opened",
+      "visualJob": "把门缝白雾按地面路径推进，并在地砖和货架脚边沉积为浅雪。"
+    },
+    {
+      "id": "warm_window_reveal",
+      "trigger": "snow_path_followed",
+      "visualJob": "让包装堆后的黄窗从缝隙变成稳定暖点，控制暖光只照亮雪路末端。"
+    },
+    {
+      "id": "counter_darkening_lookback",
+      "trigger": "counter_looked_back",
+      "visualJob": "按回望次数压低收银台灯边、台面反光和背墙可见度，形成持续身后阴影。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "freezer_inspected",
+      "playerAction": "观察冷柜玻璃",
+      "visibleResponse": "包装纸上的小人印刷开始成排敲击玻璃，冷柜嗡鸣变得更显著。",
+      "responseMode": "group_behavior",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "freezer_opened",
+      "playerAction": "拉开冷柜门",
+      "visibleResponse": "玻璃门缓慢打开，低雾从门缝流出并在地砖上结成浅雪路径。",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "snow_path_followed",
+      "playerAction": "沿雪路靠近冷柜远端",
+      "visibleResponse": "包装堆后露出小暖屋的一扇黄色窗，暖光只照到雪路尽头。",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-4",
+      "trigger": "counter_looked_back",
+      "playerAction": "回望收银台",
+      "visibleResponse": "收银台每次回望都更暗，台面和背墙被阴影吞掉更多，但没有新人物出现。",
+      "responseMode": "light_weather",
+      "persistent": true
+    },
+    {
+      "id": "response-5",
+      "trigger": "window_observed",
+      "playerAction": "凝视黄色窗",
+      "visibleResponse": "黄窗稳定发光而不打开，冷雾从暖光两侧继续流动，形成未完成的循环停顿。",
+      "responseMode": "stillness",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "freezer_inspected",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "观察冷柜玻璃",
+      "after": "包装纸上的小人印刷开始成排敲击玻璃，冷柜嗡鸣变得更显著。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "freezer_opened",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "拉开冷柜门",
+      "after": "玻璃门缓慢打开，低雾从门缝流出并在地砖上结成浅雪路径。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "snow_path_followed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "沿雪路靠近冷柜远端",
+      "after": "包装堆后露出小暖屋的一扇黄色窗，暖光只照到雪路尽头。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "counter_looked_back",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "回望收银台",
+      "after": "收银台每次回望都更暗，台面和背墙被阴影吞掉更多，但没有新人物出现。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-5",
+      "trigger": "window_observed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "凝视黄色窗",
+      "after": "黄窗稳定发光而不打开，冷雾从暖光两侧继续流动，形成未完成的循环停顿。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

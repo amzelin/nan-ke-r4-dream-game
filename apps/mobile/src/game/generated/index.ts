@@ -26,4 +26,7 @@ export { cinemaRainScreenV623StableManifest } from "./cinema-rain-screen-v623-st
 export { convenienceStoreReceiptRoadV623StableManifest } from "./convenience-store-receipt-road-v623-stable/manifest";
 export { clockStairCourtyardV623StreamFallbackManifest } from "./clock-stair-courtyard-v623-stream-fallback/manifest";
 export { libraryTideDrawerV623StreamRetestManifest } from "./library-tide-drawer-v623-stream-retest/manifest";
+export { musicClassroomStairKeysV60Manifest } from "./music-classroom-stair-keys-v60/manifest";
+export { freezerSnowHouseV60Manifest } from "./freezer-snow-house-v60/manifest";
+export { hospitalDripMoonV60Manifest } from "./hospital-drip-moon-v60/manifest";
 export { generatedManifests } from "./validate-generated-manifests";

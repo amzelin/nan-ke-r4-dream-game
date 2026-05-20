@@ -1,0 +1,11 @@
+{
+  "slug": "music-classroom-stair-keys-v60",
+  "id": "music-classroom-stair-keys-v60-v2",
+  "label": "Music Classroom Stair Keys v6.0",
+  "status": "candidate",
+  "aliases": [
+    "music-classroom-stair-keys-v60"
+  ],
+  "appModule": "apps/mobile/src/game/generated/music-classroom-stair-keys-v60",
+  "preview": "/pixel-dream?dream=music-classroom-stair-keys-v60"
+}

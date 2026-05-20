@@ -1,0 +1,11 @@
+{
+  "slug": "freezer-snow-house-v60",
+  "id": "freezer-snow-house-v60-v2",
+  "label": "Freezer Snow House v6.0",
+  "status": "candidate",
+  "aliases": [
+    "freezer-snow-house-v60"
+  ],
+  "appModule": "apps/mobile/src/game/generated/freezer-snow-house-v60",
+  "preview": "/pixel-dream?dream=freezer-snow-house-v60"
+}

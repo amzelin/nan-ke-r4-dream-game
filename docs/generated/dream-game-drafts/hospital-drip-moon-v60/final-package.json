@@ -1,0 +1,11 @@
+{
+  "slug": "hospital-drip-moon-v60",
+  "id": "hospital-drip-moon-v60-v2",
+  "label": "Hospital Drip Moon v6.0",
+  "status": "candidate",
+  "aliases": [
+    "hospital-drip-moon-v60"
+  ],
+  "appModule": "apps/mobile/src/game/generated/hospital-drip-moon-v60",
+  "preview": "/pixel-dream?dream=hospital-drip-moon-v60"
+}

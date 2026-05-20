@@ -3,7 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { PixelDreamRendererV2 } from "../src/components/pixel-dream-renderer-v2";
 import { PixelDreamSideScroller } from "../src/components/pixel-dream-side-scroller";
-import { pixelDreamRegistryEntries, resolvePixelDreamEntryId } from "../src/game/dream-game-registry";
+import { allPixelDreamRegistryEntries, pixelDreamRegistryEntries, resolvePixelDreamEntryId } from "../src/game/dream-game-registry";
 import type { PixelDreamGameSpec } from "../src/game/pixel-dream-game-spec";
 import type { PixelDreamV2GameSpec } from "../src/game/pixel-dream-v2-spec";
 
@@ -11,7 +11,7 @@ export default function PixelDreamPrototypeScreen() {
   const params = useLocalSearchParams<{ dream?: string; level?: string }>();
   const initialGameId = resolvePixelDreamEntryId(params.dream);
   const [selectedGameId, setSelectedGameId] = useState(initialGameId);
-  const selectedEntry = pixelDreamRegistryEntries.find((entry) => entry.id === selectedGameId) ?? pixelDreamRegistryEntries[0];
+  const selectedEntry = allPixelDreamRegistryEntries.find((entry) => entry.id === selectedGameId) ?? pixelDreamRegistryEntries[0];
   const selectedBaseGame = selectedEntry.spec;
   const selectedGame =
     selectedBaseGame && params.level
