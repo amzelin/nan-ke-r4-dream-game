@@ -1,0 +1,360 @@
+{
+  "dreamMechanism": {
+    "name": "按铃后便利店把结账纸变成通往自身的路",
+    "playerOperates": "玩家在空无店员的明亮收银台前接近并按下小铃，随后沿收银机吐出的收据路向门口走",
+    "worldResponse": "货架成排后退，整齐商品浮出睡脸，收银纸垂落并卷成白路，门外空间被改写成另一间更白的一模一样便利店，铃声在里面持续回响"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己站在深夜便利店入口到收银台之间的室内通道，前方是收银台和玻璃门，左右是货架与冰柜。",
+    "mainSpatialRead": "核心空间是一个明亮便利店房间：玩家在店内，收银台是近中景操作点，货架和冰柜形成侧向纵深，玻璃门是远端边界；门外在结尾变成另一间相同便利店的阈限视角。",
+    "mustRecognize": [
+      "很亮但无人的便利店室内",
+      "收银台",
+      "小铃",
+      "收银机和纸槽",
+      "整齐货架上的面包和饮料",
+      "冰柜玻璃中的月亮倒影",
+      "垂落并卷成路的白色收据",
+      "玻璃门外的一模一样便利店"
+    ],
+    "scaleStrategy": "normal",
+    "scaleReference": [
+      "玻璃自动门门框",
+      "地砖透视线",
+      "收银台高度",
+      "货架层板",
+      "冰柜门把手",
+      "收据纸宽度与地面接触阴影"
+    ],
+    "visualReadingOrder": [
+      "先看懂深夜便利店的亮白室内、空收银台和小铃",
+      "再看懂左右货架与冰柜里不正常的月亮倒影和被注视感",
+      "按铃后看懂货架整体后退、商品包装浮出睡脸",
+      "最后看懂收据从收银机垂地卷成路，并把门外改写成另一间同样便利店"
+    ],
+    "allowedReadabilityExpansion": [
+      "补充收银台台面、扫码器、纸槽、价签、地砖、门框、荧光灯管等便利店识别物",
+      "用货架透视和地面阴影表达一排一排后退，而不是让商品漂浮",
+      "用玻璃反光和冷柜门框承载月亮",
+      "用门外重复的收银台轮廓、货架端头和更白灯管表达一模一样便利店"
+    ],
+    "forbiddenExpansion": [
+      "不能新增店员或顾客作为剧情主体",
+      "不能把门外改成街道、异世界、仓库、月球或照片馆",
+      "不能把按铃变成通用按钮谜题或收集任务",
+      "不能让收据路通向除另一间相同便利店之外的命名目的地",
+      "不能解释商品人脸是谁或为什么睡着"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的变化由唯一动作按铃触发，空间回应按清晰顺序发生：货架后退、包装显脸、收据成路、门外重复。所有异常都围绕同一个便利店空间和收银台系统展开，不应平均铺成多个无关互动。",
+    "mainChangeChain": [
+      "空而过亮的便利店建立，收银台小铃成为唯一主动操作点",
+      "按铃后货架沿地面透视线一排排慢慢后退",
+      "后退中的商品包装浮出睡着的人脸，整齐陈列变成被注视的陈列",
+      "收银机吐出长收据，先垂到地上，再卷成白色小路",
+      "玩家沿收据路到门口，门外街道位置显出另一间一模一样但更白的便利店",
+      "铃声从重复店面内部继续响，形成循环闭合"
+    ],
+    "secondaryChanges": [
+      "冰柜玻璃里的月亮保持漂浮倒影，按铃后轻微随玻璃反光漂移",
+      "荧光灯从正常便利店白逐渐变成更冷、更白的重复白光",
+      "货架价签和包装边缘保持整齐，强化异常发生在已读懂的承载物上"
+    ],
+    "readabilityRisk": "如果把月亮、人脸、收据、门外店面同时触发且同等大小，玩家会误读成杂乱超现实拼贴，而不是按铃导致便利店空间自我后退并生成重复路径。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原文短但锚点密集，适合一个厚实核心空间加一个短阈限闭合；压缩成一次点击会丢失货架后退、包装显脸、收据成路和门外重复的过程，扩写成多地点又会背离原文。",
+    "playableBeats": [
+      "建立段：玩家在无店员的亮便利店内观察收银台、小铃、冰柜月亮和整齐货架",
+      "深化段：按铃后同一空间内货架后退、商品睡脸浮现、收银机吐纸并铺路",
+      "阈限/闭合段：沿收据路走到玻璃门，门外不是街道而是更白的相同便利店，铃声继续"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "靠近冰柜可看到月亮只在玻璃里漂着，冷柜内部仍是普通饮料格",
+      "靠近货架未按铃前，包装正面整齐但角度像在看玩家"
+    ],
+    "avoidCompression": "不能压掉按铃后的慢速过程；不能只让收据瞬间出现；不能把另一间便利店变成一句文字或背景替换。"
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "同一间深夜便利店室内，收银台、货架、冰柜和玻璃门构成核心空间。",
+    "phaseVsSceneReason": "按铃、货架后退、商品显脸、收据垂地卷路都发生在同一便利店内，是状态阶段；门外的另一间一模一样便利店来自玻璃门这个边界变成主视觉，因此可作为短阈限视角，但必须保留原店门框、收据路尾和内侧收银台证据。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "转场必须由收据路延伸到玻璃门并推开门外视角产生；同一店内阶段不拆 level；阈限视角保留原门框、地砖和从玩家脚下延伸来的白收据。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "counter",
+      "door",
+      "window"
+    ],
+    "frame": "房间由天花荧光灯、地砖透视、左右货架、右侧冰柜、前方玻璃自动门和近中景收银台组成；门框和收银台台沿提供稳定边界。",
+    "inside": "玩家所在侧是便利店室内通道，地面可行走，收银台在前景偏右，铃和收银机在台面上，货架与冰柜夹出通向门口的通道。",
+    "outside": "初始门外只读成深夜黑玻璃和模糊街外暗面；沿收据路后，门外暗面被另一间更白的相同便利店替代。",
+    "occlusion": "收银台前沿遮挡收银机下半部，货架端板遮挡后退中的商品列，玻璃门框遮挡门外重复店面的边缘，收据路从柜台纸槽垂落时被台沿局部遮挡。",
+    "movingParts": [
+      "小铃按下的铃盖和弹回阴影",
+      "货架按排沿透视线向后滑退",
+      "商品包装上的睡脸从印刷图案中浮现",
+      "收银纸从收银机纸槽吐出、垂落、贴地卷成路",
+      "玻璃门外背景由暗街玻璃反光改写为更白的相同便利店",
+      "荧光灯白光逐步变冷"
+    ],
+    "scaleReferences": [
+      "收银台高度",
+      "货架层板间距",
+      "玻璃门高度",
+      "地砖格",
+      "冷柜门把手",
+      "收据纸贴地阴影"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "convenience_store_room_system",
+    "dominantFrame": "完整便利店室内系统，包括收银台、货架、冰柜、玻璃门、门外阈限视角、灯光和收据路的主要视觉。",
+    "ownsInternalSubjects": [
+      "收银台",
+      "收银机",
+      "小铃的可见按压状态",
+      "货架排和整齐商品",
+      "商品包装睡脸",
+      "冰柜玻璃月亮",
+      "玻璃门与门外重复便利店",
+      "收据垂落和收据路"
+    ],
+    "stateFlags": [
+      "bell_pressed",
+      "receipt_followed"
+    ],
+    "hotspotsOnlyObjects": [
+      "bell_hotspot",
+      "freezer_moon_hotspot",
+      "shelf_gaze_hotspot",
+      "receipt_road_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见货架",
+      "独立可见商品脸",
+      "独立可见月亮",
+      "独立可见收据路",
+      "独立可见重复便利店",
+      "独立可见玻璃门"
+    ],
+    "whyOneCompositor": "梦的核心是同一便利店空间被按铃后整体改写，货架后退、收据铺路和门外重复都依赖房间透视、遮挡和门框关系；用一个主视觉组件能保证所有变化附着在柜台、货架、地面和门框上，而不是变成散落图标。"
+  },
+  "heroMomentSpec": {
+    "trigger": "bell_pressed",
+    "preRead": "空无店员的收银台上只有小铃，货架和商品在过亮灯下过分整齐。",
+    "responseFrames": [
+      "小铃被按下后弹起，铃声没有停止，最近货架排先向后滑开一小格",
+      "更多货架排按纵深顺序缓慢后退，商品包装表面浮出闭眼睡脸，仍保持整齐排列",
+      "收银机持续吐出白收据，纸带从台沿垂到地上，贴着地砖卷成通向门口的小路"
+    ],
+    "stateAfterOrLoop": "bell_pressed",
+    "playableConsequence": "店内主通道被收据路重新定义，玩家从观察柜台转为沿纸路走向门外重复空间。",
+    "readabilityAnchors": [
+      "收银台和小铃",
+      "货架层板与商品包装",
+      "收银机纸槽和地砖",
+      "玻璃门方向"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "bell_pressed",
+      "movingSubject": "小铃铃盖和台面反光",
+      "pathOrChange": "铃盖下压后弹回，台面高光以小圆环向外震动，但不产生独立魔法粒子。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：玩家手势触发时铃盖贴近底座",
+        "中间帧：铃盖弹起，底座阴影变短，台面反光轻颤",
+        "结果帧：铃恢复原位但声波式细线仍在铃周围周期震动"
+      ],
+      "resultingState": "铃声持续，后续空间变化开始",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "bell_pressed",
+      "movingSubject": "便利店货架排",
+      "pathOrChange": "货架作为完整父级沿地砖透视线一排一排向后滑退，层板、商品和价签随货架整体移动。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "开始帧：最近货架端板与地砖缝对齐，商品整齐",
+        "中间帧：第一排后退露出更多地砖，第二排延迟跟进，遮挡关系保持",
+        "结果帧：货架纵深被拉长，通向门口的通道显得更空更白"
+      ],
+      "resultingState": "货架后退完成并保持压迫性纵深",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "bell_pressed",
+      "movingSubject": "商品包装上的睡着人脸",
+      "pathOrChange": "人脸从包装印刷图案内部浮现，闭眼、鼻影和嘴线贴在包装表面，不脱离商品父级。",
+      "timing": "light_push",
+      "readableFrames": [
+        "开始帧：面包袋和饮料标贴只有普通商标色块",
+        "中间帧：商标色块变成眼缝和鼻梁，像在纸面下显影",
+        "结果帧：每个可见包装都带着睡脸，但仍整齐站在货架上"
+      ],
+      "resultingState": "被注视感转为睡脸陈列",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "bell_pressed",
+      "movingSubject": "收银机吐出的收据",
+      "pathOrChange": "收据从纸槽持续吐出，先垂直落下，再在地面按通道方向卷开成白色小路。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：纸槽吐出短白边，台沿遮挡纸根",
+        "中间帧：长纸带垂到地面，末端弯曲并接触地砖",
+        "结果帧：纸带贴地向玻璃门卷开，形成可行走的窄白路径"
+      ],
+      "resultingState": "收据路可被玩家沿着前进",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "receipt_followed",
+      "movingSubject": "玻璃门外空间",
+      "pathOrChange": "门外黑夜反光被更白灯光从上向下擦开，显出另一间相同便利店；原门框保持前景遮挡。",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "开始帧：玻璃门外仍是暗街反光，收据路抵达门槛",
+        "中间帧：门框内先出现白灯管和重复货架顶线，黑色反光退到边缘",
+        "结果帧：门外完整读成另一间便利店，重复小铃在里面继续微震"
+      ],
+      "resultingState": "循环闭合为更白的重复店面",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "convenience_store_room_system",
+      "purpose": "主视觉 compositor，绘制便利店房间、收银台、货架、冰柜、玻璃门、收据路和状态变化",
+      "state": "always"
+    },
+    {
+      "id": "bell_hotspot",
+      "purpose": "透明交互热点，用于按下收银台小铃并产生 bell_pressed",
+      "state": "always"
+    },
+    {
+      "id": "freezer_moon_hotspot",
+      "purpose": "透明观察热点，用于靠近冰柜玻璃看见月亮漂浮倒影",
+      "state": "always"
+    },
+    {
+      "id": "shelf_gaze_hotspot",
+      "purpose": "透明观察热点，用于感受整齐商品像在看玩家",
+      "state": "before"
+    },
+    {
+      "id": "receipt_road_hotspot",
+      "purpose": "透明行走热点，在 bell_pressed 后允许玩家沿收据路前往玻璃门并产生 receipt_followed",
+      "state": "after"
+    },
+    {
+      "id": "white_light_overlay",
+      "purpose": "共享冷白灯光遮罩，随 bell_pressed 和 receipt_followed 增强过曝感",
+      "state": "always"
+    },
+    {
+      "id": "cash_register_audio_marker",
+      "purpose": "不可见音画同步标记，控制铃声与收银机吐纸节奏，不作为可见图标",
+      "state": "always"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "bell_resonance_lines",
+      "trigger": "bell_pressed",
+      "visualJob": "在小铃周围绘制贴合台面的短促震线和持续微震，表现铃声还在响"
+    },
+    {
+      "id": "shelf_retreat_parallax",
+      "trigger": "bell_pressed",
+      "visualJob": "驱动货架父级按排后退，保持层板、商品、价签和遮挡关系"
+    },
+    {
+      "id": "package_sleep_face_develop",
+      "trigger": "bell_pressed",
+      "visualJob": "让商品包装内部渐显闭眼睡脸，显影过程贴在包装表面"
+    },
+    {
+      "id": "receipt_paper_unroll",
+      "trigger": "bell_pressed",
+      "visualJob": "让收据从收银机吐出、垂落、贴地卷成通向门口的白路"
+    },
+    {
+      "id": "duplicate_store_whitening",
+      "trigger": "receipt_followed",
+      "visualJob": "把玻璃门外的暗反光逐步擦成更白的一模一样便利店，并保留原门框遮挡"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "",
+      "playerAction": "进入便利店后左右移动观察收银台、货架和冰柜",
+      "visibleResponse": "冰柜玻璃中的月亮轻微漂移，货架商品保持整齐但正面角度像在看玩家",
+      "responseMode": "stillness",
+      "persistent": false
+    },
+    {
+      "id": "response-2",
+      "trigger": "bell_pressed",
+      "playerAction": "按下收银台小铃",
+      "visibleResponse": "货架一排排后退，商品包装浮出睡着的人脸，收银机吐出收据并卷成白色小路",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "receipt_followed",
+      "playerAction": "沿收据路向玻璃门前进",
+      "visibleResponse": "门外暗街反光变成另一间一模一样的便利店，灯光更白，铃声仍在里面响",
+      "responseMode": "loop",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "bell_pressed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "按下收银台小铃",
+      "after": "货架一排排后退，商品包装浮出睡着的人脸，收银机吐出收据并卷成白色小路",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "receipt_followed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "沿收据路向玻璃门前进",
+      "after": "门外暗街反光变成另一间一模一样的便利店，灯光更白，铃声仍在里面响",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

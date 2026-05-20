@@ -1,0 +1,33 @@
+{
+  "dreamId": "mirror-market-v2",
+  "status": "candidate",
+  "title": "镜子夜市",
+  "dreamCore": "它把“被遗忘的记忆”做成可买卖、可反射、可摘下的实体，让玩家亲手改变梦的观看方向。",
+  "dreamMechanism": "反射债",
+  "chosenStructure": "multi",
+  "whyThisStructure": "Scene count follows the dream's own spatial progression.",
+  "bestSceneMutation": {
+    "sceneId": "stalled-memory-market",
+    "trigger": "coin_received",
+    "before": "走近糖葫芦摊并停留凝视背影串",
+    "after": "背影糖葫芦挣扎，镜脸摊主递出黑硬币",
+    "whyItWorked": "旧投币镜不是传送按钮，而是把整个夜市走道现场改写成反射水巷，并迫使所有镜子转向玩家。"
+  },
+  "weakPoint": {
+    "sceneId": "empty-mirror-stage",
+    "problem": "若记忆摊位只做成装饰，会削弱“夜市卖遗忘记忆”的独特性，需要至少几个可辨认的微型记忆循环。",
+    "fix": "Review in playable preview and patch the dream-specific extension only."
+  },
+  "extensionCapabilities": [
+    "mirror_turn_wave",
+    "tile_to_water_reflection",
+    "forgotten_memory_loop",
+    "faces_turn_behind_glass",
+    "reflection_erasure"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成找钥匙开门、黑屏换场或普通镜子迷宫；核心是背影被商品化、镜子集体观看、献出台上背影后观看关系反转。"
+  ]
+}

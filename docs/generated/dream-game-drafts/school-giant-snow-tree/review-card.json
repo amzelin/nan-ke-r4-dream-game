@@ -1,0 +1,34 @@
+{
+  "dreamId": "school-giant-snow-tree-v2",
+  "status": "candidate",
+  "title": "小学广场与雪树",
+  "dreamCore": "巨型和服女子把校园楼缝当作烟斗孔，雪树房间又把玩家的修补欲变成可撤回的系统循环，恐惧与控制感互相吞没。",
+  "dreamMechanism": "窥缝与撤回",
+  "chosenStructure": "transform",
+  "whyThisStructure": "原梦不是线性冒险，而是从校园恐惧突然折入一个像电脑系统的雪地修补循环；转场应表现为烟雾把楼缝变成休息室门缝。",
+  "bestSceneMutation": {
+    "sceneId": "school-plaza-gap",
+    "trigger": "hidden_behind_school",
+    "before": "在广场向右躲到楼后",
+    "after": "前景墙面遮住半个画面，学生从左向右逃散，巨人脚步声靠近。",
+    "whyItWorked": "楼缝被巨人烟管吐出的烟霜改写成休息室门框，随后撤回系统的门框裂纹又反向变成校园楼缝。"
+  },
+  "weakPoint": {
+    "sceneId": "kneel-in-snow",
+    "problem": "第二场景若只做成推机器和撤回按钮会变普通解谜，必须让雪地、树苗、门框裂纹和控制状态一起变化。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "gap_smoke_invasion",
+    "green_cloth_glow",
+    "snowfield_vibration_wave",
+    "undo_reverse_snap",
+    "cold_control_collapse",
+    "loop_tree_afterimage"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做传送门、收集道具、通用暴风雪粒子或解释性旁白；这个梦的核心是巨物窥视压迫与无法真正修补的雪树循环。"
+  ]
+}

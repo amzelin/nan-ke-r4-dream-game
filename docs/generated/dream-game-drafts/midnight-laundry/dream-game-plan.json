@@ -1,0 +1,164 @@
+{
+  "title": "午夜洗衣房",
+  "coreEmotion": "在半夜公共洗衣房里，日常机器突然把人洗进更高、更冷的空间。",
+  "playerRole": "半夜来取衣服的人",
+  "structure": "multi",
+  "playableClosure": {
+    "type": "terminal",
+    "intent": "玩家把一件湿衣服夹到天台晾衣线上，洗衣房被挂到月亮下面，梦完成一次空间改写。"
+  },
+  "scenes": [
+    {
+      "id": "laundromat-floor-v2",
+      "name": "第一幕：半夜自助洗衣房",
+      "sceneRole": "core",
+      "space": "一排洗衣机、投币机、蓝白瓷砖地面和尽头烘干机门。",
+      "mainVisual": "投币前是普通洗衣房；投币后所有圆形机门变成发光月面，尽头烘干机门张开。",
+      "visualBeatSheet": {
+        "firstRead": "夜里空洗衣房，最多的是一排圆形机门。",
+        "largestShape": "横向排列的洗衣机墙。",
+        "mainFocus": "中间投币机和变亮的圆形机门。",
+        "foregroundMotion": "玻璃划痕和水滴从机门边缘滑下。",
+        "beforeAfterRead": "圆形机门从暗玻璃变成月亮/水面，房间尽头出现可进入的烘干机门。"
+      },
+      "layers": {
+        "background": "暗蓝墙面、荧光灯、后排洗衣机轮廓",
+        "midground": "洗衣机墙和投币机",
+        "ground": "湿瓷砖地面和反光",
+        "foreground": "玻璃水痕、挂在镜头前的衣物边缘"
+      },
+      "mainInteraction": {
+        "object": "投币机",
+        "verb": "投币",
+        "beforeState": "洗衣机圆窗是黑玻璃",
+        "afterState": "圆窗发亮，像一排月亮，尽头烘干机门打开",
+        "causality": "投币启动了洗衣房的梦规则",
+        "persistentSceneChange": "洗衣机墙和尽头门永久换成发光状态",
+        "unlocks": "进入机器后面的维修走廊"
+      },
+      "transitionFunction": {
+        "required": false,
+        "purpose": "mechanism_setup",
+        "whyItIsNotEmptyLoading": "第一幕自己完成主要空间改写。"
+      },
+      "sideInteractions": [
+        {
+          "object": "蓝色塑料篮",
+          "verb": "查看",
+          "visibleChange": "篮子里短暂映出一片天台灯光",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "service-drum-corridor-v2",
+      "name": "第二幕：机器背后的滚筒走廊",
+      "sceneRole": "transition",
+      "space": "像维修走廊，也像被拉长的洗衣机滚筒内部。",
+      "mainVisual": "管线、圆形滚筒影子、棉絮过滤网和尽头天台检修口。",
+      "visualBeatSheet": {
+        "firstRead": "狭长走廊里有重复的圆环和管线。",
+        "largestShape": "贯穿画面的滚筒圆环。",
+        "mainFocus": "发白的棉絮过滤网。",
+        "foregroundMotion": "棉絮像线一样从过滤网里慢慢抽出。",
+        "beforeAfterRead": "拉出过滤网后，棉絮变成通往天台检修口的白线。"
+      },
+      "layers": {
+        "background": "深处圆环、蓝灰管线、微弱检修灯",
+        "midground": "过滤网和白线桥",
+        "ground": "窄检修平台",
+        "foreground": "近处管道遮挡和旋转衣影"
+      },
+      "mainInteraction": {
+        "object": "棉絮过滤网",
+        "verb": "拉出",
+        "beforeState": "过滤网塞在墙里，尽头检修口很暗",
+        "afterState": "棉絮抽成一条白线桥，检修口亮起",
+        "causality": "洗衣机把衣物纤维当成路径吐出来",
+        "persistentSceneChange": "走廊出现白线桥，天台检修口打开",
+        "unlocks": "进入天台晾衣线"
+      },
+      "transitionFunction": {
+        "required": true,
+        "purpose": "viewpoint_shift",
+        "whyItIsNotEmptyLoading": "这一幕把玩家从机器正面带到机器内部/背后，解释洗衣房如何变成天台路径。"
+      },
+      "sideInteractions": [
+        {
+          "object": "转动的衣影",
+          "verb": "观察",
+          "visibleChange": "衣影短暂排成楼梯形状",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "rooftop-clothesline-v2",
+      "name": "第三幕：月亮下的天台晾衣线",
+      "sceneRole": "closure",
+      "space": "天台、蓄水箱、晾衣线、远处洗衣机月亮。",
+      "mainVisual": "湿衣服被夹上晾衣线后，整间洗衣房像一件衣服一样被挂到月亮下。",
+      "visualBeatSheet": {
+        "firstRead": "空天台上只有一根晾衣线和巨大的洗衣机月亮。",
+        "largestShape": "背景中像月亮一样的洗衣机圆窗。",
+        "mainFocus": "可夹上去的湿白衬衫。",
+        "foregroundMotion": "衣服和夹子轻微摆动。",
+        "beforeAfterRead": "夹衣前是空线；夹衣后洗衣房轮廓被挂在天上，梦规则完成。"
+      },
+      "layers": {
+        "background": "洗衣机月亮、远楼、夜云",
+        "midground": "天台水箱和晾衣线",
+        "ground": "潮湿屋顶地面",
+        "foreground": "晾衣线和被风吹起的衣角"
+      },
+      "mainInteraction": {
+        "object": "湿白衬衫",
+        "verb": "夹上",
+        "beforeState": "晾衣线空着，洗衣房还在身后",
+        "afterState": "湿衣服挂上去，洗衣房轮廓也被挂到天上",
+        "causality": "梦把洗衣和晾晒连成一条空间规则",
+        "persistentSceneChange": "天幕里出现被晾起的洗衣房轮廓",
+        "unlocks": "终局出口"
+      },
+      "transitionFunction": {
+        "required": false,
+        "purpose": "emotional_buffer",
+        "whyItIsNotEmptyLoading": "第三幕是空间规则的收束，不是普通出口。"
+      },
+      "sideInteractions": [
+        {
+          "object": "天台水箱",
+          "verb": "查看",
+          "visibleChange": "水箱表面映出第一幕的洗衣机圆窗",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "progressionContract": [
+    {
+      "step": "initial",
+      "playerAction": "走进半夜洗衣房",
+      "visibleChange": "洗衣机墙和投币机可见",
+      "stateFlag": "none"
+    },
+    {
+      "step": "trigger",
+      "playerAction": "投币",
+      "visibleChange": "机门变月亮，烘干机门打开",
+      "stateFlag": "laundry_coin_inserted"
+    },
+    {
+      "step": "changed",
+      "playerAction": "拉出棉絮过滤网",
+      "visibleChange": "棉絮变成通向天台的白线桥",
+      "stateFlag": "lint_filter_pulled"
+    },
+    {
+      "step": "closure",
+      "playerAction": "夹上湿衬衫",
+      "visibleChange": "整间洗衣房被挂到月亮下",
+      "stateFlag": "shirt_clipped"
+    }
+  ]
+}

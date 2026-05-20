@@ -1,0 +1,85 @@
+{
+  "dreamId": "library-tide-drawer-v61-reading-order-v2",
+  "status": "candidate",
+  "title": "图书馆潮汐抽屉 v6.1",
+  "dreamCore": "这个梦值得做成交互游戏，因为旧阅览室的秩序被潮水从书桌、钟、抽屉和门缝逐层改写，玩家每次靠近都能看见同一个空间变成码头边缘。",
+  "dreamMechanism": "阅览室被借书流程牵引成潮汐码头",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩法核心不是去多个地点，而是在同一旧阅览室内通过借书卡和抽屉触发空间变形。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在旧图书馆阅览室的桌列和管理员柜台之间，远端可见书架底层抽屉与阅览室大门",
+    "mainSpatialRead": "一个固定阅览室空间：前景是桌列与柜台，中景是整排书架，远端是门缝；门和窗是同一房间边界，后期被海面改写",
+    "mustRecognize": [
+      "整齐书桌和浅水般晃动的桌面",
+      "停在三点但秒针游动的墙钟",
+      "无声推卡的管理员",
+      "最底层书架抽屉",
+      "逐渐离墙的书架船体",
+      "出现黑色海面的门缝",
+      "变成码头的门框与远处亮窗"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "桌脚和椅背",
+      "书架格层",
+      "墙钟高度",
+      "门框和门槛",
+      "窗格",
+      "玩家身高与管理员柜台"
+    ],
+    "visualReadingOrder": [
+      "先读懂自己在旧阅览室中，桌列整齐但桌面在轻晃",
+      "再读懂管理员无声推来借书卡，墙钟的秒针像鱼一样在玻璃后游",
+      "然后读懂底层抽屉被拉开后书页渗水，整排书架像船离墙",
+      "最后读懂远端门缝后的黑海和门框变码头，窗户远亮如灯塔"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都从同一阅览室的借书流程推进：卡、抽屉、书架、门缝、门框，适合一条清楚主链，而不是把钟、水、书架、海面平均铺开。",
+    "mainChangeChain": [
+      "静止旧阅览室中桌面先像浅水晃动",
+      "管理员推来借书卡，玩家获得可走向抽屉的理由",
+      "拉开底层抽屉后书页渗水，书架开始像船离墙",
+      "书架漂移暴露更深的门缝黑海和翻书声",
+      "持卡走近门，门框逐帧变成码头，远处窗户亮成灯塔感"
+    ],
+    "secondaryChanges": [
+      "墙钟保持三点静止，只有秒针在玻璃后游动，作为时间停滞的背景节奏",
+      "桌面水纹随抽屉打开加重，但不抢过书架漂移主动作",
+      "门后翻书声可用页面影子和细微纸浪表现，不新增说话者"
+    ],
+    "readabilityRisk": "如果所有意象同时动，玩家会误读成普通水灾图书馆，而不是从借书卡到抽屉再到门框码头的梦内阅读顺序。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "reading-room-tide",
+    "trigger": "card_received",
+    "playerAction": "靠近管理员柜台并接过借书卡",
+    "visibleResponse": "管理员手把卡推过浅水反光的桌面，卡成为玩家持有状态",
+    "whyItWorked": "拉开最底层抽屉后，书页渗水并带动整排书架像船离墙，直接把玩家已读懂的书架系统改写成通向黑海门缝的空间机制。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "reading-room-tide",
+    "trigger": "card_received",
+    "before": "靠近管理员柜台并接过借书卡",
+    "after": "管理员手把卡推过浅水反光的桌面，卡成为玩家持有状态",
+    "whyItWorked": "拉开最底层抽屉后，书页渗水并带动整排书架像船离墙，直接把玩家已读懂的书架系统改写成通向黑海门缝的空间机制。"
+  },
+  "weakPoint": {
+    "sceneId": "reading-room-tide",
+    "problem": "最终窗户像灯塔容易被误画成新增灯塔地点；必须保持为远处图书馆窗格发光，而不是独立灯塔建筑。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "shallow_table_tide",
+    "clock_second_hand_swim",
+    "page_seep_and_shelf_drift",
+    "black_sea_door_gap",
+    "dock_frame_rewrite"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成找钥匙开门或水灾逃生；它是借书流程中阅览室自身变成潮汐码头的短篇梦。"
+  ]
+}

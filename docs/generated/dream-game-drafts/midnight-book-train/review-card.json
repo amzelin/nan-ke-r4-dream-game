@@ -1,0 +1,35 @@
+{
+  "dreamId": "midnight-book-train-v2",
+  "status": "candidate",
+  "title": "??????",
+  "dreamCore": "它把“阅读”变成一次可操作的乘车仪式：玩家不是解谜开门，而是亲手把书店改写成一座只在书页里运行的地下车站。",
+  "dreamMechanism": "票孔改写",
+  "chosenStructure": "multi",
+  "whyThisStructure": "???????????????????????????????????",
+  "bestSceneMutation": {
+    "sceneId": "shelves-become-lit-carriages",
+    "trigger": "ticket_punched",
+    "before": "?????",
+    "after": "????????????",
+    "whyItWorked": "柜台打孔后，书架不是抽象发光，而是逐格变成夜车窗，同时书页落地拼成可走的纸轨道。"
+  },
+  "weakPoint": {
+    "sceneId": "underground-platform-giant-spine",
+    "problem": "地下月台容易显得空，必须用巨大书脊的车门轮廓和缺口吸住视线，避免只剩黑暗空间。",
+    "fix": "??????????????"
+  },
+  "extensionCapabilities": [
+    "ticket_hole_light",
+    "shelf_window_ignition",
+    "page_track_cascade",
+    "elevator_page_descent",
+    "platform_book_closure"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [
+    "?????????????????????????????????"
+  ],
+  "doNotOvergeneralize": [
+    "不要把它做成“收集钥匙开门”的通用流程；每次推进都必须来自书、票、孔、页、脊这些具体物件的形态变化。"
+  ]
+}

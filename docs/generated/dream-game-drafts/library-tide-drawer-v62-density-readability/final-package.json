@@ -1,0 +1,11 @@
+{
+  "slug": "library-tide-drawer-v62-density-readability",
+  "id": "library-tide-drawer-v62-density-readability-v2",
+  "label": "图书馆潮汐抽屉 v6.2",
+  "status": "candidate",
+  "aliases": [
+    "library-tide-drawer-v62-density-readability"
+  ],
+  "appModule": "apps/mobile/src/game/generated/library-tide-drawer-v62-density-readability",
+  "preview": "/pixel-dream?dream=library-tide-drawer-v62-density-readability"
+}

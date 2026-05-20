@@ -1,0 +1,67 @@
+{
+  "dreamId": "glass-corridor-giant-doctor-v6-v2",
+  "status": "candidate",
+  "title": "玻璃连廊巨人校医",
+  "dreamCore": "狭窄玻璃连廊把玩家困在医院与操场之间，巨人校医只隔一层玻璃低头寻找门号，按下叫号机后整个空间被医院化改写，天然适合做成压迫、等待与空间变形的互动短篇。",
+  "dreamMechanism": "玻璃隔离与叫号改写",
+  "chosenStructure": "transform",
+  "whyThisStructure": "梦不是地点旅行，而是玩家在同一条连廊里触发空间响应：外部巨人注视、内部病床滑行、叫号机让门牌和门外地面同时变成医院逻辑。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在一条窄到只能沿单轴行走的医院玻璃连廊内，左右是高玻璃墙，前方是一排带号码的门和尽头门。",
+    "mainSpatialRead": "玩家在玻璃内侧的医院连廊，校医在玻璃外的傍晚操场；门、玻璃、门牌、叫号机和尽头门共同构成可被改写的空间系统。",
+    "mustRecognize": [
+      "狭窄医院连廊",
+      "两侧玻璃墙",
+      "傍晚操场",
+      "教学楼般巨大的校医",
+      "被风吹成帆的白大褂",
+      "一排带号码的门牌",
+      "自动滑行的空病床",
+      "墙上叫号机",
+      "尽头慢慢打开的门"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "连廊门框",
+      "玻璃竖框",
+      "门牌号码",
+      "病床轮与床单",
+      "操场跑道线",
+      "远处教学楼窗格",
+      "校医白大褂下摆与楼层高度对齐",
+      "尽头门框"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "glass-corridor-core",
+    "trigger": "scene_start",
+    "playerAction": "进入连廊并向前走",
+    "visibleResponse": "透视中的门框和玻璃竖框滑动，傍晚操场与巨人校医保持在玻璃外侧。",
+    "whyItWorked": "按叫号机后，门牌翻面、巨眼压到玻璃、尽头门开启和操场地砖医院化在同一空间里连续发生，既可读又保留梦的怪异。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "glass-corridor-core",
+    "trigger": "scene_start",
+    "before": "进入连廊并向前走",
+    "after": "透视中的门框和玻璃竖框滑动，傍晚操场与巨人校医保持在玻璃外侧。",
+    "whyItWorked": "按叫号机后，门牌翻面、巨眼压到玻璃、尽头门开启和操场地砖医院化在同一空间里连续发生，既可读又保留梦的怪异。"
+  },
+  "weakPoint": {
+    "sceneId": "glass-corridor-core",
+    "problem": "如果实现时把巨人、病床和门牌拆成独立小 sprite，会破坏玻璃遮挡和尺度；必须由 glass_corridor_system 统一绘制。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "evening_glass_reflection",
+    "white_coat_sail_wind",
+    "bed_sheet_snow_drag",
+    "number_plate_flip_sync",
+    "giant_eye_glass_press",
+    "playground_hospital_tile_rewrite"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "这不是逃出医院、校园怪谈或解谜找门号；核心是窄玻璃连廊中被巨人校医隔窗查看，并由叫号机触发空间改写。"
+  ]
+}

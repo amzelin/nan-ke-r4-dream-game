@@ -162,6 +162,7 @@ export interface PixelDreamV2InteractionSpec {
   message: string;
   repeatMessage: string;
   nextLevelId?: string;
+  transitionDelayMs?: number;
   requiresFlag?: string;
   requiresMessage?: string;
 }
@@ -212,6 +213,7 @@ export interface PixelDreamV2ExitSpec {
   label: string;
   message: string;
   nextLevelId?: string;
+  transitionDelayMs?: number;
   requiresFlag?: string;
   requiresMessage?: string;
 }

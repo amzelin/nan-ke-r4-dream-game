@@ -20,6 +20,7 @@ const playerHeight = 52;
 const gravity = 0.82;
 const moveSpeed = 5.4;
 const jumpVelocity = -14.2;
+const animationClockMs = 33;
 
 interface PixelDreamRendererV2Props {
   spec: PixelDreamV2GameSpec;
@@ -143,7 +144,7 @@ export function PixelDreamRendererV2({ spec, extension }: PixelDreamRendererV2Pr
     if (isNearExit && exitRequirementMet) {
       setDialogue(currentLevel.exit.message);
       if (currentLevel.exit.nextLevelId) {
-        windowSetTimeout(() => goToLevel(currentLevel.exit.nextLevelId ?? ""), 260);
+        windowSetTimeout(() => goToLevel(currentLevel.exit.nextLevelId ?? ""), currentLevel.exit.transitionDelayMs ?? 260);
       } else {
         windowSetTimeout(finishDream, 260);
       }
@@ -230,14 +231,14 @@ export function PixelDreamRendererV2({ spec, extension }: PixelDreamRendererV2Pr
       const currentLevel = levelRef.current;
       const currentFlags = activeFlagsRef.current;
       const now = Date.now();
-      const hasActiveEffects = currentLevel.effects.some((effect) => {
+      const hasActiveEffects = extension?.needsContinuousClock === true || currentLevel.effects.some((effect) => {
         const activatedAt = currentFlags[effect.triggerFlag];
         if (activatedAt === undefined) {
           return false;
         }
         return effect.type === "pulse" || now - activatedAt < (effect.durationMs ?? 5000);
       });
-      if (hasActiveEffects && now - lastClockRef.current >= 80) {
+      if (hasActiveEffects && now - lastClockRef.current >= animationClockMs) {
         lastClockRef.current = now;
         setClock(now);
       }
@@ -310,14 +311,14 @@ export function PixelDreamRendererV2({ spec, extension }: PixelDreamRendererV2Pr
             level={level}
             scale={scale}
             activeFlags={activeFlags}
-            now={0}
+            now={clock}
             playerCenterX={level.id === "photo-door-room-v2" ? player.x + playerWidth / 2 : 0}
             extension={extension}
           />
           {level.collectibles.map((collectible) =>
             collectedIds.includes(collectible.id) ? null : <MemoV2Collectible key={collectible.id} collectible={collectible} scale={scale} palette={level.palette} />,
           )}
-          <MemoV2ObjectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={0} playerCenterX={0} extension={extension} />
+          <MemoV2ObjectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={clock} playerCenterX={0} extension={extension} />
           <V2Player player={player} scale={scale} palette={level.palette} label={spec.player.label} />
           <MemoV2EffectLayer layer="foreground" level={level} scale={scale} activeFlags={activeFlags} now={clock} extension={extension} />
         </View>
@@ -377,7 +378,7 @@ function triggerInteraction(
 
   if (object.interaction.nextLevelId && goToLevel) {
     const nextLevelId = object.interaction.nextLevelId;
-    windowSetTimeout(() => goToLevel(nextLevelId), 420);
+    windowSetTimeout(() => goToLevel(nextLevelId), object.interaction.transitionDelayMs ?? 420);
   }
 }
 

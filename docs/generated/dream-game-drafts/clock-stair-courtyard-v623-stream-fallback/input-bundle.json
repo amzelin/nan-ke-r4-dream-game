@@ -1,0 +1,879 @@
+{
+  "slug": "clock-stair-courtyard-v623-stream-fallback",
+  "id": "clock-stair-courtyard-v623-stream-fallback-v2",
+  "label": "钟楼楼梯庭院 v6.2.3 stream fallback",
+  "status": "candidate",
+  "aliases": [
+    "clock-stair-courtyard-v623-stream-fallback"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "钟楼楼梯庭院 v6.2.3 stream fallback",
+    "coreEmotion": "这个梦值得做成交互游戏，因为它把“往上走”变成可感知的时间减速，最后让盘中微型楼梯长成现实楼梯，形成一个清楚、诡异且可玩的空间闭环。",
+    "playerRole": "梦境里的行动者",
+    "structure": "transform",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "结尾不是胜利，而是楼梯闭合、钟表同向停止后的静止。"
+    },
+    "sourceDreamText": "我在一座旧钟楼的楼梯间里往上走，楼梯很窄，墙上挂着很多小钟。每走一层，钟声都会慢一点。到最上面时，我推开一扇低矮的木门，门后不是钟楼外面，而是一个很小的庭院，庭院中间有一张餐桌。桌上的盘子里没有食物，只有一段正在转动的楼梯。等我靠近餐桌，盘子里的楼梯开始慢慢长出来，穿过桌面，接到我身后的楼梯上，所有小钟的指针都停在同一个方向。",
+    "sourceAnchorAudit": {
+      "literalAnchors": [
+        "旧钟楼",
+        "楼梯间里往上走",
+        "楼梯很窄",
+        "墙上挂着很多小钟",
+        "每走一层，钟声都会慢一点",
+        "最上面",
+        "推开一扇低矮的木门",
+        "门后不是钟楼外面",
+        "一个很小的庭院",
+        "庭院中间有一张餐桌",
+        "桌上的盘子里没有食物",
+        "盘子里只有一段正在转动的楼梯",
+        "靠近餐桌",
+        "盘子里的楼梯开始慢慢长出来",
+        "楼梯穿过桌面",
+        "楼梯接到我身后的楼梯上",
+        "所有小钟的指针都停在同一个方向"
+      ],
+      "inventedDetails": [
+        "旧木扶手、磨损石阶、灰尘、砖墙裂缝，用于让旧钟楼楼梯间可读",
+        "低门的门框、铰链、门槛和门后窄光，用于明确门是阈限边界",
+        "小庭院的矮墙、地砖、阴冷天光，用于让门后空间读成庭院而非抽象房间",
+        "餐桌桌腿、桌布边、盘沿高光，用于让盘中楼梯的尺度异常清楚",
+        "钟声减慢通过钟摆、指针拖影和节拍光圈表现，不添加新的剧情解释"
+      ],
+      "rejectedExpansions": [
+        "不加入钟楼外的城市、天空露台或远方目的地",
+        "不加入守钟人、用餐者、怪物或引导角色",
+        "不把餐桌扩写成宴会或仪式",
+        "不把盘中楼梯解释成时间循环机关或谜题说明书",
+        "不新增传送门、钥匙、收集物或普通按钮谜题"
+      ]
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己站在旧钟楼内部的狭窄螺旋/折返楼梯间，身边是贴墙上升的石阶和密集小钟。",
+      "mainSpatialRead": "核心空间是楼梯间到低木门再到小庭院的连续阈限：玩家先在楼梯内部上行，随后通过矮门看到并进入一个不应存在的小庭院，最终餐桌盘中的楼梯长出并接回身后的真实楼梯。",
+      "mustRecognize": [
+        "旧钟楼窄楼梯间",
+        "墙上很多小钟",
+        "低矮木门",
+        "小庭院",
+        "庭院中央餐桌",
+        "空盘子",
+        "盘中正在转动的小楼梯",
+        "长出并接回身后楼梯的楼梯段",
+        "所有小钟指针同向停住"
+      ],
+      "scaleStrategy": "deliberately_unstable",
+      "scaleReference": [
+        "窄楼梯踏步宽度",
+        "墙面挂钟尺寸重复",
+        "低木门门框高度",
+        "庭院矮墙和地砖",
+        "餐桌桌腿与盘子直径",
+        "玩家身后楼梯扶手"
+      ],
+      "visualReadingOrder": [
+        "先看懂旧钟楼内部：窄石阶、贴墙小钟、向上路线",
+        "再看懂越走越慢：钟摆和指针节拍被逐层拖长",
+        "然后看懂最上层低木门：门后不是户外开阔处，而是一个被门框压住的小庭院",
+        "最后看懂餐桌盘子：盘中小楼梯旋转、长大、穿桌、接回身后楼梯，所有小钟停止同向"
+      ],
+      "allowedReadabilityExpansion": [
+        "用砖墙、木梁、扶手、石阶阴影表现旧钟楼内部",
+        "用钟摆慢摆、钟面微光、指针拖影表现钟声变慢",
+        "用门框压低玩家视线和门槛遮挡强调低矮木门",
+        "用小庭院矮墙、地砖、静止天光表现门后空间异常但不扩展为大世界",
+        "用桌面遮挡和盘沿比例表现微型楼梯从盘中长成真实楼梯"
+      ],
+      "forbiddenExpansion": [
+        "不能新增钟楼外城市或屋顶风景作为主要场景",
+        "不能新增可交谈人物或守门者",
+        "不能把庭院命名为某个地点",
+        "不能把盘中楼梯做成普通传送门",
+        "不能用文字解释时间含义替代可见运动"
+      ]
+    },
+    "changeOrganization": {
+      "mode": "single_main_chain",
+      "whyThisMode": "原梦是一条连续上行链：楼梯上升导致钟声变慢，低门打开导致空间误位，靠近餐桌导致盘中楼梯长出并接回原楼梯。所有变化都围绕同一条楼梯和时间节奏推进，不应把钟、门、庭院、餐桌平均拆成无关事件。",
+      "mainChangeChain": [
+        "玩家在窄楼梯间上行，墙上小钟仍在不同步地轻响",
+        "每触发一层上行，钟摆和指针速度明显放慢，声音间隔拉长",
+        "到最上层，低矮木门成为唯一前路，推开后露出小庭院而非钟楼外部",
+        "玩家靠近庭院餐桌，盘中旋转楼梯从小物尺度长出",
+        "楼梯穿过桌面并向玩家身后延伸，最终接上原楼梯",
+        "所有小钟指针停在同一方向，世界进入静止闭合"
+      ],
+      "secondaryChanges": [
+        "楼梯间越往上光线越冷、尘粒越慢，用于辅助钟声减速",
+        "低门打开时门框仍留在前景，提醒玩家庭院来自钟楼内部阈限",
+        "餐桌桌布和盘沿被长出的楼梯顶起，但不变成新的主体"
+      ],
+      "readabilityRisk": "如果主次处理不好，玩家可能把它误读成收集钟表、寻找餐食或进入普通庭院，而不是一条楼梯把时间和空间折回自身的梦。"
+    },
+    "experienceDensity": {
+      "mode": "medium",
+      "whyThisDensity": "梦境短但锚点丰富，适合做成两个密实空间阶段加一个闭合变化；如果压缩成一次点击会丢失逐层变慢和门后误位，如果扩写成多地点冒险会背离原文。",
+      "playableBeats": [
+        "建立段：在旧钟楼窄楼梯间上行，读懂石阶、墙钟和向上路线",
+        "深化段：每上一层钟声变慢，玩家感到楼梯间时间被拉长，到达低矮木门",
+        "阈限段：推开低门，门框后出现小庭院与餐桌，保留钟楼门框作为来源证据",
+        "闭合段：靠近餐桌，盘中楼梯长出穿桌接回身后楼梯，所有小钟同向停住"
+      ],
+      "spaceProgression": "few_levels",
+      "sideObservations": [
+        "可检查墙上一组小钟，看到它们尚未完全同向但每层更接近停滞",
+        "可在低木门前短暂停留，看到门缝后不是天空而是庭院地砖和桌腿"
+      ],
+      "avoidCompression": "不能省略逐层钟声变慢、低门后非外部而是小庭院、盘中楼梯长出并接回身后楼梯、所有小钟同向停止这四个核心体验。"
+    },
+    "continuityStrategy": {
+      "mode": "threshold_viewpoint_shift",
+      "coreSpace": "核心是旧钟楼楼梯系统：楼梯间、最上层低木门、门后小庭院和餐桌都通过同一条楼梯的生长闭合在一起。",
+      "phaseVsSceneReason": "楼梯间上行和钟声变慢是同一核心空间里的阶段；低木门打开后，门后的庭院成为主视觉环境，因此可以作为阈限视角场景，但它必须保留门框、门槛和身后楼梯影子；餐桌变化不是新地点，而是庭院视角内的闭合阶段。",
+      "levelCountGuidance": "few_levels",
+      "transitionRule": "转场必须来自低矮木门的打开；同一楼梯间的逐层减速不拆成多个 level；庭院阈限视角必须保留旧钟楼门框和身后楼梯证据，不使用通用传送门。"
+    },
+    "spatialSystemRecipe": {
+      "appliesTo": [
+        "door",
+        "corridor",
+        "room"
+      ],
+      "frame": "旧钟楼楼梯间由弧形砖墙、窄石阶、木扶手和贴墙小钟构成主框架；最上层低木门有厚门框、横梁、铰链、门槛和可开合门板；庭院由门框后的矮墙和地砖限定为小空间。",
+      "inside": "玩家所在侧先是楼梯间内部，画面用前景墙角和扶手压窄空间；进入阈限后玩家站在小庭院门内侧，身后仍可见低门和楼梯暗影。",
+      "outside": "门外不显示钟楼外天空或街景，而显示一个小庭院：矮墙、地砖、中央餐桌和盘子，强调与预期不符。",
+      "occlusion": "楼梯扶手和前景墙会遮挡部分玩家路径；低门门框遮挡庭院边缘；餐桌桌面遮挡盘中楼梯的根部，长出的楼梯必须从桌面遮挡关系中穿出。",
+      "movingParts": [
+        "小钟钟摆与指针逐层减速",
+        "低木门双向轻推开启",
+        "盘中小楼梯旋转",
+        "楼梯段从盘中伸长、穿过桌面、向身后楼梯接合",
+        "所有小钟指针同步停住"
+      ],
+      "scaleReferences": [
+        "重复石阶",
+        "贴墙小钟",
+        "低门门框",
+        "庭院地砖",
+        "餐桌高度",
+        "盘子直径",
+        "身后楼梯扶手"
+      ]
+    },
+    "heroCompositor": {
+      "needed": true,
+      "spriteId": "clock_tower_stair_courtyard_system",
+      "dominantFrame": "一个跨场景复用的主空间系统：旧钟楼窄楼梯间、最上层低门、门后小庭院、餐桌盘子和最终接回身后楼梯的连续空间。",
+      "ownsInternalSubjects": [
+        "窄石阶和扶手",
+        "墙上大量小钟",
+        "低矮木门和门框",
+        "门后小庭院矮墙与地砖",
+        "庭院餐桌",
+        "空盘子",
+        "盘中旋转楼梯",
+        "长出并接回的楼梯段",
+        "最终同向停止的钟指针"
+      ],
+      "stateFlags": [
+        "stair_climbed_once",
+        "stair_climbed_twice",
+        "low_door_opened",
+        "table_approached"
+      ],
+      "hotspotsOnlyObjects": [
+        "stair_climb_hotspot",
+        "wall_clock_inspect_hotspot",
+        "low_door_hotspot",
+        "table_approach_hotspot"
+      ],
+      "forbiddenExternalVisibleObjects": [
+        "独立可见的小钟群",
+        "独立可见的低木门",
+        "独立可见的餐桌",
+        "独立可见的盘中楼梯",
+        "独立可见的长出楼梯段"
+      ],
+      "whyOneCompositor": "这个梦的关键不是摆放钟、门、桌子这些名词，而是让它们属于同一个楼梯空间系统；用一个主视觉组件能保证楼梯、门框、庭院、餐桌和盘中楼梯的遮挡、尺度和接合关系始终清楚。"
+    },
+    "scenes": [
+      {
+        "id": "old-clock-stairwell",
+        "role": "core",
+        "space": "旧钟楼内部的狭窄楼梯间",
+        "coreSpaceRead": "玩家在窄石阶上往上走，两侧墙面压近，许多小钟沿墙挂着，楼梯向画面上方或深处折返。",
+        "firstRead": "旧、窄、向上的钟楼楼梯间；最大视觉不是某个钟，而是被墙和楼梯挤出的上行通道。",
+        "largestShape": "弧形砖墙与贴墙上升的窄楼梯",
+        "scaleIntent": "human人物尺度",
+        "scaleReference": [
+          "石阶踏步",
+          "木扶手",
+          "小钟直径",
+          "低层门洞阴影"
+        ],
+        "layers": {
+          "background": "深处向上折返的暗楼梯和砖墙裂缝，隐约有更高层平台",
+          "midground": "可行走的窄楼梯、木扶手、墙上一排排小钟",
+          "ground": "磨损石阶、台阶边缘高光、玩家脚下接触阴影",
+          "world": "小钟钟摆、指针拖影、随上行变慢的钟面微光",
+          "foreground": "近处墙角和扶手遮挡画面边缘，制造窄楼梯压迫感"
+        },
+        "mainInteraction": {
+          "focus": "沿楼梯上行",
+          "playerGesture": "靠近上方台阶并交互，连续触发两次上行节拍",
+          "preRead": "墙上小钟还在轻微错拍地摆动，钟声间隔正常但已有回音。",
+          "worldResponse": "每走一层，所有小钟的钟摆摆幅变小、指针拖动变慢，钟声间隔被拉长；上方低矮木门逐渐从阴影中显出。",
+          "responseFrames": [
+            "第一层：钟摆正常摆动，几个小钟指针各不相同，石阶上方还有暗处",
+            "第二层：钟摆明显拖慢，钟声低沉拉长，墙上钟面微光一圈圈变迟",
+            "最上层：钟摆近乎停住，低木门压在楼梯尽头，门比玩家预期更矮"
+          ],
+          "stateAfterOrLoop": "stair_climbed_twice",
+          "playableConsequence": "低木门热点变为主要可交互目标，玩家可推门进入阈限庭院视角。"
+        },
+        "visualRisk": "如果小钟被画成散落装饰而不是挂在墙上的重复承载物，玩家会看不出钟声变慢来自上楼过程。",
+        "mustShow": [
+          "窄楼梯和旧钟楼内壁",
+          "大量挂墙小钟且指针/钟摆可见",
+          "逐层减慢的钟声可视化",
+          "最上层低矮木门"
+        ]
+      },
+      {
+        "id": "low-door-courtyard-table",
+        "role": "closure",
+        "space": "低木门后的很小庭院",
+        "coreSpaceRead": "玩家从低门进入一个不应在钟楼内部出现的小庭院，门框和身后楼梯仍在前景/背后保留；庭院中央只有一张餐桌，桌上空盘里有一段旋转楼梯。",
+        "firstRead": "门框后不是外面，而是一个被矮墙包住的小庭院；中央餐桌和盘中小楼梯是主视觉。",
+        "largestShape": "庭院中央餐桌与从盘中长出的楼梯曲线",
+        "scaleIntent": "deliberately_unstable",
+        "scaleReference": [
+          "低木门门框",
+          "庭院地砖",
+          "餐桌桌腿",
+          "盘子直径",
+          "玩家身后楼梯扶手"
+        ],
+        "layers": {
+          "background": "小庭院矮墙、静止冷天光、无远景出口",
+          "midground": "中央餐桌、桌面、空盘子、盘内旋转的小楼梯",
+          "ground": "庭院地砖、门槛、桌腿落地阴影",
+          "world": "盘中楼梯从微型旋转状态慢慢伸长，穿过桌面后向玩家身后连接",
+          "foreground": "低木门门框、半开的门板、身后钟楼楼梯的暗影和若干停止的小钟边缘"
+        },
+        "mainInteraction": {
+          "focus": "靠近餐桌",
+          "playerGesture": "从门口走向桌边并交互观察盘子",
+          "preRead": "盘子里没有食物，只有一段像玩具又像真实石阶的楼梯在缓慢转动。",
+          "worldResponse": "盘中楼梯停止像小物一样旋转，开始长出真实踏步；它顶开盘中阴影，穿过桌面，越过玩家侧边，接到身后低门内的楼梯上；远处所有小钟的指针一起停到同一方向。",
+          "responseFrames": [
+            "盘内：小楼梯在空盘中心慢慢旋转，盘沿证明它原本很小",
+            "穿桌：楼梯段变粗变长，桌布边和桌面被遮挡，踏步从桌面中穿出",
+            "接合：新楼梯越过门槛接到身后旧楼梯，墙上所有小钟指针同时停在同一角度"
+          ],
+          "stateAfterOrLoop": "table_approached",
+          "playableConsequence": "场景进入终局静止；玩家仍可移动少许观察闭合楼梯和同向停止的小钟，但没有新的出口。"
+        },
+        "visualRisk": "如果庭院被画得太开阔或有远景出口，会削弱“门后不是钟楼外面而是很小庭院”的梦感；如果盘中楼梯没有盘沿和桌面遮挡，尺度变化会读不出来。",
+        "mustShow": [
+          "低门门框保留为来源证据",
+          "很小庭院而非室外大世界",
+          "餐桌中央空盘",
+          "盘中楼梯长出穿桌并接回身后楼梯",
+          "小钟指针同向停止"
+        ]
+      }
+    ],
+    "motionPlan": [
+      {
+        "trigger": "stair_climbed_once",
+        "movingSubject": "墙上小钟的钟摆和指针",
+        "pathOrChange": "钟摆从正常摆幅变成较慢摆幅，指针每跳一格的间隔拉长，钟面回光延迟消失。",
+        "timing": "slow_walk",
+        "readableFrames": [
+          "开始帧：多个小钟钟摆左右摆动，指针各自停在不同角度",
+          "中间帧：玩家上到下一段石阶，钟摆拖影变长，钟声间隔变宽",
+          "结果帧：钟摆仍动但明显变慢，低木门所在的上层平台更清楚"
+        ],
+        "resultingState": "钟声第一次减慢",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "stair_climbed_twice",
+        "movingSubject": "楼梯间整体节奏和最上层低木门显现",
+        "pathOrChange": "画面上方平台从暗处露出，低木门成为唯一前路；所有小钟几乎同步慢摆。",
+        "timing": "slow_walk",
+        "readableFrames": [
+          "开始帧：玩家仍在楼梯中段，小钟慢但未停",
+          "中间帧：上层平台压近，门框横梁低矮地切入画面",
+          "结果帧：低木门完整可见，钟声拖成很长间隔"
+        ],
+        "resultingState": "到达最上层低门前",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "low_door_opened",
+        "movingSubject": "低矮木门门板和门后庭院视角",
+        "pathOrChange": "木门从窄缝缓慢打开，门缝后先露出地砖和桌腿，再露出小庭院矮墙与中央餐桌。",
+        "timing": "door_open",
+        "readableFrames": [
+          "开始帧：门缝很窄，里面不是天空，只见冷光和地砖边",
+          "中间帧：门板遮挡着庭院边缘，桌腿和盘子轮廓进入视野",
+          "结果帧：门框保留在前景，小庭院和餐桌成为主视觉"
+        ],
+        "resultingState": "阈限庭院可进入",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "table_approached",
+        "movingSubject": "盘中旋转楼梯",
+        "pathOrChange": "小楼梯从盘内旋转转为伸长，踏步扩大并穿过桌面，沿曲线向门口和玩家身后楼梯接合。",
+        "timing": "other",
+        "readableFrames": [
+          "开始帧：空盘中只有一段微型楼梯在缓慢转动",
+          "中间帧：楼梯长出盘沿尺度，桌面遮挡其根部，踏步像真实楼梯一样展开",
+          "结果帧：新楼梯接到身后旧楼梯，所有小钟指针同向停住"
+        ],
+        "resultingState": "楼梯闭合且钟表停在同一方向",
+        "mustUseTimeProgress": true
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "沿第一段窄楼梯上行",
+        "visibleChange": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+        "responseMode": "motion",
+        "stateFlag": "stair_climbed_once",
+        "persistent": true
+      },
+      {
+        "action": "继续上到最上层",
+        "visibleChange": "上层低木门完整显现，小钟更慢，楼梯间光线变冷变静。",
+        "responseMode": "motion",
+        "stateFlag": "stair_climbed_twice",
+        "persistent": true
+      },
+      {
+        "action": "推开低矮木门",
+        "visibleChange": "门后显露很小庭院和中央餐桌，而不是钟楼外部。",
+        "responseMode": "space_rewrite",
+        "stateFlag": "low_door_opened",
+        "persistent": true
+      },
+      {
+        "action": "靠近餐桌观察盘子",
+        "visibleChange": "盘中小楼梯长出、穿过桌面、接回身后楼梯，所有小钟指针停到同一方向。",
+        "responseMode": "transformation",
+        "stateFlag": "table_approached",
+        "persistent": true
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "楼层越高，时间越慢，微型楼梯反向长回现实",
+      "playerOperates": "玩家沿窄楼梯上行、推开低木门、靠近庭院餐桌",
+      "worldResponse": "每层小钟的节奏被拖慢；门后空间违背预期变成小庭院；盘中旋转楼梯伸长穿桌并接回玩家身后的楼梯，钟指针最终统一停住"
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己站在旧钟楼内部的狭窄螺旋/折返楼梯间，身边是贴墙上升的石阶和密集小钟。",
+      "mainSpatialRead": "核心空间是楼梯间到低木门再到小庭院的连续阈限：玩家先在楼梯内部上行，随后通过矮门看到并进入一个不应存在的小庭院，最终餐桌盘中的楼梯长出并接回身后的真实楼梯。",
+      "mustRecognize": [
+        "旧钟楼窄楼梯间",
+        "墙上很多小钟",
+        "低矮木门",
+        "小庭院",
+        "庭院中央餐桌",
+        "空盘子",
+        "盘中正在转动的小楼梯",
+        "长出并接回身后楼梯的楼梯段",
+        "所有小钟指针同向停住"
+      ],
+      "scaleStrategy": "deliberately_unstable",
+      "scaleReference": [
+        "窄楼梯踏步宽度",
+        "墙面挂钟尺寸重复",
+        "低木门门框高度",
+        "庭院矮墙和地砖",
+        "餐桌桌腿与盘子直径",
+        "玩家身后楼梯扶手"
+      ],
+      "visualReadingOrder": [
+        "先看懂旧钟楼内部：窄石阶、贴墙小钟、向上路线",
+        "再看懂越走越慢：钟摆和指针节拍被逐层拖长",
+        "然后看懂最上层低木门：门后不是户外开阔处，而是一个被门框压住的小庭院",
+        "最后看懂餐桌盘子：盘中小楼梯旋转、长大、穿桌、接回身后楼梯，所有小钟停止同向"
+      ],
+      "allowedReadabilityExpansion": [
+        "用砖墙、木梁、扶手、石阶阴影表现旧钟楼内部",
+        "用钟摆慢摆、钟面微光、指针拖影表现钟声变慢",
+        "用门框压低玩家视线和门槛遮挡强调低矮木门",
+        "用小庭院矮墙、地砖、静止天光表现门后空间异常但不扩展为大世界",
+        "用桌面遮挡和盘沿比例表现微型楼梯从盘中长成真实楼梯"
+      ],
+      "forbiddenExpansion": [
+        "不能新增钟楼外城市或屋顶风景作为主要场景",
+        "不能新增可交谈人物或守门者",
+        "不能把庭院命名为某个地点",
+        "不能把盘中楼梯做成普通传送门",
+        "不能用文字解释时间含义替代可见运动"
+      ]
+    },
+    "changeOrganization": {
+      "mode": "single_main_chain",
+      "whyThisMode": "原梦是一条连续上行链：楼梯上升导致钟声变慢，低门打开导致空间误位，靠近餐桌导致盘中楼梯长出并接回原楼梯。所有变化都围绕同一条楼梯和时间节奏推进，不应把钟、门、庭院、餐桌平均拆成无关事件。",
+      "mainChangeChain": [
+        "玩家在窄楼梯间上行，墙上小钟仍在不同步地轻响",
+        "每触发一层上行，钟摆和指针速度明显放慢，声音间隔拉长",
+        "到最上层，低矮木门成为唯一前路，推开后露出小庭院而非钟楼外部",
+        "玩家靠近庭院餐桌，盘中旋转楼梯从小物尺度长出",
+        "楼梯穿过桌面并向玩家身后延伸，最终接上原楼梯",
+        "所有小钟指针停在同一方向，世界进入静止闭合"
+      ],
+      "secondaryChanges": [
+        "楼梯间越往上光线越冷、尘粒越慢，用于辅助钟声减速",
+        "低门打开时门框仍留在前景，提醒玩家庭院来自钟楼内部阈限",
+        "餐桌桌布和盘沿被长出的楼梯顶起，但不变成新的主体"
+      ],
+      "readabilityRisk": "如果主次处理不好，玩家可能把它误读成收集钟表、寻找餐食或进入普通庭院，而不是一条楼梯把时间和空间折回自身的梦。"
+    },
+    "experienceDensity": {
+      "mode": "medium",
+      "whyThisDensity": "梦境短但锚点丰富，适合做成两个密实空间阶段加一个闭合变化；如果压缩成一次点击会丢失逐层变慢和门后误位，如果扩写成多地点冒险会背离原文。",
+      "playableBeats": [
+        "建立段：在旧钟楼窄楼梯间上行，读懂石阶、墙钟和向上路线",
+        "深化段：每上一层钟声变慢，玩家感到楼梯间时间被拉长，到达低矮木门",
+        "阈限段：推开低门，门框后出现小庭院与餐桌，保留钟楼门框作为来源证据",
+        "闭合段：靠近餐桌，盘中楼梯长出穿桌接回身后楼梯，所有小钟同向停住"
+      ],
+      "spaceProgression": "few_levels",
+      "sideObservations": [
+        "可检查墙上一组小钟，看到它们尚未完全同向但每层更接近停滞",
+        "可在低木门前短暂停留，看到门缝后不是天空而是庭院地砖和桌腿"
+      ],
+      "avoidCompression": "不能省略逐层钟声变慢、低门后非外部而是小庭院、盘中楼梯长出并接回身后楼梯、所有小钟同向停止这四个核心体验。"
+    },
+    "continuityStrategy": {
+      "mode": "threshold_viewpoint_shift",
+      "coreSpace": "核心是旧钟楼楼梯系统：楼梯间、最上层低木门、门后小庭院和餐桌都通过同一条楼梯的生长闭合在一起。",
+      "phaseVsSceneReason": "楼梯间上行和钟声变慢是同一核心空间里的阶段；低木门打开后，门后的庭院成为主视觉环境，因此可以作为阈限视角场景，但它必须保留门框、门槛和身后楼梯影子；餐桌变化不是新地点，而是庭院视角内的闭合阶段。",
+      "levelCountGuidance": "few_levels",
+      "transitionRule": "转场必须来自低矮木门的打开；同一楼梯间的逐层减速不拆成多个 level；庭院阈限视角必须保留旧钟楼门框和身后楼梯证据，不使用通用传送门。"
+    },
+    "spatialSystemRecipe": {
+      "appliesTo": [
+        "door",
+        "corridor",
+        "room"
+      ],
+      "frame": "旧钟楼楼梯间由弧形砖墙、窄石阶、木扶手和贴墙小钟构成主框架；最上层低木门有厚门框、横梁、铰链、门槛和可开合门板；庭院由门框后的矮墙和地砖限定为小空间。",
+      "inside": "玩家所在侧先是楼梯间内部，画面用前景墙角和扶手压窄空间；进入阈限后玩家站在小庭院门内侧，身后仍可见低门和楼梯暗影。",
+      "outside": "门外不显示钟楼外天空或街景，而显示一个小庭院：矮墙、地砖、中央餐桌和盘子，强调与预期不符。",
+      "occlusion": "楼梯扶手和前景墙会遮挡部分玩家路径；低门门框遮挡庭院边缘；餐桌桌面遮挡盘中楼梯的根部，长出的楼梯必须从桌面遮挡关系中穿出。",
+      "movingParts": [
+        "小钟钟摆与指针逐层减速",
+        "低木门双向轻推开启",
+        "盘中小楼梯旋转",
+        "楼梯段从盘中伸长、穿过桌面、向身后楼梯接合",
+        "所有小钟指针同步停住"
+      ],
+      "scaleReferences": [
+        "重复石阶",
+        "贴墙小钟",
+        "低门门框",
+        "庭院地砖",
+        "餐桌高度",
+        "盘子直径",
+        "身后楼梯扶手"
+      ]
+    },
+    "heroCompositor": {
+      "needed": true,
+      "spriteId": "clock_tower_stair_courtyard_system",
+      "dominantFrame": "一个跨场景复用的主空间系统：旧钟楼窄楼梯间、最上层低门、门后小庭院、餐桌盘子和最终接回身后楼梯的连续空间。",
+      "ownsInternalSubjects": [
+        "窄石阶和扶手",
+        "墙上大量小钟",
+        "低矮木门和门框",
+        "门后小庭院矮墙与地砖",
+        "庭院餐桌",
+        "空盘子",
+        "盘中旋转楼梯",
+        "长出并接回的楼梯段",
+        "最终同向停止的钟指针"
+      ],
+      "stateFlags": [
+        "stair_climbed_once",
+        "stair_climbed_twice",
+        "low_door_opened",
+        "table_approached"
+      ],
+      "hotspotsOnlyObjects": [
+        "stair_climb_hotspot",
+        "wall_clock_inspect_hotspot",
+        "low_door_hotspot",
+        "table_approach_hotspot"
+      ],
+      "forbiddenExternalVisibleObjects": [
+        "独立可见的小钟群",
+        "独立可见的低木门",
+        "独立可见的餐桌",
+        "独立可见的盘中楼梯",
+        "独立可见的长出楼梯段"
+      ],
+      "whyOneCompositor": "这个梦的关键不是摆放钟、门、桌子这些名词，而是让它们属于同一个楼梯空间系统；用一个主视觉组件能保证楼梯、门框、庭院、餐桌和盘中楼梯的遮挡、尺度和接合关系始终清楚。"
+    },
+    "heroMomentSpec": {
+      "trigger": "table_approached",
+      "preRead": "玩家已看懂庭院餐桌和空盘，盘内只有一段正在转动的小楼梯，身后仍是来时的低门和钟楼楼梯。",
+      "responseFrames": [
+        "盘中小楼梯保持在盘沿内旋转，像被困在餐盘里的微型楼梯",
+        "楼梯逐渐长大，踏步穿过桌面，桌面与盘沿产生明确遮挡，尺度从小物变成可行走结构",
+        "长出的楼梯接上玩家身后的真实楼梯，墙上所有小钟指针一齐停到同一个方向"
+      ],
+      "stateAfterOrLoop": "table_approached",
+      "playableConsequence": "终局空间闭合，玩家可在静止庭院里看到来路和盘中长出的楼梯已经成为同一条路。",
+      "readabilityAnchors": [
+        "餐桌和盘沿",
+        "穿桌遮挡",
+        "身后低门与原楼梯",
+        "墙上同向停止的小钟"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "motionPlan": [
+      {
+        "trigger": "stair_climbed_once",
+        "movingSubject": "墙上小钟的钟摆和指针",
+        "pathOrChange": "钟摆从正常摆幅变成较慢摆幅，指针每跳一格的间隔拉长，钟面回光延迟消失。",
+        "timing": "slow_walk",
+        "readableFrames": [
+          "开始帧：多个小钟钟摆左右摆动，指针各自停在不同角度",
+          "中间帧：玩家上到下一段石阶，钟摆拖影变长，钟声间隔变宽",
+          "结果帧：钟摆仍动但明显变慢，低木门所在的上层平台更清楚"
+        ],
+        "resultingState": "钟声第一次减慢",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "stair_climbed_twice",
+        "movingSubject": "楼梯间整体节奏和最上层低木门显现",
+        "pathOrChange": "画面上方平台从暗处露出，低木门成为唯一前路；所有小钟几乎同步慢摆。",
+        "timing": "slow_walk",
+        "readableFrames": [
+          "开始帧：玩家仍在楼梯中段，小钟慢但未停",
+          "中间帧：上层平台压近，门框横梁低矮地切入画面",
+          "结果帧：低木门完整可见，钟声拖成很长间隔"
+        ],
+        "resultingState": "到达最上层低门前",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "low_door_opened",
+        "movingSubject": "低矮木门门板和门后庭院视角",
+        "pathOrChange": "木门从窄缝缓慢打开，门缝后先露出地砖和桌腿，再露出小庭院矮墙与中央餐桌。",
+        "timing": "door_open",
+        "readableFrames": [
+          "开始帧：门缝很窄，里面不是天空，只见冷光和地砖边",
+          "中间帧：门板遮挡着庭院边缘，桌腿和盘子轮廓进入视野",
+          "结果帧：门框保留在前景，小庭院和餐桌成为主视觉"
+        ],
+        "resultingState": "阈限庭院可进入",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "table_approached",
+        "movingSubject": "盘中旋转楼梯",
+        "pathOrChange": "小楼梯从盘内旋转转为伸长，踏步扩大并穿过桌面，沿曲线向门口和玩家身后楼梯接合。",
+        "timing": "other",
+        "readableFrames": [
+          "开始帧：空盘中只有一段微型楼梯在缓慢转动",
+          "中间帧：楼梯长出盘沿尺度，桌面遮挡其根部，踏步像真实楼梯一样展开",
+          "结果帧：新楼梯接到身后旧楼梯，所有小钟指针同向停住"
+        ],
+        "resultingState": "楼梯闭合且钟表停在同一方向",
+        "mustUseTimeProgress": true
+      }
+    ],
+    "customSprites": [
+      {
+        "id": "clock_tower_stair_courtyard_system",
+        "purpose": "主视觉 compositor，绘制旧钟楼窄楼梯、墙钟、低门、阈限庭院、餐桌、空盘和长出楼梯的全部空间关系。",
+        "state": "always"
+      },
+      {
+        "id": "stair_climb_hotspot",
+        "purpose": "透明交互热点，覆盖可上行的窄楼梯段，触发 stair_climbed_once 和 stair_climbed_twice。",
+        "state": "always"
+      },
+      {
+        "id": "wall_clock_inspect_hotspot",
+        "purpose": "透明观察热点，让玩家近看墙上小钟的不同步、减速和最终同向停止，不作为独立可见钟表。",
+        "state": "always"
+      },
+      {
+        "id": "low_door_hotspot",
+        "purpose": "透明交互热点，位于最上层低木门，要求 stair_climbed_twice 后触发 low_door_opened。",
+        "state": "before"
+      },
+      {
+        "id": "table_approach_hotspot",
+        "purpose": "透明交互热点，位于庭院餐桌前，要求 low_door_opened 后触发 table_approached。",
+        "state": "before"
+      },
+      {
+        "id": "clock_sound_slowing_overlay",
+        "purpose": "非主体可视节奏层，用淡弱钟面回光和节拍拖影强化钟声越来越慢。",
+        "state": "always"
+      },
+      {
+        "id": "final_stillness_vignette",
+        "purpose": "终局静止层，在 table_approached 后轻微压暗边缘并冻结尘粒，突出所有钟停住。",
+        "state": "after"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "clock_tick_deceleration",
+        "trigger": "stair_climbed_once",
+        "visualJob": "把钟摆、指针拖影和钟面微光的节奏逐步拉慢，支撑每走一层钟声慢一点的读法。"
+      },
+      {
+        "id": "upper_landing_reveal",
+        "trigger": "stair_climbed_twice",
+        "visualJob": "让最上层平台和低矮木门从楼梯阴影中显出，同时把楼梯间整体节拍压慢。"
+      },
+      {
+        "id": "low_door_threshold_open",
+        "trigger": "low_door_opened",
+        "visualJob": "门板按铰链慢开，门缝后依次露出地砖、桌腿、餐桌和小庭院，保持门框前景遮挡。"
+      },
+      {
+        "id": "plate_stair_growth",
+        "trigger": "table_approached",
+        "visualJob": "盘中楼梯从旋转小物变为可行走结构，穿过桌面并接回身后楼梯，强调盘沿、桌面遮挡和尺度变化。"
+      },
+      {
+        "id": "all_clocks_align_stop",
+        "trigger": "table_approached",
+        "visualJob": "在楼梯接合完成时，让所有小钟指针以短暂追赶动作停到同一方向，随后冻结钟摆和尘粒。"
+      }
+    ],
+    "dreamResponseUnits": [
+      {
+        "id": "response-1",
+        "trigger": "stair_climbed_once",
+        "playerAction": "沿第一段窄楼梯上行",
+        "visibleResponse": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+        "responseMode": "motion",
+        "persistent": true
+      },
+      {
+        "id": "response-2",
+        "trigger": "stair_climbed_twice",
+        "playerAction": "继续上到最上层",
+        "visibleResponse": "上层低木门完整显现，小钟更慢，楼梯间光线变冷变静。",
+        "responseMode": "motion",
+        "persistent": true
+      },
+      {
+        "id": "response-3",
+        "trigger": "low_door_opened",
+        "playerAction": "推开低矮木门",
+        "visibleResponse": "门后显露很小庭院和中央餐桌，而不是钟楼外部。",
+        "responseMode": "space_rewrite",
+        "persistent": true
+      },
+      {
+        "id": "response-4",
+        "trigger": "table_approached",
+        "playerAction": "靠近餐桌观察盘子",
+        "visibleResponse": "盘中小楼梯长出、穿过桌面、接回身后楼梯，所有小钟指针停到同一方向。",
+        "responseMode": "transformation",
+        "persistent": true
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "stair_climbed_once",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "沿第一段窄楼梯上行",
+        "after": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "stair_climbed_twice",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "继续上到最上层",
+        "after": "上层低木门完整显现，小钟更慢，楼梯间光线变冷变静。",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "low_door_opened",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "推开低矮木门",
+        "after": "门后显露很小庭院和中央餐桌，而不是钟楼外部。",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "table_approached",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "靠近餐桌观察盘子",
+        "after": "盘中小楼梯长出、穿过桌面、接回身后楼梯，所有小钟指针停到同一方向。",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated by scripts/generate-dream-game-bundle.mjs. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "director -> strict gameSpec -> strict extension -> assemble -> build"
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "readabilityStrategy": "present",
+    "worldResponses": "present",
+    "notGenericParticles": "custom effects named by dream mechanism",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "clock-stair-courtyard-v623-stream-fallback-v2",
+    "status": "candidate",
+    "title": "钟楼楼梯庭院 v6.2.3 stream fallback",
+    "dreamCore": "这个梦值得做成交互游戏，因为它把“往上走”变成可感知的时间减速，最后让盘中微型楼梯长成现实楼梯，形成一个清楚、诡异且可玩的空间闭环。",
+    "dreamMechanism": "楼层越高，时间越慢，微型楼梯反向长回现实",
+    "chosenStructure": "transform",
+    "whyThisStructure": "玩家的路线看似从楼梯到庭院，实质是同一条楼梯在盘中变形后接回自身，核心体验是空间变形和时间停滞。",
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己站在旧钟楼内部的狭窄螺旋/折返楼梯间，身边是贴墙上升的石阶和密集小钟。",
+      "mainSpatialRead": "核心空间是楼梯间到低木门再到小庭院的连续阈限：玩家先在楼梯内部上行，随后通过矮门看到并进入一个不应存在的小庭院，最终餐桌盘中的楼梯长出并接回身后的真实楼梯。",
+      "mustRecognize": [
+        "旧钟楼窄楼梯间",
+        "墙上很多小钟",
+        "低矮木门",
+        "小庭院",
+        "庭院中央餐桌",
+        "空盘子",
+        "盘中正在转动的小楼梯",
+        "长出并接回身后楼梯的楼梯段",
+        "所有小钟指针同向停住"
+      ],
+      "scaleStrategy": "deliberately_unstable",
+      "scaleReference": [
+        "窄楼梯踏步宽度",
+        "墙面挂钟尺寸重复",
+        "低木门门框高度",
+        "庭院矮墙和地砖",
+        "餐桌桌腿与盘子直径",
+        "玩家身后楼梯扶手"
+      ],
+      "visualReadingOrder": [
+        "先看懂旧钟楼内部：窄石阶、贴墙小钟、向上路线",
+        "再看懂越走越慢：钟摆和指针节拍被逐层拖长",
+        "然后看懂最上层低木门：门后不是户外开阔处，而是一个被门框压住的小庭院",
+        "最后看懂餐桌盘子：盘中小楼梯旋转、长大、穿桌、接回身后楼梯，所有小钟停止同向"
+      ]
+    },
+    "changeOrganization": {
+      "mode": "single_main_chain",
+      "whyThisMode": "原梦是一条连续上行链：楼梯上升导致钟声变慢，低门打开导致空间误位，靠近餐桌导致盘中楼梯长出并接回原楼梯。所有变化都围绕同一条楼梯和时间节奏推进，不应把钟、门、庭院、餐桌平均拆成无关事件。",
+      "mainChangeChain": [
+        "玩家在窄楼梯间上行，墙上小钟仍在不同步地轻响",
+        "每触发一层上行，钟摆和指针速度明显放慢，声音间隔拉长",
+        "到最上层，低矮木门成为唯一前路，推开后露出小庭院而非钟楼外部",
+        "玩家靠近庭院餐桌，盘中旋转楼梯从小物尺度长出",
+        "楼梯穿过桌面并向玩家身后延伸，最终接上原楼梯",
+        "所有小钟指针停在同一方向，世界进入静止闭合"
+      ],
+      "secondaryChanges": [
+        "楼梯间越往上光线越冷、尘粒越慢，用于辅助钟声减速",
+        "低门打开时门框仍留在前景，提醒玩家庭院来自钟楼内部阈限",
+        "餐桌桌布和盘沿被长出的楼梯顶起，但不变成新的主体"
+      ],
+      "readabilityRisk": "如果主次处理不好，玩家可能把它误读成收集钟表、寻找餐食或进入普通庭院，而不是一条楼梯把时间和空间折回自身的梦。"
+    },
+    "experienceDensity": {
+      "mode": "medium",
+      "whyThisDensity": "梦境短但锚点丰富，适合做成两个密实空间阶段加一个闭合变化；如果压缩成一次点击会丢失逐层变慢和门后误位，如果扩写成多地点冒险会背离原文。",
+      "playableBeats": [
+        "建立段：在旧钟楼窄楼梯间上行，读懂石阶、墙钟和向上路线",
+        "深化段：每上一层钟声变慢，玩家感到楼梯间时间被拉长，到达低矮木门",
+        "阈限段：推开低门，门框后出现小庭院与餐桌，保留钟楼门框作为来源证据",
+        "闭合段：靠近餐桌，盘中楼梯长出穿桌接回身后楼梯，所有小钟同向停住"
+      ],
+      "spaceProgression": "few_levels",
+      "sideObservations": [
+        "可检查墙上一组小钟，看到它们尚未完全同向但每层更接近停滞",
+        "可在低木门前短暂停留，看到门缝后不是天空而是庭院地砖和桌腿"
+      ],
+      "avoidCompression": "不能省略逐层钟声变慢、低门后非外部而是小庭院、盘中楼梯长出并接回身后楼梯、所有小钟同向停止这四个核心体验。"
+    },
+    "bestWorldResponse": {
+      "sceneId": "old-clock-stairwell",
+      "trigger": "stair_climbed_once",
+      "playerAction": "沿第一段窄楼梯上行",
+      "visibleResponse": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+      "whyItWorked": "盘中微型楼梯不是瞬间变大，而是从空盘里缓慢长出、穿桌、越过门槛并接回身后楼梯，同时所有小钟指针同向停住。"
+    },
+    "bestSceneMutation": {
+      "sceneId": "old-clock-stairwell",
+      "trigger": "stair_climbed_once",
+      "before": "沿第一段窄楼梯上行",
+      "after": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+      "whyItWorked": "盘中微型楼梯不是瞬间变大，而是从空盘里缓慢长出、穿桌、越过门槛并接回身后楼梯，同时所有小钟指针同向停住。"
+    },
+    "weakPoint": {
+      "sceneId": "low-door-courtyard-table",
+      "problem": "最容易失败的是把庭院当成普通新地点，或把盘中楼梯画成独立道具；必须用门框、桌面遮挡和身后楼梯连接保持空间连续。",
+      "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+    },
+    "extensionCapabilities": [
+      "clock_tick_deceleration",
+      "upper_landing_reveal",
+      "low_door_threshold_open",
+      "plate_stair_growth",
+      "all_clocks_align_stop"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [],
+    "doNotOvergeneralize": [
+      "不要做成解谜钟塔、找钥匙开门、传送到花园或收集钟表的模板游戏；它是一次上楼、开低门、靠近餐桌后发生的空间闭合梦。"
+    ]
+  }
+}

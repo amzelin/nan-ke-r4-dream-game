@@ -1,0 +1,11 @@
+{
+  "slug": "library-tide-drawer-v61-reading-order",
+  "id": "library-tide-drawer-v61-reading-order-v2",
+  "label": "图书馆潮汐抽屉 v6.1",
+  "status": "candidate",
+  "aliases": [
+    "library-tide-drawer-v61-reading-order"
+  ],
+  "appModule": "apps/mobile/src/game/generated/library-tide-drawer-v61-reading-order",
+  "preview": "/pixel-dream?dream=library-tide-drawer-v61-reading-order"
+}

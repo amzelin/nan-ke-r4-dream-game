@@ -1,0 +1,39 @@
+{
+  "dreamId": "death-elevator-return-source-tight-v2",
+  "status": "candidate",
+  "title": "临终电梯归处",
+  "dreamCore": "临终的时间被压缩成一部电梯的上升、停靠与回返，玩家不是解谜，而是在有限可操作中看见死亡前最后几个相遇如何把归处推近。",
+  "dreamMechanism": "临终电梯停靠",
+  "chosenStructure": "transform",
+  "whyThisStructure": "原文只有一个容器电梯和三个连续锚点：外卖小哥、老奶奶、回到想去的地方；最忠实的结构是同一电梯内部随停靠变形，而不是扩成多地点旅程。",
+  "bestWorldResponse": {
+    "sceneId": "last-elevator-cabin",
+    "trigger": "near_elevator_door",
+    "playerAction": "进入电梯后向中央门移动",
+    "visibleResponse": "边缘阴影收紧，楼层数字像临终倒计时般暗亮，门缝出现红色外卖箱反光",
+    "whyItWorked": "同一扇电梯门三次改变开启方式：外卖小哥掠过、老奶奶停顿、归处亮开，既忠实短梦顺序又有可玩推进。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "last-elevator-cabin",
+    "trigger": "near_elevator_door",
+    "before": "进入电梯后向中央门移动",
+    "after": "边缘阴影收紧，楼层数字像临终倒计时般暗亮，门缝出现红色外卖箱反光",
+    "whyItWorked": "同一扇电梯门三次改变开启方式：外卖小哥掠过、老奶奶停顿、归处亮开，既忠实短梦顺序又有可玩推进。"
+  },
+  "weakPoint": {
+    "sceneId": "last-elevator-cabin",
+    "problem": "原文极短，最终归处缺少具体视觉锚点；方案必须保持无名方向感，避免擅自画成家、医院或天堂。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "door_slit_light_sweep",
+    "terminal_breath_vignette",
+    "slow_cabin_sink",
+    "return_overexposure_open"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成收集乘客、选择楼层或解谜逃脱；玩家是在临终电梯里见到两个人并最终回到想去的地方。"
+  ]
+}

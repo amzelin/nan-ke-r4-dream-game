@@ -1,0 +1,312 @@
+{
+  "title": "图书馆潮汐抽屉 v6.1",
+  "coreEmotion": "这个梦值得做成交互游戏，因为旧阅览室的秩序被潮水从书桌、钟、抽屉和门缝逐层改写，玩家每次靠近都能看见同一个空间变成码头边缘。",
+  "playerRole": "梦境里的行动者",
+  "structure": "transform",
+  "playableClosure": {
+    "type": "terminal",
+    "intent": "停在玩家持卡站到码头化门框前，图书馆窗户远处发亮，保留是否离开的暧昧。"
+  },
+  "sourceDreamText": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "旧图书馆阅览室",
+      "书桌排得很整齐",
+      "桌面像很浅的水面一样晃",
+      "墙上的钟停在三点",
+      "秒针在玻璃后面游动",
+      "管理员不说话",
+      "管理员推来一张借书卡",
+      "最底层书架的抽屉",
+      "书页之间开始渗水",
+      "整排书架像船一样慢慢离开墙面",
+      "阅览室门缝里出现黑色海面",
+      "门后传来翻书声",
+      "拿着借书卡走过去",
+      "门框变成码头",
+      "图书馆的窗户在远处像灯塔一样亮着"
+    ],
+    "inventedDetails": [
+      "用长排桌脚、椅背、书架底座和地板格线帮助读出阅览室尺度",
+      "用门槛、门框阴影和黑水反光帮助读出门缝后的海面",
+      "用管理员柜台边缘和手部推卡动作帮助读出借书卡来源",
+      "用远处小窗光点形成灯塔感，但不命名新地点"
+    ],
+    "rejectedExpansions": [
+      "不新增海港城市、船员、航行目的地或海上关卡",
+      "不把借书卡解释成钥匙、船票或通行证之外的新剧情",
+      "不新增会说话的管理员对白",
+      "不添加通用传送门、谜题按钮或收集物链条",
+      "不把窗户灯塔扩展成真正灯塔建筑"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在旧图书馆阅览室的桌列和管理员柜台之间，远端可见书架底层抽屉与阅览室大门",
+    "mainSpatialRead": "一个固定阅览室空间：前景是桌列与柜台，中景是整排书架，远端是门缝；门和窗是同一房间边界，后期被海面改写",
+    "mustRecognize": [
+      "整齐书桌和浅水般晃动的桌面",
+      "停在三点但秒针游动的墙钟",
+      "无声推卡的管理员",
+      "最底层书架抽屉",
+      "逐渐离墙的书架船体",
+      "出现黑色海面的门缝",
+      "变成码头的门框与远处亮窗"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "桌脚和椅背",
+      "书架格层",
+      "墙钟高度",
+      "门框和门槛",
+      "窗格",
+      "玩家身高与管理员柜台"
+    ],
+    "visualReadingOrder": [
+      "先读懂自己在旧阅览室中，桌列整齐但桌面在轻晃",
+      "再读懂管理员无声推来借书卡，墙钟的秒针像鱼一样在玻璃后游",
+      "然后读懂底层抽屉被拉开后书页渗水，整排书架像船离墙",
+      "最后读懂远端门缝后的黑海和门框变码头，窗户远亮如灯塔"
+    ],
+    "allowedReadabilityExpansion": [
+      "补充柜台、门槛、地板格线、书架阴影和窗格作为空间参照",
+      "让桌面水纹、秒针游动、书页渗水和书架漂移成为连续动画",
+      "用前景门框遮挡玩家和黑海，增强内外关系",
+      "用远窗缩小成亮点，表达距离而不新增地点"
+    ],
+    "forbiddenExpansion": [
+      "不能新增海港、船只航行路线或码头居民",
+      "不能让管理员解释梦的含义",
+      "不能把黑海变成战斗或逃脱关卡",
+      "不能用普通传送门替代门框变码头"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都从同一阅览室的借书流程推进：卡、抽屉、书架、门缝、门框，适合一条清楚主链，而不是把钟、水、书架、海面平均铺开。",
+    "mainChangeChain": [
+      "静止旧阅览室中桌面先像浅水晃动",
+      "管理员推来借书卡，玩家获得可走向抽屉的理由",
+      "拉开底层抽屉后书页渗水，书架开始像船离墙",
+      "书架漂移暴露更深的门缝黑海和翻书声",
+      "持卡走近门，门框逐帧变成码头，远处窗户亮成灯塔感"
+    ],
+    "secondaryChanges": [
+      "墙钟保持三点静止，只有秒针在玻璃后游动，作为时间停滞的背景节奏",
+      "桌面水纹随抽屉打开加重，但不抢过书架漂移主动作",
+      "门后翻书声可用页面影子和细微纸浪表现，不新增说话者"
+    ],
+    "readabilityRisk": "如果所有意象同时动，玩家会误读成普通水灾图书馆，而不是从借书卡到抽屉再到门框码头的梦内阅读顺序。"
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "旧图书馆阅览室，包含柜台、整齐桌列、墙钟、低层书架抽屉、远端门和窗户",
+    "phaseVsSceneReason": "桌面晃、秒针游、推卡、拉抽屉、书架离墙、门缝现海、门框变码头都发生在同一阅览室边界内，是状态阶段；玩家没有真正抵达新的海港地点，所以不拆成独立海边关卡。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "转场只能来自抽屉拉开、书架离墙和门框改写；不使用通用加载通道或传送门。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "door",
+      "window",
+      "gap",
+      "counter"
+    ],
+    "frame": "阅览室以地板透视线、墙面书架、远端门框、窗格和管理员柜台形成房间壳；门框在后期保留外轮廓但材质逐步变成湿木码头。",
+    "inside": "玩家在室内地板和桌列之间移动，前景桌角与柜台遮挡下半身，确保这是室内视角。",
+    "outside": "门缝后先是窄黑线，抽屉后扩大为黑色海面反光；远处窗户光点仍属于图书馆建筑的可见回望，不变成新地点主画面。",
+    "occlusion": "前景桌沿、柜台、书架侧板和门框遮挡水面、玩家脚部和漂移书架，表现内外层次。",
+    "movingParts": [
+      "桌面浅水波纹",
+      "墙钟玻璃后的秒针",
+      "管理员推卡的手",
+      "底层抽屉",
+      "书页渗水",
+      "整排书架离墙漂移",
+      "门缝黑海反光",
+      "门框木板化为码头",
+      "远处窗光闪烁"
+    ],
+    "scaleReferences": [
+      "桌脚",
+      "椅背",
+      "柜台高度",
+      "书架层板",
+      "门框",
+      "窗格",
+      "地板格线"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "library_reading_room_system",
+    "dominantFrame": "完整旧阅览室剖面式主视觉，覆盖桌列、柜台、墙钟、书架、远门、门缝、窗户和后期码头化门框",
+    "ownsInternalSubjects": [
+      "整齐书桌",
+      "浅水桌面",
+      "墙钟与游动秒针",
+      "管理员剪影和推卡手",
+      "低层抽屉",
+      "书页渗水",
+      "漂移书架",
+      "门缝黑海",
+      "门框码头",
+      "远处窗户灯塔光"
+    ],
+    "stateFlags": [
+      "card_received",
+      "drawer_opened",
+      "shelves_adrift",
+      "door_approached"
+    ],
+    "hotspotsOnlyObjects": [
+      "borrow_card_hotspot",
+      "lower_drawer_hotspot",
+      "door_gap_hotspot",
+      "clock_inspect_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见的书架船",
+      "独立可见的黑海贴图",
+      "独立可见的灯塔",
+      "独立可见的管理员全身角色",
+      "独立可见的墙钟大图标",
+      "独立可见的水波粒子层"
+    ],
+    "whyOneCompositor": "这个梦依赖同一阅览室边界被潮汐逐步改写；用一个主视觉组件能保持桌列、书架、门缝和窗户的空间关系，避免把关键变化拆成漂浮图标。"
+  },
+  "scenes": [
+    {
+      "id": "reading-room-tide",
+      "role": "core",
+      "space": "旧图书馆阅览室",
+      "coreSpaceRead": "室内固定横板空间：前景桌列和柜台，中景低层书架，远端门缝和窗户，所有变化都沿这条深度线推进。",
+      "firstRead": "玩家站在整齐书桌之间，桌面像浅水微晃，远端墙钟停在三点，管理员在柜台后无声看着玩家。",
+      "largestShape": "覆盖中景的大排书架和远端门框共同构成最大形体，后期书架漂移后门框成为最大压屏结构。",
+      "scaleIntent": "near近景主体",
+      "scaleReference": [
+        "桌脚与椅背",
+        "书架格层",
+        "门框和窗格"
+      ],
+      "layers": {
+        "background": "旧墙、停在三点的墙钟、远处窗格和暗门后黑线",
+        "midground": "低层书架、可拉开的底层抽屉、管理员柜台后剪影",
+        "ground": "带透视格线的旧木地板，后期局部出现薄水反光",
+        "world": "玩家、借书卡热点、抽屉热点、门缝热点和书架漂移动作",
+        "foreground": "近处桌角、椅背、柜台边和门框侧影形成遮挡"
+      },
+      "mainInteraction": {
+        "focus": "借书卡、底层抽屉、远端门缝",
+        "playerGesture": "先在柜台前接卡，再走到低层书架拉抽屉，最后持卡走向门缝",
+        "preRead": "阅览室安静整齐，但桌面水纹和游动秒针已经暗示秩序失稳。",
+        "worldResponse": "抽屉拉开后，水从书页间细线渗出，整排书架缓慢离墙漂移，远端门缝露出黑海，门框在玩家靠近时木板化成码头。",
+        "responseFrames": [
+          "抽屉露出潮湿书页，水线沿纸缝向地板滴落",
+          "书架底部像船身一样抬离墙脚，层板投影滑开，门缝黑水变宽",
+          "门框横竖边变成湿木桩和栈板，远处图书馆窗户缩成亮点"
+        ],
+        "stateAfterOrLoop": "door_approached",
+        "playableConsequence": "玩家停在码头化门框前，可回看室内漂移书架和远亮窗户，形成终止画面。"
+      },
+      "visualRisk": "如果书架漂移和门框变化不在同一透视线上，会像两个无关特效；必须让书架离墙后暴露门缝黑海。",
+      "mustShow": [
+        "书架像船一样慢慢离开墙面",
+        "门缝里出现黑色海面",
+        "门框变成码头",
+        "图书馆窗户远处像灯塔一样亮"
+      ]
+    }
+  ],
+  "motionPlan": [
+    {
+      "trigger": "card_received",
+      "movingSubject": "管理员的手和借书卡",
+      "pathOrChange": "手从柜台阴影中横向推出卡片，卡片停在玩家可拾取距离，管理员始终不说话",
+      "timing": "light_push",
+      "readableFrames": [
+        "柜台后只见管理员暗色剪影和放在桌面的卡角",
+        "手掌缓慢把借书卡推出柜台边缘",
+        "卡停在桌面浅水反光上，手收回，沉默保持"
+      ],
+      "resultingState": "card_received",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "drawer_opened",
+      "movingSubject": "底层抽屉、书页水线和整排书架",
+      "pathOrChange": "抽屉向外滑开，水从书页之间渗出，书架整体从墙面缓慢漂离",
+      "timing": "other",
+      "readableFrames": [
+        "抽屉缝先亮出潮湿纸边",
+        "水线滴落到地板，书架底部阴影离开墙脚",
+        "书架像船一样漂到中景，露出后方更深的门缝黑海"
+      ],
+      "resultingState": "shelves_adrift",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "door_approached",
+      "movingSubject": "远端门缝、门框和窗户光",
+      "pathOrChange": "玩家持卡靠近时门缝黑海扩大，门框材质从旧木门套变成湿木码头边，远窗缩远并发亮",
+      "timing": "door_open",
+      "readableFrames": [
+        "门缝是一条黑色海面反光，门后有纸页翻动影",
+        "门框下沿向外延成几块湿木栈板，黑水贴着门槛起伏",
+        "门框读作码头入口，图书馆窗户在远处像灯塔一样亮"
+      ],
+      "resultingState": "dock_frame_revealed",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "clock_inspected",
+      "movingSubject": "墙钟玻璃后的秒针",
+      "pathOrChange": "钟面数字和时针保持三点不动，秒针绕不过刻度而像小鱼一样在玻璃后游动",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "钟停在三点，玻璃有旧反光",
+        "秒针脱离刻度线，在玻璃内侧摆尾游过",
+        "秒针回到三点附近但不推动时间"
+      ],
+      "resultingState": "clock_inspected",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "progressionContract": [
+    {
+      "action": "靠近管理员柜台并接过借书卡",
+      "visibleChange": "管理员手把卡推过浅水反光的桌面，卡成为玩家持有状态",
+      "responseMode": "motion",
+      "stateFlag": "card_received",
+      "persistent": true
+    },
+    {
+      "action": "持卡走到最底层书架抽屉并拉开",
+      "visibleChange": "抽屉滑开，书页渗水，整排书架像船一样慢慢离开墙面",
+      "responseMode": "transformation",
+      "stateFlag": "drawer_opened",
+      "persistent": true
+    },
+    {
+      "action": "等待书架漂移完成并观察门缝",
+      "visibleChange": "书架离墙后的空隙让黑色海面进入门缝，门后翻书声以纸影闪动表现",
+      "responseMode": "space_rewrite",
+      "stateFlag": "shelves_adrift",
+      "persistent": true
+    },
+    {
+      "action": "拿着借书卡走向门缝",
+      "visibleChange": "门框变成码头，黑海贴近门槛，远处图书馆窗户像灯塔一样亮",
+      "responseMode": "space_rewrite",
+      "stateFlag": "door_approached",
+      "persistent": true
+    },
+    {
+      "action": "检查墙钟",
+      "visibleChange": "钟仍停在三点，秒针在玻璃后循环游动，时间不可推进",
+      "responseMode": "stillness",
+      "stateFlag": "clock_inspected",
+      "persistent": false
+    }
+  ]
+}

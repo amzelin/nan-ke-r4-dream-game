@@ -1,0 +1,529 @@
+{
+  "slug": "death-elevator-return-v4-llm",
+  "id": "death-elevator-return-v4-llm-v2",
+  "label": "临终电梯归处 v4 LLM",
+  "status": "candidate",
+  "aliases": [
+    "death-elevator-return-v4-llm"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "临终电梯归处 v4 LLM",
+    "coreEmotion": "一个临终前只剩电梯、两次相遇和归处的短梦，适合做成狭窄空间里缓慢显影的横板互动，让玩家在有限操作中感到时间被电梯一层层收走。",
+    "playerRole": "梦境里的行动者",
+    "structure": "transform",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "终点不是胜利或谜题解答，而是电梯门终于不再关回，玩家只能向门外暖光走去。"
+    },
+    "sourceDreamText": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方",
+    "sourceAnchorAudit": {
+      "literalAnchors": [
+        "自己临近死亡",
+        "死亡前的一段时间",
+        "遇到这个电梯",
+        "乘坐着这个电梯",
+        "看到了一位外卖小哥",
+        "看到了一位老奶奶",
+        "最终回到了我想去的地方"
+      ],
+      "inventedDetails": [
+        "电梯内的金属墙、楼层灯、门缝、扶手和地面反光，用于让空间第一眼可读",
+        "外卖小哥以门外短暂停靠的剪影和保温箱呈现，用于强化人物身份",
+        "老奶奶以慢步、拐杖或手扶门框姿态呈现，用于强化人物年龄和相遇节奏",
+        "归处只表现为门外暖光、熟悉但不命名的轮廓和安静地面，不解释它是什么地方"
+      ],
+      "rejectedExpansions": [
+        "不新增医院、阴间、审判厅、天堂、家乡站名或具体目的地名称",
+        "不把外卖小哥和老奶奶扩展成任务 NPC 或支线剧情",
+        "不加入死神、亲人团聚、钥匙收集、选择善恶或传送门",
+        "不解释死亡机制或把电梯设定成明确的来世交通系统"
+      ]
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼站在一部老旧电梯内部，面对双开门，背后是金属轿厢和低低闪烁的楼层灯",
+      "mainSpatialRead": "核心空间是电梯内向门外看；门是唯一出口，所有相遇都发生在门打开或门缝显影的短暂停靠中",
+      "mustRecognize": [
+        "电梯轿厢",
+        "双开电梯门",
+        "楼层灯或按钮面板",
+        "外卖小哥",
+        "老奶奶",
+        "最后未命名的想去之处"
+      ],
+      "scaleStrategy": "intimate",
+      "scaleReference": [
+        "电梯门框",
+        "轿厢地板格线",
+        "按钮面板高度",
+        "扶手",
+        "门外走廊地面线",
+        "人物与门框的身高比例"
+      ],
+      "allowedReadabilityExpansion": [
+        "电梯门轨、门板缝、按钮面板、扶手、顶灯、地面反光",
+        "外卖箱、头盔或骑手外套的色块剪影",
+        "老奶奶的佝偻姿态、慢步、手扶门框",
+        "临终感通过灯光变冷、呼吸式暗角、楼层数字失真表现",
+        "归处通过暖光、门外静止轮廓和开放地面表现"
+      ],
+      "forbiddenExpansion": [
+        "新增明确医院病房或病床开场",
+        "新增具体城市、楼层名称、来世站台或天堂地狱",
+        "新增外卖任务、搀扶任务、道具收集或路线选择",
+        "新增解释性旁白替代世界变化",
+        "把归处指定为某个现实地点"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "elevator-before-death",
+        "role": "core",
+        "space": "老旧电梯轿厢内部，横板视角从侧面略斜看向双开门，玩家站在轿厢地板中央偏左。",
+        "coreSpaceRead": "玩家被限制在电梯内，门占据画面右半，按钮面板和楼层灯说明这是可乘坐的电梯，不是普通房间。",
+        "firstRead": "一部狭窄电梯正在下行或失去楼层意义，最大形体是沉重的双开门，玩家很小但仍是人物尺度。",
+        "largestShape": "压住画面右侧的电梯双开门与门框",
+        "scaleIntent": "near近景主体",
+        "scaleReference": [
+          "双开门框",
+          "按钮面板",
+          "扶手",
+          "地板格线"
+        ],
+        "layers": {
+          "background": "暗金属轿厢后墙，微弱竖向划痕和冷色顶灯",
+          "midground": "电梯门、门轨、按钮面板、楼层数字灯",
+          "ground": "窄电梯地板，反光格线指向门缝",
+          "world": "玩家角色、电梯门缝、按钮可交互区域",
+          "foreground": "暗角、轻微呼吸式黑边和门框近景遮挡"
+        },
+        "mainInteraction": {
+          "focus": "按钮面板和门缝",
+          "playerGesture": "靠近按钮面板并按住交互，或站到门前凝视门缝",
+          "preRead": "楼层灯没有显示正常数字，只像临终倒计时一样微弱闪动，门缝里没有明确外景。",
+          "worldResponse": "电梯轻震，按钮灯从冷白变成病弱的黄，门缝扩大一点，外卖小哥的轮廓先从保温箱色块显出，再和走廊地面一起被切入门外。",
+          "responseFrames": [
+            "按钮灯亮起但楼层数字短暂空白，轿厢顶灯压暗，玩家影子被拉长到门口",
+            "双开门只开到半掌宽，门外先出现一条走廊地面线和外卖箱的方形色块",
+            "门继续开到半身宽，外卖小哥停在门外侧身经过，看见但不进入，电梯内响起短促停靠感"
+          ],
+          "stateAfterOrLoop": "flag_seen_courier",
+          "playableConsequence": "门重新合拢后，电梯内部更暗，按钮面板少了一排正常楼层，只剩下一次可继续触发的停靠。"
+        },
+        "visualRisk": "外卖小哥如果太小会像普通路人，必须用门框比例、头盔剪影和大保温箱让身份一眼成立。",
+        "mustShow": [
+          "电梯门确实在电梯内打开",
+          "外卖小哥只是被看见，不被扩展成任务"
+        ]
+      },
+      {
+        "id": "elevator-second-stop",
+        "role": "transition",
+        "space": "同一电梯轿厢，门外不换成完整新地点，只显出一段更安静、更慢的门口空间。",
+        "coreSpaceRead": "玩家仍在电梯里，世界通过门口停靠更新；电梯是梦的容器，老奶奶是第二次可见相遇。",
+        "firstRead": "电梯比刚才更窄，门缝光更低，最大形体仍是电梯门，但门外站着一位缓慢靠近的老奶奶。",
+        "largestShape": "半开的电梯门和被门框截断的老奶奶身影",
+        "scaleIntent": "human人物尺度",
+        "scaleReference": [
+          "门框高度",
+          "扶手高度",
+          "按钮面板高度",
+          "老奶奶与玩家的身高差"
+        ],
+        "layers": {
+          "background": "轿厢后墙更暗，楼层数字灯变成模糊横线",
+          "midground": "半开的门板、门外短窄地面、低亮度墙面",
+          "ground": "电梯地板与门外地面之间有一条明显门槛",
+          "world": "玩家、老奶奶剪影、门边扶手、可交互门缝",
+          "foreground": "门板遮挡老奶奶一部分身体，形成被看见但无法完全到达的距离"
+        },
+        "mainInteraction": {
+          "focus": "半开的电梯门",
+          "playerGesture": "玩家走到门前再次按住交互，像试图让门为她多停一会儿",
+          "preRead": "门外只有缓慢移动的脚步和一只扶住门框的手，电梯门开始自动回收。",
+          "worldResponse": "门没有完全听玩家控制，而是在夹住又松开的节奏里为老奶奶留出短暂停顿；她经过门口，光从她身后变暖一点，随后电梯继续向最后一站滑去。",
+          "responseFrames": [
+            "门板开始合拢，老奶奶的手先搭上门框，门缝里的光被她的身影挡住",
+            "玩家按住后门短暂反弹，老奶奶慢慢走完整个门口宽度，拐杖或脚步形成清晰节奏",
+            "她离开视野后门不是砰然关闭，而是缓慢收窄，电梯里的冷光退去一层"
+          ],
+          "stateAfterOrLoop": "flag_seen_grandmother",
+          "playableConsequence": "玩家获得最后一次门前行动；电梯按钮全部熄灭，只剩门缝自己发出暖光。"
+        },
+        "visualRisk": "老奶奶不能变成新主线人物；她的停留应是被看见的一刻，而不是需要帮助或对话的任务。",
+        "mustShow": [
+          "老奶奶的年老姿态",
+          "玩家无法真正改变电梯行程，只能让停靠被看清"
+        ]
+      },
+      {
+        "id": "elevator-return-place",
+        "role": "closure",
+        "space": "仍从电梯内看出去，但门外从狭窄走廊变成未命名的开放暖光地面，像玩家想去的地方终于贴到门口。",
+        "coreSpaceRead": "空间关系是电梯抵达归处，归处不是另一套可探索大地图，而是门外可踏入的终点。",
+        "firstRead": "最大形体从电梯门变成门外铺开的暖光，电梯门框成为最后的边界，玩家站在门槛内侧。",
+        "largestShape": "从完全打开的电梯门外涌入的暖色归处光面",
+        "scaleIntent": "hero巨大压屏",
+        "scaleReference": [
+          "电梯门框",
+          "门槛",
+          "玩家小身影",
+          "轿厢地板与门外地面的连续线"
+        ],
+        "layers": {
+          "background": "门外没有命名标识，只有柔和的远处轮廓和稳定暖光",
+          "midground": "完全打开的电梯门板收在两侧，门框像相框一样包住归处",
+          "ground": "电梯地板线与门外地面线对齐，形成可走出的路径",
+          "world": "玩家、门槛、最后一步的交互区域",
+          "foreground": "电梯内侧暗框和逐渐静止的黑边，强调身后空间关闭"
+        },
+        "mainInteraction": {
+          "focus": "门槛外的暖光地面",
+          "playerGesture": "玩家向右走出电梯，不再按按钮",
+          "preRead": "按钮面板全黑，门不再催促关闭，门外光稳定得不像临时停靠。",
+          "worldResponse": "玩家跨过门槛后，电梯内的暗色留在身后，门外地面承接玩家脚步；电梯门在画面左侧无声合拢，归处保持开放但不解释。",
+          "responseFrames": [
+            "玩家脚尖越过门槛，轿厢内的顶灯彻底熄灭，门外暖光没有闪烁",
+            "玩家全身进入门外，电梯门框缩成左侧暗色边界，按钮面板不再可交互",
+            "电梯门在身后慢慢合上，画面停在未命名暖光和安静地面上，结束"
+          ],
+          "stateAfterOrLoop": "flag_returned",
+          "playableConsequence": "进入终局，玩家不能返回电梯继续寻找解释，只能停在已经抵达的安静归处。"
+        },
+        "visualRisk": "归处不能画成明确天堂、老家或医院出口；只用光、地面连续和电梯停止表达抵达。",
+        "mustShow": [
+          "玩家最终走出电梯",
+          "回到想去的地方但不命名"
+        ]
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "进入电梯后靠近按钮面板并交互",
+        "visibleChange": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+        "responseMode": "motion",
+        "stateFlag": "flag_seen_courier",
+        "persistent": true
+      },
+      {
+        "action": "在更暗的电梯里靠近门缝并按住交互",
+        "visibleChange": "门板合拢又反弹，老奶奶扶着门框慢慢经过，门外光变暖",
+        "responseMode": "motion",
+        "stateFlag": "flag_seen_grandmother",
+        "persistent": true
+      },
+      {
+        "action": "按钮熄灭后走向自行发光的门缝",
+        "visibleChange": "电梯门完全打开，轿厢地板线与门外暖光地面连成一条可走路径",
+        "responseMode": "space_rewrite",
+        "stateFlag": "flag_return_open",
+        "persistent": true
+      },
+      {
+        "action": "跨过门槛离开电梯",
+        "visibleChange": "电梯内光熄灭，门在身后合拢，画面停在未命名归处",
+        "responseMode": "stillness",
+        "stateFlag": "flag_returned",
+        "persistent": true
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "临终电梯的停靠显影",
+      "playerOperates": "玩家在电梯内缓慢靠近门、按住开门或凝视门缝，让电梯停靠并显出一次相遇",
+      "worldResponse": "电梯门不是普通开启，而是把门外一小段时间切进来：外卖小哥、老奶奶、最后的归处依次在门缝光里出现，电梯空间也随之变暗、变窄、变静"
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼站在一部老旧电梯内部，面对双开门，背后是金属轿厢和低低闪烁的楼层灯",
+      "mainSpatialRead": "核心空间是电梯内向门外看；门是唯一出口，所有相遇都发生在门打开或门缝显影的短暂停靠中",
+      "mustRecognize": [
+        "电梯轿厢",
+        "双开电梯门",
+        "楼层灯或按钮面板",
+        "外卖小哥",
+        "老奶奶",
+        "最后未命名的想去之处"
+      ],
+      "scaleStrategy": "intimate",
+      "scaleReference": [
+        "电梯门框",
+        "轿厢地板格线",
+        "按钮面板高度",
+        "扶手",
+        "门外走廊地面线",
+        "人物与门框的身高比例"
+      ],
+      "allowedReadabilityExpansion": [
+        "电梯门轨、门板缝、按钮面板、扶手、顶灯、地面反光",
+        "外卖箱、头盔或骑手外套的色块剪影",
+        "老奶奶的佝偻姿态、慢步、手扶门框",
+        "临终感通过灯光变冷、呼吸式暗角、楼层数字失真表现",
+        "归处通过暖光、门外静止轮廓和开放地面表现"
+      ],
+      "forbiddenExpansion": [
+        "新增明确医院病房或病床开场",
+        "新增具体城市、楼层名称、来世站台或天堂地狱",
+        "新增外卖任务、搀扶任务、道具收集或路线选择",
+        "新增解释性旁白替代世界变化",
+        "把归处指定为某个现实地点"
+      ]
+    },
+    "heroMomentSpec": {
+      "trigger": "玩家在电梯门前或按钮面板处交互三次，每次都来自可见物件：按钮、门缝、门槛",
+      "preRead": "电梯门是唯一出口，楼层灯异常，玩家知道自己正在临终前乘坐这部电梯，但不知道门外会是什么。",
+      "responseFrames": [
+        "第一次停靠：门缝切入外卖小哥，电梯仍像现实空间但楼层开始失效",
+        "第二次停靠：门缝为老奶奶短暂停住，电梯控制变弱，玩家只能看见而不能改写",
+        "最终抵达：门完全打开，按钮熄灭，玩家走出电梯进入未命名归处"
+      ],
+      "stateAfterOrLoop": "flag_returned 后终止，画面停留在门外暖光与身后合拢的电梯",
+      "playableConsequence": "玩家的每次操作都不是获得道具，而是让临终时间多显影一层；最终操作从按门变成离开电梯。",
+      "readabilityAnchors": [
+        "双开电梯门和门框",
+        "外卖箱与骑手剪影",
+        "老奶奶慢步姿态",
+        "门外暖光和连续地面"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "customSprites": [
+      {
+        "id": "elevator_cabin",
+        "purpose": "承载整个梦的核心空间，包含轿厢墙、地板、扶手和暗角遮挡",
+        "state": "always"
+      },
+      {
+        "id": "elevator_doors",
+        "purpose": "表现双开门、门缝宽度、合拢反弹和最终完全打开",
+        "state": "always"
+      },
+      {
+        "id": "floor_panel",
+        "purpose": "显示临终前楼层失效、按钮变暗和最后不可交互",
+        "state": "always"
+      },
+      {
+        "id": "player_dying_silhouette",
+        "purpose": "玩家小身影与电梯门框形成尺度关系，动作以靠近、按住、跨出为主",
+        "state": "always"
+      },
+      {
+        "id": "delivery_rider",
+        "purpose": "第一次停靠的外卖小哥，靠头盔、外套色块和大保温箱识别",
+        "state": "before"
+      },
+      {
+        "id": "grandmother_figure",
+        "purpose": "第二次停靠的老奶奶，靠慢步、佝偻姿态和扶门框动作识别",
+        "state": "before"
+      },
+      {
+        "id": "return_threshold",
+        "purpose": "最终归处的门外暖光地面和不命名远处轮廓，承接玩家离开",
+        "state": "after"
+      },
+      {
+        "id": "doorframe_shadow",
+        "purpose": "前景近景遮挡，强调玩家始终从电梯内看向门外",
+        "state": "always"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "terminal_light_breath",
+        "trigger": "进入电梯和每次交互后",
+        "visualJob": "用顶灯明暗和暗角呼吸表现临近死亡的时间压力，不替代具体物件变化"
+      },
+      {
+        "id": "door_slit_reveal",
+        "trigger": "flag_seen_courier 和 flag_seen_grandmother 的门缝开启过程",
+        "visualJob": "让门外人物先从局部色块和地面线显现，再成为完整可读剪影"
+      },
+      {
+        "id": "elevator_jolt",
+        "trigger": "每次停靠交互开始",
+        "visualJob": "轻微横向震动电梯门、扶手和按钮面板，提示乘坐与停靠"
+      },
+      {
+        "id": "return_warm_spill",
+        "trigger": "flag_return_open",
+        "visualJob": "暖光从门外铺到电梯地板，重写空间方向并引导玩家跨出"
+      },
+      {
+        "id": "silent_closure",
+        "trigger": "flag_returned",
+        "visualJob": "玩家离开后电梯内光熄灭、门缓慢合上，形成无文字终止感"
+      }
+    ],
+    "dreamResponseUnits": [
+      {
+        "id": "response-1",
+        "trigger": "flag_seen_courier",
+        "playerAction": "进入电梯后靠近按钮面板并交互",
+        "visibleResponse": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+        "responseMode": "motion",
+        "persistent": true
+      },
+      {
+        "id": "response-2",
+        "trigger": "flag_seen_grandmother",
+        "playerAction": "在更暗的电梯里靠近门缝并按住交互",
+        "visibleResponse": "门板合拢又反弹，老奶奶扶着门框慢慢经过，门外光变暖",
+        "responseMode": "motion",
+        "persistent": true
+      },
+      {
+        "id": "response-3",
+        "trigger": "flag_return_open",
+        "playerAction": "按钮熄灭后走向自行发光的门缝",
+        "visibleResponse": "电梯门完全打开，轿厢地板线与门外暖光地面连成一条可走路径",
+        "responseMode": "space_rewrite",
+        "persistent": true
+      },
+      {
+        "id": "response-4",
+        "trigger": "flag_returned",
+        "playerAction": "跨过门槛离开电梯",
+        "visibleResponse": "电梯内光熄灭，门在身后合拢，画面停在未命名归处",
+        "responseMode": "stillness",
+        "persistent": true
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "flag_seen_courier",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "进入电梯后靠近按钮面板并交互",
+        "after": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "flag_seen_grandmother",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "在更暗的电梯里靠近门缝并按住交互",
+        "after": "门板合拢又反弹，老奶奶扶着门框慢慢经过，门外光变暖",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "flag_return_open",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "按钮熄灭后走向自行发光的门缝",
+        "after": "电梯门完全打开，轿厢地板线与门外暖光地面连成一条可走路径",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "flag_returned",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "跨过门槛离开电梯",
+        "after": "电梯内光熄灭，门在身后合拢，画面停在未命名归处",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated by scripts/generate-dream-game-bundle.mjs. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "director -> strict gameSpec -> strict extension -> assemble -> build"
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "readabilityStrategy": "present",
+    "worldResponses": "present",
+    "notGenericParticles": "custom effects named by dream mechanism",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "death-elevator-return-v4-llm-v2",
+    "status": "candidate",
+    "title": "临终电梯归处 v4 LLM",
+    "dreamCore": "一个临终前只剩电梯、两次相遇和归处的短梦，适合做成狭窄空间里缓慢显影的横板互动，让玩家在有限操作中感到时间被电梯一层层收走。",
+    "dreamMechanism": "临终电梯的停靠显影",
+    "chosenStructure": "transform",
+    "whyThisStructure": "梦的文本不是多地点旅行，而是在同一电梯容器里依次看到两个人，最终抵达想去的地方，因此用单一核心空间的连续变形最忠实。",
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼站在一部老旧电梯内部，面对双开门，背后是金属轿厢和低低闪烁的楼层灯",
+      "mainSpatialRead": "核心空间是电梯内向门外看；门是唯一出口，所有相遇都发生在门打开或门缝显影的短暂停靠中",
+      "mustRecognize": [
+        "电梯轿厢",
+        "双开电梯门",
+        "楼层灯或按钮面板",
+        "外卖小哥",
+        "老奶奶",
+        "最后未命名的想去之处"
+      ],
+      "scaleStrategy": "intimate",
+      "scaleReference": [
+        "电梯门框",
+        "轿厢地板格线",
+        "按钮面板高度",
+        "扶手",
+        "门外走廊地面线",
+        "人物与门框的身高比例"
+      ]
+    },
+    "bestWorldResponse": {
+      "sceneId": "elevator-before-death",
+      "trigger": "flag_seen_courier",
+      "playerAction": "进入电梯后靠近按钮面板并交互",
+      "visibleResponse": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+      "whyItWorked": "同一扇电梯门每次开启都不是换背景，而是把临终前的相遇按门缝宽度显影出来，最终门不再关回，玩家从乘坐者变成离开者。"
+    },
+    "bestSceneMutation": {
+      "sceneId": "elevator-before-death",
+      "trigger": "flag_seen_courier",
+      "before": "进入电梯后靠近按钮面板并交互",
+      "after": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+      "whyItWorked": "同一扇电梯门每次开启都不是换背景，而是把临终前的相遇按门缝宽度显影出来，最终门不再关回，玩家从乘坐者变成离开者。"
+    },
+    "weakPoint": {
+      "sceneId": "elevator-return-place",
+      "problem": "原文的“想去的地方”非常抽象，必须保持未命名的抵达感，不能为了可读性把它画成具体家庭、天堂或医院出口。",
+      "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+    },
+    "extensionCapabilities": [
+      "terminal_light_breath",
+      "door_slit_reveal",
+      "elevator_jolt",
+      "return_warm_spill",
+      "silent_closure"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [],
+    "doNotOvergeneralize": [
+      "不要做成三关电梯解谜或收集记忆碎片；这个梦的核心是临终前乘坐电梯时看见两个人并抵达归处。"
+    ]
+  }
+}

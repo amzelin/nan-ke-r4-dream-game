@@ -1,0 +1,102 @@
+{
+  "dreamId": "convenience-store-receipt-road-v623-stable-v2",
+  "status": "candidate",
+  "title": "深夜便利店收据路 v6.2.3 stable",
+  "dreamCore": "这个梦适合做成交互游戏，因为玩家一次真实按铃会让一个已读懂的明亮便利店空间从整齐、空无人声，缓慢改写成收据小路和重复店面的白色循环。",
+  "dreamMechanism": "按铃后便利店把结账纸变成通往自身的路",
+  "chosenStructure": "loop",
+  "whyThisStructure": "原文结尾不是抵达新目的地，而是门外出现另一间一模一样便利店且铃声仍在响，天然形成可感知的空间循环。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己站在深夜便利店入口到收银台之间的室内通道，前方是收银台和玻璃门，左右是货架与冰柜。",
+    "mainSpatialRead": "核心空间是一个明亮便利店房间：玩家在店内，收银台是近中景操作点，货架和冰柜形成侧向纵深，玻璃门是远端边界；门外在结尾变成另一间相同便利店的阈限视角。",
+    "mustRecognize": [
+      "很亮但无人的便利店室内",
+      "收银台",
+      "小铃",
+      "收银机和纸槽",
+      "整齐货架上的面包和饮料",
+      "冰柜玻璃中的月亮倒影",
+      "垂落并卷成路的白色收据",
+      "玻璃门外的一模一样便利店"
+    ],
+    "scaleStrategy": "normal",
+    "scaleReference": [
+      "玻璃自动门门框",
+      "地砖透视线",
+      "收银台高度",
+      "货架层板",
+      "冰柜门把手",
+      "收据纸宽度与地面接触阴影"
+    ],
+    "visualReadingOrder": [
+      "先看懂深夜便利店的亮白室内、空收银台和小铃",
+      "再看懂左右货架与冰柜里不正常的月亮倒影和被注视感",
+      "按铃后看懂货架整体后退、商品包装浮出睡脸",
+      "最后看懂收据从收银机垂地卷成路，并把门外改写成另一间同样便利店"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的变化由唯一动作按铃触发，空间回应按清晰顺序发生：货架后退、包装显脸、收据成路、门外重复。所有异常都围绕同一个便利店空间和收银台系统展开，不应平均铺成多个无关互动。",
+    "mainChangeChain": [
+      "空而过亮的便利店建立，收银台小铃成为唯一主动操作点",
+      "按铃后货架沿地面透视线一排排慢慢后退",
+      "后退中的商品包装浮出睡着的人脸，整齐陈列变成被注视的陈列",
+      "收银机吐出长收据，先垂到地上，再卷成白色小路",
+      "玩家沿收据路到门口，门外街道位置显出另一间一模一样但更白的便利店",
+      "铃声从重复店面内部继续响，形成循环闭合"
+    ],
+    "secondaryChanges": [
+      "冰柜玻璃里的月亮保持漂浮倒影，按铃后轻微随玻璃反光漂移",
+      "荧光灯从正常便利店白逐渐变成更冷、更白的重复白光",
+      "货架价签和包装边缘保持整齐，强化异常发生在已读懂的承载物上"
+    ],
+    "readabilityRisk": "如果把月亮、人脸、收据、门外店面同时触发且同等大小，玩家会误读成杂乱超现实拼贴，而不是按铃导致便利店空间自我后退并生成重复路径。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原文短但锚点密集，适合一个厚实核心空间加一个短阈限闭合；压缩成一次点击会丢失货架后退、包装显脸、收据成路和门外重复的过程，扩写成多地点又会背离原文。",
+    "playableBeats": [
+      "建立段：玩家在无店员的亮便利店内观察收银台、小铃、冰柜月亮和整齐货架",
+      "深化段：按铃后同一空间内货架后退、商品睡脸浮现、收银机吐纸并铺路",
+      "阈限/闭合段：沿收据路走到玻璃门，门外不是街道而是更白的相同便利店，铃声继续"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "靠近冰柜可看到月亮只在玻璃里漂着，冷柜内部仍是普通饮料格",
+      "靠近货架未按铃前，包装正面整齐但角度像在看玩家"
+    ],
+    "avoidCompression": "不能压掉按铃后的慢速过程；不能只让收据瞬间出现；不能把另一间便利店变成一句文字或背景替换。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "midnight-store-core",
+    "trigger": "",
+    "playerAction": "进入便利店后左右移动观察收银台、货架和冰柜",
+    "visibleResponse": "冰柜玻璃中的月亮轻微漂移，货架商品保持整齐但正面角度像在看玩家",
+    "whyItWorked": "按铃后整个已建立的便利店空间按顺序后退、显脸、吐纸成路，最后门外复制成更白的同一便利店。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "midnight-store-core",
+    "trigger": "",
+    "before": "进入便利店后左右移动观察收银台、货架和冰柜",
+    "after": "冰柜玻璃中的月亮轻微漂移，货架商品保持整齐但正面角度像在看玩家",
+    "whyItWorked": "按铃后整个已建立的便利店空间按顺序后退、显脸、吐纸成路，最后门外复制成更白的同一便利店。"
+  },
+  "weakPoint": {
+    "sceneId": "receipt-door-threshold",
+    "problem": "如果门外重复店面画得太像普通新关卡，循环感会减弱；必须保留原门框、脚下收据和持续铃声。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "bell_resonance_lines",
+    "shelf_retreat_parallax",
+    "package_sleep_face_develop",
+    "receipt_paper_unroll",
+    "duplicate_store_whitening"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成收集商品或逃出便利店的模板，也不要把收据路当传送门；它是收银机吐出的纸在地面上慢慢卷成的路。"
+  ]
+}

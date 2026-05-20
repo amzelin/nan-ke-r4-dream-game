@@ -41,7 +41,7 @@ MVP 阶段：
 2. 每个 playable draft 至少有 1 个梦专属核心机制。
 3. 每个关键互动至少触发 1 个可感知的世界回应，而不是只有文字或通用粒子。回应可以是持久改写、运动过程、背景动态、空间变化、群体行为、玩法状态改变或明确的循环/停滞。
 4. 生成代码只落在 dream-specific extension 范围内，不污染 Stable Engine。
-5. 常规链路最多 1-2 次 LLM：主生成一次，必要时 art director patch 一次。
+5. 用户侧是一次生成任务；内部可少量分阶段，但必须共享同一导演蓝图。有限修正只用于 fatal 或最高优先级阻断问题。
 6. 人工评审中，>= 60% 样例被认为“像一个可玩的梦境短篇”，而不是“梦境说明书”。
 7. 经验库中至少有 3 个 accepted Review Cards 后，才把重复能力沉淀到 Base Renderer。
 
@@ -79,14 +79,14 @@ For each generated playable draft:
 
 1. It loads in `/pixel-dream` without TypeScript or runtime blocking errors.
 2. It includes a playable closure: `terminal`, `loop`, `endless`, or `sandbox`.
-3. It includes a `dreamMechanism`: a player action that changes a visible world rule or persistent scene state.
+3. It includes a `dreamMechanism`: a player action, approach, wait, or observation that produces a visible dream-world response.
 4. It has clear layer design: background, midground, ground, world, foreground, effects, UI.
 5. It avoids full-screen triggers; default interaction radius is 40-48px unless justified.
 6. It uses nearby-only hints and avoids marking every interactable object.
 7. It outputs a `review-card.json` with status `candidate`.
 8. Candidate Review Cards are not added to accepted experience until human or automated validation passes.
 9. It uses the shared Stable Engine for movement, camera, interaction detection, dialogue/UI, scene state, and scene switching.
-10. Dream-specific code may improve visuals and scene mutations, but must not replace the shared control scheme or create a separate playable runtime.
+10. Dream-specific code may improve visuals, dream responses, and scene mutations, but must not replace the shared control scheme or create a separate playable runtime.
 
 Playable draft hard rule:
 
@@ -103,7 +103,7 @@ For multi-scene drafts:
 2. Scene transitions come from scene objects, not generic portals.
 3. A corridor, passage, transfer room, vehicle, or other liminal scene is valid when it has a clear dream function, movement texture, atmosphere, or viewpoint shift.
 4. Scene count is adaptive; 2-4 scenes are acceptable when justified by the dream.
-5. Core scenes must have a main interaction that produces a persistent visual change.
+5. Core scenes must have a main interaction that produces a readable response unit and playable consequence. The response may be persistent, temporary, looping, spatial, behavioral, atmospheric, or an explicit no-change state.
 6. Transition scenes are allowed, including corridors, passages, vehicles, liminal rooms, or transfer spaces.
 7. Transition scenes must declare their purpose and provide readable motion, atmosphere, obstruction, or viewpoint change; they cannot be empty loading rooms.
 8. The final scene must deliver a closure image that is stronger than a small prop change, generic white flash, or text reveal.
@@ -161,12 +161,13 @@ Validator 负责：
 - 记录 quality warnings。
 - 不因审美 warning 让流程卡死。
 
-Art Director Patch 负责：
+有限修正负责：
 
-- 仅在质量明显不足、截图暴露问题或用户要求时调用。
+- 仅在 fatal 或最高优先级问题阻断试玩时调用。
 - 最多调用 1 次。
 - 只改 dream-specific extension 或 GameSpec。
 - 不改 Stable Engine。
+- 如果问题是整体导演方向、主视觉或世界回应不成立，应调整 prompt pack 或重新跑 director，而不是继续补稿。
 
 ### Input/Output Contract
 
@@ -204,7 +205,8 @@ LLM Output：`DreamGameBundle`
 - `extensionSpec.customSprites`
 - `extensionSpec.customLayers`
 - `extensionSpec.customEffects`
-- `extensionSpec.sceneMutations`
+- `extensionSpec.dreamResponseUnits`
+- `extensionSpec.sceneMutations` only when the response is a persistent scene rewrite
 - `artDirectorSelfCheck`
 - `reviewCardDraft`
 
@@ -247,7 +249,7 @@ For each benchmark, compare:
 
 - fatal error count
 - warning count
-- number of persistent scene changes
+- number and depth of readable dream response units
 - progression depth
 - dream-specific extension count
 - generic particle reliance
@@ -272,7 +274,7 @@ Regression checks:
 
 - If `GameSpec` schema is unreadable, return failure reason or fallback minimal draft.
 - If extension fails to register, block and report fatal.
-- If output only has text interaction, validator warns and art director patch may add scene mutation.
+- If output only has text interaction, validator warns. If this reflects a weak director plan, regenerate from director or improve the prompt pack instead of patching a response into a weak draft.
 - If extension needs Stable Engine support, write `engineNeeds` instead of modifying core directly.
 - Candidate Review Cards require explicit acceptance before entering formal retrieval.
 
@@ -282,13 +284,12 @@ Regression checks:
 
 ```text
 Dream Text
-  -> generate_bundle_once
-  -> assemble_validate_preview
-  -> optional_patch_once
+  -> generate_dream_game_job
+  -> assemble_validate_build
   -> playable draft
 ```
 
-Default product path should be one LLM call. The optional patch call is reserved for fatal errors or top-priority quality failures. `validate-report`, `final-package`, and `review-card` are produced as assembly outputs, not separate orchestration nodes.
+Default product path should feel like one generation task. Internally it may use `director -> gameSpec -> extension` to avoid API timeouts, but later stages must implement the locked director plan rather than redesigning it. Limited repair is reserved for fatal errors or top-priority blocking failures. `validate-report`, `final-package`, and `review-card` are produced as assembly outputs, not separate orchestration nodes.
 
 Current implementation surface:
 
@@ -368,7 +369,7 @@ Future automated checks:
 - Schema validation for `GameSpec`.
 - Extension registration validation.
 - Reachability check from spawn to playable closure.
-- Visual capability check: persistent scene mutation exists.
+- Visual capability check: at least one readable dream response unit exists.
 - Screenshot review for accepted examples.
 
 ## 5. Risks & Roadmap
@@ -403,7 +404,7 @@ v2.0:
 3. Visual changes become repetitive if art director pass is skipped.
 4. Loop/endless dreams need richer state progression than current renderer supports.
 5. High-quality visuals require asset pipeline, not only code sprite.
-6. Too many LangGraph nodes may slow generation and increase context drift; the default MVP path should stay at one generation node, one assembly/validation node, and one optional patch node.
+6. Too many LangGraph nodes may slow generation and increase context drift; the default MVP path should stay at one generation task plus one assembly/validation/build step. Limited repair is not a normal creative node.
 
 ### Product Risks
 

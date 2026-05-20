@@ -1,0 +1,374 @@
+{
+  "dreamMechanism": {
+    "name": "镜中延迟剪发",
+    "playerOperates": "玩家在理发椅前观察镜子、轻微移动或等待理发师无声剪空气，并在最后靠近镜中门缝观看黄灯。",
+    "worldResponse": "镜中头发先落下，现实地面延迟长出黑发丝；发丝聚成鱼影游过镜子下方，最后镜面深处显出黄灯走廊与不可进入的门缝。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己坐在一间旧理发店的理发椅位置，正对一整面压屏镜子，理发师站在身后。",
+    "mainSpatialRead": "核心空间是理发店内的固定坐姿视角：前方大镜子同时显示镜中空间，玩家现实侧在镜前地面，镜内深处会逐步出现走廊与门缝灯。",
+    "mustRecognize": [
+      "整面旧镜子",
+      "理发椅与坐姿玩家轮廓",
+      "身后沉默理发师",
+      "剪空气的剪刀",
+      "镜中先掉落的头发",
+      "现实地面延迟出现的黑发丝",
+      "像鱼一样游动的发丝影子",
+      "镜中黄灯走廊和门缝"
+    ],
+    "scaleStrategy": "near近景主体",
+    "scaleReference": [
+      "镜框边界",
+      "理发椅靠背",
+      "地砖缝",
+      "镜台下沿",
+      "剪刀与手的比例",
+      "门框与门缝黄光"
+    ],
+    "allowedReadabilityExpansion": [
+      "旧理发店墙面、灯管、镜台、围布、脚踏、地砖、裂纹镜框",
+      "镜中玩家轮廓与现实玩家背影的轻微错位姿态",
+      "理发师剪刀开合的连续动作",
+      "头发从镜中落下再在现实地面慢慢显影的过程",
+      "鱼影沿镜子下沿游动时被镜框和椅脚遮挡"
+    ],
+    "forbiddenExpansion": [
+      "新增镜后世界作为可进入地点",
+      "新增童年房间内部布置作为主场景",
+      "新增文字旁白解释梦意",
+      "新增敌人追逐、收集道具、通用传送门",
+      "把鱼影变成真实鱼群或水族馆"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "旧理发店内、理发椅正对整面镜子的固定近景空间。",
+    "phaseVsSceneReason": "剪空气、镜中落发、现实显影、发丝成鱼影、镜中出现黄灯走廊都发生在同一面镜子与同一间理发店内，是同一核心空间的状态阶段；玩家没有真正进入走廊，所以不拆成新地点。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有推进都由理发师剪刀动作、镜面显影和玩家观察门缝触发；不使用通用传送门，同一空间阶段用 compositor 状态推进。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window",
+      "corridor",
+      "gap"
+    ],
+    "frame": "旧理发店房间用墙面、镜框、镜台和地砖读出；整面镜子像一个巨大的内嵌窗口，镜框压住镜中空间；最后镜内出现走廊门框和窄门缝。",
+    "inside": "玩家所在侧是现实理发店：理发椅、地面、椅脚、理发师身影和剪刀在镜前空间中可见。",
+    "outside": "镜子内部是延迟半拍的镜像空间；后期镜面深处显出黄灯走廊，门缝后只有暖黄光，不显示可进入房间。",
+    "occlusion": "镜框遮住镜中边缘，理发椅靠背遮住玩家下半身，理发师身体和手臂部分遮住镜面，镜台下沿遮挡游动鱼影，门框只露出门缝黄光。",
+    "movingParts": [
+      "剪刀开合",
+      "镜中玩家头发先落下",
+      "现实地面黑发丝延迟显影",
+      "发丝影子沿镜下方游动",
+      "镜面深处走廊黄光慢慢推近",
+      "门缝光线变窄又稳定"
+    ],
+    "scaleReferences": [
+      "整面镜框",
+      "理发椅靠背",
+      "镜台下沿",
+      "地砖网格",
+      "理发师手臂",
+      "走廊门框"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "old_barbershop_mirror_system",
+    "dominantFrame": "覆盖整间旧理发店正面视角：现实理发椅、身后理发师、整面镜子、镜中延迟空间、镜下地面、后期镜内黄灯走廊。",
+    "ownsInternalSubjects": [
+      "镜框",
+      "镜中玩家延迟轮廓",
+      "现实玩家背影",
+      "沉默理发师",
+      "剪刀",
+      "镜中落发",
+      "现实黑发丝",
+      "鱼状发丝影子",
+      "镜中黄灯走廊",
+      "门缝黄光"
+    ],
+    "stateFlags": [
+      "cut_air_once",
+      "cut_air_twice",
+      "hair_shadow_swims",
+      "mirror_corridor_seen",
+      "door_gap_observed"
+    ],
+    "hotspotsOnlyObjects": [
+      "chair_wait_hotspot",
+      "mirror_focus_hotspot",
+      "door_gap_inspect_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立理发师可见 sprite",
+      "独立镜子可见 sprite",
+      "独立鱼影可见 sprite",
+      "独立黄灯走廊可见 sprite",
+      "独立门缝灯可见 sprite"
+    ],
+    "whyOneCompositor": "梦核依赖镜内外同屏错时、遮挡和同一地面上的先后显影；用一个主视觉组件能保证镜框、现实地面、镜中地面、理发师和门缝光的空间关系连续，不会变成散落图标。"
+  },
+  "heroMomentSpec": {
+    "trigger": "cut_air_once",
+    "preRead": "理发师无声站在玩家背后，剪刀张开，镜中玩家的头发仍完整但比现实慢半拍。",
+    "responseFrames": [
+      "剪刀合拢剪到空气，镜中玩家头发先断裂并向镜内地面落下。",
+      "现实侧地面没有立刻变化，半拍后黑色发丝从地砖缝与椅脚阴影里慢慢显出。",
+      "镜中与现实的发丝在镜子下沿对齐，聚成鱼状黑影开始横向游动。"
+    ],
+    "stateAfterOrLoop": "hair_shadow_swims",
+    "playableConsequence": "开启镜下鱼影游动状态，并允许玩家进一步凝视镜面深处触发黄灯走廊显影。",
+    "readabilityAnchors": [
+      "剪刀开合",
+      "镜内落发先于现实",
+      "地面黑发丝延迟显影"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "cut_air_once",
+      "movingSubject": "理发师剪刀与镜中头发",
+      "pathOrChange": "剪刀在玩家后脑侧从张开到合拢，镜中发梢先从头部边缘断开并垂直落到镜内地面。",
+      "timing": "other",
+      "readableFrames": [
+        "剪刀悬停张开，理发师沉默不动。",
+        "剪刀合拢剪空气，镜中发丝开始落下。",
+        "镜中地面先出现一小堆黑发，现实地面仍空。"
+      ],
+      "resultingState": "cut_air_once",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "cut_air_twice",
+      "movingSubject": "现实地面黑发丝",
+      "pathOrChange": "黑发丝从椅脚附近和地砖缝里缓慢显影，像墨线一样补上镜中已经发生的掉发。",
+      "timing": "smoke_flow",
+      "readableFrames": [
+        "现实地面只有椅脚阴影。",
+        "黑发丝从地砖缝边缘一点点浮出。",
+        "现实地面出现与镜中相似的黑发堆。"
+      ],
+      "resultingState": "hair_shadow_swims",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "hair_shadow_swims",
+      "movingSubject": "镜子下方的发丝鱼影",
+      "pathOrChange": "发丝堆沿镜台下沿聚拢成鱼形黑影，贴着镜下地面左右游动，并被椅脚与镜台遮挡。",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "散乱发丝向一处收紧。",
+        "黑影呈鱼状摆尾穿过镜下暗带。",
+        "鱼影循环游动，留下细发丝尾迹。"
+      ],
+      "resultingState": "hair_shadow_swims",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "mirror_corridor_seen",
+      "movingSubject": "镜中黄灯走廊与门缝光",
+      "pathOrChange": "镜面深处的暗墙像被擦亮一样显出一条窄走廊，远端门缝黄光从细线慢慢扩成可辨认的门缝。",
+      "timing": "light_push",
+      "readableFrames": [
+        "镜中后墙仍是旧理发店暗影。",
+        "一条黄光细线在镜中远处出现，拉出走廊透视。",
+        "门框和半掩门稳定成形，只露出门缝里的黄灯。"
+      ],
+      "resultingState": "mirror_corridor_seen",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "door_gap_observed",
+      "movingSubject": "玩家可达边界与门缝黄光",
+      "pathOrChange": "玩家视线靠近镜面时，黄光轻微推近但镜框和镜面反光挡住前进，门缝保持不可进入。",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "玩家靠近镜面，黄光变亮。",
+        "镜框反光压回画面，走廊没有变成通道。",
+        "门缝灯稳定闪烁，玩家仍在理发椅前。"
+      ],
+      "resultingState": "door_gap_observed",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "old_barbershop_mirror_system",
+      "purpose": "主视觉 compositor，绘制旧理发店、整面镜子、理发椅、理发师、剪刀、镜内延迟、发丝鱼影和黄灯走廊。",
+      "state": "always"
+    },
+    {
+      "id": "chair_wait_hotspot",
+      "purpose": "不可见或极简椅位交互区，用于触发停留等待和剪刀剪空气。",
+      "state": "always"
+    },
+    {
+      "id": "mirror_focus_hotspot",
+      "purpose": "不可见或极简镜面观察区，用于触发第二次剪发、发丝显影和凝视镜深处。",
+      "state": "always"
+    },
+    {
+      "id": "floor_hair_inspect_hotspot",
+      "purpose": "镜下地面观察热点，用于让玩家主动发现发丝鱼影游动。",
+      "state": "after"
+    },
+    {
+      "id": "door_gap_inspect_hotspot",
+      "purpose": "镜中门缝观察热点，只在黄灯走廊显影后可用，触发不可进入的终止状态。",
+      "state": "after"
+    },
+    {
+      "id": "delayed_self_silhouette_ref",
+      "purpose": "极简内部参考轮廓数据或调试锚点，帮助 compositor 保持镜中玩家慢半拍姿态，不作为独立可见主体。",
+      "state": "always"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "scissor_air_cut_timing",
+      "trigger": "cut_air_once",
+      "visualJob": "驱动剪刀开合、无声停顿和镜中发梢先断落的时间差。"
+    },
+    {
+      "id": "delayed_hair_manifest",
+      "trigger": "cut_air_twice",
+      "visualJob": "让现实地面黑发丝从地砖缝与椅脚阴影中缓慢显影。"
+    },
+    {
+      "id": "hair_fish_shadow_loop",
+      "trigger": "hair_shadow_swims",
+      "visualJob": "将散乱发丝聚拢成鱼状黑影，并沿镜下暗带循环游动。"
+    },
+    {
+      "id": "mirror_corridor_yellow_reveal",
+      "trigger": "mirror_corridor_seen",
+      "visualJob": "在镜面深处用黄光推进、透视线和门框显影生成走廊与门缝。"
+    },
+    {
+      "id": "unenterable_gap_hold",
+      "trigger": "door_gap_observed",
+      "visualJob": "黄光轻微推近后被镜框反光压回，表现看见但不能进入。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "cut_air_once",
+      "playerAction": "在理发椅前停留或面向镜子",
+      "visibleResponse": "理发师剪刀第一次无声合拢，镜中头发先落下。",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "cut_air_twice",
+      "playerAction": "再次观察镜中自己或等待剪刀第二次开合",
+      "visibleResponse": "现实地面延迟浮现黑色发丝，与镜中掉发对应。",
+      "responseMode": "transformation",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "hair_shadow_swims",
+      "playerAction": "低头查看镜子下方和地面",
+      "visibleResponse": "黑发丝聚成鱼状影子，沿镜下暗带循环游动。",
+      "responseMode": "background_dynamic",
+      "persistent": true
+    },
+    {
+      "id": "response-4",
+      "trigger": "mirror_corridor_seen",
+      "playerAction": "凝视镜面深处",
+      "visibleResponse": "镜中暗处显出亮黄灯走廊和远端门缝。",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-5",
+      "trigger": "door_gap_observed",
+      "playerAction": "检查镜中门缝的黄灯",
+      "visibleResponse": "黄光轻微推近但不能进入，镜框反光把玩家留在理发店。",
+      "responseMode": "stillness",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "cut_air_once",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "在理发椅前停留或面向镜子",
+      "after": "理发师剪刀第一次无声合拢，镜中头发先落下。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "cut_air_twice",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "再次观察镜中自己或等待剪刀第二次开合",
+      "after": "现实地面延迟浮现黑色发丝，与镜中掉发对应。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "hair_shadow_swims",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "低头查看镜子下方和地面",
+      "after": "黑发丝聚成鱼状影子，沿镜下暗带循环游动。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "mirror_corridor_seen",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "凝视镜面深处",
+      "after": "镜中暗处显出亮黄灯走廊和远端门缝。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-5",
+      "trigger": "door_gap_observed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "检查镜中门缝的黄灯",
+      "after": "黄光轻微推近但不能进入，镜框反光把玩家留在理发店。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

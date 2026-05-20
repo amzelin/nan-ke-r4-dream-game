@@ -1,0 +1,218 @@
+{
+  "title": "死亡前的电梯",
+  "coreEmotion": "临近死亡的时间被压进一部电梯里，玩家不是寻找答案，而是在门缝一次次开启时看见仍在流动的人间，并最终被电梯送回想去之处。",
+  "playerRole": "梦境里的行动者",
+  "structure": "transform",
+  "playableClosure": {
+    "type": "terminal",
+    "intent": "玩家最终不获得解释，只看见电梯门完全打开到想去之处，死亡前的压迫感转为安静的抵达。"
+  },
+  "sourceDreamText": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "梦者临近死亡",
+      "死亡前的一段时间",
+      "遇到这个电梯",
+      "乘坐着这个电梯",
+      "看到一位外卖小哥",
+      "看到一位老奶奶",
+      "最终回到了想去的地方"
+    ],
+    "inventedDetails": [
+      "电梯内壁、楼层灯、门缝、轿厢地面、扶手和按钮用于让电梯空间可读",
+      "门外短暂出现的走廊、门槛光线、影子和轮廓用于承接外卖小哥与老奶奶的经过",
+      "最终地点只表现为暖光门外空间与熟悉感，不命名、不解释"
+    ],
+    "rejectedExpansions": [
+      "不新增医院、阴间、天堂、家乡、公司或具体目的地名称",
+      "不新增死神、亲人、医生、审判者或其他主要人物",
+      "不把电梯改成传送门、列车、迷宫或解谜机关",
+      "不解释死亡意义，不给出旁白式结论"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在狭窄电梯轿厢内，面向双开电梯门，门外有可开启的黑缝和楼层光",
+    "mainSpatialRead": "同一部电梯内视角：内部轿厢为玩家所在空间，电梯门是边界，门缝后的走廊和最终暖光空间是外部被遮挡的可见片段",
+    "mustRecognize": [
+      "电梯轿厢",
+      "双开电梯门",
+      "楼层/死亡前时间显示",
+      "外卖小哥",
+      "老奶奶",
+      "最终暖光门外空间"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "电梯门框",
+      "轿厢地面网格",
+      "扶手高度",
+      "按钮面板",
+      "人物与门框的身高对比",
+      "门缝宽度"
+    ],
+    "allowedReadabilityExpansion": [
+      "用电梯灯闪、楼层数字倒退或变淡表现死亡前时间感",
+      "用门外走廊作为人物经过的承接空间",
+      "用暖光、低门槛、模糊家具状剪影表达想去之地的熟悉感但不命名",
+      "用轿厢轻微震动和门轨运动让乘坐过程可感知"
+    ],
+    "forbiddenExpansion": [
+      "不能新增明确死后世界",
+      "不能让外卖小哥或老奶奶成为任务发布者",
+      "不能新增收集物、钥匙、谜题或战斗",
+      "不能把最终地点写成具体城市、家、医院或天堂"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "一部死亡前乘坐的电梯轿厢",
+    "phaseVsSceneReason": "外卖小哥、老奶奶和最终抵达都是电梯门开合与门外状态变化的阶段；玩家没有离开电梯到新地点游玩，因此保持一个核心场景。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有转场由电梯门开合、轿厢震动、楼层灯变化和门外空间显影完成，不使用通用传送门或加载房间。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "elevator",
+      "door",
+      "corridor"
+    ],
+    "frame": "画面中央是压屏的双开电梯门，左右门框厚重，顶部有楼层灯，侧边有按钮面板，门轨和底部缝隙清楚显示这是可移动边界。",
+    "inside": "玩家位于轿厢内，近景地板、两侧金属壁、扶手和按钮面板包住视野，角色尺度接近门高的一半到三分之二。",
+    "outside": "门外不是完整新世界，而是被门框切割的短走廊片段；每次门开只显露足够识别人物或最终暖光空间的部分。",
+    "occlusion": "电梯门板、门框、轿厢前景阴影会遮挡外卖小哥和老奶奶的身体边缘，使他们像从真实门缝外经过。",
+    "movingParts": [
+      "左右电梯门板沿轨道开合",
+      "楼层数字与死亡前时间灯逐格变化",
+      "外卖小哥从门外横向经过并被门框切割",
+      "老奶奶缓慢进入门缝视野再离开",
+      "最终暖光从门缝向轿厢地面推进"
+    ],
+    "scaleReferences": [
+      "电梯门框",
+      "按钮面板",
+      "扶手",
+      "地面门槛",
+      "门外人物身高",
+      "走廊地脚线"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "death-elevator-cabin",
+      "role": "core",
+      "space": "死亡前的一部电梯轿厢",
+      "coreSpaceRead": "玩家在电梯内，面对双开门；门内是狭窄金属轿厢，门外是每次开门才显露的短暂人间片段。",
+      "firstRead": "压屏电梯门、顶部微弱楼层灯、侧边按钮面板和轿厢地面先建立空间，门缝里有一条暗光提示可接近。",
+      "largestShape": "占据画面中上部的大型双开电梯门和门框",
+      "scaleIntent": "near近景主体",
+      "scaleReference": [
+        "电梯门框",
+        "按钮面板"
+      ],
+      "layers": {
+        "background": "门缝后的暗走廊或暖光空间，只在门开时显露",
+        "midground": "双开电梯门、门轨、顶部楼层灯和门外经过人物",
+        "ground": "轿厢地面、门槛线、反光金属地板",
+        "world": "玩家角色、按钮面板、扶手、外卖小哥和老奶奶的可见身体段",
+        "foreground": "电梯内壁暗角、近景门框阴影、轻微压迫的顶部遮罩"
+      },
+      "mainInteraction": {
+        "focus": "电梯门缝与按钮面板",
+        "playerGesture": "靠近门缝或按下面板上唯一发亮的层按钮",
+        "preRead": "楼层灯像倒计时一样微弱闪动，门缝里没有完整风景，只有死亡前的停滞感。",
+        "worldResponse": "电梯先轻震，再开门到外卖小哥经过；下一次开门到老奶奶停驻；最终一次开门时暖光不再横向经过，而是向轿厢内部推进。",
+        "responseFrames": [
+          "门缝从黑线扩成窄口，外卖箱颜色先被门框切出来，外卖小哥横向掠过",
+          "门再次开时速度变慢，老奶奶的拐杖或弯背轮廓先出现，再整个人短暂停在门外",
+          "最后门板完全退入两侧，暖光铺过门槛和玩家脚边，楼层灯停止闪烁"
+        ],
+        "stateAfterOrLoop": "状态从near_death_idle推进到saw_courier、saw_grandmother、returned_place，最终保持开门暖光。",
+        "playableConsequence": "玩家可以继续走到门口观察最终空间，但不进入新关卡；电梯内控制感逐渐减弱，视觉抵达增强。"
+      },
+      "visualRisk": "如果门外画得过满会像三个地点切换；必须让门框和轿厢持续占主导，人物只是门外显影。",
+      "mustShow": [
+        "电梯是清楚的容器而不是平面门图标",
+        "外卖小哥和老奶奶都通过门缝/门框被看见",
+        "最终抵达不命名但要有明确暖光和空间开放感"
+      ]
+    }
+  ],
+  "motionPlan": [
+    {
+      "trigger": "saw_courier",
+      "movingSubject": "电梯门与外卖小哥",
+      "pathOrChange": "左右门板从中央黑缝滑向两侧，外卖小哥背着方形外卖箱从门外左侧横向经过到右侧，被门框分段遮挡。",
+      "timing": "door_open",
+      "readableFrames": [
+        "开始帧：门缝发出冷白线，外卖箱一角先露出",
+        "中间帧：门开到半宽，外卖小哥完整轮廓短暂穿过门口",
+        "结果帧：人物离开门框，门重新合拢，楼层灯变暗一格"
+      ],
+      "resultingState": "saw_courier",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "saw_grandmother",
+      "movingSubject": "电梯门与老奶奶",
+      "pathOrChange": "门板再次打开但更慢，老奶奶从门外近门框处缓慢进入视野，身体略停，再被合拢的门板遮住。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "开始帧：门缝底部先出现拐杖或小步阴影",
+        "中间帧：老奶奶弯背轮廓停在门外中央，与玩家隔着门槛对视般静止",
+        "结果帧：她向一侧慢慢离开或被门板遮没，轿厢灯变得更暖"
+      ],
+      "resultingState": "saw_grandmother",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "returned_place",
+      "movingSubject": "电梯门、楼层灯与最终暖光",
+      "pathOrChange": "门板完全退开，门外走廊轮廓淡去，暖光从门外地面越过门槛铺进轿厢，楼层/时间显示停止跳动。",
+      "timing": "light_push",
+      "readableFrames": [
+        "开始帧：门缝比前两次更亮，按钮面板所有小灯熄灭",
+        "中间帧：暖光沿地板反射推进到玩家脚边，门外形成不命名的开放空间",
+        "结果帧：电梯保持开门，顶部灯稳定，最终归处可被观察"
+      ],
+      "resultingState": "returned_place",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "progressionContract": [
+    {
+      "action": "靠近电梯门缝",
+      "visibleChange": "门缝亮起细线，轿厢灯轻微闪动，提示电梯可回应",
+      "responseMode": "light_weather",
+      "stateFlag": "near_door",
+      "persistent": false
+    },
+    {
+      "action": "第一次按下面板",
+      "visibleChange": "电梯门开合，外卖小哥从门外经过",
+      "responseMode": "motion",
+      "stateFlag": "saw_courier",
+      "persistent": true
+    },
+    {
+      "action": "第二次按下面板",
+      "visibleChange": "门再次慢开，老奶奶在门外短暂停驻后消失",
+      "responseMode": "motion",
+      "stateFlag": "saw_grandmother",
+      "persistent": true
+    },
+    {
+      "action": "第三次按下面板",
+      "visibleChange": "门完全打开，暖光空间显影，楼层灯停止跳动",
+      "responseMode": "space_rewrite",
+      "stateFlag": "returned_place",
+      "persistent": true
+    },
+    {
+      "action": "走到打开的门口观察",
+      "visibleChange": "轿厢前景阴影减弱，门外暖光保持，控制不再推进新剧情",
+      "responseMode": "stillness",
+      "stateFlag": "final_observe",
+      "persistent": false
+    }
+  ]
+}

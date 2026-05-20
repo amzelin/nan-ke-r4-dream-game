@@ -1,0 +1,11 @@
+{
+  "slug": "library-tide-drawer-v622-threshold-stable",
+  "id": "library-tide-drawer-v622-threshold-stable-v2",
+  "label": "图书馆潮汐抽屉 v6.2.2 stable",
+  "status": "candidate",
+  "aliases": [
+    "library-tide-drawer-v622-threshold-stable"
+  ],
+  "appModule": "apps/mobile/src/game/generated/library-tide-drawer-v622-threshold-stable",
+  "preview": "/pixel-dream?dream=library-tide-drawer-v622-threshold-stable"
+}

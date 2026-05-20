@@ -1,0 +1,12 @@
+{
+  "slug": "midnight-book-train",
+  "id": "midnight-book-train-v2",
+  "label": "??????",
+  "status": "candidate",
+  "aliases": [
+    "midnight-book-train",
+    "book-train"
+  ],
+  "appModule": "apps/mobile/src/game/generated/midnight-book-train",
+  "preview": "/pixel-dream?dream=midnight-book-train"
+}

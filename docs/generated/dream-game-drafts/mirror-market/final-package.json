@@ -1,0 +1,11 @@
+{
+  "slug": "mirror-market",
+  "id": "mirror-market-v2",
+  "label": "镜子夜市",
+  "status": "candidate",
+  "aliases": [
+    "mirror-market"
+  ],
+  "appModule": "apps/mobile/src/game/generated/mirror-market",
+  "preview": "/pixel-dream?dream=mirror-market"
+}

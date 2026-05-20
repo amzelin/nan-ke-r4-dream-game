@@ -1,0 +1,61 @@
+{
+  "dreamId": "death-elevator-return-runtime-v6-compositor-v2",
+  "status": "candidate",
+  "title": "临终电梯归处 runtime v6",
+  "dreamCore": "一个临终者被困在电梯这个狭小系统里，通过门缝与停靠层看到外卖员、老奶奶和最终归处，适合做成压近、缓慢、状态推进的互动短篇。",
+  "dreamMechanism": "临终电梯停靠",
+  "chosenStructure": "single",
+  "whyThisStructure": "梦境只有一个明确容器：电梯；关键事件是乘坐时依次看见两个人并最终回到想去的地方。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼在一个近景电梯轿厢内部，面对双开门，脚下有轿厢地面，侧边有按钮和扶手。",
+    "mainSpatialRead": "核心关系是电梯内侧看向门外：门框和门板遮挡外部，门缝打开时才看见外卖员、老奶奶和最终暖光。",
+    "mustRecognize": [
+      "电梯轿厢",
+      "双开电梯门",
+      "按钮面板",
+      "外卖小哥",
+      "老奶奶",
+      "门外未命名归处"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "电梯门框",
+      "地面缝线",
+      "按钮面板高度",
+      "扶手",
+      "门外人物身高",
+      "轿厢顶灯"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "inside-death-elevator",
+    "trigger": "panel_pressed",
+    "playerAction": "按下电梯按钮",
+    "visibleResponse": "按钮亮起、楼层灯跳动、双开门出现窄缝",
+    "whyItWorked": "电梯门作为梦的核心机械系统缓慢开合，门外人物和最终归处都通过遮挡、显影和光线推进被看见。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "inside-death-elevator",
+    "trigger": "panel_pressed",
+    "before": "按下电梯按钮",
+    "after": "按钮亮起、楼层灯跳动、双开门出现窄缝",
+    "whyItWorked": "电梯门作为梦的核心机械系统缓慢开合，门外人物和最终归处都通过遮挡、显影和光线推进被看见。"
+  },
+  "weakPoint": {
+    "sceneId": "inside-death-elevator",
+    "problem": "原文的“想去的地方”非常模糊，必须避免把它具体化成家、医院、天堂或任何新地点。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "elevator_door_slide_effect",
+    "passing_courier_mask_effect",
+    "grandmother_reveal_light_effect",
+    "return_light_threshold_effect",
+    "terminal_stillness_effect"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成坐电梯选楼层的普通小游戏；重点是同一轿厢内临终时间的停靠、看见和抵达。"
+  ]
+}

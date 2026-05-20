@@ -1,0 +1,11 @@
+{
+  "slug": "death-elevator-return-source-tight",
+  "id": "death-elevator-return-source-tight-v2",
+  "label": "临终电梯归处",
+  "status": "candidate",
+  "aliases": [
+    "death-elevator-return-source-tight"
+  ],
+  "appModule": "apps/mobile/src/game/generated/death-elevator-return-source-tight",
+  "preview": "/pixel-dream?dream=death-elevator-return-source-tight"
+}

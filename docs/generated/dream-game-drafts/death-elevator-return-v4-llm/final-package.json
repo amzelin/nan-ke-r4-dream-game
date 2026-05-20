@@ -1,0 +1,11 @@
+{
+  "slug": "death-elevator-return-v4-llm",
+  "id": "death-elevator-return-v4-llm-v2",
+  "label": "临终电梯归处 v4 LLM",
+  "status": "candidate",
+  "aliases": [
+    "death-elevator-return-v4-llm"
+  ],
+  "appModule": "apps/mobile/src/game/generated/death-elevator-return-v4-llm",
+  "preview": "/pixel-dream?dream=death-elevator-return-v4-llm"
+}

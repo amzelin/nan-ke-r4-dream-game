@@ -1,0 +1,61 @@
+{
+  "dreamId": "death-elevator-return-v4-llm-v2",
+  "status": "candidate",
+  "title": "临终电梯归处 v4 LLM",
+  "dreamCore": "一个临终前只剩电梯、两次相遇和归处的短梦，适合做成狭窄空间里缓慢显影的横板互动，让玩家在有限操作中感到时间被电梯一层层收走。",
+  "dreamMechanism": "临终电梯的停靠显影",
+  "chosenStructure": "transform",
+  "whyThisStructure": "梦的文本不是多地点旅行，而是在同一电梯容器里依次看到两个人，最终抵达想去的地方，因此用单一核心空间的连续变形最忠实。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在一部老旧电梯内部，面对双开门，背后是金属轿厢和低低闪烁的楼层灯",
+    "mainSpatialRead": "核心空间是电梯内向门外看；门是唯一出口，所有相遇都发生在门打开或门缝显影的短暂停靠中",
+    "mustRecognize": [
+      "电梯轿厢",
+      "双开电梯门",
+      "楼层灯或按钮面板",
+      "外卖小哥",
+      "老奶奶",
+      "最后未命名的想去之处"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "电梯门框",
+      "轿厢地板格线",
+      "按钮面板高度",
+      "扶手",
+      "门外走廊地面线",
+      "人物与门框的身高比例"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "elevator-before-death",
+    "trigger": "flag_seen_courier",
+    "playerAction": "进入电梯后靠近按钮面板并交互",
+    "visibleResponse": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+    "whyItWorked": "同一扇电梯门每次开启都不是换背景，而是把临终前的相遇按门缝宽度显影出来，最终门不再关回，玩家从乘坐者变成离开者。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "elevator-before-death",
+    "trigger": "flag_seen_courier",
+    "before": "进入电梯后靠近按钮面板并交互",
+    "after": "楼层灯空白闪动，门缝打开，外卖小哥和保温箱从门外经过",
+    "whyItWorked": "同一扇电梯门每次开启都不是换背景，而是把临终前的相遇按门缝宽度显影出来，最终门不再关回，玩家从乘坐者变成离开者。"
+  },
+  "weakPoint": {
+    "sceneId": "elevator-return-place",
+    "problem": "原文的“想去的地方”非常抽象，必须保持未命名的抵达感，不能为了可读性把它画成具体家庭、天堂或医院出口。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "terminal_light_breath",
+    "door_slit_reveal",
+    "elevator_jolt",
+    "return_warm_spill",
+    "silent_closure"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成三关电梯解谜或收集记忆碎片；这个梦的核心是临终前乘坐电梯时看见两个人并抵达归处。"
+  ]
+}

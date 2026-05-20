@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-05-20",
+  "items": [
+    {
+      "slug": "midnight-photo-studio",
+      "label": "午夜照相馆 v2",
+      "userInput": null,
+      "promptVersion": "manual-reference",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "manual-reference",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=midnight-photo-studio",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/midnight-photo-studio/",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 4,
+        "interactionResponse": 5,
+        "motionProcess": 4,
+        "sceneComposition": 5,
+        "visualDetail": 4
+      },
+      "strengths": [
+        "当前最高质量标杆，多场景推进和梦感结合最好。"
+      ],
+      "issues": [
+        "不能被误读成所有梦都必须复制照相馆结构。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "需要后续补 accepted reference card。"
+    },
+    {
+      "slug": "school-giant-snow-tree-motion",
+      "label": "小学巨人与雪树 动作版",
+      "userInput": "我在小学的一个广场上，四周是教学楼。不过远处缓缓走来一个女子。她很高，几乎和五六层的教学楼一样高。她穿着的衣服有些像日本和服，上面的黄色布料融入了环境，绿色布料发着诡异的光。她带着僵硬的微笑往我们这走，时不时转头看看楼之间的缝隙，手上拿着烟管，嘴里往楼间隙里面吐烟。当时大家都因为害怕而跑开了，我也跑去一栋楼后面躲着，但又想从缝隙中窥探一下情况。突然就换了一个场景。闪回：在一间休息室里，我在门外种了一棵树。过了段时间，我再打开门，树苗还是和之前差不多大，但是风雪漫天。我推动了一个机器，想把树苗周围的雪堆实，但机器连带着雪地的振动，把树苗震倒了。这个世界线很像在电脑系统上，我可以选择按按键撤回，树苗和雪坑又恢复为原本的模样。再尝试填补雪坑，树苗又被震倒，单独几次。后面我直接出了门，冰冷的空气让我直接摔跪在雪地上。",
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=school-giant-snow-tree-motion",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/school-giant-snow-tree-motion/",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 3,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "巨人动作和尺度压迫比早期版本更接近原梦。"
+      ],
+      "issues": [
+        "需要补齐正式评审记录，避免只靠对话记忆。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "优秀参考集样本。"
+    },
+    {
+      "slug": "death-elevator-return-cabin-readable",
+      "label": "临终电梯归处：轿厢视角",
+      "userInput": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方。",
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=death-elevator-return-cabin-readable",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/death-elevator-return-cabin-readable/",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 4
+      },
+      "strengths": [
+        "电梯内部空间清楚，门外黑暗、经过人物和暖光都被门框承接。"
+      ],
+      "issues": [
+        "剧情本身短，内容长度有限。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "优秀参考集样本。"
+    },
+    {
+      "slug": "night-bus-sea-window-runtime-v6",
+      "label": "夜车海窗 runtime v6",
+      "userInput": null,
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-baseline-pressure-test",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=night-bus-sea-window-runtime-v6",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/night-bus-sea-window-runtime-v6/",
+        "draftPath": "docs/generated/dream-game-drafts/night-bus-sea-window-runtime-v6/"
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 4,
+        "interactionResponse": 5,
+        "motionProcess": 4,
+        "sceneComposition": 4,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "车窗先可读，交互后窗外海面上升，背景动态成为梦核回应。"
+      ],
+      "issues": [],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "优秀参考集样本。"
+    },
+    {
+      "slug": "library-tide-drawer-v623-stream-retest",
+      "label": "图书馆潮汐抽屉 v6.2.3 stream retest",
+      "userInput": null,
+      "promptVersion": "2026-05-19-runtime-v6.2.3",
+      "promptRunId": "runtime-v623-stream-retest",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-stream-fallback",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v623-stream-retest",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v623-stream-retest/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v623-stream-retest/"
+      },
+      "visibility": "visible",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "director 对主链解释更强。"
+      ],
+      "issues": [
+        "实现后不如 v6.0 厚实，且 stream fallback 不能证明主线稳定。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于对比 v6.0 与 v6.2.3，不作为正向 prompt 经验。"
+    },
+    {
+      "slug": "lost-property-station",
+      "label": "失物招领处 v2",
+      "userInput": null,
+      "promptVersion": "early-generated-draft",
+      "promptRunId": "early-generated-page-candidates",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "assemble-dream-game-bundle",
+      "transport": "unknown",
+      "previewUrl": "/pixel-dream?dream=lost-property-station",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/lost-property-station/",
+        "draftPath": "docs/generated/dream-game-drafts/lost-property-station/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "早期 generated + extension 接入样本，可用于检查装配链路和页面入口。"
+      ],
+      "issues": [
+        "不是当前最高质量标杆，具体画面和互动评分待补。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面。"
+    },
+    {
+      "slug": "midnight-laundry",
+      "label": "午夜洗衣房 v2",
+      "userInput": null,
+      "promptVersion": "early-generated-draft",
+      "promptRunId": "early-generated-page-candidates",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "assemble-dream-game-bundle",
+      "transport": "unknown",
+      "previewUrl": "/pixel-dream?dream=midnight-laundry",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/midnight-laundry/",
+        "draftPath": "docs/generated/dream-game-drafts/midnight-laundry/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "保留为早期 generated 候选，可和照相馆等高质量样本对照。"
+      ],
+      "issues": [
+        "还没有正式评分，不能作为 prompt 正向经验。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面。"
+    },
+    {
+      "slug": "school-snow-giant-director",
+      "label": "小学广场与雪树 导演版",
+      "userInput": "我在小学的一个广场上，四周是教学楼。不过远处缓缓走来一个女子。她很高，几乎和五六层的教学楼一样高。她穿着的衣服有些像日本和服，上面的黄色布料融入了环境，绿色布料发着诡异的光。她带着僵硬的微笑往我们这走，时不时转头看看楼之间的缝隙，手上拿着烟管，嘴里往楼间隙里面吐烟。大家因为害怕跑开，我躲到楼后又从缝隙中窥探。随后闪回到休息室门外的雪树、机器压雪、树苗被震倒和撤回恢复。",
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": "manual-codex-reference",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=school-snow-giant-director",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/school-snow-giant-director/",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "保留为巨人雪树梦的导演版对照。"
+      ],
+      "issues": [
+        "整体动作和尺度压迫不如 motion 版稳定。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于和 school-giant-snow-tree-motion 比较。"
+    },
+    {
+      "slug": "mirror-barbershop-runtime-v6",
+      "label": "镜中理发店 runtime v6",
+      "userInput": "梦见我坐在一家很旧的理发店里，前面是一整面镜子。镜子里的我比现实慢半拍，理发师不说话，只在我身后用剪刀剪空气。每剪一下，镜子里的头发先掉到地上，现实的地面才慢慢出现黑色发丝。那些发丝在镜子下方聚成像鱼一样游动的影子。最后镜子里出现一条亮着黄灯的走廊，像通向我小时候住过的房间，但我没有真正走进去，只是看见门缝里的灯。",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-baseline-pressure-test",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=mirror-barbershop-runtime-v6",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/mirror-barbershop-runtime-v6/",
+        "draftPath": "docs/generated/dream-game-drafts/mirror-barbershop-runtime-v6/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "地板头发变成鱼的场景变化较成立，说明 v6.0 能做出局部梦境回应。"
+      ],
+      "issues": [
+        "还没有被评为 excellent，需要补正式分数确认稳定性。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "v6.0 baseline 的正向候选之一。"
+    },
+    {
+      "slug": "glass-corridor-giant-doctor-v6",
+      "label": "玻璃连廊巨人校医",
+      "userInput": "我梦见自己走在一条很窄的医院连廊里，两边都是玻璃，玻璃外面是傍晚的操场。操场边站着一个非常高的校医，身高像教学楼一样，白大褂被风吹得像挂在楼上的帆。她没有立刻进来，只是隔着玻璃慢慢弯下腰，看每一扇门上的号码。连廊里有一排空病床自己从左边滑过去，床单拖在地上像雪。后来我按了墙上的叫号机，所有门牌同时翻面，玻璃上出现她巨大的眼睛，走廊尽头的一扇门慢慢开了，门外还是操场，但操场的地砖变成了医院地砖。",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-baseline-pressure-test",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=glass-corridor-giant-doctor-v6",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/glass-corridor-giant-doctor-v6/",
+        "draftPath": "docs/generated/dream-game-drafts/glass-corridor-giant-doctor-v6/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "窗外大眼睛变化有效，玻璃边界和压迫感有参考价值。"
+      ],
+      "issues": [
+        "玩家一开始不一定意识到眼睛来自巨人，巨物铺垫不足。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于分析巨物必须先建立主体再出现局部特写。"
+    },
+    {
+      "slug": "library-tide-drawer-v622-threshold-stable",
+      "label": "图书馆潮汐抽屉 v6.2.2 stable",
+      "userInput": null,
+      "promptVersion": "runtime-v6.2.2-experimental",
+      "promptRunId": "runtime-v62-threshold-experiments",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v622-threshold-stable",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v622-threshold-stable/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v622-threshold-stable/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "阈限场景和门框/码头判断有分析价值。"
+      ],
+      "issues": [
+        "画面偏少、精细度不足，体验感不如 v6.0 样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "保留在页面作为阈限场景对照，不作为 active baseline。"
+    },
+    {
+      "slug": "cinema-rain-screen-v623-stable",
+      "label": "老电影院银幕下雨 v6.2.3 stable",
+      "userInput": null,
+      "promptVersion": "2026-05-19-runtime-v6.2.3",
+      "promptRunId": "runtime-v623-stream-retest",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-stream-fallback",
+      "previewUrl": "/pixel-dream?dream=cinema-rain-screen-v623-stable",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/cinema-rain-screen-v623-stable/",
+        "draftPath": "docs/generated/dream-game-drafts/cinema-rain-screen-v623-stable/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "可作为 v6.2.3 stream fallback 的视觉候选。"
+      ],
+      "issues": [
+        "stream fallback 不能证明主流程稳定，需和 non-stream baseline 分开评价。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面。"
+    },
+    {
+      "slug": "convenience-store-receipt-road-v623-stable",
+      "label": "深夜便利店收据路 v6.2.3 stable",
+      "userInput": null,
+      "promptVersion": "2026-05-19-runtime-v6.2.3",
+      "promptRunId": "runtime-v623-stream-retest",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-stream-fallback",
+      "previewUrl": "/pixel-dream?dream=convenience-store-receipt-road-v623-stable",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/convenience-store-receipt-road-v623-stable/",
+        "draftPath": "docs/generated/dream-game-drafts/convenience-store-receipt-road-v623-stable/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "保留为 v6.2.3 视觉候选。"
+      ],
+      "issues": [
+        "需要后续评分确认是否只是画面候选，不能单独证明 v6.2.3 更优。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面。"
+    },
+    {
+      "slug": "clock-stair-courtyard-v623-stream-fallback",
+      "label": "钟楼楼梯庭院 v6.2.3 stream fallback",
+      "userInput": null,
+      "promptVersion": "2026-05-19-runtime-v6.2.3",
+      "promptRunId": "runtime-v623-stream-retest",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-stream-fallback",
+      "previewUrl": "/pixel-dream?dream=clock-stair-courtyard-v623-stream-fallback",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/clock-stair-courtyard-v623-stream-fallback/",
+        "draftPath": "docs/generated/dream-game-drafts/clock-stair-courtyard-v623-stream-fallback/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "保留为 stream fallback 候选和结构对照。"
+      ],
+      "issues": [
+        "曾出现指针/物体漂移问题，不能作为 active prompt 正例。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面，但应谨慎使用。"
+    },
+    {
+      "slug": "saturn-highway-v2",
+      "label": "公路土星 v2",
+      "userInput": null,
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": "historical-inline-reference",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=saturn-v2",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v2-spec.ts",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 4,
+        "dreamCore": 4,
+        "interactionResponse": 4,
+        "motionProcess": 3,
+        "sceneComposition": 3,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "巨大土星、公交站、车厢视角和荒野下车构成清楚的尺度与空间推进参考。"
+      ],
+      "issues": [
+        "属于历史内联样本，新梦不应继续写进大 spec。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "优秀参考集样本。"
+    },
+    {
+      "slug": "trees",
+      "label": "树叶变鸟 v1",
+      "userInput": null,
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": "historical-inline-reference",
+      "rendererVersion": "PixelDreamRendererV1",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=trees",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-game-spec.ts",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "树叶从树上变鸟飞走的动作读法清楚，手感和流畅度是早期强参考。"
+      ],
+      "issues": [
+        "属于 v1 历史样本，不能代表当前 generated v2 链路的自动生成能力。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
+      "notes": "优秀参考集样本。"
+    },
+    {
+      "slug": "saturn-legacy",
+      "label": "公路土星旧版",
+      "userInput": null,
+      "promptVersion": "manual-codex-iteration",
+      "promptRunId": "historical-inline-reference",
+      "rendererVersion": "PixelDreamRendererV1",
+      "generationMethod": "manual-codex-iteration",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=saturn-legacy",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-game-spec.ts",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "可作为早期土星实现对照。"
+      ],
+      "issues": [
+        "旧版不是当前目标质量上限。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用户选择保留在页面。"
+    },
+    {
+      "slug": "library-tide-drawer-v6",
+      "label": "图书馆潮汐抽屉",
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-baseline-pressure-test",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v6",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v6/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v6/"
+      },
+      "visibility": "hidden",
+      "classification": "candidate",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "v6.0 对阈限空间和门框改写的基础样本。"
+      ],
+      "issues": [
+        "用户反馈潮汐表达不够清楚，页面暂不作为优秀样本展示。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "保留用于和 v6.1/v6.2/v6.2.3 回归版本比较。"
+    },
+    {
+      "slug": "death-elevator-return-runtime-v6-compositor",
+      "label": "临终电梯归处 runtime v6",
+      "userInput": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方。",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptRunId": "runtime-v6-elevator-compositor",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=death-elevator-return-runtime-v6-compositor",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/death-elevator-return-runtime-v6-compositor/",
+        "draftPath": "docs/generated/dream-game-drafts/death-elevator-return-runtime-v6-compositor/"
+      },
+      "visibility": "hidden",
+      "classification": "candidate",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "内部动画和轿厢连续变化方向较好。"
+      ],
+      "issues": [
+        "比例仍有偏差，内容偏短，老奶奶和暖光触发不够明显。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "不替代 death-elevator-return-cabin-readable。"
+    },
+    {
+      "slug": "midnight-book-train",
+      "label": "午夜书店列车",
+      "userInput": null,
+      "promptVersion": "early-generated-draft",
+      "promptRunId": "early-generated-page-candidates",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "assemble-dream-game-bundle",
+      "transport": "unknown",
+      "previewUrl": "/pixel-dream?dream=midnight-book-train",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/midnight-book-train/",
+        "draftPath": "docs/generated/dream-game-drafts/midnight-book-train/"
+      },
+      "visibility": "hidden",
+      "classification": "broken",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [],
+      "issues": [
+        "标题和部分文本已出现问号乱码，应重建或继续隐藏。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "不要作为经验正例。"
+    },
+    {
+      "slug": "death-elevator-return-v4-llm",
+      "label": "临终电梯归处 v4 LLM",
+      "userInput": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方。",
+      "promptVersion": "runtime-v4-experimental",
+      "promptRunId": "runtime-v4-v5-elevator-regressions",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=death-elevator-return-v4-llm",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/death-elevator-return-v4-llm/",
+        "draftPath": "docs/generated/dream-game-drafts/death-elevator-return-v4-llm/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "大方向知道应该表达电梯梦。"
+      ],
+      "issues": [
+        "把同一轿厢连续变化拆成多个静态 level，空间系统没有成立。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于证明场景不是阶段。"
+    },
+    {
+      "slug": "death-elevator-return-runtime-v5",
+      "label": "临终电梯归处 runtime v5",
+      "userInput": "梦见自己临近死亡，在死亡前的一段时间里，遇到这个电梯，我乘坐着这个电梯，看到了一位外卖小哥，看到了一位老奶奶，最终回到了我想去的地方。",
+      "promptVersion": "2026-05-19-runtime-v5",
+      "promptRunId": "runtime-v4-v5-elevator-regressions",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=death-elevator-return-runtime-v5",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/death-elevator-return-runtime-v5/",
+        "draftPath": "docs/generated/dream-game-drafts/death-elevator-return-runtime-v5/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "增加了连续空间判断字段。"
+      ],
+      "issues": [
+        "字段判断没有转化成画面实现，反而比轿厢视角参考更弱。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于分析 v4 判断对但实现弱的问题。"
+    },
+    {
+      "slug": "library-tide-drawer-v61-reading-order",
+      "label": "图书馆潮汐抽屉 v6.1",
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
+      "promptVersion": "runtime-v6.1-experimental",
+      "promptRunId": "runtime-v61-v62-library-regressions",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v61-reading-order",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v61-reading-order/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v61-reading-order/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "阅读顺序更清楚。"
+      ],
+      "issues": [
+        "体验被压短，内容变薄。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "不要把单纯阅读顺序优化误当成质量提升。"
+    },
+    {
+      "slug": "library-tide-drawer-v62-density-readability",
+      "label": "图书馆潮汐抽屉 v6.2",
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
+      "promptVersion": "runtime-v6.2-experimental",
+      "promptRunId": "runtime-v61-v62-library-regressions",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v62-density-readability",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v62-density-readability/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v62-density-readability/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "尝试增加画面密度。"
+      ],
+      "issues": [
+        "密度变成漂浮散件，空间关系退化，物体漂移。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于提醒不要用补丁式密度堆叠解决可读性。"
+    },
+    {
+      "slug": "library-tide-drawer-v621-anchored-density",
+      "label": "图书馆潮汐抽屉 v6.2.1",
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
+      "promptVersion": "runtime-v6.2.1-experimental",
+      "promptRunId": "runtime-v61-v62-library-regressions",
+      "rendererVersion": "PixelDreamRendererV2",
+      "generationMethod": "generate-dream-game-bundle",
+      "transport": "stable-stream-fallback",
+      "previewUrl": "/pixel-dream?dream=library-tide-drawer-v621-anchored-density",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v621-anchored-density/",
+        "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v621-anchored-density/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "尝试把密度重新锚定到场景。"
+      ],
+      "issues": [
+        "仍没有稳定超过 v6.0，且 full/stream 实验不能作为主线证明。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "实验归档。"
+    }
+  ]
+}

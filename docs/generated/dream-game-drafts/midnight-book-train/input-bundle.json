@@ -1,0 +1,354 @@
+{
+  "slug": "midnight-book-train",
+  "id": "midnight-book-train-v2",
+  "label": "??????",
+  "status": "candidate",
+  "aliases": [
+    "midnight-book-train",
+    "book-train"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "??????",
+    "coreEmotion": "它把“阅读”变成一次可操作的乘车仪式：玩家不是解谜开门，而是亲手把书店改写成一座只在书页里运行的地下车站。",
+    "playerRole": "???????????",
+    "structure": "multi",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "???????????????????????????"
+    },
+    "scenes": [
+      {
+        "id": "open-bookshop-no-clerk",
+        "role": "core",
+        "space": "凌晨旧书店，窄横板空间，天花板压低但书架垂直夸张到几乎看不到顶。",
+        "firstRead": "玩家先读到一间仍亮着但无人看管的书店，柜台像小站台，深处的书架像黑色高墙。",
+        "largestShape": "一整排高书架形成暗色山脊，压住画面上半部。",
+        "layers": {
+          "background": "高处几盏冷白吊灯，灯罩小而远，书架顶部消失在蓝黑阴影里。",
+          "midground": "无封面的书半伸出矮架，书页中夹着一角泛黄车票。",
+          "ground": "磨旧木地板横向延伸，地板缝像尚未亮起的轨枕线。",
+          "world": "柜台、铜铃、老式打孔机固定在右侧，像售票窗口但没有人。",
+          "foreground": "近景堆书遮住部分脚边，形成可穿过的低矮纸堆轮廓。"
+        },
+        "mainInteraction": {
+          "object": "无封面书与夹在其中的车票",
+          "verb": "抽出",
+          "before": "书无标题，车票只露出日期孔位，书店安静得像暂停营业。",
+          "after": "车票被拿出时，书页短暂翻到空白页，空白页上浮现一条细细的站台线。",
+          "persistentChange": "玩家手中持有车票，无封面书保持打开状态，书页边缘开始轻微透光。",
+          "unlocks": "柜台打孔机从不可用变为可操作。"
+        },
+        "visualRisk": "书店容易变成普通藏物场景，必须让柜台、地板缝和高书架在第一眼就暗示车站结构。",
+        "mustShow": [
+          "没有店员的柜台与老式打孔机",
+          "无封面书里露出的旧车票"
+        ]
+      },
+      {
+        "id": "shelves-become-lit-carriages",
+        "role": "core",
+        "space": "同一书店被票孔触发后横向展开，书架内部亮起一格格车窗。",
+        "firstRead": "打孔声落下后，原本垂直沉默的书架突然像夜车车厢一样亮出窗户。",
+        "largestShape": "书架整面变成一列静止火车的侧影，窗格沿横向贯穿画面。",
+        "layers": {
+          "background": "书架顶端的黑暗退后，露出若隐若现的隧道弧线。",
+          "midground": "每层书脊之间亮起暖黄色矩形窗，窗内没有乘客，只有翻动的纸影。",
+          "ground": "书页从架上坠下后自动对齐，铺成白色纸轨道，边缘卷曲成轨枕。",
+          "world": "打孔机停在柜台上，打出的圆孔投影在地面，成为纸轨道的第一个钉点。",
+          "foreground": "飘落书页偶尔掠过镜头，但不遮挡玩家和轨道入口。"
+        },
+        "mainInteraction": {
+          "object": "柜台老式打孔机",
+          "verb": "打孔",
+          "before": "车票完整，书架只是书架，货梯门藏在最深处的阴影里。",
+          "after": "票面出现一个清晰圆孔；所有对应高度的书脊同时亮成车窗，书页翻落并拼成纸轨。",
+          "persistentChange": "书店横向阅读方式改变：玩家沿纸轨前进，书架窗光持续作为导航线。",
+          "unlocks": "通向书店后方货梯的纸轨道。"
+        },
+        "visualRisk": "不能只用闪光表现魔法，变化必须有机械因果：打孔圆点、窗格点亮、书页落轨三步清楚可读。",
+        "mustShow": [
+          "车票被打出圆孔的瞬间",
+          "书架像车厢一样亮起连续窗户"
+        ]
+      },
+      {
+        "id": "paper-rail-to-freight-elevator",
+        "role": "transition",
+        "space": "书店后部窄走廊，纸轨道穿过堆书和货箱，尽头是老货梯铁栅门。",
+        "firstRead": "这里不是换场过道，而是书页轨道第一次真的承重，玩家踩在会翻页的路上接近货梯。",
+        "largestShape": "货梯铁栅门占据画面右侧，像一张竖起来的书页网格。",
+        "layers": {
+          "background": "后墙贴着褪色库存单，单据边缘随货梯井风轻颤。",
+          "midground": "纸轨道从左侧书店延伸过来，在货梯前卷成一本半合的坡道。",
+          "ground": "轨道每隔几步露出页码，页码按下降顺序排列。",
+          "world": "货梯按钮不是数字，而是上下翻页箭头；铁栅后有深蓝竖井。",
+          "foreground": "近处纸页翘角形成小障碍，强调玩家正在走在书页上。"
+        },
+        "mainInteraction": {
+          "object": "货梯翻页按钮",
+          "verb": "按下",
+          "before": "货梯停在书店层，铁栅门后只有暗井，纸轨道到门口就断。",
+          "after": "纸轨道末端卷入货梯地板，像书签一样把玩家和无封面书一起夹进电梯。",
+          "persistentChange": "货梯下降时窗外不显示楼层，而是一页页倒退的书页剖面。",
+          "unlocks": "地下月台。"
+        },
+        "visualRisk": "货梯不能只是普通电梯加载屏，必须把下降表现为被夹入书页之间的垂直翻页。",
+        "mustShow": [
+          "纸轨道卷入货梯地板",
+          "货梯井外掠过放大的书页层"
+        ]
+      },
+      {
+        "id": "underground-platform-giant-spine",
+        "role": "closure",
+        "space": "地下月台，轨道无列车，中央横着一本巨大的书，书脊正对玩家像一扇车门。",
+        "firstRead": "玩家期待火车，却看见一整本巨书停在轨道上；它不是乘物，而是月台本身的缺页核心。",
+        "largestShape": "巨大横卧书本占据轨道中央，书脊形成拱形车门轮廓。",
+        "layers": {
+          "background": "月台尽头漆黑，没有隧道灯，只有远处书页缝渗出的细线光。",
+          "midground": "巨大书脊横在轨道上，封皮像老车厢外壳，中央有与无封面书同尺寸的缺口。",
+          "ground": "纸轨道在巨书前停止，页边层层叠叠像站台边缘黄线。",
+          "world": "玩家持有的无封面书在靠近书脊时自动翻开，页光与巨大缺口对齐。",
+          "foreground": "月台柱影缓慢合拢，提示空间即将闭合。"
+        },
+        "mainInteraction": {
+          "object": "巨大书脊上的缺口",
+          "verb": "放回",
+          "before": "月台空无列车，巨书像堵住轨道的障碍，灯光从远处细缝漏出。",
+          "after": "无封面书嵌入书脊，巨大书本像车门一样合上，月台顶、墙、轨道同步折回书页之间。",
+          "persistentChange": "整个地下月台闭合成一本发光的书，灯从页缝稳定漏出，玩家站在最后一条亮缝前。",
+          "unlocks": "结尾静帧：书店柜台上只剩被打孔的车票，孔中透出地下月台的暖光。"
+        },
+        "visualRisk": "结尾不能靠旁白解释梦醒，必须让月台合页、书脊车门和页缝漏光构成明确视觉闭环。",
+        "mustShow": [
+          "轨道上没有列车，只有巨大的书",
+          "无封面书嵌回巨大书脊后月台合上并漏光"
+        ]
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "从无封面书中抽出旧车票",
+        "visibleChange": "书页空白处浮出细站台线，柜台打孔机亮出铜色轮廓",
+        "stateFlag": "has_ticket"
+      },
+      {
+        "action": "将车票放入打孔机并压下手柄",
+        "visibleChange": "书架亮成车厢窗，书页翻落铺成纸轨道",
+        "stateFlag": "ticket_punched"
+      },
+      {
+        "action": "沿纸轨道走到后方货梯并按下翻页按钮",
+        "visibleChange": "纸轨道卷入货梯，竖井外掠过巨大页层",
+        "stateFlag": "elevator_descending"
+      },
+      {
+        "action": "在地下月台把无封面书放回巨大书脊",
+        "visibleChange": "巨书车门合拢，月台折入书页，暖光从页缝漏出",
+        "stateFlag": "platform_closed"
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "票孔改写",
+      "playerOperates": "拾起无封面书中的旧车票，将车票压进柜台老式打孔机，再把被打孔的票与无封面书带入货梯和地下月台。",
+      "worldRuleChanged": "每一个票孔都会让书页获得铁路属性：书架变车厢、翻页变轨道、书脊变车门，空间按书的装订方向折叠。"
+    },
+    "heroMomentSpec": {
+      "trigger": "玩家在柜台把旧车票压进老式打孔机。",
+      "beforeRead": "书店是静止的深夜室内，所有书脊都是暗色竖线，后方货梯被阴影吞没。",
+      "changeFrames": [
+        "打孔机铜臂落下，圆孔从车票上被切出，孔洞内先出现一小格暖黄光。",
+        "同一高度的书脊逐格亮起，像车厢窗户沿书架横向点名，暗书店被切成一列夜车。",
+        "书页从亮窗下方翻落，落地后不散开，而是自动咬合成通向货梯的白色纸轨道。"
+      ],
+      "afterRead": "玩家仍在书店，却已经站在一列由书架伪装的火车旁，唯一可走的路变成书页铺成的轨。",
+      "readabilityAnchors": [
+        "车票圆孔与书架第一扇亮窗形状一致",
+        "纸页落地后有清楚轨道边线",
+        "货梯门被轨道和窗光共同指向"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "customSprites": [
+      {
+        "id": "coverless_book_small",
+        "purpose": "核心携带物，先藏车票，后作为巨大书脊缺口的钥匙",
+        "state": "always"
+      },
+      {
+        "id": "old_ticket_unpunched",
+        "purpose": "启动梦境机制的可拾取物，票面保留未打孔状态",
+        "state": "before"
+      },
+      {
+        "id": "old_ticket_punched",
+        "purpose": "证明世界规则已改变，圆孔对应车窗和结尾漏光",
+        "state": "after"
+      },
+      {
+        "id": "counter_punch_machine",
+        "purpose": "把阅读物转化为铁路空间的机械仪式装置",
+        "state": "always"
+      },
+      {
+        "id": "shelf_carriage_windows",
+        "purpose": "把书架变成夜车侧影的主要可读图形",
+        "state": "after"
+      },
+      {
+        "id": "paper_railway_pages",
+        "purpose": "连接书店、货梯、月台的可行走路径",
+        "state": "after"
+      },
+      {
+        "id": "freight_elevator_cage",
+        "purpose": "承担真实梦境转场，把横向阅读变为垂直翻页",
+        "state": "always"
+      },
+      {
+        "id": "giant_book_spine_door",
+        "purpose": "结尾主形体，替代列车成为可合上的终点",
+        "state": "always"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "ticket_hole_light",
+        "trigger": "打孔机压下并切出票孔",
+        "visualJob": "让票孔内部先亮，建立孔洞、车窗、页缝光之间的因果关系"
+      },
+      {
+        "id": "shelf_window_ignition",
+        "trigger": "票孔成形后的半秒",
+        "visualJob": "按横向顺序点亮书架窗格，把静态书墙读成火车车厢"
+      },
+      {
+        "id": "page_track_cascade",
+        "trigger": "书架窗户全部亮起",
+        "visualJob": "让书页翻落、对齐、咬合成轨道，提供明确可走路径"
+      },
+      {
+        "id": "elevator_page_descent",
+        "trigger": "货梯开始下降",
+        "visualJob": "用竖向掠过的纸层替代楼层数字，强化进入书内地下的感觉"
+      },
+      {
+        "id": "platform_book_closure",
+        "trigger": "无封面书嵌入巨大书脊",
+        "visualJob": "让月台墙面、轨道和顶灯像书页一样合拢，最后只剩页缝漏光"
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "has_ticket",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "从无封面书中抽出旧车票",
+        "after": "书页空白处浮出细站台线，柜台打孔机亮出铜色轮廓",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "ticket_punched",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "将车票放入打孔机并压下手柄",
+        "after": "书架亮成车厢窗，书页翻落铺成纸轨道",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "elevator_descending",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "沿纸轨道走到后方货梯并按下翻页按钮",
+        "after": "纸轨道卷入货梯，竖井外掠过巨大页层",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "platform_closed",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "在地下月台把无封面书放回巨大书脊",
+        "after": "巨书车门合拢，月台折入书页，暖光从页缝漏出",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated via existing TEXT API. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "gpt-5.5 compact director + gpt-5.3-codex strict generated source with small mechanical interface fixes."
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "persistentSceneChanges": "four progression flags drive visible mutations",
+    "notGenericParticles": "effects are ticket hole, shelf window ignition, page track cascade, elevator descent and platform closure",
+    "sceneLayering": "scenes specify background, midground, ground, world and foreground",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "midnight-book-train-v2",
+    "status": "candidate",
+    "title": "??????",
+    "dreamCore": "它把“阅读”变成一次可操作的乘车仪式：玩家不是解谜开门，而是亲手把书店改写成一座只在书页里运行的地下车站。",
+    "dreamMechanism": "票孔改写",
+    "chosenStructure": "multi",
+    "whyThisStructure": "???????????????????????????????????",
+    "bestSceneMutation": {
+      "sceneId": "shelves-become-lit-carriages",
+      "trigger": "ticket_punched",
+      "before": "?????",
+      "after": "????????????",
+      "whyItWorked": "柜台打孔后，书架不是抽象发光，而是逐格变成夜车窗，同时书页落地拼成可走的纸轨道。"
+    },
+    "weakPoint": {
+      "sceneId": "underground-platform-giant-spine",
+      "problem": "地下月台容易显得空，必须用巨大书脊的车门轮廓和缺口吸住视线，避免只剩黑暗空间。",
+      "fix": "??????????????"
+    },
+    "extensionCapabilities": [
+      "ticket_hole_light",
+      "shelf_window_ignition",
+      "page_track_cascade",
+      "elevator_page_descent",
+      "platform_book_closure"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [
+      "?????????????????????????????????"
+    ],
+    "doNotOvergeneralize": [
+      "不要把它做成“收集钥匙开门”的通用流程；每次推进都必须来自书、票、孔、页、脊这些具体物件的形态变化。"
+    ]
+  }
+}

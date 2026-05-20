@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-05-20",
+  "items": [
+    {
+      "runId": "runtime-v6-baseline-pressure-test",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-19-runtime-v6.0-baseline.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable",
+      "transport": "stable-non-stream",
+      "generatedDreamSlugs": [
+        "mirror-barbershop-runtime-v6",
+        "night-bus-sea-window-runtime-v6",
+        "glass-corridor-giant-doctor-v6",
+        "library-tide-drawer-v6"
+      ],
+      "averageScores": {
+        "readability": 3,
+        "dreamCore": 4,
+        "interactionResponse": 5,
+        "motionProcess": 4,
+        "sceneComposition": 4,
+        "visualDetail": 3,
+        "overall": 3.83
+      },
+      "bestDreams": [
+        "night-bus-sea-window-runtime-v6",
+        "mirror-barbershop-runtime-v6"
+      ],
+      "regressions": [],
+      "decision": "active-baseline",
+      "notes": [
+        "当前默认质量路线。",
+        "v6.0 的优势是厚实主场景、可读空间关系和较稳定的梦境回应。",
+        "averageScores ??????????????????????"
+      ]
+    },
+    {
+      "runId": "runtime-v623-stream-retest",
+      "promptVersion": "2026-05-19-runtime-v6.2.3",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-19-runtime-v6.2.3-experimental.mjs",
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable",
+      "transport": "stable-stream-fallback",
+      "generatedDreamSlugs": [
+        "cinema-rain-screen-v623-stable",
+        "convenience-store-receipt-road-v623-stable",
+        "clock-stair-courtyard-v623-stream-fallback",
+        "library-tide-drawer-v623-stream-retest"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [
+        "library-tide-drawer-v623-stream-retest"
+      ],
+      "decision": "archive-experimental",
+      "notes": [
+        "stream fallback 只能分析画面和结构，不能证明 non-stream 主流程稳定。",
+        "v6.2.3 的文字判断更强，但实现质量没有稳定超过 v6.0。"
+      ]
+    },
+    {
+      "runId": "manual-codex-reference",
+      "promptVersion": "manual-codex-iteration",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": null,
+      "directorModel": "Codex interactive iteration",
+      "codeModel": "Codex interactive iteration",
+      "qualityMode": "manual",
+      "transport": "manual",
+      "generatedDreamSlugs": [
+        "death-elevator-return-cabin-readable",
+        "school-giant-snow-tree-motion",
+        "school-snow-giant-director"
+      ],
+      "averageScores": {
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 3.5,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3.5,
+        "overall": 3.33
+      },
+      "bestDreams": [
+        "death-elevator-return-cabin-readable",
+        "school-giant-snow-tree-motion"
+      ],
+      "regressions": [],
+      "decision": "reference-only",
+      "notes": [
+        "这些样本体现 Codex 迭代质量目标，但不能直接当作单次 LLM prompt 的稳定证明。",
+        "后续目标是让 runtime prompt 和生成链路接近这些结果。",
+        "averageScores ??????????????????????"
+      ]
+    },
+    {
+      "runId": "historical-inline-reference",
+      "promptVersion": "manual-codex-iteration",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV1/V2",
+      "generatorScript": null,
+      "directorModel": "Codex interactive iteration",
+      "codeModel": "Codex interactive iteration",
+      "qualityMode": "manual",
+      "transport": "manual",
+      "generatedDreamSlugs": [
+        "saturn-highway-v2",
+        "trees",
+        "saturn-legacy"
+      ],
+      "averageScores": {
+        "readability": 3.5,
+        "dreamCore": 3.5,
+        "interactionResponse": 4,
+        "motionProcess": 3.5,
+        "sceneComposition": 3,
+        "visualDetail": 3,
+        "overall": 3.42
+      },
+      "bestDreams": [
+        "saturn-highway-v2",
+        "trees"
+      ],
+      "regressions": [],
+      "decision": "reference-only",
+      "notes": [
+        "历史内联样本用于质量参照；新梦不应继续写进大 spec。",
+        "树叶变鸟保留为早期动作清晰度和流畅度参考，公路土星 v2 保留为巨物尺度和多空间推进参考。",
+        "averageScores ??????????????????????"
+      ]
+    },
+    {
+      "runId": "early-generated-page-candidates",
+      "promptVersion": "early-generated-draft",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/assemble-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "unknown",
+      "transport": "unknown",
+      "generatedDreamSlugs": [
+        "lost-property-station",
+        "midnight-laundry",
+        "midnight-book-train"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [
+        "midnight-book-train"
+      ],
+      "decision": "needs-more-samples",
+      "notes": [
+        "早期 generated 候选用于页面和装配链路对照。",
+        "midnight-book-train 已出现乱码，应保持 hidden 或重建。"
+      ]
+    },
+    {
+      "runId": "runtime-v6-elevator-compositor",
+      "promptVersion": "2026-05-19-runtime-v6.0-baseline",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-19-runtime-v6.0-baseline.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable",
+      "transport": "stable-non-stream",
+      "generatedDreamSlugs": [
+        "death-elevator-return-runtime-v6-compositor"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "方向比 v4/v5 更接近轿厢连续变化，但比例和触发清晰度仍需评分确认。",
+        "不替代 manual cabin-readable reference。"
+      ]
+    },
+    {
+      "runId": "runtime-v4-v5-elevator-regressions",
+      "promptVersion": "runtime-v4/v5-experiments",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable",
+      "transport": "stable-non-stream",
+      "generatedDreamSlugs": [
+        "death-elevator-return-v4-llm",
+        "death-elevator-return-runtime-v5"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [
+        "death-elevator-return-v4-llm",
+        "death-elevator-return-runtime-v5"
+      ],
+      "decision": "reject-regression",
+      "notes": [
+        "v4/v5 的关键问题是判断字段没有稳定变成空间系统和动作过程。",
+        "它们只作为反例保留。"
+      ]
+    },
+    {
+      "runId": "runtime-v61-v62-library-regressions",
+      "promptVersion": "runtime-v6.1/v6.2-experiments",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable/full",
+      "transport": "stable-non-stream-or-stream-fallback",
+      "generatedDreamSlugs": [
+        "library-tide-drawer-v61-reading-order",
+        "library-tide-drawer-v62-density-readability",
+        "library-tide-drawer-v621-anchored-density"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [
+        "library-tide-drawer-v61-reading-order",
+        "library-tide-drawer-v62-density-readability",
+        "library-tide-drawer-v621-anchored-density"
+      ],
+      "decision": "reject-regression",
+      "notes": [
+        "v6.1 的阅读顺序更清楚但内容变薄。",
+        "v6.2 系列试图补密度，结果常出现漂浮散件、空间关系退化和实现不稳定。"
+      ]
+    },
+    {
+      "runId": "runtime-v62-threshold-experiments",
+      "promptVersion": "runtime-v6.2.2-experimental",
+      "promptPath": null,
+      "activeAtRunTime": false,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": null,
+      "codeModel": null,
+      "qualityMode": "stable",
+      "transport": "stable-non-stream",
+      "generatedDreamSlugs": [
+        "library-tide-drawer-v622-threshold-stable"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "archive-experimental",
+      "notes": [
+        "阈限场景判断有价值，但画面偏少、精细度不足。",
+        "不作为当前 active baseline。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "dreamId": "mirror-barbershop-runtime-v6-v2",
+  "status": "candidate",
+  "title": "镜中理发店 runtime v6",
+  "dreamCore": "这个梦适合做成交互游戏，因为玩家的每次靠近与等待都会让“镜中先发生、现实后追上”的时间错位变成可见的空间回应。",
+  "dreamMechanism": "镜中延迟剪发",
+  "chosenStructure": "transform",
+  "whyThisStructure": "单一理发店空间逐步从普通旧店变成镜内时间错位、地面发丝游动、镜中走廊显影的状态变形。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己坐在一间旧理发店的理发椅位置，正对一整面压屏镜子，理发师站在身后。",
+    "mainSpatialRead": "核心空间是理发店内的固定坐姿视角：前方大镜子同时显示镜中空间，玩家现实侧在镜前地面，镜内深处会逐步出现走廊与门缝灯。",
+    "mustRecognize": [
+      "整面旧镜子",
+      "理发椅与坐姿玩家轮廓",
+      "身后沉默理发师",
+      "剪空气的剪刀",
+      "镜中先掉落的头发",
+      "现实地面延迟出现的黑发丝",
+      "像鱼一样游动的发丝影子",
+      "镜中黄灯走廊和门缝"
+    ],
+    "scaleStrategy": "near近景主体",
+    "scaleReference": [
+      "镜框边界",
+      "理发椅靠背",
+      "地砖缝",
+      "镜台下沿",
+      "剪刀与手的比例",
+      "门框与门缝黄光"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "mirror-chair-room",
+    "trigger": "cut_air_once",
+    "playerAction": "在理发椅前停留或面向镜子",
+    "visibleResponse": "理发师剪刀第一次无声合拢，镜中头发先落下。",
+    "whyItWorked": "剪刀剪空气后，镜中头发先落、现实地面滞后显影，再聚成鱼影游动，直接把梦的时间错位变成可玩可看的过程。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "mirror-chair-room",
+    "trigger": "cut_air_once",
+    "before": "在理发椅前停留或面向镜子",
+    "after": "理发师剪刀第一次无声合拢，镜中头发先落下。",
+    "whyItWorked": "剪刀剪空气后，镜中头发先落、现实地面滞后显影，再聚成鱼影游动，直接把梦的时间错位变成可玩可看的过程。"
+  },
+  "weakPoint": {
+    "sceneId": "mirror-chair-room",
+    "problem": "最后的童年房间不能画成完整新地点，否则会背离“没有真正走进去”；只能让黄灯走廊和门缝在镜中显影。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "scissor_air_cut_timing",
+    "delayed_hair_manifest",
+    "hair_fish_shadow_loop",
+    "mirror_corridor_yellow_reveal",
+    "unenterable_gap_hold"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成普通理发小游戏、逃脱房、镜子传送门或找童年房间的任务；核心是旧理发店镜前固定视角中的延迟、沉默和不可进入。"
+  ]
+}

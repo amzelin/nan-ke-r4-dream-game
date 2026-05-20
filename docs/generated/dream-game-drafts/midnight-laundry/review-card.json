@@ -1,0 +1,34 @@
+{
+  "dreamId": "midnight-laundry-v2",
+  "status": "candidate",
+  "title": "午夜洗衣房",
+  "dreamCore": "半夜洗衣房把圆形机门、棉絮和晾衣线变成一条空间改写规则。",
+  "dreamMechanism": "投币启动机器，机门变月亮；棉絮被拉成路径；湿衣服夹上后房间被挂到天上。",
+  "chosenStructure": "multi",
+  "whyThisStructure": "梦需要从日常洗衣房进入机器背后，再到天台完成晾晒式闭合。",
+  "bestSceneMutation": {
+    "sceneId": "laundromat-floor-v2",
+    "trigger": "laundry_coin_inserted",
+    "before": "黑色洗衣机圆窗",
+    "after": "一排发光月亮机门和打开的烘干机门",
+    "whyItWorked": "日常机器形状直接变成梦的天体/入口，交互和意象因果清楚。"
+  },
+  "weakPoint": {
+    "sceneId": "service-drum-corridor-v2",
+    "problem": "如果棉絮线桥画得不够明确，第二幕可能像普通过道。",
+    "fix": "让过滤网、白线桥、天台检修口三者在同一视线内。"
+  },
+  "extensionCapabilities": [
+    "custom washer wall",
+    "custom lint corridor",
+    "custom rooftop closure",
+    "three dream-specific effects"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [
+    "日常物体的形状可以直接承担梦规则：圆窗/月亮、棉絮/路径、晾衣线/悬挂空间。"
+  ],
+  "doNotOvergeneralize": [
+    "不是所有梦都要三幕，也不是所有梦都要机器或天台；这里只沉淀形状转义和持久场景改写原则。"
+  ]
+}

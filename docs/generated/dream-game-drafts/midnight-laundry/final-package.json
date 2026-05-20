@@ -1,0 +1,12 @@
+{
+  "slug": "midnight-laundry",
+  "id": "midnight-laundry-v2",
+  "label": "午夜洗衣房 v2",
+  "status": "candidate",
+  "aliases": [
+    "midnight-laundry",
+    "laundry"
+  ],
+  "appModule": "apps/mobile/src/game/generated/midnight-laundry",
+  "preview": "/pixel-dream?dream=midnight-laundry"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "cinema-rain-screen-v623-stable",
+  "id": "cinema-rain-screen-v623-stable-v2",
+  "label": "老电影院银幕下雨 v6.2.3 stable",
+  "status": "candidate",
+  "aliases": [
+    "cinema-rain-screen-v623-stable"
+  ],
+  "appModule": "apps/mobile/src/game/generated/cinema-rain-screen-v623-stable",
+  "preview": "/pixel-dream?dream=cinema-rain-screen-v623-stable"
+}

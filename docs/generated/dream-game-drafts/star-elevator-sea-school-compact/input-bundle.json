@@ -1,0 +1,368 @@
+{
+  "slug": "star-elevator-sea-school-compact",
+  "id": "star-elevator-sea-school-compact-v2",
+  "label": "星座电梯与海水操场",
+  "status": "candidate",
+  "aliases": [
+    "star-elevator-sea-school-compact"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "星座电梯与海水操场",
+    "coreEmotion": "把楼层选择变成星座选择后，电梯不再移动到楼层，而是把垂直商场改写成一座会倒退计数、涌上海水、吐出广告鱼的小学操场。",
+    "playerRole": "梦境里的行动者",
+    "structure": "transform",
+    "playableClosure": {
+      "type": "loop",
+      "intent": "操场不是终点，而是电梯按钮逻辑扩散到地面后的循环场。"
+    },
+    "sourceDreamText": "我在空商场的电梯里，按钮不是楼层，而是星座。按下一个星座后，电梯井里升起海水，楼层数字开始倒退，广告灯箱里的鱼游出来。门打开后不是商场楼层，而是小学操场，地砖像电梯按钮一样一格一格亮着。",
+    "scenes": [
+      {
+        "id": "empty-mall-elevator",
+        "role": "core",
+        "space": "空商场中央的玻璃电梯厢，外面是昏暗中庭和一条深不见底的电梯井。",
+        "firstRead": "玩家一进入就看见压屏的星座按钮墙，右侧楼层数字屏冷白倒映，门缝外是空商场的黑色竖井。",
+        "largestShape": "占据半个画面的星座按钮墙，按钮像楼层键但刻着白羊、双鱼、天蝎等发亮线图。",
+        "scaleIntent": "near近景主体",
+        "layers": {
+          "background": "空商场中庭的暗层栏杆和远处熄灭店招",
+          "midground": "玻璃电梯井、竖向缆线、门外黑色深槽",
+          "ground": "反光金属电梯地板，边缘有浅水倒影空间",
+          "world": "星座按钮墙、倒退楼层屏、广告灯箱鱼框",
+          "foreground": "电梯门框、近景按钮反光、玻璃水痕"
+        },
+        "mainInteraction": {
+          "focus": "星座按钮墙",
+          "playerGesture": "靠近按钮墙并按下任一高亮星座",
+          "preRead": "按钮不标楼层，楼层屏停在17，广告灯箱里的鱼仍是印刷图案。",
+          "worldResponse": "被按下的星座凹陷成蓝白光，电梯井从下方升起海水，楼层屏开始17、16、15倒退，灯箱鱼挣脱广告边框游进电梯门缝。",
+          "responseFrames": [
+            "星座线图从按钮内扩散到玻璃墙，像电路也像星图。",
+            "门缝外的黑井被竖直海水填满，水面不是落下而是向上爬升。",
+            "广告灯箱破出几条像剪纸的鱼，绕着倒退数字游动并把门推开一线。"
+          ],
+          "stateAfterOrLoop": "flag_constellation_pressed=true，电梯内保持半浸水状态，门缝露出操场砖色光。",
+          "playableConsequence": "玩家可以走向被鱼推开的电梯门进入操场，或回看按钮墙发现所有星座都变成湿亮的校牌质感。"
+        },
+        "visualRisk": "海水上升和鱼游出不能做成普通蓝色粒子，必须有竖井尺度、门缝推力和广告框破裂三个可读阶段。",
+        "mustShow": [
+          "星座按钮取代楼层按钮",
+          "楼层数字倒退并被鱼环绕"
+        ]
+      },
+      {
+        "id": "button-tile-playground",
+        "role": "loop",
+        "space": "电梯门外是一座小学操场，跑道和教学楼在远处，但地面每块砖都像巨大电梯按钮。",
+        "firstRead": "门一开，玩家站在操场边缘，最大的形体是铺满前景的发光按钮地砖网格，远处教学楼窗户像楼层显示屏。",
+        "largestShape": "压满地面的按钮地砖操场，每格砖都有凹陷边框和微弱星座符号。",
+        "scaleIntent": "hero巨大压屏",
+        "layers": {
+          "background": "晚色天空下的教学楼，窗格组成倒退数字和星座线",
+          "midground": "操场旗杆、篮球架、远处跑道弯线被海水轻轻淹没",
+          "ground": "一格一格的按钮地砖，踩过会亮起并发出电梯键回弹感",
+          "world": "游出广告的鱼群、从电梯井漫出的浅海水、发光星座砖",
+          "foreground": "半开的电梯门边、贴近镜头的湿亮砖缝"
+        },
+        "mainInteraction": {
+          "focus": "按钮地砖网格",
+          "playerGesture": "在操场上行走并踩亮连续三块星座地砖",
+          "preRead": "操场看似普通学校空间，但地砖边框像电梯按钮，鱼在砖缝水面下等待。",
+          "worldResponse": "被踩的地砖依次亮起，教学楼窗格同步倒退，鱼群从亮砖下方游出，把跑道线拖成星座连线。",
+          "responseFrames": [
+            "第一块砖亮起，砖面下出现电梯按钮的浅蓝回弹阴影。",
+            "第三块砖亮起时，教学楼窗户从03倒退到02，整片操场轻微下沉一层。",
+            "鱼群沿着亮砖路径游走，跑道白线被拉成玩家刚踩出的星座形状。"
+          ],
+          "stateAfterOrLoop": "flag_playground_tiles_lit=true，亮砖路径保持，教学楼继续显示可循环的倒退编号。",
+          "playableConsequence": "玩家可以继续踩出不同星座路径；每次路径完成都会让操场像电梯一样下沉一层，但仍回到同一所学校。"
+        },
+        "visualRisk": "操场不能只是换背景，地砖必须明确继承电梯按钮的材质、回弹和发光逻辑。",
+        "mustShow": [
+          "小学操场由按钮地砖构成",
+          "教学楼窗格像楼层数字一样倒退"
+        ]
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "靠近星座按钮墙",
+        "visibleChange": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+        "responseMode": "light_weather",
+        "stateFlag": "flag_buttons_seen",
+        "persistent": true
+      },
+      {
+        "action": "按下任一星座按钮",
+        "visibleChange": "海水升入电梯井，楼层数字倒退，广告鱼游出",
+        "responseMode": "space_rewrite",
+        "stateFlag": "flag_constellation_pressed",
+        "persistent": true
+      },
+      {
+        "action": "走向被鱼推开的电梯门",
+        "visibleChange": "门外从黑色商场楼层变成湿亮的小学操场",
+        "responseMode": "transformation",
+        "stateFlag": "flag_reached_playground",
+        "persistent": true
+      },
+      {
+        "action": "踩亮三块操场按钮地砖",
+        "visibleChange": "地砖连成星座路径，教学楼窗格数字倒退，跑道线被鱼群拖弯",
+        "responseMode": "group_behavior",
+        "stateFlag": "flag_playground_tiles_lit",
+        "persistent": true
+      },
+      {
+        "action": "继续踩出新的星座路径",
+        "visibleChange": "操场轻微下沉一层后回到同一地面，窗格编号循环倒退",
+        "responseMode": "loop",
+        "stateFlag": "flag_school_elevator_loop",
+        "persistent": false
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "星座按钮改写楼层",
+      "playerOperates": "玩家在空商场电梯内靠近并按下发光星座按钮",
+      "worldResponse": "电梯井升上海水，楼层数字倒退，广告灯箱里的鱼游出，门外空间由商场楼层改写为按钮地砖操场"
+    },
+    "heroMomentSpec": {
+      "trigger": "press_constellation_button",
+      "preRead": "封闭电梯、星座按钮、静止广告鱼、正常楼层数字同时可见。",
+      "responseFrames": [
+        "星座按钮被按下后，按钮墙亮成一片湿蓝星图。",
+        "电梯井海水垂直上升，楼层数字开始倒退，空间方向从上下移动变成被海灌满。",
+        "广告灯箱鱼游出并推开门，门后显露按钮地砖操场。"
+      ],
+      "stateAfterOrLoop": "flag_constellation_pressed=true，电梯门开启到操场，海水和鱼持续作为跨场景状态存在。",
+      "playableConsequence": "玩家获得进入操场的通路，并在新场景继续操作被扩散到地面的按钮逻辑。",
+      "readabilityAnchors": [
+        "被按下的星座按钮大而居中",
+        "倒退楼层数字靠近门框持续变化",
+        "鱼从广告框破边游向门缝"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "customSprites": [
+      {
+        "id": "constellation_button_wall",
+        "purpose": "近景主视觉，承载星座按钮、按下凹陷、湿蓝发光三种状态",
+        "state": "always"
+      },
+      {
+        "id": "reverse_floor_display",
+        "purpose": "显示楼层数字倒退，并在操场中复用为教学楼窗格数字",
+        "state": "always"
+      },
+      {
+        "id": "elevator_shaft_water",
+        "purpose": "表现电梯井中垂直升起的海水和门缝水压",
+        "state": "after"
+      },
+      {
+        "id": "ad_lightbox_fish",
+        "purpose": "从广告灯箱里的印刷鱼变成可游动鱼群",
+        "state": "always"
+      },
+      {
+        "id": "elevator_door_frame",
+        "purpose": "作为转场物件，门缝从商场黑井打开到操场",
+        "state": "always"
+      },
+      {
+        "id": "button_tile_playground",
+        "purpose": "操场主地面，地砖像电梯按钮，可踩亮并连成星座路径",
+        "state": "after"
+      },
+      {
+        "id": "school_building_display",
+        "purpose": "远景教学楼窗户组成倒退数字和星座线，回应地砖操作",
+        "state": "after"
+      },
+      {
+        "id": "sea_runway_lines",
+        "purpose": "跑道线被浅海水和鱼群拖成星座，强化操场被电梯逻辑改写",
+        "state": "after"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "wet_constellation_glow",
+        "trigger": "flag_buttons_seen or flag_constellation_pressed",
+        "visualJob": "让星座线图沿按钮墙、玻璃和操场地砖扩散，避免普通闪光"
+      },
+      {
+        "id": "vertical_sea_rise",
+        "trigger": "flag_constellation_pressed",
+        "visualJob": "在电梯井中做清楚的向上水面、折射和门缝压力"
+      },
+      {
+        "id": "ad_fish_escape",
+        "trigger": "flag_constellation_pressed",
+        "visualJob": "让广告鱼从灯箱平面破边游出，并引导视线到门口"
+      },
+      {
+        "id": "tile_path_star_rewrite",
+        "trigger": "flag_playground_tiles_lit",
+        "visualJob": "把踩亮地砖、教学楼倒退数字、跑道星座线同步成一次空间改写"
+      }
+    ],
+    "dreamResponseUnits": [
+      {
+        "id": "response-1",
+        "trigger": "flag_buttons_seen",
+        "playerAction": "靠近星座按钮墙",
+        "visibleResponse": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+        "responseMode": "light_weather",
+        "persistent": true
+      },
+      {
+        "id": "response-2",
+        "trigger": "flag_constellation_pressed",
+        "playerAction": "按下任一星座按钮",
+        "visibleResponse": "海水升入电梯井，楼层数字倒退，广告鱼游出",
+        "responseMode": "space_rewrite",
+        "persistent": true
+      },
+      {
+        "id": "response-3",
+        "trigger": "flag_reached_playground",
+        "playerAction": "走向被鱼推开的电梯门",
+        "visibleResponse": "门外从黑色商场楼层变成湿亮的小学操场",
+        "responseMode": "transformation",
+        "persistent": true
+      },
+      {
+        "id": "response-4",
+        "trigger": "flag_playground_tiles_lit",
+        "playerAction": "踩亮三块操场按钮地砖",
+        "visibleResponse": "地砖连成星座路径，教学楼窗格数字倒退，跑道线被鱼群拖弯",
+        "responseMode": "group_behavior",
+        "persistent": true
+      },
+      {
+        "id": "response-5",
+        "trigger": "flag_school_elevator_loop",
+        "playerAction": "继续踩出新的星座路径",
+        "visibleResponse": "操场轻微下沉一层后回到同一地面，窗格编号循环倒退",
+        "responseMode": "loop",
+        "persistent": false
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "flag_buttons_seen",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "靠近星座按钮墙",
+        "after": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "flag_constellation_pressed",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "按下任一星座按钮",
+        "after": "海水升入电梯井，楼层数字倒退，广告鱼游出",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "flag_reached_playground",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "走向被鱼推开的电梯门",
+        "after": "门外从黑色商场楼层变成湿亮的小学操场",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "flag_playground_tiles_lit",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "踩亮三块操场按钮地砖",
+        "after": "地砖连成星座路径，教学楼窗格数字倒退，跑道线被鱼群拖弯",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated by scripts/generate-dream-game-bundle.mjs. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "director -> strict gameSpec -> strict extension -> assemble -> build"
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "worldResponses": "present",
+    "notGenericParticles": "custom effects named by dream mechanism",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "star-elevator-sea-school-compact-v2",
+    "status": "candidate",
+    "title": "星座电梯与海水操场",
+    "dreamCore": "把楼层选择变成星座选择后，电梯不再移动到楼层，而是把垂直商场改写成一座会倒退计数、涌上海水、吐出广告鱼的小学操场。",
+    "dreamMechanism": "星座按钮改写楼层",
+    "chosenStructure": "transform",
+    "whyThisStructure": "梦的核心不是冒险路线，而是一个封闭电梯被星座按钮触发后，楼层逻辑被海水和童年空间替换。",
+    "bestWorldResponse": {
+      "sceneId": "empty-mall-elevator",
+      "trigger": "flag_buttons_seen",
+      "playerAction": "靠近星座按钮墙",
+      "visibleResponse": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+      "whyItWorked": "按星座后，电梯井升海水、数字倒退、广告鱼游出并推门，三种梦内实体共同完成转场。"
+    },
+    "bestSceneMutation": {
+      "sceneId": "empty-mall-elevator",
+      "trigger": "flag_buttons_seen",
+      "before": "靠近星座按钮墙",
+      "after": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+      "whyItWorked": "按星座后，电梯井升海水、数字倒退、广告鱼游出并推门，三种梦内实体共同完成转场。"
+    },
+    "weakPoint": {
+      "sceneId": "button-tile-playground",
+      "problem": "操场循环若只做踩砖发光会变弱，必须让教学楼窗格和跑道线一起回应。",
+      "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+    },
+    "extensionCapabilities": [
+      "wet_constellation_glow",
+      "vertical_sea_rise",
+      "ad_fish_escape",
+      "tile_path_star_rewrite"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [],
+    "doNotOvergeneralize": [
+      "不要加入传送门、钥匙、任务提示或普通收集玩法；核心就是星座按钮把楼层系统改写成海水操场。"
+    ]
+  }
+}

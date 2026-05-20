@@ -1,0 +1,414 @@
+{
+  "slug": "midnight-laundry",
+  "id": "midnight-laundry-v2",
+  "label": "午夜洗衣房 v2",
+  "status": "candidate",
+  "aliases": [
+    "midnight-laundry",
+    "laundry"
+  ],
+  "dreamGamePlan": {
+    "title": "午夜洗衣房",
+    "coreEmotion": "在半夜公共洗衣房里，日常机器突然把人洗进更高、更冷的空间。",
+    "playerRole": "半夜来取衣服的人",
+    "structure": "multi",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "玩家把一件湿衣服夹到天台晾衣线上，洗衣房被挂到月亮下面，梦完成一次空间改写。"
+    },
+    "scenes": [
+      {
+        "id": "laundromat-floor-v2",
+        "name": "第一幕：半夜自助洗衣房",
+        "sceneRole": "core",
+        "space": "一排洗衣机、投币机、蓝白瓷砖地面和尽头烘干机门。",
+        "mainVisual": "投币前是普通洗衣房；投币后所有圆形机门变成发光月面，尽头烘干机门张开。",
+        "visualBeatSheet": {
+          "firstRead": "夜里空洗衣房，最多的是一排圆形机门。",
+          "largestShape": "横向排列的洗衣机墙。",
+          "mainFocus": "中间投币机和变亮的圆形机门。",
+          "foregroundMotion": "玻璃划痕和水滴从机门边缘滑下。",
+          "beforeAfterRead": "圆形机门从暗玻璃变成月亮/水面，房间尽头出现可进入的烘干机门。"
+        },
+        "layers": {
+          "background": "暗蓝墙面、荧光灯、后排洗衣机轮廓",
+          "midground": "洗衣机墙和投币机",
+          "ground": "湿瓷砖地面和反光",
+          "foreground": "玻璃水痕、挂在镜头前的衣物边缘"
+        },
+        "mainInteraction": {
+          "object": "投币机",
+          "verb": "投币",
+          "beforeState": "洗衣机圆窗是黑玻璃",
+          "afterState": "圆窗发亮，像一排月亮，尽头烘干机门打开",
+          "causality": "投币启动了洗衣房的梦规则",
+          "persistentSceneChange": "洗衣机墙和尽头门永久换成发光状态",
+          "unlocks": "进入机器后面的维修走廊"
+        },
+        "transitionFunction": {
+          "required": false,
+          "purpose": "mechanism_setup",
+          "whyItIsNotEmptyLoading": "第一幕自己完成主要空间改写。"
+        },
+        "sideInteractions": [
+          {
+            "object": "蓝色塑料篮",
+            "verb": "查看",
+            "visibleChange": "篮子里短暂映出一片天台灯光",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "service-drum-corridor-v2",
+        "name": "第二幕：机器背后的滚筒走廊",
+        "sceneRole": "transition",
+        "space": "像维修走廊，也像被拉长的洗衣机滚筒内部。",
+        "mainVisual": "管线、圆形滚筒影子、棉絮过滤网和尽头天台检修口。",
+        "visualBeatSheet": {
+          "firstRead": "狭长走廊里有重复的圆环和管线。",
+          "largestShape": "贯穿画面的滚筒圆环。",
+          "mainFocus": "发白的棉絮过滤网。",
+          "foregroundMotion": "棉絮像线一样从过滤网里慢慢抽出。",
+          "beforeAfterRead": "拉出过滤网后，棉絮变成通往天台检修口的白线。"
+        },
+        "layers": {
+          "background": "深处圆环、蓝灰管线、微弱检修灯",
+          "midground": "过滤网和白线桥",
+          "ground": "窄检修平台",
+          "foreground": "近处管道遮挡和旋转衣影"
+        },
+        "mainInteraction": {
+          "object": "棉絮过滤网",
+          "verb": "拉出",
+          "beforeState": "过滤网塞在墙里，尽头检修口很暗",
+          "afterState": "棉絮抽成一条白线桥，检修口亮起",
+          "causality": "洗衣机把衣物纤维当成路径吐出来",
+          "persistentSceneChange": "走廊出现白线桥，天台检修口打开",
+          "unlocks": "进入天台晾衣线"
+        },
+        "transitionFunction": {
+          "required": true,
+          "purpose": "viewpoint_shift",
+          "whyItIsNotEmptyLoading": "这一幕把玩家从机器正面带到机器内部/背后，解释洗衣房如何变成天台路径。"
+        },
+        "sideInteractions": [
+          {
+            "object": "转动的衣影",
+            "verb": "观察",
+            "visibleChange": "衣影短暂排成楼梯形状",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "rooftop-clothesline-v2",
+        "name": "第三幕：月亮下的天台晾衣线",
+        "sceneRole": "closure",
+        "space": "天台、蓄水箱、晾衣线、远处洗衣机月亮。",
+        "mainVisual": "湿衣服被夹上晾衣线后，整间洗衣房像一件衣服一样被挂到月亮下。",
+        "visualBeatSheet": {
+          "firstRead": "空天台上只有一根晾衣线和巨大的洗衣机月亮。",
+          "largestShape": "背景中像月亮一样的洗衣机圆窗。",
+          "mainFocus": "可夹上去的湿白衬衫。",
+          "foregroundMotion": "衣服和夹子轻微摆动。",
+          "beforeAfterRead": "夹衣前是空线；夹衣后洗衣房轮廓被挂在天上，梦规则完成。"
+        },
+        "layers": {
+          "background": "洗衣机月亮、远楼、夜云",
+          "midground": "天台水箱和晾衣线",
+          "ground": "潮湿屋顶地面",
+          "foreground": "晾衣线和被风吹起的衣角"
+        },
+        "mainInteraction": {
+          "object": "湿白衬衫",
+          "verb": "夹上",
+          "beforeState": "晾衣线空着，洗衣房还在身后",
+          "afterState": "湿衣服挂上去，洗衣房轮廓也被挂到天上",
+          "causality": "梦把洗衣和晾晒连成一条空间规则",
+          "persistentSceneChange": "天幕里出现被晾起的洗衣房轮廓",
+          "unlocks": "终局出口"
+        },
+        "transitionFunction": {
+          "required": false,
+          "purpose": "emotional_buffer",
+          "whyItIsNotEmptyLoading": "第三幕是空间规则的收束，不是普通出口。"
+        },
+        "sideInteractions": [
+          {
+            "object": "天台水箱",
+            "verb": "查看",
+            "visibleChange": "水箱表面映出第一幕的洗衣机圆窗",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "progressionContract": [
+      {
+        "step": "initial",
+        "playerAction": "走进半夜洗衣房",
+        "visibleChange": "洗衣机墙和投币机可见",
+        "stateFlag": "none"
+      },
+      {
+        "step": "trigger",
+        "playerAction": "投币",
+        "visibleChange": "机门变月亮，烘干机门打开",
+        "stateFlag": "laundry_coin_inserted"
+      },
+      {
+        "step": "changed",
+        "playerAction": "拉出棉絮过滤网",
+        "visibleChange": "棉絮变成通向天台的白线桥",
+        "stateFlag": "lint_filter_pulled"
+      },
+      {
+        "step": "closure",
+        "playerAction": "夹上湿衬衫",
+        "visibleChange": "整间洗衣房被挂到月亮下",
+        "stateFlag": "shirt_clipped"
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "日常机器把空间洗成另一层",
+      "whyThisDreamNeedsIt": "洗衣房的核心不是洗衣，而是把圆形机门、棉絮、晾衣线串成一条空间转换规则。",
+      "playerOperates": "投币、拉出棉絮过滤网、夹上湿衣服",
+      "worldRuleChanged": "机器的圆窗变成月亮，棉絮变成路径，晾衣线把房间挂到天上。"
+    },
+    "heroMomentSpec": {
+      "trigger": "laundry_coin_inserted",
+      "firstFrameRead": "一排黑色洗衣机圆窗，空洗衣房冷光很低",
+      "transformationFrames": [
+        "圆窗逐个亮起",
+        "玻璃里出现水纹和月面斑点",
+        "尽头烘干机门张开，里面不是机器而是蓝色走廊"
+      ],
+      "finalFrameRead": "洗衣房墙面变成一排月亮圆窗，玩家能从打开的烘干机进入机器背后",
+      "readabilityAnchors": [
+        "投币机",
+        "一排圆窗",
+        "打开的烘干机门",
+        "地面水光"
+      ],
+      "assetOrSpriteRequirements": [
+        "laundry_room_sleeping",
+        "laundry_room_awake",
+        "coin_column",
+        "open_dryer_gate",
+        "washer_moon_rise"
+      ],
+      "riskIfUnderRendered": "会被误读成普通按钮开门，而不是整间洗衣房被启动。",
+      "mustNotFallbackTo": [
+        "只闪一下",
+        "通用粒子",
+        "只显示文字"
+      ]
+    },
+    "customSprites": [
+      {
+        "id": "laundry_room_sleeping",
+        "purpose": "background",
+        "states": [
+          "before"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "laundry_room_awake",
+        "purpose": "background",
+        "states": [
+          "after"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "coin_column",
+        "purpose": "prop",
+        "states": [
+          "before",
+          "after"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "open_dryer_gate",
+        "purpose": "main_visual",
+        "states": [
+          "after"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "drum_corridor",
+        "purpose": "background",
+        "states": [
+          "before"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "lint_bridge",
+        "purpose": "main_visual",
+        "states": [
+          "after"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "rooftop_before",
+        "purpose": "background",
+        "states": [
+          "before"
+        ],
+        "drawStrategy": "code_pixel"
+      },
+      {
+        "id": "rooftop_after",
+        "purpose": "background",
+        "states": [
+          "after"
+        ],
+        "drawStrategy": "code_pixel"
+      }
+    ],
+    "customLayers": [
+      {
+        "id": "washer-wall",
+        "sceneId": "laundromat-floor-v2",
+        "layer": "midground",
+        "visibleWhen": "always",
+        "description": "洗衣机墙的 before/after 是第一幕主视觉。"
+      },
+      {
+        "id": "lint-bridge-layer",
+        "sceneId": "service-drum-corridor-v2",
+        "layer": "midground",
+        "visibleWhen": "lint_filter_pulled",
+        "description": "棉絮形成白线桥。"
+      },
+      {
+        "id": "hanging-room-sky",
+        "sceneId": "rooftop-clothesline-v2",
+        "layer": "background",
+        "visibleWhen": "shirt_clipped",
+        "description": "终局时洗衣房被挂进天幕。"
+      }
+    ],
+    "customEffects": [
+      {
+        "id": "washer_moon_rise",
+        "trigger": "laundry_coin_inserted",
+        "duration": "persistent",
+        "mustNotBeGenericParticles": true,
+        "description": "圆形机门逐个变成月面水窗。"
+      },
+      {
+        "id": "lint_unspool",
+        "trigger": "lint_filter_pulled",
+        "duration": "persistent",
+        "mustNotBeGenericParticles": true,
+        "description": "棉絮从过滤网抽成可读路径。"
+      },
+      {
+        "id": "clothesline_lift",
+        "trigger": "shirt_clipped",
+        "duration": "persistent",
+        "mustNotBeGenericParticles": true,
+        "description": "天台晾衣线把洗衣房轮廓提到夜空。"
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "washers-to-moons",
+        "trigger": "laundry_coin_inserted",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "普通洗衣机墙",
+        "after": "发光月亮机门、地面积水反光、打开烘干机门",
+        "persistent": true
+      },
+      {
+        "id": "lint-to-bridge",
+        "trigger": "lint_filter_pulled",
+        "affectsLayers": [
+          "midground",
+          "foreground"
+        ],
+        "before": "堵住的过滤网和暗检修口",
+        "after": "棉絮白线桥和亮起的天台检修口",
+        "persistent": true
+      },
+      {
+        "id": "room-hung-in-sky",
+        "trigger": "shirt_clipped",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "foreground"
+        ],
+        "before": "空晾衣线和洗衣机月亮",
+        "after": "洗衣房轮廓被挂到晾衣线上方",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Only generated module files should be produced. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "visualTarget": "Candidate should aim for the visual density of midnight-photo-studio, but this first run is mainly to test whether a real dream bundle can assemble and build."
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "persistentSceneChanges": "three main interactions each swap visible objects and effects",
+    "notGenericParticles": "effects are named and tied to washer windows, lint and clothesline",
+    "sceneLayering": "each scene uses backdrop, world, foreground and effect layers",
+    "transitionFromSceneObject": "scene changes come from open dryer gate and roof hatch, not portals",
+    "stableEngineBoundary": "no Stable Engine edits required"
+  },
+  "reviewCardDraft": {
+    "dreamId": "midnight-laundry-v2",
+    "status": "candidate",
+    "title": "午夜洗衣房",
+    "dreamCore": "半夜洗衣房把圆形机门、棉絮和晾衣线变成一条空间改写规则。",
+    "dreamMechanism": "投币启动机器，机门变月亮；棉絮被拉成路径；湿衣服夹上后房间被挂到天上。",
+    "chosenStructure": "multi",
+    "whyThisStructure": "梦需要从日常洗衣房进入机器背后，再到天台完成晾晒式闭合。",
+    "bestSceneMutation": {
+      "sceneId": "laundromat-floor-v2",
+      "trigger": "laundry_coin_inserted",
+      "before": "黑色洗衣机圆窗",
+      "after": "一排发光月亮机门和打开的烘干机门",
+      "whyItWorked": "日常机器形状直接变成梦的天体/入口，交互和意象因果清楚。"
+    },
+    "weakPoint": {
+      "sceneId": "service-drum-corridor-v2",
+      "problem": "如果棉絮线桥画得不够明确，第二幕可能像普通过道。",
+      "fix": "让过滤网、白线桥、天台检修口三者在同一视线内。"
+    },
+    "extensionCapabilities": [
+      "custom washer wall",
+      "custom lint corridor",
+      "custom rooftop closure",
+      "three dream-specific effects"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [
+      "日常物体的形状可以直接承担梦规则：圆窗/月亮、棉絮/路径、晾衣线/悬挂空间。"
+    ],
+    "doNotOvergeneralize": [
+      "不是所有梦都要三幕，也不是所有梦都要机器或天台；这里只沉淀形状转义和持久场景改写原则。"
+    ]
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated/midnight-laundry/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated/midnight-laundry/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated/midnight-laundry/manifest.ts"
+  }
+}

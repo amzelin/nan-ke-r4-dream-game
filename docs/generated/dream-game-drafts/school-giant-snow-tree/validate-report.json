@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "checks": [
+    "slug/path scope",
+    "required exports",
+    "forbidden core/API/video imports",
+    "generated module scaffold",
+    "generated manifest registry refresh"
+  ]
+}

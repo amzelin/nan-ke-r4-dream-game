@@ -1,0 +1,803 @@
+{
+  "slug": "night-bus-sea-window-runtime-v6",
+  "id": "night-bus-sea-window-runtime-v6-v2",
+  "label": "夜车海窗 runtime v6",
+  "status": "candidate",
+  "aliases": [
+    "night-bus-sea-window-runtime-v6"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "夜车海窗 runtime v6",
+    "coreEmotion": "这个梦的可玩性来自一个固定车厢空间被每次按铃逐步改写：普通夜车的停车请求没有让车停下，只让窗外的海逼近玻璃，直到唯一亮着的小站台成为不可确定的终点。",
+    "playerRole": "梦境里的行动者",
+    "structure": "transform",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "终局不是抵达，而是公交内灯熄灭后，海水几乎贴住整面车窗，远处仍有一个小站台亮着，玩家只能看见它而不能确认是否会停"
+    },
+    "sourceDreamText": "梦见我坐在一辆深夜行驶的公交车最后一排，车里几乎没有人。窗外不是城市，而是一片缓慢移动的海，路灯像浮标一样从车窗外倒退。司机一直没有回头，报站器只报我已经忘记的名字。每次我按下停车铃，窗外的海面就升高一点，水光贴近玻璃。最后车厢灯熄灭，海水几乎贴住整面车窗，远处只有一个小站台还亮着。",
+    "sourceAnchorAudit": {
+      "literalAnchors": [
+        "我坐在一辆深夜行驶的公交车最后一排",
+        "车里几乎没有人",
+        "窗外不是城市，而是一片缓慢移动的海",
+        "路灯像浮标一样从车窗外倒退",
+        "司机一直没有回头",
+        "报站器只报我已经忘记的名字",
+        "每次我按下停车铃，窗外的海面就升高一点",
+        "水光贴近玻璃",
+        "最后车厢灯熄灭",
+        "海水几乎贴住整面车窗",
+        "远处只有一个小站台还亮着"
+      ],
+      "inventedDetails": [
+        "为读清公交空间补充后排座椅、扶手杆、吊环、地面过道、车窗胶条、停车铃按钮、司机背影轮廓和车门轮廓",
+        "为读清深夜行驶补充车窗外低速横向滚动的海面反光、倒退路灯浮标、玻璃水痕和车厢灯管闪烁",
+        "为读清报站器补充车厢前方小型发声面板与无法完全辨认的站名残字"
+      ],
+      "rejectedExpansions": [
+        "不新增乘客对话、司机身份、怪物、追逐或事故剧情",
+        "不把小站台命名为具体地点或解释成归宿、死亡、记忆之门",
+        "不让玩家下车进入海边站台，因为原文只写远处站台还亮着",
+        "不把海扩展成独立海底关卡或城市洪水关卡",
+        "不加入通用传送门、钥匙、解谜道具或战斗"
+      ]
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己在深夜公交车的最后一排，面向车厢前方和右侧大车窗，前方远处是始终不回头的司机背影",
+      "mainSpatialRead": "同一辆公交车内部：玩家在车内，巨大车窗是车内外边界；窗外城市被海替代，海面和路灯浮标随车行倒退；按铃改变窗外水位而不是改变地点",
+      "mustRecognize": [
+        "公交车厢后排",
+        "右侧大车窗",
+        "窗外缓慢移动的海",
+        "像浮标倒退的路灯",
+        "不回头的司机背影",
+        "停车铃按钮",
+        "远处亮着的小站台"
+      ],
+      "scaleStrategy": "hero_giant",
+      "scaleReference": [
+        "后排座椅靠背",
+        "车窗框和胶条",
+        "车厢地板过道",
+        "扶手杆和吊环",
+        "司机座椅与前挡风轮廓",
+        "停车铃按钮",
+        "小站台灯与窗框比例"
+      ],
+      "allowedReadabilityExpansion": [
+        "车厢内部用座椅、扶手、地面透视和前后距离读出公交尺度",
+        "窗外海面用水平线、反光波纹和贴近玻璃的水光读出升高过程",
+        "路灯可画成细杆灯头与浮标感反光，但仍保持路灯身份",
+        "报站器可用模糊残字和短促音波表现忘记的名字",
+        "车厢灯熄灭可用顶灯逐段暗下和玻璃反射加强"
+      ],
+      "forbiddenExpansion": [
+        "新增明确城市目的地",
+        "新增可下车探索的海边世界",
+        "新增司机回头或与玩家对话",
+        "新增其他乘客主线",
+        "新增解释性旁白替代画面变化",
+        "新增灾难逃生目标"
+      ]
+    },
+    "continuityStrategy": {
+      "mode": "same_core_space_stateful",
+      "coreSpace": "深夜行驶中的公交车最后一排与右侧大车窗组成的固定核心空间",
+      "phaseVsSceneReason": "按铃、海面升高、报站残音、灯光熄灭、小站台显现都发生在同一公交车厢和同一车窗视角内，是状态阶段而不是新地点；原文没有写玩家离开座位或抵达站台",
+      "levelCountGuidance": "one_level_preferred",
+      "transitionRule": "所有变化都由停车铃、观察车窗或最终再按铃触发；不切换关卡，不放传送门，不把站台做成可进入的新场景"
+    },
+    "spatialSystemRecipe": {
+      "appliesTo": [
+        "bus",
+        "window"
+      ],
+      "frame": "主画面由公交车厢壳和一整排右侧车窗构成：上方顶灯和横杆压住画面，右侧大窗框占据最大面积，前方收束到司机背影和挡风轮廓，后排座椅在前景形成玩家所在位置",
+      "inside": "车内用暗蓝座椅、地面过道、扶手杆、吊环、停车铃按钮和稀少乘客空位读出玩家坐在最后一排；司机在远前方只给背影，不回头",
+      "outside": "窗外不是街道，而是横向缓慢倒退的海面；路灯以浮标般的灯点和杆影从右向左退去，水位随按铃逐层抬高，最后几乎贴满玻璃，远处小站台灯在海线之外保持亮点",
+      "occlusion": "窗框、橡胶边、座椅靠背、前景扶手和玻璃反光遮挡窗外海面；水光必须被窗框裁切，不能像贴在屏幕上的全屏滤镜；司机背影被前排座椅和驾驶隔板局部遮住",
+      "movingParts": [
+        "窗外海面横向慢滚",
+        "路灯浮标倒退",
+        "海面水位按阶段上升",
+        "车厢顶灯闪烁后熄灭",
+        "报站器残字短暂滚过",
+        "远处小站台灯在最终暗场中显现"
+      ],
+      "scaleReferences": [
+        "车窗框",
+        "座椅靠背",
+        "扶手杆",
+        "吊环",
+        "司机座椅",
+        "停车铃按钮",
+        "顶灯灯管",
+        "小站台灯柱"
+      ]
+    },
+    "heroCompositor": {
+      "needed": true,
+      "spriteId": "night_bus_window_compositor",
+      "dominantFrame": "完整公交车厢后排视角与右侧大车窗系统，占据主画面并承载车内、窗外、玻璃、灯光和最终站台",
+      "ownsInternalSubjects": [
+        "后排座椅和过道透视",
+        "右侧大车窗与窗框",
+        "窗外海面",
+        "倒退的路灯浮标",
+        "司机背影",
+        "稀少空座和少量乘客剪影",
+        "报站器残字区域",
+        "车厢顶灯",
+        "远处亮着的小站台",
+        "玻璃水光和反射"
+      ],
+      "stateFlags": [
+        "bell_press_1",
+        "bell_press_2",
+        "bell_press_3",
+        "final_bell_pressed",
+        "window_observed",
+        "announcer_heard"
+      ],
+      "hotspotsOnlyObjects": [
+        "stop_bell_hotspot",
+        "window_inspect_hotspot",
+        "announcer_inspect_hotspot",
+        "driver_inspect_hotspot"
+      ],
+      "forbiddenExternalVisibleObjects": [
+        "独立海面大图标",
+        "独立路灯浮标精灵",
+        "独立司机背影精灵",
+        "独立小站台精灵",
+        "独立车窗框精灵",
+        "独立报站文字牌主体"
+      ],
+      "whyOneCompositor": "这个梦的核心不是收集物件，而是同一车窗边界内的内外关系持续被水位改写；用一个主视觉组件能保证窗框裁切、玻璃反射、车内遮挡、外部海面滚动和最终熄灯同时对齐，比把海、窗、车厢、司机拆成散落对象更清楚"
+    },
+    "scenes": [
+      {
+        "id": "last-row-night-bus",
+        "role": "core",
+        "space": "深夜公交车最后一排，右侧大车窗占据主视觉，前方远处是司机背影和报站器",
+        "coreSpaceRead": "玩家在车内，窗框是内外边界；车外海面随车辆横向移动，车内几乎空着，按铃只改变窗外水位",
+        "firstRead": "一秒内先看到暗蓝公交车厢、后排座椅、前方不回头的司机和右侧巨大车窗；窗外没有街道，只有夜海和倒退的灯点",
+        "largestShape": "右侧整排公交车窗与窗外海面，是压屏的主形体",
+        "scaleIntent": "hero巨大压屏",
+        "scaleReference": [
+          "车窗框和座椅靠背",
+          "扶手杆、吊环和司机背影"
+        ],
+        "layers": {
+          "background": "窗外深夜海面、低水平线、倒退的路灯浮标和远处微弱站台灯的最终位置",
+          "midground": "车窗玻璃层、窗框胶条、玻璃反光、水位线和波纹贴近效果",
+          "ground": "公交车地板过道、后排座椅底部、暗色轮廓透视",
+          "world": "车厢座椅、扶手、停车铃按钮、司机背影、报站器残字、稀少乘客剪影",
+          "foreground": "玩家所在后排座椅靠背边缘、近处扶手杆、暗玻璃反光和最终熄灯遮罩"
+        },
+        "mainInteraction": {
+          "focus": "停车铃按钮",
+          "playerGesture": "靠近或点击后排扶手旁的停车铃",
+          "preRead": "按钮旁有微弱红光，车还在夜里前进；窗外海面较低，路灯像浮标倒退，司机不回头",
+          "worldResponse": "铃声响起但公交不停车；报站器吐出一段模糊遗忘的名字，窗外海面以时间动画升高一截，水光更贴近玻璃；多次按铃后顶灯熄灭，小站台灯在远处保留",
+          "responseFrames": [
+            "第一次按铃：红色铃光沿车厢顶杆闪一下，海面从窗下沿升到窗中下部，路灯倒退速度不变",
+            "第二次按铃：报站器残字滚过又被噪声吞掉，海面升到座椅靠背高度对应的窗中部，玻璃出现更密水光",
+            "第三次和最终按铃：顶灯逐段熄灭，海水几乎贴住整面车窗，远处一个小站台灯从黑蓝海线里显出来"
+          ],
+          "stateAfterOrLoop": "final_bell_pressed 后进入终局暗车厢状态，仍可观察窗、司机和报站器，但不能让车停下",
+          "playableConsequence": "玩家可继续在暗车厢内观察：窗外海仍慢移，小站台远亮，司机仍不回头，停车铃只发出短促无效声"
+        },
+        "visualRisk": "如果只画海和按钮会变成抽象图标；必须先让公交车厢、车窗内外关系和最后一排位置成立，再让水位变化发生在窗框内",
+        "mustShow": [
+          "公交最后一排与右侧大车窗",
+          "每次按铃后海面可见升高并贴近玻璃"
+        ]
+      }
+    ],
+    "motionPlan": [
+      {
+        "trigger": "bell_press_1",
+        "movingSubject": "窗外海面与水位线",
+        "pathOrChange": "海面在车窗框内从低位缓慢上升到窗中下部，同时保持横向慢滚；倒退路灯从右向左穿过窗外",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：海面低，窗下沿有少量反光",
+          "中间帧：水位线滑过窗框竖条，波纹被玻璃反射切碎",
+          "结果帧：水面停在窗中下部，水光比之前贴近"
+        ],
+        "resultingState": "sea_level_1_visual_via_bell_press_1",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "bell_press_2",
+        "movingSubject": "报站器残字、海面和车窗水光",
+        "pathOrChange": "报站器短暂滚出几块不可辨认的站名残字后抖掉；海面继续上升到窗中部，玻璃反光变厚",
+        "timing": "light_push",
+        "readableFrames": [
+          "开始帧：报站器亮起一条冷白残字",
+          "中间帧：字形断裂滑走，水位线抬过座椅靠背在窗上的对应高度",
+          "结果帧：报站器暗回去，窗中部被海水反光占据"
+        ],
+        "resultingState": "sea_level_2_visual_via_bell_press_2",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "bell_press_3",
+        "movingSubject": "海面、路灯浮标和车厢顶灯",
+        "pathOrChange": "海面升到窗上半部，路灯灯点像浮标一样贴着玻璃倒退；顶灯开始不稳定闪烁",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：顶灯仍亮但开始发冷闪",
+          "中间帧：灯点从窗外掠过，被水光折成短线",
+          "结果帧：窗内外明暗接近，车厢只剩几块蓝灰轮廓"
+        ],
+        "resultingState": "sea_level_3_visual_via_bell_press_3",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "final_bell_pressed",
+        "movingSubject": "车厢灯、贴窗海水和远处小站台灯",
+        "pathOrChange": "顶灯从前到后逐段熄灭，海水抬到几乎覆盖整面车窗；暗场中远处小站台灯保持不随海面消失",
+        "timing": "light_push",
+        "readableFrames": [
+          "开始帧：最后一次铃光亮起，司机背影仍不动",
+          "中间帧：顶灯一段段暗下，玻璃上水光压满，车厢细节被吞进暗蓝",
+          "结果帧：整车几乎黑，窗外海贴满玻璃，远处只有小站台亮着"
+        ],
+        "resultingState": "final_dark_sea_window",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "window_observed",
+        "movingSubject": "窗外海面与倒退路灯",
+        "pathOrChange": "观察车窗时，海面持续缓慢横向移动，路灯浮标一盏盏从窗外倒退，不改变水位阶段",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：玩家视线停在窗框和水面",
+          "中间帧：一盏路灯从窗右侧退到左侧，灯影像浮标晃过",
+          "结果帧：窗外仍是海，不出现城市街道"
+        ],
+        "resultingState": "window_observed",
+        "mustUseTimeProgress": true
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "进入场景并移动到后排视角范围",
+        "visibleChange": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+        "responseMode": "background_dynamic",
+        "stateFlag": "initial_bus_ride",
+        "persistent": true
+      },
+      {
+        "action": "观察右侧车窗",
+        "visibleChange": "海面慢滚更明显，路灯像浮标一样从窗外倒退，确认窗外不是城市",
+        "responseMode": "background_dynamic",
+        "stateFlag": "window_observed",
+        "persistent": false
+      },
+      {
+        "action": "第一次按停车铃",
+        "visibleChange": "铃光亮起，报站器短响，海面从窗下沿升高一截",
+        "responseMode": "transformation",
+        "stateFlag": "bell_press_1",
+        "persistent": true
+      },
+      {
+        "action": "第二次按停车铃",
+        "visibleChange": "报站器出现忘记的名字残字，海面升到窗中部，水光更贴近玻璃",
+        "responseMode": "space_rewrite",
+        "stateFlag": "bell_press_2",
+        "persistent": true
+      },
+      {
+        "action": "第三次按停车铃",
+        "visibleChange": "海面升到窗上半部，路灯浮标贴窗倒退，车厢顶灯开始闪烁",
+        "responseMode": "light_weather",
+        "stateFlag": "bell_press_3",
+        "persistent": true
+      },
+      {
+        "action": "最终再次按停车铃",
+        "visibleChange": "车厢灯熄灭，海水几乎贴满整面车窗，远处小站台灯成为唯一亮点",
+        "responseMode": "space_rewrite",
+        "stateFlag": "final_bell_pressed",
+        "persistent": true
+      },
+      {
+        "action": "终局后观察司机或报站器",
+        "visibleChange": "司机仍不回头，报站器只发出短促噪声，车没有停，窗外小站台仍远亮",
+        "responseMode": "stillness",
+        "stateFlag": "final_bell_pressed",
+        "persistent": true
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "按铃升潮的夜车窗",
+      "playerOperates": "玩家坐在公交最后一排附近，只能观察车厢、看窗外、按停车铃",
+      "worldResponse": "公交不停车；每次按铃，窗外海面以可见动画升高，路灯浮标倒退，报站器吐出遗忘的站名残音，最终车厢灯熄灭，海水几乎覆盖整面车窗，只剩远处小站台亮着"
+    },
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己在深夜公交车的最后一排，面向车厢前方和右侧大车窗，前方远处是始终不回头的司机背影",
+      "mainSpatialRead": "同一辆公交车内部：玩家在车内，巨大车窗是车内外边界；窗外城市被海替代，海面和路灯浮标随车行倒退；按铃改变窗外水位而不是改变地点",
+      "mustRecognize": [
+        "公交车厢后排",
+        "右侧大车窗",
+        "窗外缓慢移动的海",
+        "像浮标倒退的路灯",
+        "不回头的司机背影",
+        "停车铃按钮",
+        "远处亮着的小站台"
+      ],
+      "scaleStrategy": "hero_giant",
+      "scaleReference": [
+        "后排座椅靠背",
+        "车窗框和胶条",
+        "车厢地板过道",
+        "扶手杆和吊环",
+        "司机座椅与前挡风轮廓",
+        "停车铃按钮",
+        "小站台灯与窗框比例"
+      ],
+      "allowedReadabilityExpansion": [
+        "车厢内部用座椅、扶手、地面透视和前后距离读出公交尺度",
+        "窗外海面用水平线、反光波纹和贴近玻璃的水光读出升高过程",
+        "路灯可画成细杆灯头与浮标感反光，但仍保持路灯身份",
+        "报站器可用模糊残字和短促音波表现忘记的名字",
+        "车厢灯熄灭可用顶灯逐段暗下和玻璃反射加强"
+      ],
+      "forbiddenExpansion": [
+        "新增明确城市目的地",
+        "新增可下车探索的海边世界",
+        "新增司机回头或与玩家对话",
+        "新增其他乘客主线",
+        "新增解释性旁白替代画面变化",
+        "新增灾难逃生目标"
+      ]
+    },
+    "continuityStrategy": {
+      "mode": "same_core_space_stateful",
+      "coreSpace": "深夜行驶中的公交车最后一排与右侧大车窗组成的固定核心空间",
+      "phaseVsSceneReason": "按铃、海面升高、报站残音、灯光熄灭、小站台显现都发生在同一公交车厢和同一车窗视角内，是状态阶段而不是新地点；原文没有写玩家离开座位或抵达站台",
+      "levelCountGuidance": "one_level_preferred",
+      "transitionRule": "所有变化都由停车铃、观察车窗或最终再按铃触发；不切换关卡，不放传送门，不把站台做成可进入的新场景"
+    },
+    "spatialSystemRecipe": {
+      "appliesTo": [
+        "bus",
+        "window"
+      ],
+      "frame": "主画面由公交车厢壳和一整排右侧车窗构成：上方顶灯和横杆压住画面，右侧大窗框占据最大面积，前方收束到司机背影和挡风轮廓，后排座椅在前景形成玩家所在位置",
+      "inside": "车内用暗蓝座椅、地面过道、扶手杆、吊环、停车铃按钮和稀少乘客空位读出玩家坐在最后一排；司机在远前方只给背影，不回头",
+      "outside": "窗外不是街道，而是横向缓慢倒退的海面；路灯以浮标般的灯点和杆影从右向左退去，水位随按铃逐层抬高，最后几乎贴满玻璃，远处小站台灯在海线之外保持亮点",
+      "occlusion": "窗框、橡胶边、座椅靠背、前景扶手和玻璃反光遮挡窗外海面；水光必须被窗框裁切，不能像贴在屏幕上的全屏滤镜；司机背影被前排座椅和驾驶隔板局部遮住",
+      "movingParts": [
+        "窗外海面横向慢滚",
+        "路灯浮标倒退",
+        "海面水位按阶段上升",
+        "车厢顶灯闪烁后熄灭",
+        "报站器残字短暂滚过",
+        "远处小站台灯在最终暗场中显现"
+      ],
+      "scaleReferences": [
+        "车窗框",
+        "座椅靠背",
+        "扶手杆",
+        "吊环",
+        "司机座椅",
+        "停车铃按钮",
+        "顶灯灯管",
+        "小站台灯柱"
+      ]
+    },
+    "heroCompositor": {
+      "needed": true,
+      "spriteId": "night_bus_window_compositor",
+      "dominantFrame": "完整公交车厢后排视角与右侧大车窗系统，占据主画面并承载车内、窗外、玻璃、灯光和最终站台",
+      "ownsInternalSubjects": [
+        "后排座椅和过道透视",
+        "右侧大车窗与窗框",
+        "窗外海面",
+        "倒退的路灯浮标",
+        "司机背影",
+        "稀少空座和少量乘客剪影",
+        "报站器残字区域",
+        "车厢顶灯",
+        "远处亮着的小站台",
+        "玻璃水光和反射"
+      ],
+      "stateFlags": [
+        "bell_press_1",
+        "bell_press_2",
+        "bell_press_3",
+        "final_bell_pressed",
+        "window_observed",
+        "announcer_heard"
+      ],
+      "hotspotsOnlyObjects": [
+        "stop_bell_hotspot",
+        "window_inspect_hotspot",
+        "announcer_inspect_hotspot",
+        "driver_inspect_hotspot"
+      ],
+      "forbiddenExternalVisibleObjects": [
+        "独立海面大图标",
+        "独立路灯浮标精灵",
+        "独立司机背影精灵",
+        "独立小站台精灵",
+        "独立车窗框精灵",
+        "独立报站文字牌主体"
+      ],
+      "whyOneCompositor": "这个梦的核心不是收集物件，而是同一车窗边界内的内外关系持续被水位改写；用一个主视觉组件能保证窗框裁切、玻璃反射、车内遮挡、外部海面滚动和最终熄灯同时对齐，比把海、窗、车厢、司机拆成散落对象更清楚"
+    },
+    "heroMomentSpec": {
+      "trigger": "stop_bell_hotspot interaction sets bell_press_1, bell_press_2, bell_press_3, then final_bell_pressed in order",
+      "preRead": "夜车继续行驶，车内近乎空无，司机背影不回头，窗外海面低于大部分车窗，路灯像浮标一样倒退",
+      "responseFrames": [
+        "铃声开始：停车铃红光短亮，报站器出现无法完整读出的站名残字，司机仍保持背影",
+        "升潮过程：窗外海面不是瞬间替换，而是沿车窗下沿缓慢抬升，波纹和水光被窗框裁切，路灯浮标从玻璃外倒退穿过",
+        "终局结果：车厢顶灯逐段熄灭，窗外海水几乎贴满整面车窗，远处只有一个小站台亮着"
+      ],
+      "stateAfterOrLoop": "final_bell_pressed 固定终局状态；世界继续轻微滚动但不提供下车或抵达",
+      "playableConsequence": "玩家理解按铃不能停车，只会让海更近；终局仍可观察，但空间被黑暗和贴窗海水压住",
+      "readabilityAnchors": [
+        "停车铃按钮红光",
+        "车窗框内的水位线",
+        "顶灯熄灭与远处小站台灯的明暗对比"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "motionPlan": [
+      {
+        "trigger": "bell_press_1",
+        "movingSubject": "窗外海面与水位线",
+        "pathOrChange": "海面在车窗框内从低位缓慢上升到窗中下部，同时保持横向慢滚；倒退路灯从右向左穿过窗外",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：海面低，窗下沿有少量反光",
+          "中间帧：水位线滑过窗框竖条，波纹被玻璃反射切碎",
+          "结果帧：水面停在窗中下部，水光比之前贴近"
+        ],
+        "resultingState": "sea_level_1_visual_via_bell_press_1",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "bell_press_2",
+        "movingSubject": "报站器残字、海面和车窗水光",
+        "pathOrChange": "报站器短暂滚出几块不可辨认的站名残字后抖掉；海面继续上升到窗中部，玻璃反光变厚",
+        "timing": "light_push",
+        "readableFrames": [
+          "开始帧：报站器亮起一条冷白残字",
+          "中间帧：字形断裂滑走，水位线抬过座椅靠背在窗上的对应高度",
+          "结果帧：报站器暗回去，窗中部被海水反光占据"
+        ],
+        "resultingState": "sea_level_2_visual_via_bell_press_2",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "bell_press_3",
+        "movingSubject": "海面、路灯浮标和车厢顶灯",
+        "pathOrChange": "海面升到窗上半部，路灯灯点像浮标一样贴着玻璃倒退；顶灯开始不稳定闪烁",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：顶灯仍亮但开始发冷闪",
+          "中间帧：灯点从窗外掠过，被水光折成短线",
+          "结果帧：窗内外明暗接近，车厢只剩几块蓝灰轮廓"
+        ],
+        "resultingState": "sea_level_3_visual_via_bell_press_3",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "final_bell_pressed",
+        "movingSubject": "车厢灯、贴窗海水和远处小站台灯",
+        "pathOrChange": "顶灯从前到后逐段熄灭，海水抬到几乎覆盖整面车窗；暗场中远处小站台灯保持不随海面消失",
+        "timing": "light_push",
+        "readableFrames": [
+          "开始帧：最后一次铃光亮起，司机背影仍不动",
+          "中间帧：顶灯一段段暗下，玻璃上水光压满，车厢细节被吞进暗蓝",
+          "结果帧：整车几乎黑，窗外海贴满玻璃，远处只有小站台亮着"
+        ],
+        "resultingState": "final_dark_sea_window",
+        "mustUseTimeProgress": true
+      },
+      {
+        "trigger": "window_observed",
+        "movingSubject": "窗外海面与倒退路灯",
+        "pathOrChange": "观察车窗时，海面持续缓慢横向移动，路灯浮标一盏盏从窗外倒退，不改变水位阶段",
+        "timing": "background_scroll",
+        "readableFrames": [
+          "开始帧：玩家视线停在窗框和水面",
+          "中间帧：一盏路灯从窗右侧退到左侧，灯影像浮标晃过",
+          "结果帧：窗外仍是海，不出现城市街道"
+        ],
+        "resultingState": "window_observed",
+        "mustUseTimeProgress": true
+      }
+    ],
+    "customSprites": [
+      {
+        "id": "night_bus_window_compositor",
+        "purpose": "主视觉空间系统：绘制公交最后一排、右侧大车窗、车内遮挡、窗外海面、倒退路灯、司机背影、报站器、顶灯和最终小站台",
+        "state": "always"
+      },
+      {
+        "id": "stop_bell_hotspot",
+        "purpose": "极简交互热点，位于后排扶手旁的停车铃位置；触发按铃阶段推进，本体视觉可由 compositor 内绘制",
+        "state": "always"
+      },
+      {
+        "id": "window_inspect_hotspot",
+        "purpose": "不可见或极简观察热点，帮助玩家确认窗外海面慢移和路灯倒退",
+        "state": "always"
+      },
+      {
+        "id": "announcer_inspect_hotspot",
+        "purpose": "报站器观察热点，触发或重放遗忘站名的残音与残字，不作为独立大视觉主体",
+        "state": "always"
+      },
+      {
+        "id": "driver_inspect_hotspot",
+        "purpose": "司机背影观察热点，表现司机一直不回头的静止回应",
+        "state": "always"
+      },
+      {
+        "id": "seat_edge_shadow",
+        "purpose": "前景座椅边缘与玩家所在后排的暗遮罩，加强玩家坐在最后一排的空间位置",
+        "state": "always"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "sea_level_rise_effect",
+        "trigger": "bell_press_1|bell_press_2|bell_press_3|final_bell_pressed",
+        "visualJob": "在 compositor 的车窗裁切范围内推动海面水位逐段上升，附带波纹、水光贴玻璃和横向慢滚"
+      },
+      {
+        "id": "buoy_lamp_scroll_effect",
+        "trigger": "initial_bus_ride|window_observed|bell_press_1|bell_press_2|bell_press_3|final_bell_pressed",
+        "visualJob": "让窗外路灯以浮标感灯点和杆影从右向左倒退，维持公交仍在行驶的读感"
+      },
+      {
+        "id": "forgotten_announcer_effect",
+        "trigger": "bell_press_1|bell_press_2|announcer_heard",
+        "visualJob": "报站器短暂亮起冷白残字与噪声波形，站名不可完整读出，随后熄回暗处"
+      },
+      {
+        "id": "bus_lights_out_effect",
+        "trigger": "final_bell_pressed",
+        "visualJob": "车厢顶灯从前到后逐段熄灭，暗蓝遮罩压下，只保留玻璃水光和远处小站台灯"
+      },
+      {
+        "id": "unturning_driver_stillness_effect",
+        "trigger": "driver_inspect_hotspot",
+        "visualJob": "轻微强调司机背影的静止：车身震动继续，司机轮廓不转头，回应是明确的无法改变"
+      }
+    ],
+    "dreamResponseUnits": [
+      {
+        "id": "response-1",
+        "trigger": "initial_bus_ride",
+        "playerAction": "进入场景并移动到后排视角范围",
+        "visibleResponse": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+        "responseMode": "background_dynamic",
+        "persistent": true
+      },
+      {
+        "id": "response-2",
+        "trigger": "window_observed",
+        "playerAction": "观察右侧车窗",
+        "visibleResponse": "海面慢滚更明显，路灯像浮标一样从窗外倒退，确认窗外不是城市",
+        "responseMode": "background_dynamic",
+        "persistent": false
+      },
+      {
+        "id": "response-3",
+        "trigger": "bell_press_1",
+        "playerAction": "第一次按停车铃",
+        "visibleResponse": "铃光亮起，报站器短响，海面从窗下沿升高一截",
+        "responseMode": "transformation",
+        "persistent": true
+      },
+      {
+        "id": "response-4",
+        "trigger": "bell_press_2",
+        "playerAction": "第二次按停车铃",
+        "visibleResponse": "报站器出现忘记的名字残字，海面升到窗中部，水光更贴近玻璃",
+        "responseMode": "space_rewrite",
+        "persistent": true
+      },
+      {
+        "id": "response-5",
+        "trigger": "bell_press_3",
+        "playerAction": "第三次按停车铃",
+        "visibleResponse": "海面升到窗上半部，路灯浮标贴窗倒退，车厢顶灯开始闪烁",
+        "responseMode": "light_weather",
+        "persistent": true
+      },
+      {
+        "id": "response-6",
+        "trigger": "final_bell_pressed",
+        "playerAction": "最终再次按停车铃",
+        "visibleResponse": "车厢灯熄灭，海水几乎贴满整面车窗，远处小站台灯成为唯一亮点",
+        "responseMode": "space_rewrite",
+        "persistent": true
+      },
+      {
+        "id": "response-7",
+        "trigger": "final_bell_pressed",
+        "playerAction": "终局后观察司机或报站器",
+        "visibleResponse": "司机仍不回头，报站器只发出短促噪声，车没有停，窗外小站台仍远亮",
+        "responseMode": "stillness",
+        "persistent": true
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "initial_bus_ride",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "进入场景并移动到后排视角范围",
+        "after": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "bell_press_1",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "第一次按停车铃",
+        "after": "铃光亮起，报站器短响，海面从窗下沿升高一截",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "bell_press_2",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "第二次按停车铃",
+        "after": "报站器出现忘记的名字残字，海面升到窗中部，水光更贴近玻璃",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "bell_press_3",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "第三次按停车铃",
+        "after": "海面升到窗上半部，路灯浮标贴窗倒退，车厢顶灯开始闪烁",
+        "persistent": true
+      },
+      {
+        "id": "mutation-5",
+        "trigger": "final_bell_pressed",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "最终再次按停车铃",
+        "after": "车厢灯熄灭，海水几乎贴满整面车窗，远处小站台灯成为唯一亮点",
+        "persistent": true
+      },
+      {
+        "id": "mutation-6",
+        "trigger": "final_bell_pressed",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "终局后观察司机或报站器",
+        "after": "司机仍不回头，报站器只发出短促噪声，车没有停，窗外小站台仍远亮",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated by scripts/generate-dream-game-bundle.mjs. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "director -> strict gameSpec -> strict extension -> assemble -> build"
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "readabilityStrategy": "present",
+    "worldResponses": "present",
+    "notGenericParticles": "custom effects named by dream mechanism",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "night-bus-sea-window-runtime-v6-v2",
+    "status": "candidate",
+    "title": "夜车海窗 runtime v6",
+    "dreamCore": "这个梦的可玩性来自一个固定车厢空间被每次按铃逐步改写：普通夜车的停车请求没有让车停下，只让窗外的海逼近玻璃，直到唯一亮着的小站台成为不可确定的终点。",
+    "dreamMechanism": "按铃升潮的夜车窗",
+    "chosenStructure": "transform",
+    "whyThisStructure": "原文的主要变化是每次按停车铃后海面升高，最终灯灭、海贴窗、小站台远亮；这是同一空间的递进变形，不是多地点冒险",
+    "readabilityStrategy": {
+      "playerWhere": "玩家第一眼应理解自己在深夜公交车的最后一排，面向车厢前方和右侧大车窗，前方远处是始终不回头的司机背影",
+      "mainSpatialRead": "同一辆公交车内部：玩家在车内，巨大车窗是车内外边界；窗外城市被海替代，海面和路灯浮标随车行倒退；按铃改变窗外水位而不是改变地点",
+      "mustRecognize": [
+        "公交车厢后排",
+        "右侧大车窗",
+        "窗外缓慢移动的海",
+        "像浮标倒退的路灯",
+        "不回头的司机背影",
+        "停车铃按钮",
+        "远处亮着的小站台"
+      ],
+      "scaleStrategy": "hero_giant",
+      "scaleReference": [
+        "后排座椅靠背",
+        "车窗框和胶条",
+        "车厢地板过道",
+        "扶手杆和吊环",
+        "司机座椅与前挡风轮廓",
+        "停车铃按钮",
+        "小站台灯与窗框比例"
+      ]
+    },
+    "bestWorldResponse": {
+      "sceneId": "last-row-night-bus",
+      "trigger": "initial_bus_ride",
+      "playerAction": "进入场景并移动到后排视角范围",
+      "visibleResponse": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+      "whyItWorked": "按停车铃不让公交停下，而是让窗外海面在车窗框内真实升高；最终灯灭后海水几乎贴窗，远处小站台仍亮着。"
+    },
+    "bestSceneMutation": {
+      "sceneId": "last-row-night-bus",
+      "trigger": "initial_bus_ride",
+      "before": "进入场景并移动到后排视角范围",
+      "after": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+      "whyItWorked": "按停车铃不让公交停下，而是让窗外海面在车窗框内真实升高；最终灯灭后海水几乎贴窗，远处小站台仍亮着。"
+    },
+    "weakPoint": {
+      "sceneId": "last-row-night-bus",
+      "problem": "终局不能做成普通胜利抵达；必须保持站台可见但不可确认到达，否则会背离梦的悬置感。",
+      "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+    },
+    "extensionCapabilities": [
+      "sea_level_rise_effect",
+      "buoy_lamp_scroll_effect",
+      "forgotten_announcer_effect",
+      "bus_lights_out_effect",
+      "unturning_driver_stillness_effect"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [],
+    "doNotOvergeneralize": [
+      "不要把它做成洪水逃生、海底探索或车站解谜；核心是同一夜车后排视角中的窗外海与按铃升潮。"
+    ]
+  }
+}

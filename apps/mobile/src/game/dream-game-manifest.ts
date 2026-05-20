@@ -75,6 +75,9 @@ export function validateDreamGameManifest(manifest: DreamGameManifest): DreamGam
       if (object.interaction) {
         interactionCount += 1;
         triggerFlags.add(object.interaction.triggerFlag);
+        if (object.interaction.nextLevelId && !levelIds.has(object.interaction.nextLevelId)) {
+          fatal.push(`${level.id}/${object.id}: interaction.nextLevelId points to missing level ${object.interaction.nextLevelId}`);
+        }
       }
     }
   }

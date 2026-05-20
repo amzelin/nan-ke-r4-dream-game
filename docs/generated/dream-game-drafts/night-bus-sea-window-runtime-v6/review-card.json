@@ -1,0 +1,63 @@
+{
+  "dreamId": "night-bus-sea-window-runtime-v6-v2",
+  "status": "candidate",
+  "title": "夜车海窗 runtime v6",
+  "dreamCore": "这个梦的可玩性来自一个固定车厢空间被每次按铃逐步改写：普通夜车的停车请求没有让车停下，只让窗外的海逼近玻璃，直到唯一亮着的小站台成为不可确定的终点。",
+  "dreamMechanism": "按铃升潮的夜车窗",
+  "chosenStructure": "transform",
+  "whyThisStructure": "原文的主要变化是每次按停车铃后海面升高，最终灯灭、海贴窗、小站台远亮；这是同一空间的递进变形，不是多地点冒险",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己在深夜公交车的最后一排，面向车厢前方和右侧大车窗，前方远处是始终不回头的司机背影",
+    "mainSpatialRead": "同一辆公交车内部：玩家在车内，巨大车窗是车内外边界；窗外城市被海替代，海面和路灯浮标随车行倒退；按铃改变窗外水位而不是改变地点",
+    "mustRecognize": [
+      "公交车厢后排",
+      "右侧大车窗",
+      "窗外缓慢移动的海",
+      "像浮标倒退的路灯",
+      "不回头的司机背影",
+      "停车铃按钮",
+      "远处亮着的小站台"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "后排座椅靠背",
+      "车窗框和胶条",
+      "车厢地板过道",
+      "扶手杆和吊环",
+      "司机座椅与前挡风轮廓",
+      "停车铃按钮",
+      "小站台灯与窗框比例"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "last-row-night-bus",
+    "trigger": "initial_bus_ride",
+    "playerAction": "进入场景并移动到后排视角范围",
+    "visibleResponse": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+    "whyItWorked": "按停车铃不让公交停下，而是让窗外海面在车窗框内真实升高；最终灯灭后海水几乎贴窗，远处小站台仍亮着。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "last-row-night-bus",
+    "trigger": "initial_bus_ride",
+    "before": "进入场景并移动到后排视角范围",
+    "after": "夜车车厢、右侧大车窗、司机背影、低位海面和倒退路灯持续可见",
+    "whyItWorked": "按停车铃不让公交停下，而是让窗外海面在车窗框内真实升高；最终灯灭后海水几乎贴窗，远处小站台仍亮着。"
+  },
+  "weakPoint": {
+    "sceneId": "last-row-night-bus",
+    "problem": "终局不能做成普通胜利抵达；必须保持站台可见但不可确认到达，否则会背离梦的悬置感。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "sea_level_rise_effect",
+    "buoy_lamp_scroll_effect",
+    "forgotten_announcer_effect",
+    "bus_lights_out_effect",
+    "unturning_driver_stillness_effect"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成洪水逃生、海底探索或车站解谜；核心是同一夜车后排视角中的窗外海与按铃升潮。"
+  ]
+}

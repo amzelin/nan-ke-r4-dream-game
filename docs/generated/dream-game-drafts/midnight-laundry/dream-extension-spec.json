@@ -1,0 +1,189 @@
+{
+  "dreamMechanism": {
+    "name": "日常机器把空间洗成另一层",
+    "whyThisDreamNeedsIt": "洗衣房的核心不是洗衣，而是把圆形机门、棉絮、晾衣线串成一条空间转换规则。",
+    "playerOperates": "投币、拉出棉絮过滤网、夹上湿衣服",
+    "worldRuleChanged": "机器的圆窗变成月亮，棉絮变成路径，晾衣线把房间挂到天上。"
+  },
+  "heroMomentSpec": {
+    "trigger": "laundry_coin_inserted",
+    "firstFrameRead": "一排黑色洗衣机圆窗，空洗衣房冷光很低",
+    "transformationFrames": [
+      "圆窗逐个亮起",
+      "玻璃里出现水纹和月面斑点",
+      "尽头烘干机门张开，里面不是机器而是蓝色走廊"
+    ],
+    "finalFrameRead": "洗衣房墙面变成一排月亮圆窗，玩家能从打开的烘干机进入机器背后",
+    "readabilityAnchors": [
+      "投币机",
+      "一排圆窗",
+      "打开的烘干机门",
+      "地面水光"
+    ],
+    "assetOrSpriteRequirements": [
+      "laundry_room_sleeping",
+      "laundry_room_awake",
+      "coin_column",
+      "open_dryer_gate",
+      "washer_moon_rise"
+    ],
+    "riskIfUnderRendered": "会被误读成普通按钮开门，而不是整间洗衣房被启动。",
+    "mustNotFallbackTo": [
+      "只闪一下",
+      "通用粒子",
+      "只显示文字"
+    ]
+  },
+  "customSprites": [
+    {
+      "id": "laundry_room_sleeping",
+      "purpose": "background",
+      "states": [
+        "before"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "laundry_room_awake",
+      "purpose": "background",
+      "states": [
+        "after"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "coin_column",
+      "purpose": "prop",
+      "states": [
+        "before",
+        "after"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "open_dryer_gate",
+      "purpose": "main_visual",
+      "states": [
+        "after"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "drum_corridor",
+      "purpose": "background",
+      "states": [
+        "before"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "lint_bridge",
+      "purpose": "main_visual",
+      "states": [
+        "after"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "rooftop_before",
+      "purpose": "background",
+      "states": [
+        "before"
+      ],
+      "drawStrategy": "code_pixel"
+    },
+    {
+      "id": "rooftop_after",
+      "purpose": "background",
+      "states": [
+        "after"
+      ],
+      "drawStrategy": "code_pixel"
+    }
+  ],
+  "customLayers": [
+    {
+      "id": "washer-wall",
+      "sceneId": "laundromat-floor-v2",
+      "layer": "midground",
+      "visibleWhen": "always",
+      "description": "洗衣机墙的 before/after 是第一幕主视觉。"
+    },
+    {
+      "id": "lint-bridge-layer",
+      "sceneId": "service-drum-corridor-v2",
+      "layer": "midground",
+      "visibleWhen": "lint_filter_pulled",
+      "description": "棉絮形成白线桥。"
+    },
+    {
+      "id": "hanging-room-sky",
+      "sceneId": "rooftop-clothesline-v2",
+      "layer": "background",
+      "visibleWhen": "shirt_clipped",
+      "description": "终局时洗衣房被挂进天幕。"
+    }
+  ],
+  "customEffects": [
+    {
+      "id": "washer_moon_rise",
+      "trigger": "laundry_coin_inserted",
+      "duration": "persistent",
+      "mustNotBeGenericParticles": true,
+      "description": "圆形机门逐个变成月面水窗。"
+    },
+    {
+      "id": "lint_unspool",
+      "trigger": "lint_filter_pulled",
+      "duration": "persistent",
+      "mustNotBeGenericParticles": true,
+      "description": "棉絮从过滤网抽成可读路径。"
+    },
+    {
+      "id": "clothesline_lift",
+      "trigger": "shirt_clipped",
+      "duration": "persistent",
+      "mustNotBeGenericParticles": true,
+      "description": "天台晾衣线把洗衣房轮廓提到夜空。"
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "washers-to-moons",
+      "trigger": "laundry_coin_inserted",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "普通洗衣机墙",
+      "after": "发光月亮机门、地面积水反光、打开烘干机门",
+      "persistent": true
+    },
+    {
+      "id": "lint-to-bridge",
+      "trigger": "lint_filter_pulled",
+      "affectsLayers": [
+        "midground",
+        "foreground"
+      ],
+      "before": "堵住的过滤网和暗检修口",
+      "after": "棉絮白线桥和亮起的天台检修口",
+      "persistent": true
+    },
+    {
+      "id": "room-hung-in-sky",
+      "trigger": "shirt_clipped",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "foreground"
+      ],
+      "before": "空晾衣线和洗衣机月亮",
+      "after": "洗衣房轮廓被挂到晾衣线上方",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

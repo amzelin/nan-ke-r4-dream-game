@@ -1,0 +1,11 @@
+{
+  "slug": "clock-stair-courtyard-v623-stream-fallback",
+  "id": "clock-stair-courtyard-v623-stream-fallback-v2",
+  "label": "钟楼楼梯庭院 v6.2.3 stream fallback",
+  "status": "candidate",
+  "aliases": [
+    "clock-stair-courtyard-v623-stream-fallback"
+  ],
+  "appModule": "apps/mobile/src/game/generated/clock-stair-courtyard-v623-stream-fallback",
+  "preview": "/pixel-dream?dream=clock-stair-courtyard-v623-stream-fallback"
+}

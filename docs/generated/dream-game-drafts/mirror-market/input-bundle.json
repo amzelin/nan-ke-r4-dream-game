@@ -1,0 +1,319 @@
+{
+  "slug": "mirror-market",
+  "id": "mirror-market-v2",
+  "label": "镜子夜市",
+  "status": "candidate",
+  "aliases": [
+    "mirror-market"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "dreamGamePlan": {
+    "title": "镜子夜市",
+    "coreEmotion": "它把“被遗忘的记忆”做成可买卖、可反射、可摘下的实体，让玩家亲手改变梦的观看方向。",
+    "playerRole": "梦境里的行动者",
+    "structure": "multi",
+    "playableClosure": {
+      "type": "terminal",
+      "intent": "幕布镜群全部露出无脸背面，水面倒影消失，右侧卷起一条无倒影出口。"
+    },
+    "sourceDreamText": "我梦见半夜走进一个室内夜市，摊位都开着但摊主的脸都被小镜子挡住。每个摊位卖的不是东西，而是一小段别人忘掉的记忆。我在一个卖糖葫芦的摊位前看到自己的背影被串在糖葫芦上。摊主递给我一枚硬币，让我投进摊位中间的旧投币镜。硬币落下后，所有摊位的镜子开始转向我，夜市的走道变成一条反射出来的水巷。水巷尽头有一座空的戏台，戏台幕布上挂满小圆镜。我把那串自己的背影摘下来放到戏台中央，所有镜子里的脸都从镜面背后转过去，夜市终于出现一条没有倒影的出口。",
+    "scenes": [
+      {
+        "id": "stalled-memory-market",
+        "role": "core",
+        "space": "半夜的室内夜市，低矮天花、潮湿瓷砖、两排摊位挤出一条窄走道。",
+        "firstRead": "摊位全亮却没有正常人脸，摊主脸前都悬着一面小镜子，货架上摆着一段段会轻微循环的陌生记忆。",
+        "largestShape": "贯穿画面左右的摊位走廊，像一只张开的镜面肋骨。",
+        "layers": {
+          "background": "关掉一半灯管的室内棚顶、远处卷帘门、模糊招牌反字。",
+          "midground": "两排摊位、镜脸摊主、瓶罐里的遗忘记忆、糖葫芦摊红色灯箱。",
+          "ground": "湿瓷砖走道，玩家脚下有断续倒影，倒影比本人慢半拍。",
+          "world": "旧投币镜嵌在糖葫芦摊中央，镜面下方有硬币槽和锈迹刻度。",
+          "foreground": "悬挂的塑料帘、近景小圆镜边缘偶尔挡住视线。"
+        },
+        "mainInteraction": {
+          "object": "糖葫芦串上的自己的背影",
+          "verb": "凝视并接近",
+          "before": "糖葫芦上串着红果和一枚缩小的玩家背影，背影背对玩家轻微挣扎。",
+          "after": "摊主从镜子后伸手递出一枚发黑硬币，糖葫芦串开始投出不属于红灯的冷白影子。",
+          "persistentChange": "糖葫芦摊灯箱从红字变成镜面反字，玩家身后的倒影变得更清晰但没有脸。",
+          "unlocks": "允许把硬币投入旧投币镜。"
+        },
+        "visualRisk": "镜脸摊主容易像普通无脸NPC，必须让镜子反射摊位货物而不是空白银片。",
+        "mustShow": [
+          "摊主脸被小镜子挡住",
+          "自己的背影被串在糖葫芦上"
+        ]
+      },
+      {
+        "id": "coin-mirror-flood",
+        "role": "transition",
+        "space": "同一条夜市走道，在旧投币镜被启动后开始变成水巷。",
+        "firstRead": "硬币落下的声音比画面更深，所有摊位镜子像受同一根线牵引，逐格转向玩家。",
+        "largestShape": "从投币镜向远处延伸的一条反射水巷，吞掉原本的瓷砖地面。",
+        "layers": {
+          "background": "远处摊位被水面拉长，只剩灯箱倒字和摇晃棚柱。",
+          "midground": "每个摊位的小镜子转成同一角度，形成连续的银色视线墙。",
+          "ground": "瓷砖缝渗出黑水，玩家脚下倒影扩散成可行走的水路。",
+          "world": "旧投币镜的镜面裂开一道竖缝，硬币在缝后反复下落。",
+          "foreground": "贴近镜头的镜片快速转向，短暂遮蔽画面边缘。"
+        },
+        "mainInteraction": {
+          "object": "旧投币镜",
+          "verb": "投币",
+          "before": "镜子只映出糖葫芦摊，硬币槽暗着。",
+          "after": "硬币持续坠落，镜面成为水巷的源头，夜市走道被反射水覆盖。",
+          "persistentChange": "所有摊位镜子永久面向玩家，水巷替代普通地面，原路不再可见。",
+          "unlocks": "水巷尽头的空戏台显形。"
+        },
+        "visualRisk": "不要做成普通传送门；转场必须表现为原场景被镜面水逐步改写。",
+        "mustShow": [
+          "所有摊位镜子转向玩家",
+          "走道变成反射出来的水巷"
+        ]
+      },
+      {
+        "id": "empty-mirror-stage",
+        "role": "closure",
+        "space": "水巷尽头的空戏台，幕布垂到水面，布上密密挂着小圆镜。",
+        "firstRead": "戏台没有演员，只有幕布上成百上千个小圆镜，每面镜里都有一张刚要看向玩家的脸。",
+        "largestShape": "占据画面上半部的暗红戏台幕布，像一堵挂满眼睛的墙。",
+        "layers": {
+          "background": "水巷尽头的黑色后台、褪色戏台梁、几盏不亮的舞台灯。",
+          "midground": "暗红幕布、小圆镜群、戏台中央一块干燥木板。",
+          "ground": "浅水漫过台阶，玩家走上台后脚印没有倒影。",
+          "world": "可放置的糖葫芦背影串，放下后成为舞台唯一道具。",
+          "foreground": "垂落的镜穗和水面反光框住玩家。"
+        },
+        "mainInteraction": {
+          "object": "自己的背影糖葫芦串",
+          "verb": "摘下并放置",
+          "before": "背影还被竹签贯穿，幕布镜里的脸全部贴在镜面后看着玩家。",
+          "after": "背影站在戏台中央替玩家背对镜群，所有镜中脸从镜面背后转过去。",
+          "persistentChange": "幕布镜群全部露出无脸背面，水面倒影消失，右侧卷起一条无倒影出口。",
+          "unlocks": "离开夜市的出口。"
+        },
+        "visualRisk": "戏台不能只是终点背景，必须让放置背影改变镜中脸的朝向和出口属性。",
+        "mustShow": [
+          "幕布挂满小圆镜",
+          "没有倒影的出口出现"
+        ]
+      }
+    ],
+    "progressionContract": [
+      {
+        "action": "走近糖葫芦摊并停留凝视背影串",
+        "visibleChange": "背影糖葫芦挣扎，镜脸摊主递出黑硬币",
+        "stateFlag": "coin_received"
+      },
+      {
+        "action": "把硬币投入旧投币镜",
+        "visibleChange": "摊位镜子逐个转向玩家，瓷砖走道变成反射水巷",
+        "stateFlag": "market_reflected"
+      },
+      {
+        "action": "沿水巷前进到空戏台",
+        "visibleChange": "普通摊位退成水中倒字，幕布圆镜逐渐占满视野",
+        "stateFlag": "stage_reached"
+      },
+      {
+        "action": "摘下背影串并放在戏台中央",
+        "visibleChange": "镜中脸集体转身，水面倒影消失，无倒影出口打开",
+        "stateFlag": "reflectionless_exit_open"
+      }
+    ]
+  },
+  "dreamExtensionSpec": {
+    "dreamMechanism": {
+      "name": "反射债",
+      "playerOperates": "用硬币启动旧投币镜，再把被商品化的自身背影从糖葫芦串上摘下并献到戏台中央。",
+      "worldRuleChanged": "镜子原本替摊主遮脸并贩卖他人记忆；投币后镜子统一追随玩家，空间被反射成水巷；献出背影后镜中脸转身，出口失去倒影。"
+    },
+    "heroMomentSpec": {
+      "trigger": "玩家把自己的背影糖葫芦串放到空戏台中央。",
+      "beforeRead": "所有小圆镜里的脸贴在镜面背后，同时盯向玩家，水面复制出密集眼神。",
+      "changeFrames": [
+        "背影从竹签上滑落，落地时仍保持背对玩家，竹签变成一条细长舞台影线。",
+        "第一排圆镜里的脸不是消失，而是整齐从镜面背后转身，露出后脑和空白耳廓。",
+        "转身动作像潮水传到整片幕布，水面倒影逐块熄灭，出口处只剩真实地面。"
+      ],
+      "afterRead": "戏台中央站着玩家的背影，替玩家承受所有观看；夜市右侧露出一条没有倒影、也不会回看人的出口。",
+      "readabilityAnchors": [
+        "暗红幕布上的圆镜群从亮面变暗背面",
+        "玩家脚下水面倒影被一格格擦除",
+        "出口地面干燥且完全不反光"
+      ],
+      "mustNotFallbackTo": [
+        "通用粒子",
+        "只显示文字",
+        "只闪一下"
+      ]
+    },
+    "customSprites": [
+      {
+        "id": "mirror_faced_vendor",
+        "purpose": "摊主群体，用小镜子遮脸并提供被遗忘记忆的交易感。",
+        "state": "always"
+      },
+      {
+        "id": "memory_jars",
+        "purpose": "摊位货物，每罐循环一段他人忘掉的微型像素记忆。",
+        "state": "always"
+      },
+      {
+        "id": "self_back_candied_haw",
+        "purpose": "核心梦物，把玩家背影商品化并作为最终献台道具。",
+        "state": "before"
+      },
+      {
+        "id": "old_coin_mirror",
+        "purpose": "场内转场机关，接受硬币后把夜市规则改写成反射水巷。",
+        "state": "always"
+      },
+      {
+        "id": "water_alley_floor",
+        "purpose": "投币后的可行走路径，替代瓷砖并承载倒影消失变化。",
+        "state": "after"
+      },
+      {
+        "id": "round_mirror_curtain",
+        "purpose": "戏台压迫性主体，呈现镜中脸的集体转身。",
+        "state": "always"
+      },
+      {
+        "id": "reflectionless_exit",
+        "purpose": "结尾出口，必须用无倒影地面区别于普通门洞。",
+        "state": "after"
+      }
+    ],
+    "customLayers": [],
+    "customEffects": [
+      {
+        "id": "mirror_turn_wave",
+        "trigger": "硬币落入旧投币镜",
+        "visualJob": "让摊位镜子按远近顺序逐格转向玩家，形成被观看的压力。"
+      },
+      {
+        "id": "tile_to_water_reflection",
+        "trigger": "投币镜裂开竖缝",
+        "visualJob": "把瓷砖缝渗水、倒影拉长、水面覆盖做成同场景变形。"
+      },
+      {
+        "id": "forgotten_memory_loop",
+        "trigger": "玩家经过记忆货物",
+        "visualJob": "在瓶罐内播放两三帧陌生生活片段，强调卖的不是商品。"
+      },
+      {
+        "id": "faces_turn_behind_glass",
+        "trigger": "背影串放上戏台",
+        "visualJob": "表现镜中脸从镜面背后转身，而非简单熄灭或爆散。"
+      },
+      {
+        "id": "reflection_erasure",
+        "trigger": "镜中脸转身完成",
+        "visualJob": "逐块擦除水面倒影，留下可读的无倒影出口路径。"
+      }
+    ],
+    "sceneMutations": [
+      {
+        "id": "mutation-1",
+        "trigger": "coin_received",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "走近糖葫芦摊并停留凝视背影串",
+        "after": "背影糖葫芦挣扎，镜脸摊主递出黑硬币",
+        "persistent": true
+      },
+      {
+        "id": "mutation-2",
+        "trigger": "market_reflected",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "把硬币投入旧投币镜",
+        "after": "摊位镜子逐个转向玩家，瓷砖走道变成反射水巷",
+        "persistent": true
+      },
+      {
+        "id": "mutation-3",
+        "trigger": "stage_reached",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "沿水巷前进到空戏台",
+        "after": "普通摊位退成水中倒字，幕布圆镜逐渐占满视野",
+        "persistent": true
+      },
+      {
+        "id": "mutation-4",
+        "trigger": "reflectionless_exit_open",
+        "affectsLayers": [
+          "background",
+          "midground",
+          "ground",
+          "foreground"
+        ],
+        "before": "摘下背影串并放在戏台中央",
+        "after": "镜中脸集体转身，水面倒影消失，无倒影出口打开",
+        "persistent": true
+      }
+    ],
+    "engineNeeds": []
+  },
+  "implementationNotes": {
+    "sourceDiscipline": "Generated by scripts/generate-dream-game-bundle.mjs. Stable Engine, page shell, API and video/Veo files stay untouched.",
+    "modelPath": "director -> strict gameSpec -> strict extension -> assemble -> build"
+  },
+  "artDirectorSelfCheck": {
+    "dreamMechanism": "present",
+    "persistentSceneChanges": "present",
+    "notGenericParticles": "custom effects named by dream mechanism",
+    "stableEngineBoundary": "generated module only"
+  },
+  "reviewCardDraft": {
+    "dreamId": "mirror-market-v2",
+    "status": "candidate",
+    "title": "镜子夜市",
+    "dreamCore": "它把“被遗忘的记忆”做成可买卖、可反射、可摘下的实体，让玩家亲手改变梦的观看方向。",
+    "dreamMechanism": "反射债",
+    "chosenStructure": "multi",
+    "whyThisStructure": "Scene count follows the dream's own spatial progression.",
+    "bestSceneMutation": {
+      "sceneId": "stalled-memory-market",
+      "trigger": "coin_received",
+      "before": "走近糖葫芦摊并停留凝视背影串",
+      "after": "背影糖葫芦挣扎，镜脸摊主递出黑硬币",
+      "whyItWorked": "旧投币镜不是传送按钮，而是把整个夜市走道现场改写成反射水巷，并迫使所有镜子转向玩家。"
+    },
+    "weakPoint": {
+      "sceneId": "empty-mirror-stage",
+      "problem": "若记忆摊位只做成装饰，会削弱“夜市卖遗忘记忆”的独特性，需要至少几个可辨认的微型记忆循环。",
+      "fix": "Review in playable preview and patch the dream-specific extension only."
+    },
+    "extensionCapabilities": [
+      "mirror_turn_wave",
+      "tile_to_water_reflection",
+      "forgotten_memory_loop",
+      "faces_turn_behind_glass",
+      "reflection_erasure"
+    ],
+    "engineNeeds": [],
+    "reusableLessons": [],
+    "doNotOvergeneralize": [
+      "不要把它做成找钥匙开门、黑屏换场或普通镜子迷宫；核心是背影被商品化、镜子集体观看、献出台上背影后观看关系反转。"
+    ]
+  }
+}

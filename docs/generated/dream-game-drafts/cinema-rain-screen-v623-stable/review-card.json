@@ -1,0 +1,108 @@
+{
+  "dreamId": "cinema-rain-screen-v623-stable-v2",
+  "status": "candidate",
+  "title": "老电影院银幕下雨 v6.2.3 stable",
+  "dreamCore": "旧电影院把童年巷子的影像漏成真实雨水，玩家在银幕、地板和倒影之间经历一个边界失效的短梦。",
+  "dreamMechanism": "银幕影像漏进放映厅",
+  "chosenStructure": "transform",
+  "whyThisStructure": "结构核心不是完成任务，而是同一放映厅里的边界逐步变形：被观看的巷子影像把雨水和门洞带进电影院。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼坐在旧小电影院后排偏中位置，面对一块占据画面上半部的银幕，前方几把红椅子和侧门清楚标出放映厅空间。",
+    "mainSpatialRead": "核心是电影院内部观看银幕的容器视角：玩家在观众席一侧，银幕是前方边界，侧门和放映光束证明这是放映厅，银幕内巷子作为框中影像逐渐漏到地板。",
+    "mustRecognize": [
+      "旧小电影院空间",
+      "大银幕和银幕框",
+      "前排红色椅子",
+      "老录像巷子画面",
+      "放映机光束和灰尘",
+      "从银幕下沿流出的雨水",
+      "侧门旁不看玩家的检票员",
+      "湿电影票被撕成两半",
+      "银幕框变成巷子门洞",
+      "门洞外的红椅子倒影"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "银幕边框",
+      "前排红椅子",
+      "椅脚和地板接缝",
+      "侧门门框",
+      "检票员人形高度",
+      "放映光束锥形",
+      "门洞边缘",
+      "浅水反光中的椅子倒影"
+    ],
+    "visualReadingOrder": [
+      "先读懂玩家在旧电影院里，最大形体是银幕，前方有少量红椅子",
+      "再读懂银幕内是抖动的童年巷子影像，放映光束里有灰尘",
+      "然后看到雨水从银幕下沿越界流到地板，红椅影被拉长成人形",
+      "最后在侧门检票员撕湿票后，银幕框变成巷子门洞且仍保留红椅倒影"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的强变化都围绕同一边界银幕展开：影像下雨、雨水越界、椅影变人、银幕框变门洞，应按一条从观看到靠近的主链推进，而不是把影院、巷子、检票员平均拆开。",
+    "mainChangeChain": [
+      "旧电影院建立：空观众席、红椅子、银幕中的抖动巷子",
+      "放映光束深化：灰尘被看见，老录像抖动加强",
+      "银幕雨水越界：雨从画面内变成银幕下沿真实流出",
+      "水面改写椅影：红椅影子被拉长得像有人坐着",
+      "侧门检票员撕湿票：边界手续发生但他不看玩家",
+      "银幕框变巷子门洞：玩家靠近后进入阈限视角，红椅倒影仍在门洞外"
+    ],
+    "secondaryChanges": [
+      "灰尘在放映光束中缓慢漂浮，只强化放映厅陈旧感",
+      "老录像扫描线和跳帧只作用在银幕内部，不抢雨水越界主线",
+      "侧门阴影随撕票动作轻微拉长，呼应椅影但不发展成新人物",
+      "浅水反光里红椅子倒置摇晃，服务最后门洞倒影"
+    ],
+    "readabilityRisk": "如果主次处理不好，玩家会误读成普通恐怖电影院、找票开门游戏，或误以为巷子是独立可探索大地图而忽略银幕边界漏水。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原梦虽短但锚点密集，适合一个厚实主场景加一个短阈限视角；若压成一次点击会丢失光束、雨水、椅影、撕票和门洞的连续体验，若扩成多地点又会背离梦的单一电影院容器。",
+    "playableBeats": [
+      "建立段：玩家在旧电影院中观察银幕、红椅和放映光束，确认银幕里是抖动巷子影像",
+      "深化段：靠近银幕下沿后，巷子雨水从画面中漏到地板，椅影在水里被拉长",
+      "侧门段：接近侧门时，检票员不看玩家，只把湿票撕成两半，水声和光束继续存在",
+      "阈限/闭合段：走近银幕框，银幕变成巷子门洞，门洞外却保留电影院红椅倒影"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察放映光束可看到灰尘变密，银幕老录像抖动短暂加重",
+      "停在前排水面旁可看到椅影像坐着的人，但没有真正观众出现"
+    ],
+    "avoidCompression": "不能省掉前排红椅、放映光束灰尘、雨水越界、检票员撕湿票和红椅倒影；这些是从电影院到门洞的连续证据链。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "old-cinema-hall",
+    "trigger": "beam_observed",
+    "playerAction": "观察放映光束",
+    "visibleResponse": "光束中的灰尘变得可见，银幕巷子出现老录像抖动和扫描线",
+    "whyItWorked": "雨水从银幕下沿流到真实地板，并把红椅影子拉成像有人坐着的形状，这是最能体现梦核的可玩变化。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "old-cinema-hall",
+    "trigger": "beam_observed",
+    "before": "观察放映光束",
+    "after": "光束中的灰尘变得可见，银幕巷子出现老录像抖动和扫描线",
+    "whyItWorked": "雨水从银幕下沿流到真实地板，并把红椅影子拉成像有人坐着的形状，这是最能体现梦核的可玩变化。"
+  },
+  "weakPoint": {
+    "sceneId": "screen-doorway-threshold",
+    "problem": "阈限门洞容易被误做成普通进入巷子的传送门，必须用红椅倒影、幕布残边和影院地板水面阻止它变成新地点。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "projector_dust_and_vhs_jitter",
+    "screen_rain_spill",
+    "chair_shadow_stretch",
+    "wet_ticket_tear",
+    "screen_frame_to_alley_doorway"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把这个梦做成解谜找票、恐怖影院逃脱或穿越童年巷子的剧情；它是一个银幕边界漏水并停在倒影中的空间梦。"
+  ]
+}

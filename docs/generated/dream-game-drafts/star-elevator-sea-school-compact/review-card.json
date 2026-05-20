@@ -1,0 +1,39 @@
+{
+  "dreamId": "star-elevator-sea-school-compact-v2",
+  "status": "candidate",
+  "title": "星座电梯与海水操场",
+  "dreamCore": "把楼层选择变成星座选择后，电梯不再移动到楼层，而是把垂直商场改写成一座会倒退计数、涌上海水、吐出广告鱼的小学操场。",
+  "dreamMechanism": "星座按钮改写楼层",
+  "chosenStructure": "transform",
+  "whyThisStructure": "梦的核心不是冒险路线，而是一个封闭电梯被星座按钮触发后，楼层逻辑被海水和童年空间替换。",
+  "bestWorldResponse": {
+    "sceneId": "empty-mall-elevator",
+    "trigger": "flag_buttons_seen",
+    "playerAction": "靠近星座按钮墙",
+    "visibleResponse": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+    "whyItWorked": "按星座后，电梯井升海水、数字倒退、广告鱼游出并推门，三种梦内实体共同完成转场。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "empty-mall-elevator",
+    "trigger": "flag_buttons_seen",
+    "before": "靠近星座按钮墙",
+    "after": "按钮线图依次亮起，楼层数字屏映出玩家剪影",
+    "whyItWorked": "按星座后，电梯井升海水、数字倒退、广告鱼游出并推门，三种梦内实体共同完成转场。"
+  },
+  "weakPoint": {
+    "sceneId": "button-tile-playground",
+    "problem": "操场循环若只做踩砖发光会变弱，必须让教学楼窗格和跑道线一起回应。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "wet_constellation_glow",
+    "vertical_sea_rise",
+    "ad_fish_escape",
+    "tile_path_star_rewrite"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要加入传送门、钥匙、任务提示或普通收集玩法；核心就是星座按钮把楼层系统改写成海水操场。"
+  ]
+}

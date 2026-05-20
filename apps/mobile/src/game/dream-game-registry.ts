@@ -22,6 +22,7 @@ export type PixelDreamRegistryEntry =
       spec: PixelDreamV2GameSpec;
       extension?: DreamRendererExtension;
       aliases?: string[];
+      quality?: "excellent";
     }
   | {
       id: string;
@@ -29,6 +30,7 @@ export type PixelDreamRegistryEntry =
       renderer: "v1";
       spec: PixelDreamGameSpec;
       aliases?: string[];
+      quality?: "excellent";
     };
 
 const deepseaMallVisualEntry: PixelDreamRegistryEntry = {
@@ -39,7 +41,38 @@ const deepseaMallVisualEntry: PixelDreamRegistryEntry = {
   aliases: ["deepsea", "deepsea-mall"],
 };
 
-export const pixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
+const visiblePixelDreamEntryIds = new Set([
+  "lost-property-station-v2",
+  "midnight-photo-studio-v2",
+  "midnight-laundry-v2",
+  "school-snow-giant-director-v2",
+  "school-giant-snow-tree-motion-v2",
+  "death-elevator-return-cabin-readable-v1",
+  "mirror-barbershop-runtime-v6-v2",
+  "night-bus-sea-window-runtime-v6-v2",
+  "glass-corridor-giant-doctor-v6-v2",
+  "library-tide-drawer-v622-threshold-stable-v2",
+  "cinema-rain-screen-v623-stable-v2",
+  "convenience-store-receipt-road-v623-stable-v2",
+  "clock-stair-courtyard-v623-stream-fallback-v2",
+  "library-tide-drawer-v623-stream-retest-v2",
+  "saturn-highway-v2",
+  "leaf-birds-side-scroller",
+  "saturn-highway-side-scroller-legacy",
+]);
+
+const excellentPixelDreamEntryIds = new Set([
+  "midnight-photo-studio-v2",
+  "school-giant-snow-tree-motion-v2",
+  "death-elevator-return-cabin-readable-v1",
+  "night-bus-sea-window-runtime-v6-v2",
+  "saturn-highway-v2",
+  "leaf-birds-side-scroller",
+]);
+
+const defaultPixelDreamEntryId = "midnight-photo-studio-v2";
+
+const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
   ...generatedManifests.map(
     (manifest): PixelDreamRegistryEntry => ({
       id: manifest.id,
@@ -47,7 +80,7 @@ export const pixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
       renderer: "v2",
       spec: manifest.spec,
       extension: manifest.extension,
-      aliases: manifest.aliases,
+      aliases: uniqueAliases([manifest.slug, ...(manifest.aliases ?? [])]),
     }),
   ),
   deepseaMallVisualEntry,
@@ -95,11 +128,22 @@ export const pixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
   },
 ];
 
+export const allPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = unmarkedPixelDreamRegistryEntries.map((entry) => ({
+  ...entry,
+  quality: excellentPixelDreamEntryIds.has(entry.id) ? "excellent" : undefined,
+}));
+
+export const pixelDreamRegistryEntries = allPixelDreamRegistryEntries.filter((entry) => visiblePixelDreamEntryIds.has(entry.id));
+
 export function resolvePixelDreamEntryId(dreamParam?: string) {
   if (!dreamParam) {
-    return deepseaMallVisualEntry.id;
+    return defaultPixelDreamEntryId;
   }
 
   const matchedEntry = pixelDreamRegistryEntries.find((entry) => entry.id === dreamParam || entry.aliases?.includes(dreamParam));
-  return matchedEntry?.id ?? deepseaMallVisualEntry.id;
+  return matchedEntry?.id ?? defaultPixelDreamEntryId;
+}
+
+function uniqueAliases(aliases: string[]) {
+  return Array.from(new Set(aliases));
 }

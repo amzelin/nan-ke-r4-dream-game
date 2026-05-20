@@ -1,0 +1,198 @@
+{
+  "dreamMechanism": {
+    "name": "临终电梯停靠",
+    "playerOperates": "玩家在电梯里靠近门、观察乘客、按住电梯扶手或门缝处的微光推进停靠。",
+    "worldResponse": "电梯不是普通移动工具，而是把临终时间压成几次停顿：门缝露出人物，轿厢光线和空间被每次相遇改写，最终门不再打开到外部地点，而打开成玩家想去的方向感。"
+  },
+  "heroMomentSpec": {
+    "trigger": "玩家在电梯门前连续靠近并交互三次，每次交互只在前一停靠完成后可用。",
+    "preRead": "电梯门缝、楼层数字和轿厢反光提前提示下一次停靠：红色外卖箱反光、缓慢白色身影、无数字的亮处。",
+    "responseFrames": [
+      "第一次停靠：门缝打开很窄，外卖小哥带着方形外卖箱从外侧横穿，红色反光扫过电梯地板后消失。",
+      "第二次停靠：门开得更慢，老奶奶在门外停顿，轿厢内所有线条下沉，玩家移动感变得沉重但仍可继续靠近。",
+      "第三次停靠：门完全打开，门框被推到画面边缘，轿厢地板线延伸出去，外部只读作想去的地方而不命名。"
+    ],
+    "stateAfterOrLoop": "seen_delivery 后进入奶奶预读，seen_grandmother 后进入归处预读，reached_return 后开放终点门槛。",
+    "playableConsequence": "玩家的每次确认都让电梯从交通工具变成临终时间的容器，最后从封闭空间变成可离开的归处门槛。",
+    "readabilityAnchors": [
+      "门缝宽度变化",
+      "乘客剪影出现顺序",
+      "楼层数字从抖动到消失"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "customSprites": [
+    {
+      "id": "elevator_cabin_shell",
+      "purpose": "固定容器主体，包含旧镜面墙、低顶灯和压迫边缘，让整个梦不离开电梯。",
+      "state": "always"
+    },
+    {
+      "id": "giant_elevator_doors",
+      "purpose": "核心最大形体，按状态表现门缝窄开、慢开、全开和门框退场。",
+      "state": "always"
+    },
+    {
+      "id": "floor_number_panel",
+      "purpose": "表现死亡前时间感，数字从抖动到熄灭再到无数字亮格。",
+      "state": "always"
+    },
+    {
+      "id": "player_faint_reflection",
+      "purpose": "在墙面反光中提示临近死亡的自身状态，不新增病房或外部原因。",
+      "state": "always"
+    },
+    {
+      "id": "delivery_rider_silhouette",
+      "purpose": "第一停靠的外卖小哥，带方形外卖箱和短促横向移动。",
+      "state": "before"
+    },
+    {
+      "id": "grandmother_silhouette",
+      "purpose": "第二停靠的老奶奶，弯背、慢步、停顿，带来时间变沉的读感。",
+      "state": "before"
+    },
+    {
+      "id": "return_light_threshold",
+      "purpose": "最终想去的地方，只作为无名亮处和可走入门槛，不具体化地点。",
+      "state": "after"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "door_slit_light_sweep",
+      "trigger": "near_elevator_door 与 seen_delivery 触发时",
+      "visualJob": "用窄门缝光和地板扫光提示门外相遇，不把外部扩成完整场景。"
+    },
+    {
+      "id": "terminal_breath_vignette",
+      "trigger": "场景开始并随 seen_grandmother 加重",
+      "visualJob": "画面边缘像呼吸变浅一样压暗，服务临近死亡的身体感。"
+    },
+    {
+      "id": "slow_cabin_sink",
+      "trigger": "seen_grandmother",
+      "visualJob": "让墙线、扶手影和按钮灯缓慢下沉或熄灭，表现第二次相遇后的时间变重。"
+    },
+    {
+      "id": "return_overexposure_open",
+      "trigger": "reached_return",
+      "visualJob": "门完全打开时用柔和过曝吞掉反光与楼层数字，形成无名归处。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "near_elevator_door",
+      "playerAction": "进入电梯后向中央门移动",
+      "visibleResponse": "边缘阴影收紧，楼层数字像临终倒计时般暗亮，门缝出现红色外卖箱反光",
+      "responseMode": "light_weather",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "seen_delivery",
+      "playerAction": "在门缝前交互确认第一站",
+      "visibleResponse": "门开一掌宽，外卖小哥侧影和方形外卖箱横向掠过，红光扫过地板后门合上",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "seen_grandmother",
+      "playerAction": "再次靠近已经变慢的门",
+      "visibleResponse": "门外出现老奶奶弯背剪影，按钮板灯逐格熄灭，轿厢线条下沉",
+      "responseMode": "control_state",
+      "persistent": true
+    },
+    {
+      "id": "response-4",
+      "trigger": "reached_return",
+      "playerAction": "第三次在无数字楼层前交互",
+      "visibleResponse": "双门完全打开，外部无名亮处扩张，电梯地板延伸成可走出的门槛",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-5",
+      "trigger": "entered_return",
+      "playerAction": "走入门外亮处",
+      "visibleResponse": "轿厢轮廓留在身后并静止，画面只剩柔和亮路，结束在回到想去的地方",
+      "responseMode": "stillness",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "near_elevator_door",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "进入电梯后向中央门移动",
+      "after": "边缘阴影收紧，楼层数字像临终倒计时般暗亮，门缝出现红色外卖箱反光",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "seen_delivery",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "在门缝前交互确认第一站",
+      "after": "门开一掌宽，外卖小哥侧影和方形外卖箱横向掠过，红光扫过地板后门合上",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "seen_grandmother",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "再次靠近已经变慢的门",
+      "after": "门外出现老奶奶弯背剪影，按钮板灯逐格熄灭，轿厢线条下沉",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "reached_return",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "第三次在无数字楼层前交互",
+      "after": "双门完全打开，外部无名亮处扩张，电梯地板延伸成可走出的门槛",
+      "persistent": true
+    },
+    {
+      "id": "mutation-5",
+      "trigger": "entered_return",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "走入门外亮处",
+      "after": "轿厢轮廓留在身后并静止，画面只剩柔和亮路，结束在回到想去的地方",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

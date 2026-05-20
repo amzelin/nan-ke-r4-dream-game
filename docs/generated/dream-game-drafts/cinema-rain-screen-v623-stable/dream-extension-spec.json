@@ -1,0 +1,387 @@
+{
+  "dreamMechanism": {
+    "name": "银幕影像漏进放映厅",
+    "playerOperates": "玩家在旧电影院内观察光束、靠近银幕水线、经过侧门检票员并最终走到银幕框前。",
+    "worldResponse": "老录像巷子先在银幕内抖动下雨，随后雨水越过银幕边界流到地板，椅影被水拉成人形，最后银幕框改写成巷子门洞但仍反射红椅子。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼坐在旧小电影院后排偏中位置，面对一块占据画面上半部的银幕，前方几把红椅子和侧门清楚标出放映厅空间。",
+    "mainSpatialRead": "核心是电影院内部观看银幕的容器视角：玩家在观众席一侧，银幕是前方边界，侧门和放映光束证明这是放映厅，银幕内巷子作为框中影像逐渐漏到地板。",
+    "mustRecognize": [
+      "旧小电影院空间",
+      "大银幕和银幕框",
+      "前排红色椅子",
+      "老录像巷子画面",
+      "放映机光束和灰尘",
+      "从银幕下沿流出的雨水",
+      "侧门旁不看玩家的检票员",
+      "湿电影票被撕成两半",
+      "银幕框变成巷子门洞",
+      "门洞外的红椅子倒影"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "银幕边框",
+      "前排红椅子",
+      "椅脚和地板接缝",
+      "侧门门框",
+      "检票员人形高度",
+      "放映光束锥形",
+      "门洞边缘",
+      "浅水反光中的椅子倒影"
+    ],
+    "visualReadingOrder": [
+      "先读懂玩家在旧电影院里，最大形体是银幕，前方有少量红椅子",
+      "再读懂银幕内是抖动的童年巷子影像，放映光束里有灰尘",
+      "然后看到雨水从银幕下沿越界流到地板，红椅影被拉长成人形",
+      "最后在侧门检票员撕湿票后，银幕框变成巷子门洞且仍保留红椅倒影"
+    ],
+    "allowedReadabilityExpansion": [
+      "旧电影院可加褪色墙纸、破旧音箱、座椅排号小牌、地板水迹和幕布卷边",
+      "巷子影像可加窄墙、屋檐雨线、砖纹、远处模糊门槛，但不能新增明确住户故事",
+      "检票员可用制服帽、手电筒挂绳、票夹和侧门阴影强化职业轮廓",
+      "雨水可用逐帧水线、反光波纹、椅脚浸水和银幕下沿滴落表现过程"
+    ],
+    "forbiddenExpansion": [
+      "不能把玩家带到一个完整新巷子关卡并探索童年家",
+      "不能新增影院外街道、售票厅、小卖部或放映室作为主地点",
+      "不能增加可交谈 NPC、怪物、追逐或解谜钥匙",
+      "不能让湿电影票成为收集物或普通开门道具",
+      "不能把结尾解释成穿越、死亡或回忆治疗"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的强变化都围绕同一边界银幕展开：影像下雨、雨水越界、椅影变人、银幕框变门洞，应按一条从观看到靠近的主链推进，而不是把影院、巷子、检票员平均拆开。",
+    "mainChangeChain": [
+      "旧电影院建立：空观众席、红椅子、银幕中的抖动巷子",
+      "放映光束深化：灰尘被看见，老录像抖动加强",
+      "银幕雨水越界：雨从画面内变成银幕下沿真实流出",
+      "水面改写椅影：红椅影子被拉长得像有人坐着",
+      "侧门检票员撕湿票：边界手续发生但他不看玩家",
+      "银幕框变巷子门洞：玩家靠近后进入阈限视角，红椅倒影仍在门洞外"
+    ],
+    "secondaryChanges": [
+      "灰尘在放映光束中缓慢漂浮，只强化放映厅陈旧感",
+      "老录像扫描线和跳帧只作用在银幕内部，不抢雨水越界主线",
+      "侧门阴影随撕票动作轻微拉长，呼应椅影但不发展成新人物",
+      "浅水反光里红椅子倒置摇晃，服务最后门洞倒影"
+    ],
+    "readabilityRisk": "如果主次处理不好，玩家会误读成普通恐怖电影院、找票开门游戏，或误以为巷子是独立可探索大地图而忽略银幕边界漏水。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "原梦虽短但锚点密集，适合一个厚实主场景加一个短阈限视角；若压成一次点击会丢失光束、雨水、椅影、撕票和门洞的连续体验，若扩成多地点又会背离梦的单一电影院容器。",
+    "playableBeats": [
+      "建立段：玩家在旧电影院中观察银幕、红椅和放映光束，确认银幕里是抖动巷子影像",
+      "深化段：靠近银幕下沿后，巷子雨水从画面中漏到地板，椅影在水里被拉长",
+      "侧门段：接近侧门时，检票员不看玩家，只把湿票撕成两半，水声和光束继续存在",
+      "阈限/闭合段：走近银幕框，银幕变成巷子门洞，门洞外却保留电影院红椅倒影"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察放映光束可看到灰尘变密，银幕老录像抖动短暂加重",
+      "停在前排水面旁可看到椅影像坐着的人，但没有真正观众出现"
+    ],
+    "avoidCompression": "不能省掉前排红椅、放映光束灰尘、雨水越界、检票员撕湿票和红椅倒影；这些是从电影院到门洞的连续证据链。"
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "旧小电影院观众席面向银幕的核心空间，包含前排红椅、银幕框、地板水面、侧门和放映光束。",
+    "phaseVsSceneReason": "银幕内下雨、雨水流到地板、椅影拉长、检票员撕票都仍发生在同一电影院内，应作为同一核心空间的阶段；只有银幕框变成巷子门洞并成为主视觉时，才形成短阈限视角，但不是玩家真正抵达完整新巷子。",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "转场来自玩家靠近已被雨水改写的银幕框；阈限视角必须保留原电影院证据，包括红椅倒影、银幕框残边、地板水线和放映光束余辉。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "door",
+      "gap"
+    ],
+    "frame": "旧电影院房间壳由暗墙、天花边、地板透视线和银幕大框组成；银幕框起初是影像边界，最终改写成巷子门洞，侧门用窄门框和门缝阴影标出。",
+    "inside": "玩家所在侧是观众席地面和前排红椅，椅子、椅脚、地板接缝、浅水反光和放映光束共同确认人在电影院内部。",
+    "outside": "银幕内部起初是老录像巷子影像；阈限阶段门洞后是同一条雨中巷子的近景，但门洞外仍反射电影院红椅，说明外部没有完全替代内部。",
+    "occlusion": "银幕框遮挡巷子边缘，前排红椅遮挡地板水面，侧门门框遮挡检票员半身，最终门洞边缘遮挡雨中巷子的墙面。",
+    "movingParts": [
+      "银幕内老录像抖动",
+      "放映光束灰尘漂浮",
+      "巷子雨线下落",
+      "银幕下沿水线外溢",
+      "地板水面向观众席扩散",
+      "红椅影子在水中拉长",
+      "检票员手部撕湿票",
+      "银幕框向门洞形态收窄并加深"
+    ],
+    "scaleReferences": [
+      "大银幕高度",
+      "红椅子排布",
+      "侧门门框",
+      "检票员身体比例",
+      "地板接缝透视",
+      "银幕下沿到椅脚的距离"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "old_cinema_screen_system",
+    "dominantFrame": "完整旧电影院观众席到银幕的主视觉系统，覆盖银幕框、银幕内巷子影像、前排红椅、地板水面、侧门区域、放映光束和最终门洞状态。",
+    "ownsInternalSubjects": [
+      "大银幕和幕布边框",
+      "老录像巷子画面",
+      "巷子雨线",
+      "银幕下沿漏出的水",
+      "前排红椅和椅影",
+      "浅水反光中的人形椅影",
+      "侧门旁检票员",
+      "湿电影票撕裂动作",
+      "门洞状态和红椅倒影",
+      "放映机光束灰尘"
+    ],
+    "stateFlags": [
+      "beam_observed",
+      "screen_rain_touched",
+      "ticket_torn",
+      "screen_approached"
+    ],
+    "hotspotsOnlyObjects": [
+      "beam_inspect_hotspot",
+      "screen_lower_edge_hotspot",
+      "side_door_ticket_hotspot",
+      "screen_frame_approach_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见的大银幕 sprite",
+      "独立可见的红椅 sprite",
+      "独立可见的检票员 sprite",
+      "独立可见的雨水 sprite",
+      "独立可见的巷子背景 sprite",
+      "独立可见的门洞 sprite",
+      "漂浮在画面外的票根 sprite"
+    ],
+    "whyOneCompositor": "这个梦依赖银幕、地板、红椅、侧门和门洞之间的连续遮挡与反光关系；用一个主视觉组件能让雨水越界和门洞倒影都从同一空间框架内发生，避免对象散落成图标。"
+  },
+  "heroMomentSpec": {
+    "trigger": "screen_rain_touched",
+    "preRead": "玩家已读懂旧电影院、大银幕、抖动巷子影像和前排空红椅，雨仍看似属于银幕内部。",
+    "responseFrames": [
+      "巷子影像里的雨线和录像抖动增强，银幕下沿出现一条不属于画面的湿亮边",
+      "水滴越过银幕框落到真实地板，沿地板接缝向前排红椅脚蔓延",
+      "浅水拉长红椅影子，影子像坐着的人，但椅子仍空，雨声从银幕变成房间声"
+    ],
+    "stateAfterOrLoop": "水面、椅影和银幕雨保持为持续状态，作为侧门撕票和门洞变形的基础承载物。",
+    "playableConsequence": "玩家明确感到银幕影像开始改写电影院空间，可以继续去侧门或走近银幕框。",
+    "readabilityAnchors": [
+      "银幕下沿",
+      "电影院地板水面",
+      "前排红椅和椅影"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "beam_observed",
+      "movingSubject": "放映机光束里的灰尘和银幕老录像抖动",
+      "pathOrChange": "灰尘在斜向光束内缓慢漂浮，银幕巷子画面出现上下抖动、扫描线错位和短暂失焦。",
+      "timing": "light_push",
+      "readableFrames": [
+        "开始帧：光束清晰斜照银幕，灰尘稀疏",
+        "中间帧：灰尘变密并在光束内分层漂浮，巷子画面轻微跳帧",
+        "结果帧：老录像质感稳定可读，玩家知道银幕是影像边界"
+      ],
+      "resultingState": "beam_observed 后光束灰尘保持循环",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "screen_rain_touched",
+      "movingSubject": "银幕内雨水、银幕下沿水线、电影院地板浅水和红椅影子",
+      "pathOrChange": "雨线从银幕内部下落，水在银幕下沿汇成亮线并滴到地板，浅水沿地板接缝扩散到红椅脚，椅影被拉长成人形。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：雨只在巷子影像中，地板干，红椅影短",
+        "中间帧：银幕下沿滴水，地板出现连贯水路，椅脚被反光包住",
+        "结果帧：浅水覆盖前排区域，椅影长得像坐着的人但仍连接椅子"
+      ],
+      "resultingState": "screen_rain_touched 后影院地板持续积水，椅影循环波动",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "ticket_torn",
+      "movingSubject": "检票员的手、湿电影票和侧门阴影",
+      "pathOrChange": "检票员不转头，手从胸前抬起湿票，票纸垂水后被缓慢撕开，两半票根下垂，侧门阴影随动作轻微分裂。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "开始帧：检票员站在侧门旁侧身，不看玩家，湿票完整",
+        "中间帧：双手拉开票纸，湿边变形，撕裂缝从中间向下走",
+        "结果帧：票成两半，检票员仍不看玩家，侧门保持关闭或半暗"
+      ],
+      "resultingState": "ticket_torn 后票根保持两半，允许玩家接近银幕框",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "screen_approached",
+      "movingSubject": "银幕框、幕布边、巷子影像深度和红椅倒影",
+      "pathOrChange": "银幕框的平面边缘向内收厚成门洞，白幕纹理退成湿门框，巷子影像从平面抖动画面变成有门槛深度的雨中空间，同时水面显出红椅倒影。",
+      "timing": "door_open",
+      "readableFrames": [
+        "开始帧：银幕仍是矩形画面，边缘有雨水和投影光",
+        "中间帧：四边弯折加深，幕布残边像门框，巷子透视向内拉开",
+        "结果帧：门洞稳定，雨中巷子在内，门洞外水面反射电影院红椅"
+      ],
+      "resultingState": "screen_approached 后进入终局门洞雨循环",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "old_cinema_screen_system",
+      "purpose": "主视觉 compositor，统一绘制旧电影院、银幕、红椅、雨水、检票员、侧门和最终门洞的空间关系与状态变化",
+      "state": "always"
+    },
+    {
+      "id": "beam_inspect_hotspot",
+      "purpose": "不可见或极简交互热点，用于观察放映光束灰尘并触发 beam_observed",
+      "state": "always"
+    },
+    {
+      "id": "screen_lower_edge_hotspot",
+      "purpose": "不可见交互热点，贴在银幕下沿水线区域，用于触发雨水越界",
+      "state": "always"
+    },
+    {
+      "id": "side_door_ticket_hotspot",
+      "purpose": "不可见交互热点，覆盖侧门旁检票员区域，用于触发湿票撕裂",
+      "state": "after"
+    },
+    {
+      "id": "screen_frame_approach_hotspot",
+      "purpose": "不可见交互热点，覆盖银幕框近前区域，用于在 ticket_torn 后触发门洞阈限",
+      "state": "after"
+    },
+    {
+      "id": "threshold_view_mask",
+      "purpose": "终局阈限视角遮罩和近景边缘，帮助门洞压屏但保留电影院水面证据",
+      "state": "after"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "projector_dust_and_vhs_jitter",
+      "trigger": "beam_observed",
+      "visualJob": "在放映光束内增加父级受限灰尘漂浮，并让银幕内部巷子产生老录像抖动、扫描线和轻微失焦"
+    },
+    {
+      "id": "screen_rain_spill",
+      "trigger": "screen_rain_touched",
+      "visualJob": "沿银幕下沿生成连续水线、滴落和地板浅水扩散，必须从银幕框局部出发"
+    },
+    {
+      "id": "chair_shadow_stretch",
+      "trigger": "screen_rain_touched",
+      "visualJob": "把前排红椅在水面中的影子拉长成人形坐姿，并保持影子连接椅脚和水面"
+    },
+    {
+      "id": "wet_ticket_tear",
+      "trigger": "ticket_torn",
+      "visualJob": "表现检票员不看玩家时的湿票撕裂过程、票纸垂水和两半票根"
+    },
+    {
+      "id": "screen_frame_to_alley_doorway",
+      "trigger": "screen_approached",
+      "visualJob": "把银幕框时间化变形成巷子门洞，保留幕布残边、投影光余辉和红椅倒影"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "beam_observed",
+      "playerAction": "观察放映光束",
+      "visibleResponse": "光束中的灰尘变得可见，银幕巷子出现老录像抖动和扫描线",
+      "responseMode": "light_weather",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "screen_rain_touched",
+      "playerAction": "靠近银幕下沿",
+      "visibleResponse": "雨水从银幕内越界滴到电影院地板，浅水扩散并拉长红椅影子",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "ticket_torn",
+      "playerAction": "走到侧门旁的检票员附近",
+      "visibleResponse": "检票员不看玩家，只把湿电影票慢慢撕成两半",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-4",
+      "trigger": "screen_approached",
+      "playerAction": "在撕票后走近银幕框",
+      "visibleResponse": "银幕框变成巷子门洞，门洞外的水面仍映着电影院红椅",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "beam_observed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "观察放映光束",
+      "after": "光束中的灰尘变得可见，银幕巷子出现老录像抖动和扫描线",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "screen_rain_touched",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "靠近银幕下沿",
+      "after": "雨水从银幕内越界滴到电影院地板，浅水扩散并拉长红椅影子",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "ticket_torn",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "走到侧门旁的检票员附近",
+      "after": "检票员不看玩家，只把湿电影票慢慢撕成两半",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "screen_approached",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "在撕票后走近银幕框",
+      "after": "银幕框变成巷子门洞，门洞外的水面仍映着电影院红椅",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

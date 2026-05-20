@@ -1,0 +1,11 @@
+{
+  "slug": "star-elevator-sea-school-compact",
+  "id": "star-elevator-sea-school-compact-v2",
+  "label": "星座电梯与海水操场",
+  "status": "candidate",
+  "aliases": [
+    "star-elevator-sea-school-compact"
+  ],
+  "appModule": "apps/mobile/src/game/generated/star-elevator-sea-school-compact",
+  "preview": "/pixel-dream?dream=star-elevator-sea-school-compact"
+}

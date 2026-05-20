@@ -1,0 +1,11 @@
+{
+  "slug": "convenience-store-receipt-road-v623-stable",
+  "id": "convenience-store-receipt-road-v623-stable-v2",
+  "label": "深夜便利店收据路 v6.2.3 stable",
+  "status": "candidate",
+  "aliases": [
+    "convenience-store-receipt-road-v623-stable"
+  ],
+  "appModule": "apps/mobile/src/game/generated/convenience-store-receipt-road-v623-stable",
+  "preview": "/pixel-dream?dream=convenience-store-receipt-road-v623-stable"
+}

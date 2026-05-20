@@ -1,0 +1,11 @@
+{
+  "slug": "library-tide-drawer-v621-anchored-density",
+  "id": "library-tide-drawer-v621-anchored-density-v2",
+  "label": "图书馆潮汐抽屉 v6.2.1",
+  "status": "candidate",
+  "aliases": [
+    "library-tide-drawer-v621-anchored-density"
+  ],
+  "appModule": "apps/mobile/src/game/generated/library-tide-drawer-v621-anchored-density",
+  "preview": "/pixel-dream?dream=library-tide-drawer-v621-anchored-density"
+}

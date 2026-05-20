@@ -1,0 +1,11 @@
+{
+  "slug": "school-giant-snow-tree",
+  "id": "school-giant-snow-tree-v2",
+  "label": "小学广场与雪树",
+  "status": "candidate",
+  "aliases": [
+    "school-giant-snow-tree"
+  ],
+  "appModule": "apps/mobile/src/game/generated/school-giant-snow-tree",
+  "preview": "/pixel-dream?dream=school-giant-snow-tree"
+}

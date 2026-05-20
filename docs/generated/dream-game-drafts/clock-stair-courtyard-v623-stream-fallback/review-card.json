@@ -1,0 +1,104 @@
+{
+  "dreamId": "clock-stair-courtyard-v623-stream-fallback-v2",
+  "status": "candidate",
+  "title": "钟楼楼梯庭院 v6.2.3 stream fallback",
+  "dreamCore": "这个梦值得做成交互游戏，因为它把“往上走”变成可感知的时间减速，最后让盘中微型楼梯长成现实楼梯，形成一个清楚、诡异且可玩的空间闭环。",
+  "dreamMechanism": "楼层越高，时间越慢，微型楼梯反向长回现实",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩家的路线看似从楼梯到庭院，实质是同一条楼梯在盘中变形后接回自身，核心体验是空间变形和时间停滞。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼应理解自己站在旧钟楼内部的狭窄螺旋/折返楼梯间，身边是贴墙上升的石阶和密集小钟。",
+    "mainSpatialRead": "核心空间是楼梯间到低木门再到小庭院的连续阈限：玩家先在楼梯内部上行，随后通过矮门看到并进入一个不应存在的小庭院，最终餐桌盘中的楼梯长出并接回身后的真实楼梯。",
+    "mustRecognize": [
+      "旧钟楼窄楼梯间",
+      "墙上很多小钟",
+      "低矮木门",
+      "小庭院",
+      "庭院中央餐桌",
+      "空盘子",
+      "盘中正在转动的小楼梯",
+      "长出并接回身后楼梯的楼梯段",
+      "所有小钟指针同向停住"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "窄楼梯踏步宽度",
+      "墙面挂钟尺寸重复",
+      "低木门门框高度",
+      "庭院矮墙和地砖",
+      "餐桌桌腿与盘子直径",
+      "玩家身后楼梯扶手"
+    ],
+    "visualReadingOrder": [
+      "先看懂旧钟楼内部：窄石阶、贴墙小钟、向上路线",
+      "再看懂越走越慢：钟摆和指针节拍被逐层拖长",
+      "然后看懂最上层低木门：门后不是户外开阔处，而是一个被门框压住的小庭院",
+      "最后看懂餐桌盘子：盘中小楼梯旋转、长大、穿桌、接回身后楼梯，所有小钟停止同向"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "原梦是一条连续上行链：楼梯上升导致钟声变慢，低门打开导致空间误位，靠近餐桌导致盘中楼梯长出并接回原楼梯。所有变化都围绕同一条楼梯和时间节奏推进，不应把钟、门、庭院、餐桌平均拆成无关事件。",
+    "mainChangeChain": [
+      "玩家在窄楼梯间上行，墙上小钟仍在不同步地轻响",
+      "每触发一层上行，钟摆和指针速度明显放慢，声音间隔拉长",
+      "到最上层，低矮木门成为唯一前路，推开后露出小庭院而非钟楼外部",
+      "玩家靠近庭院餐桌，盘中旋转楼梯从小物尺度长出",
+      "楼梯穿过桌面并向玩家身后延伸，最终接上原楼梯",
+      "所有小钟指针停在同一方向，世界进入静止闭合"
+    ],
+    "secondaryChanges": [
+      "楼梯间越往上光线越冷、尘粒越慢，用于辅助钟声减速",
+      "低门打开时门框仍留在前景，提醒玩家庭院来自钟楼内部阈限",
+      "餐桌桌布和盘沿被长出的楼梯顶起，但不变成新的主体"
+    ],
+    "readabilityRisk": "如果主次处理不好，玩家可能把它误读成收集钟表、寻找餐食或进入普通庭院，而不是一条楼梯把时间和空间折回自身的梦。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "梦境短但锚点丰富，适合做成两个密实空间阶段加一个闭合变化；如果压缩成一次点击会丢失逐层变慢和门后误位，如果扩写成多地点冒险会背离原文。",
+    "playableBeats": [
+      "建立段：在旧钟楼窄楼梯间上行，读懂石阶、墙钟和向上路线",
+      "深化段：每上一层钟声变慢，玩家感到楼梯间时间被拉长，到达低矮木门",
+      "阈限段：推开低门，门框后出现小庭院与餐桌，保留钟楼门框作为来源证据",
+      "闭合段：靠近餐桌，盘中楼梯长出穿桌接回身后楼梯，所有小钟同向停住"
+    ],
+    "spaceProgression": "few_levels",
+    "sideObservations": [
+      "可检查墙上一组小钟，看到它们尚未完全同向但每层更接近停滞",
+      "可在低木门前短暂停留，看到门缝后不是天空而是庭院地砖和桌腿"
+    ],
+    "avoidCompression": "不能省略逐层钟声变慢、低门后非外部而是小庭院、盘中楼梯长出并接回身后楼梯、所有小钟同向停止这四个核心体验。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "old-clock-stairwell",
+    "trigger": "stair_climbed_once",
+    "playerAction": "沿第一段窄楼梯上行",
+    "visibleResponse": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+    "whyItWorked": "盘中微型楼梯不是瞬间变大，而是从空盘里缓慢长出、穿桌、越过门槛并接回身后楼梯，同时所有小钟指针同向停住。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "old-clock-stairwell",
+    "trigger": "stair_climbed_once",
+    "before": "沿第一段窄楼梯上行",
+    "after": "墙上小钟的摆动和指针跳动开始变慢，钟声间隔拉长。",
+    "whyItWorked": "盘中微型楼梯不是瞬间变大，而是从空盘里缓慢长出、穿桌、越过门槛并接回身后楼梯，同时所有小钟指针同向停住。"
+  },
+  "weakPoint": {
+    "sceneId": "low-door-courtyard-table",
+    "problem": "最容易失败的是把庭院当成普通新地点，或把盘中楼梯画成独立道具；必须用门框、桌面遮挡和身后楼梯连接保持空间连续。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "clock_tick_deceleration",
+    "upper_landing_reveal",
+    "low_door_threshold_open",
+    "plate_stair_growth",
+    "all_clocks_align_stop"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成解谜钟塔、找钥匙开门、传送到花园或收集钟表的模板游戏；它是一次上楼、开低门、靠近餐桌后发生的空间闭合梦。"
+  ]
+}

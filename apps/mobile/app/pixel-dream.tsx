@@ -39,6 +39,7 @@ export default function PixelDreamPrototypeScreen() {
                 onPress={() => setSelectedGameId(entry.id)}
               >
                 <Text style={[styles.switchText, isSelected ? styles.switchTextActive : null]}>{entry.label}</Text>
+                {entry.quality === "excellent" ? <Text style={[styles.qualityBadge, isSelected ? styles.qualityBadgeActive : null]}>优</Text> : null}
               </Pressable>
             );
           })}
@@ -89,6 +90,9 @@ const styles = StyleSheet.create({
     borderColor: "#38bdf8",
     borderRadius: 6,
     borderWidth: 1,
+    flexDirection: "row",
+    gap: 7,
+    alignItems: "center",
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
@@ -101,6 +105,22 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   switchTextActive: {
+    color: "#06121f",
+  },
+  qualityBadge: {
+    backgroundColor: "rgba(20, 184, 166, 0.16)",
+    borderColor: "rgba(153, 246, 228, 0.55)",
+    borderRadius: 4,
+    borderWidth: 1,
+    color: "#99f6e4",
+    fontSize: 11,
+    fontWeight: "900",
+    lineHeight: 16,
+    paddingHorizontal: 5,
+  },
+  qualityBadgeActive: {
+    backgroundColor: "rgba(8, 18, 31, 0.18)",
+    borderColor: "rgba(8, 18, 31, 0.22)",
     color: "#06121f",
   },
   specNote: {

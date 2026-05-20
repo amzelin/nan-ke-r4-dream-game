@@ -47,6 +47,7 @@ export type DreamEffectRenderer = (context: DreamEffectRenderContext) => ReactNo
 export interface DreamRendererExtension {
   id: string;
   gameId: string;
+  needsContinuousClock?: boolean;
   objectSprites?: Record<string, DreamObjectRenderer>;
   effectTypes?: Record<string, DreamEffectRenderer>;
   getActionLabel?: (object: PixelDreamV2ObjectSpec) => string | undefined;

@@ -1,0 +1,103 @@
+{
+  "dreamId": "library-tide-drawer-v622-threshold-stable-v2",
+  "status": "candidate",
+  "title": "图书馆潮汐抽屉 v6.2.2 stable",
+  "dreamCore": "这个梦值得做成交互游戏，因为玩家在一个清楚的旧阅览室里亲手触发潮水从书页、抽屉、书架和门缝逐层接管空间，最后不确定自己是否离开了图书馆。",
+  "dreamMechanism": "阅览室被借书动作潮汐化",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩家不是完成任务，而是触发并见证阅览室从规则排列的读书空间转化为被黑海接管的边界空间。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在旧图书馆阅览室的过道里，前方是整齐书桌，远侧有管理员柜台，右侧墙边是低层书架和阅览室门。",
+    "mainSpatialRead": "同一间阅览室内的横向空间推进：左前方书桌与钟建立旧图书馆，中央柜台交出借书卡，右侧低书架抽屉触发潮水，最右门缝成为阈限视角。",
+    "mustRecognize": [
+      "旧阅览室空间",
+      "整齐书桌和浅水桌面",
+      "停在三点的墙钟",
+      "沉默管理员和借书卡",
+      "最底层书架抽屉",
+      "整排离墙如船的书架",
+      "阅览室门缝里的黑色海面",
+      "变成码头的门框和远处像灯塔的窗户"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "地板透视线",
+      "桌腿和椅背",
+      "墙钟高度",
+      "书架层板",
+      "抽屉把手",
+      "门框",
+      "窗格",
+      "玩家人物尺度"
+    ],
+    "visualReadingOrder": [
+      "先读出这是一间旧图书馆阅览室，书桌排列过分整齐",
+      "再发现桌面不是木面而是浅水，墙钟静止但秒针在玻璃后游",
+      "随后看到管理员无声推来借书卡，玩家被引向低书架抽屉",
+      "最后抽屉打开后潮水沿书页和书架推进，门缝成为黑海与码头"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "原文是一条从阅览室静止秩序到潮汐接管边界的连续链条，所有异常都依附在同一空间承载物上，适合按玩家动作逐层显影而不是同时铺开。",
+    "mainChangeChain": [
+      "旧阅览室建立：整齐书桌、浅水桌面、三点钟面",
+      "借书卡引导：管理员无声推卡，玩家获得走向抽屉的理由",
+      "抽屉触发：最底层抽屉拉开，书页渗水，整排书架离墙漂移",
+      "门缝阈限：黑色海面从门缝显出，翻书声来自门后",
+      "门框改写：玩家持卡接近，门框变成码头，远处图书馆窗户像灯塔"
+    ],
+    "secondaryChanges": [
+      "秒针在钟玻璃后持续游动，作为早期不安节奏",
+      "桌面浅水轻晃，作为潮水尚未越界的前兆",
+      "远处窗格光在结尾变强，但只服务门框码头的最终读法"
+    ],
+    "readabilityRisk": "如果所有意象同时动，玩家会误读成普通闹鬼图书馆或海洋主题拼贴，而不是从借书卡和抽屉触发的空间潮汐。"
+  },
+  "experienceDensity": {
+    "mode": "medium",
+    "whyThisDensity": "梦境短但锚点密集，不能压缩成单次拉抽屉；需要建立阅览室秩序、深化书架潮汐、门缝阈限闭合三段体验，但不应扩写成多地点冒险。",
+    "playableBeats": [
+      "建立段：玩家在桌列间移动，观察浅水桌面和三点钟，管理员推来借书卡",
+      "深化段：玩家在低书架前拉开最底层抽屉，书页渗水并带动整排书架像船一样离墙",
+      "阈限/闭合段：玩家持借书卡走向门缝，黑海与翻书声扩大，门框变成码头，远处窗户亮如灯塔"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "靠近墙钟时只能看到秒针在玻璃后游动，钟面仍停在三点",
+      "停在桌列旁时桌面水纹按桌子边界晃动，书本和椅子不漂离父级"
+    ],
+    "avoidCompression": "不能删掉管理员推卡、最底层抽屉、书页渗水、书架离墙、门缝黑海和窗户灯塔这些连续锚点；它们共同构成从室内秩序到阈限海面的体验密度。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "old-reading-room",
+    "trigger": "clock_inspected",
+    "playerAction": "靠近墙钟并观察",
+    "visibleResponse": "钟面仍停在三点，秒针在玻璃后游动一圈后回到阴影",
+    "whyItWorked": "拉开最底层抽屉后，书页先渗水，整排书架保持书架身份却像船一样离墙漂开，随后门缝黑海成为可接近的阈限。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "old-reading-room",
+    "trigger": "clock_inspected",
+    "before": "靠近墙钟并观察",
+    "after": "钟面仍停在三点，秒针在玻璃后游动一圈后回到阴影",
+    "whyItWorked": "拉开最底层抽屉后，书页先渗水，整排书架保持书架身份却像船一样离墙漂开，随后门缝黑海成为可接近的阈限。"
+  },
+  "weakPoint": {
+    "sceneId": "doorframe-dock-threshold",
+    "problem": "阈限结尾容易被画成完整海港；必须保留门框、阅览室地板、背后书架和远处图书馆窗户，避免变成新地点。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "tabletop_shallow_water",
+    "clock_second_hand_swim",
+    "page_seep_and_floor_wetness",
+    "shelf_adrift_motion",
+    "door_black_sea_dock_rewrite"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成海洋主题解谜或找钥匙游戏；核心是旧阅览室的空间承载物被借书卡和抽屉动作逐步潮汐化。"
+  ]
+}

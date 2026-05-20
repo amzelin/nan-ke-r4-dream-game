@@ -1,0 +1,11 @@
+{
+  "slug": "death-elevator-return-runtime-v5",
+  "id": "death-elevator-return-runtime-v5-v2",
+  "label": "临终电梯归处 runtime v5",
+  "status": "candidate",
+  "aliases": [
+    "death-elevator-return-runtime-v5"
+  ],
+  "appModule": "apps/mobile/src/game/generated/death-elevator-return-runtime-v5",
+  "preview": "/pixel-dream?dream=death-elevator-return-runtime-v5"
+}

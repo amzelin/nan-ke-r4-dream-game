@@ -1,0 +1,371 @@
+{
+  "dreamMechanism": {
+    "name": "玻璃隔离与叫号改写",
+    "playerOperates": "玩家在同一条狭窄玻璃医院连廊中移动、观察玻璃外巨人校医、等待空病床滑过，并按下墙上的叫号机。",
+    "worldResponse": "门牌同时翻面，玻璃被巨眼占据，尽头门缓慢打开，门外操场保持存在但地面材质被医院地砖覆盖。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在一条窄到只能沿单轴行走的医院玻璃连廊内，左右是高玻璃墙，前方是一排带号码的门和尽头门。",
+    "mainSpatialRead": "玩家在玻璃内侧的医院连廊，校医在玻璃外的傍晚操场；门、玻璃、门牌、叫号机和尽头门共同构成可被改写的空间系统。",
+    "mustRecognize": [
+      "狭窄医院连廊",
+      "两侧玻璃墙",
+      "傍晚操场",
+      "教学楼般巨大的校医",
+      "被风吹成帆的白大褂",
+      "一排带号码的门牌",
+      "自动滑行的空病床",
+      "墙上叫号机",
+      "尽头慢慢打开的门"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "连廊门框",
+      "玻璃竖框",
+      "门牌号码",
+      "病床轮与床单",
+      "操场跑道线",
+      "远处教学楼窗格",
+      "校医白大褂下摆与楼层高度对齐",
+      "尽头门框"
+    ],
+    "allowedReadabilityExpansion": [
+      "玻璃框架、橡胶密封条、反光和轻微雾气",
+      "连廊地砖、墙面扶手、天花灯和门牌翻页轴",
+      "操场边界线、跑道弧线、球门影子和教学楼剪影",
+      "病床轮子、床栏、拖地床单形成雪带",
+      "叫号机的按钮下陷、数字窗抖动和墙面回声灯"
+    ],
+    "forbiddenExpansion": [
+      "新增校医进入连廊后的追逐剧情",
+      "新增治疗、手术、逃出学校等解释性目标",
+      "新增非原文地点作为终点",
+      "把门外操场替换成完全不同世界",
+      "让玩家获得道具或击败巨人"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "一条狭窄的双侧玻璃医院连廊，外侧可见傍晚操场，尽头门连接到仍是操场但被医院地砖改写的外部地面。",
+    "phaseVsSceneReason": "巨人弯腰、查看门号、病床滑过、按叫号机、门牌翻面、巨眼显影、尽头门开启都发生在同一连廊视角内，是同一空间的阶段；门外地砖改写只改变尽头门外可见区域，不需要拆成新地点。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "唯一转场来自尽头门的慢开与门外地砖变化；不得使用通用传送门或加载式切换。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "corridor",
+      "window",
+      "door"
+    ],
+    "frame": "主画面由连廊透视框构成：低天花、窄地砖透视线、左右玻璃墙竖框、门框序列和尽头双开门框共同压缩空间。",
+    "inside": "玩家所在侧是医院连廊内部，地面为医院浅色方砖，墙上有扶手、门牌、叫号机和门缝阴影，病床从左侧在连廊内滑过。",
+    "outside": "玻璃外是傍晚操场，橙紫天光、跑道线、操场边的教学楼剪影和巨人校医的腿、白大褂、弯下来的脸通过玻璃被分割观看。",
+    "occlusion": "玻璃竖框、门框、前景墙边和尽头门板会遮挡巨人身体、病床边缘和门外地面变化；巨眼出现时被玻璃框切成几段。",
+    "movingParts": [
+      "空病床从左向右滑过并拖动床单",
+      "巨人校医在玻璃外慢慢弯腰",
+      "门牌同时翻面",
+      "玻璃反光退后并显出巨大眼睛",
+      "尽头门板缓慢打开",
+      "门外操场地砖逐格变成医院地砖",
+      "白大褂像楼上挂帆一样随风鼓动"
+    ],
+    "scaleReferences": [
+      "门框高度",
+      "门牌号码大小",
+      "连廊玻璃分格",
+      "病床标准尺寸",
+      "操场跑道线宽",
+      "教学楼窗格层数",
+      "尽头门板",
+      "医院地砖方格"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "glass_corridor_system",
+    "dominantFrame": "完整狭窄玻璃医院连廊，包含左右玻璃、外部操场、门牌序列、滑行病床、墙上叫号机区域、巨人校医外部剪影、尽头门和门外地面改写。",
+    "ownsInternalSubjects": [
+      "玻璃墙与反光",
+      "操场傍晚背景",
+      "巨人校医身体、弯腰动作、白大褂帆形摆动和巨大眼睛",
+      "门牌翻面序列",
+      "空病床与拖地床单",
+      "尽头门板慢开",
+      "门外操场地砖医院化"
+    ],
+    "stateFlags": [
+      "bed_passed",
+      "call_pressed",
+      "numbers_flipped",
+      "giant_eye_on_glass",
+      "end_door_open",
+      "playground_tiles_hospital"
+    ],
+    "hotspotsOnlyObjects": [
+      "call_machine_hotspot",
+      "door_number_inspect_hotspot",
+      "glass_giant_inspect_hotspot",
+      "end_door_threshold_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "giant_school_doctor",
+      "giant_eye",
+      "empty_bed_row",
+      "flipping_door_numbers",
+      "opening_end_door",
+      "playground_tile_rewrite"
+    ],
+    "whyOneCompositor": "梦的核心是同一条玻璃连廊内外关系被连续改写，巨人、病床、门牌、玻璃和尽头门必须共享遮挡、透视和比例；拆成多个独立可见物会让巨人像贴纸、门像图标，削弱压迫感。"
+  },
+  "heroMomentSpec": {
+    "trigger": "call_pressed",
+    "preRead": "叫号机未按下时，连廊仍是窄医院通道，校医只在外面慢慢弯腰看门号，尽头门关闭，操场地面保持操场材质。",
+    "responseFrames": [
+      "所有门牌像翻页钟一样同时翻面，号码短暂变成不可读的背面阴影。",
+      "玻璃外的校医停止找号，巨大的眼睛贴近玻璃，瞳孔被玻璃竖框切成几段。",
+      "尽头门慢慢开，门外仍是傍晚操场，但从门槛开始的操场地砖逐格变成医院地砖。"
+    ],
+    "stateAfterOrLoop": "numbers_flipped、giant_eye_on_glass、end_door_open、playground_tiles_hospital 持久成立。",
+    "playableConsequence": "玩家获得新的门槛观察点，能看见医院地砖侵入操场，但没有解释性出口。",
+    "readabilityAnchors": [
+      "叫号机按钮与门牌同步",
+      "巨眼必须在玻璃表面而不是空中",
+      "门外同时保留操场和医院地砖矛盾"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "scene_start",
+      "movingSubject": "giant_school_doctor_inside_glass_corridor_system",
+      "pathOrChange": "巨人校医从操场边的直立轮廓缓慢向玻璃弯腰，头部下压到门牌高度附近，白大褂被风吹成高挂帆形。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：巨人站在操场边，高度与教学楼齐平，白大褂在晚风中鼓起。",
+        "中间帧：她的上身越过操场线向连廊玻璃倾斜，脸被玻璃竖框分割。",
+        "结果帧：她停在门牌高度附近，视线沿一排号码慢慢扫过。"
+      ],
+      "resultingState": "giant_bent_watching_numbers",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "scene_start",
+      "movingSubject": "empty_bed_row_inside_glass_corridor_system",
+      "pathOrChange": "一排空病床从连廊左侧滑入，沿地砖透视线向右经过，床单拖在地上形成雪状白带。",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "开始帧：左侧边缘先露出床轮和床栏，床单拖尾贴地进入。",
+        "中间帧：多张空床占据连廊窄通道，床单在地砖上拉出白色褶皱。",
+        "结果帧：床尾从右侧滑走，只留下短暂的雪状床单拖痕。"
+      ],
+      "resultingState": "bed_passed",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "call_pressed",
+      "movingSubject": "door_number_plates_inside_glass_corridor_system",
+      "pathOrChange": "所有门牌围绕上沿小轴同步翻面，从清楚号码翻成背面暗牌，再定格为翻后的陌生号码面。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：叫号机按钮下陷，第一块门牌边缘翘起。",
+        "中间帧：整排门牌同时翻到半侧面，号码被压成细线。",
+        "结果帧：门牌背面落下，整条连廊的门号秩序被替换。"
+      ],
+      "resultingState": "numbers_flipped",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "call_pressed",
+      "movingSubject": "giant_eye_on_glass_inside_glass_corridor_system",
+      "pathOrChange": "巨人校医的脸从外侧继续靠近，玻璃反光变暗，单只巨大眼睛逐渐贴满玻璃区域。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：玻璃上仍能看见操场反光和校医脸部轮廓。",
+        "中间帧：眼睫和瞳孔放大贴近，玻璃竖框切过眼白。",
+        "结果帧：巨大眼睛固定在玻璃上，玩家被注视但仍隔着玻璃。"
+      ],
+      "resultingState": "giant_eye_on_glass",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "call_pressed",
+      "movingSubject": "end_door_and_playground_floor_inside_glass_corridor_system",
+      "pathOrChange": "走廊尽头门板从中央缝隙慢慢打开，门外操场可见区域保持晚光，同时地砖从门槛向外逐格替换为医院方砖。",
+      "timing": "door_open",
+      "readableFrames": [
+        "开始帧：尽头门缝出现一条橙紫色操场光线。",
+        "中间帧：门板打开到半宽，操场跑道线还在，但门槛处方砖已经变成医院地砖。",
+        "结果帧：门外仍是操场空气与边线，脚下却延伸出医院地砖。"
+      ],
+      "resultingState": "end_door_open",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "glass_corridor_system",
+      "purpose": "主视觉空间系统，统一绘制窄玻璃连廊、外部操场、巨人校医、病床、门牌、尽头门和状态变化。",
+      "state": "always"
+    },
+    {
+      "id": "call_machine_hotspot",
+      "purpose": "不可见或极简的叫号机交互热点，触发 call_pressed。",
+      "state": "always"
+    },
+    {
+      "id": "door_number_inspect_hotspot",
+      "purpose": "门牌观察热点，用于强化号码被校医查看和翻面的焦点，不作为独立可见门牌绘制。",
+      "state": "always"
+    },
+    {
+      "id": "glass_giant_inspect_hotspot",
+      "purpose": "玻璃观察热点，让玩家靠近时读到巨人隔玻璃弯腰的尺度，不单独绘制巨人。",
+      "state": "always"
+    },
+    {
+      "id": "end_door_threshold_hotspot",
+      "purpose": "尽头门槛观察热点，在 end_door_open 后允许玩家查看门外操场与医院地砖的矛盾。",
+      "state": "after"
+    },
+    {
+      "id": "corridor_floor_walk_mask",
+      "purpose": "控制玩家只能沿狭窄连廊轴线移动，保持空间压迫和尺度参照。",
+      "state": "always"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "evening_glass_reflection",
+      "trigger": "scene_start",
+      "visualJob": "在玻璃上叠加傍晚反光与轻微雾面，让内外空间分层但仍能看见操场和巨人。"
+    },
+    {
+      "id": "white_coat_sail_wind",
+      "trigger": "scene_start",
+      "visualJob": "让巨人校医白大褂像挂在楼上的帆一样缓慢鼓动，强调教学楼尺度。"
+    },
+    {
+      "id": "bed_sheet_snow_drag",
+      "trigger": "scene_start",
+      "visualJob": "病床滑过时在地面拉出雪状床单拖尾和短暂白痕。"
+    },
+    {
+      "id": "number_plate_flip_sync",
+      "trigger": "call_pressed",
+      "visualJob": "整排门牌同步翻面，配合叫号机按钮下陷形成可读因果。"
+    },
+    {
+      "id": "giant_eye_glass_press",
+      "trigger": "call_pressed",
+      "visualJob": "玻璃反光退让，巨大眼睛贴近并被窗框切割，表现隔玻璃注视。"
+    },
+    {
+      "id": "playground_hospital_tile_rewrite",
+      "trigger": "call_pressed",
+      "visualJob": "尽头门打开后，从门槛向外逐格把操场地面改写成医院地砖。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "scene_start",
+      "playerAction": "进入连廊并向前走",
+      "visibleResponse": "透视中的门框和玻璃竖框滑动，傍晚操场与巨人校医保持在玻璃外侧。",
+      "responseMode": "background_dynamic",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "giant_bent_watching_numbers",
+      "playerAction": "靠近玻璃观察校医",
+      "visibleResponse": "巨人校医慢慢弯腰，白大褂像帆一样鼓动，视线扫过门牌。",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "bed_passed",
+      "playerAction": "等待或走到病床经过区域",
+      "visibleResponse": "一排空病床从左侧自行滑过，床单在地上拖出雪状白带。",
+      "responseMode": "motion",
+      "persistent": false
+    },
+    {
+      "id": "response-4",
+      "trigger": "call_pressed",
+      "playerAction": "按下墙上的叫号机",
+      "visibleResponse": "门牌同时翻面，玻璃上出现巨大眼睛，尽头门慢慢打开。",
+      "responseMode": "transformation",
+      "persistent": true
+    },
+    {
+      "id": "response-5",
+      "trigger": "playground_tiles_hospital",
+      "playerAction": "走近尽头门槛观察门外",
+      "visibleResponse": "门外仍是操场，但地面从门槛向外变成医院地砖。",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "scene_start",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "进入连廊并向前走",
+      "after": "透视中的门框和玻璃竖框滑动，傍晚操场与巨人校医保持在玻璃外侧。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "giant_bent_watching_numbers",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "靠近玻璃观察校医",
+      "after": "巨人校医慢慢弯腰，白大褂像帆一样鼓动，视线扫过门牌。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "call_pressed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "按下墙上的叫号机",
+      "after": "门牌同时翻面，玻璃上出现巨大眼睛，尽头门慢慢打开。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "playground_tiles_hospital",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "走近尽头门槛观察门外",
+      "after": "门外仍是操场，但地面从门槛向外变成医院地砖。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

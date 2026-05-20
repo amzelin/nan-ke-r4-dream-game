@@ -1,0 +1,61 @@
+{
+  "dreamId": "death-elevator-return-runtime-v5-v2",
+  "status": "candidate",
+  "title": "死亡前的电梯",
+  "dreamCore": "临近死亡的时间被压进一部电梯里，玩家不是寻找答案，而是在门缝一次次开启时看见仍在流动的人间，并最终被电梯送回想去之处。",
+  "dreamMechanism": "死亡前电梯停靠",
+  "chosenStructure": "transform",
+  "whyThisStructure": "梦的核心不是换地图，而是同一电梯在死亡前时间里连续停靠、显影、返回；变化应发生在门、光和门外片段上。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在狭窄电梯轿厢内，面向双开电梯门，门外有可开启的黑缝和楼层光",
+    "mainSpatialRead": "同一部电梯内视角：内部轿厢为玩家所在空间，电梯门是边界，门缝后的走廊和最终暖光空间是外部被遮挡的可见片段",
+    "mustRecognize": [
+      "电梯轿厢",
+      "双开电梯门",
+      "楼层/死亡前时间显示",
+      "外卖小哥",
+      "老奶奶",
+      "最终暖光门外空间"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "电梯门框",
+      "轿厢地面网格",
+      "扶手高度",
+      "按钮面板",
+      "人物与门框的身高对比",
+      "门缝宽度"
+    ]
+  },
+  "bestWorldResponse": {
+    "sceneId": "death-elevator-cabin",
+    "trigger": "near_door",
+    "playerAction": "靠近电梯门缝",
+    "visibleResponse": "门缝亮起细线，轿厢灯轻微闪动，提示电梯可回应",
+    "whyItWorked": "同一扇电梯门三次以不同速度和光线打开：先看见外卖小哥经过，再看见老奶奶停驻，最后暖光主动进入轿厢。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "death-elevator-cabin",
+    "trigger": "near_door",
+    "before": "靠近电梯门缝",
+    "after": "门缝亮起细线，轿厢灯轻微闪动，提示电梯可回应",
+    "whyItWorked": "同一扇电梯门三次以不同速度和光线打开：先看见外卖小哥经过，再看见老奶奶停驻，最后暖光主动进入轿厢。"
+  },
+  "weakPoint": {
+    "sceneId": "death-elevator-cabin",
+    "problem": "原文的“想去的地方”很抽象，必须用抵达感和开放感表达，不能擅自命名为家或天堂。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "cabin_light_flicker",
+    "door_track_motion",
+    "passing_occlusion_shadow",
+    "warm_light_push",
+    "elevator_tremor"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "这不是电梯解谜、死亡审判或传送门冒险；它是死亡前一部电梯里的几次看见与最终返回。"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "dreamId": "library-tide-drawer-v623-stream-retest-v2",
+  "status": "candidate",
+  "title": "图书馆潮汐抽屉 v6.2.3 stream retest",
+  "dreamCore": "这个梦把一个秩序井然的旧阅览室逐步改写成潮汐码头，适合用玩家亲手接过借书卡、拉开抽屉、走向门缝的动作，让稳定空间在可读承载物上慢慢失去陆地属性。",
+  "dreamMechanism": "阅览秩序被潮汐借阅",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩家的动作不是解谜，而是让阅览室按梦的顺序从阅读空间转变为黑海码头。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在旧图书馆阅览室的近景地板上，面向整齐长桌、墙钟、管理员柜台、底层书架和远端阅览室门。",
+    "mainSpatialRead": "同一间阅览室从室内秩序逐步变成临海阈限：玩家在房间内，书桌和书架是稳定参照，远端门缝是外部黑海的边界，最终镜头转向门框码头但保留图书馆窗户和门框证据。",
+    "mustRecognize": [
+      "旧阅览室",
+      "整齐排列的书桌",
+      "浅水般晃动的桌面",
+      "停在三点的墙钟",
+      "玻璃后游动的秒针",
+      "沉默管理员和借书卡",
+      "底层书架抽屉",
+      "渗水书页",
+      "离墙如船的整排书架",
+      "门缝里的黑色海面",
+      "变成码头的门框",
+      "远处像灯塔的图书馆窗户"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "长桌腿和椅子队列",
+      "墙钟与墙面高度",
+      "管理员柜台",
+      "书架层板和书脊",
+      "抽屉把手和抽屉缝",
+      "阅览室门框",
+      "门槛地板木纹",
+      "远处发亮窗格"
+    ],
+    "visualReadingOrder": [
+      "先读到这是旧阅览室：长桌整齐、书架贴墙、管理员在柜台后、门在远端",
+      "再读到室内异常来自承载物内部：桌面像浅水，钟秒针在玻璃后游，管理员无声推卡",
+      "然后读到玩家动作导致潮汐加深：底层抽屉打开，书页渗水，书架离墙像船",
+      "最后读到边界改写：门缝黑海扩大，门框变码头，远处仍是图书馆窗户像灯塔"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "原文是一条清晰的室内到阈限的变化链：接卡、开抽屉、书架离墙、门缝黑海、门框码头。所有异常都从阅览室承载物上发生，不能平均铺成多个互不相干的奇观。",
+    "mainChangeChain": [
+      "建立旧阅览室秩序：整齐书桌、墙钟三点、管理员柜台、远端门",
+      "接过借书卡：管理员无声推卡，桌面浅水晃动被强化，秒针继续在钟玻璃后游",
+      "拉开底层抽屉：书页之间渗水，抽屉缝出水，整排书架像船一样缓慢离墙",
+      "持卡靠近门缝：黑色海面在门缝内显现并反光，门后翻书声转为可视的页影律动",
+      "门框码头化：门槛木板向外延伸成码头，远处图书馆窗户像灯塔亮着"
+    ],
+    "secondaryChanges": [
+      "桌面水波始终局限在桌面平面内，不变成全房间洪水",
+      "钟秒针只在钟玻璃后游动，不脱离钟面",
+      "书架离墙时书脊和层板仍固定在书架船体上",
+      "翻书声只通过门后暗面中的页影闪动表现，不生成新人物"
+    ],
+    "readabilityRisk": "如果主次失衡，玩家会以为这是一个海啸淹没图书馆的灾难场景，或误读成要去真正灯塔冒险；必须保持借阅室物件先被读懂，再被潮汐化。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "梦虽然短，但锚点密集且变化层层递进；需要一个厚实主阅览室加一个短阈限视角，保留午夜照相馆式的主视觉厚度，而不是压成三个点击反馈。",
+    "playableBeats": [
+      "建立段：在阅览室内观察整齐书桌、浅水桌面、三点墙钟和沉默管理员推来的借书卡",
+      "深化段：持卡后可到最底层书架抽屉，拉开时书页渗水，书架连同书本慢慢离墙像船",
+      "阈限/闭合段：带借书卡走向门缝，黑色海面扩为主视觉，门框变成码头，远处图书馆窗户像灯塔"
+    ],
+    "spaceProgression": "few_levels",
+    "sideObservations": [
+      "观察墙钟：指针停在三点，秒针在玻璃后像小鱼一样绕开分针游动",
+      "停在整齐桌列旁：桌面只浅浅起伏，桌腿和椅子仍稳定接地，显示异常被限制在桌面"
+    ],
+    "avoidCompression": "不能删掉管理员推卡、底层抽屉、书页渗水、书架离墙和门框码头化中的任何一环；这些是从室内秩序到黑海阈限的连续因果读法。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "reading-room",
+    "trigger": "card_taken",
+    "playerAction": "靠近管理员柜台并接过借书卡",
+    "visibleResponse": "管理员无声推卡，卡片滑到玩家侧；桌面水光增强，钟秒针在玻璃后游动更明显。",
+    "whyItWorked": "拉开底层抽屉后，水从书页之间渗出，整排书架仍带着书本和层板像船一样缓慢离墙，同时门缝里出现黑色海面。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "reading-room",
+    "trigger": "card_taken",
+    "before": "靠近管理员柜台并接过借书卡",
+    "after": "管理员无声推卡，卡片滑到玩家侧；桌面水光增强，钟秒针在玻璃后游动更明显。",
+    "whyItWorked": "拉开底层抽屉后，水从书页之间渗出，整排书架仍带着书本和层板像船一样缓慢离墙，同时门缝里出现黑色海面。"
+  },
+  "weakPoint": {
+    "sceneId": "doorframe-dock",
+    "problem": "最终阈限很容易被画成普通海港；必须让门框、门槛木纹、背后书架剪影和远处图书馆窗格持续证明这仍来自阅览室。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "shallow_table_tide",
+    "clock_glass_swim",
+    "page_seep_and_shelf_drift",
+    "black_sea_page_sound",
+    "doorframe_dock_rewrite"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成寻找钥匙开门、逃离洪水或去灯塔的模板关卡；玩家只是按梦的顺序触碰借书卡、抽屉和门缝，让图书馆自己潮汐化。"
+  ]
+}

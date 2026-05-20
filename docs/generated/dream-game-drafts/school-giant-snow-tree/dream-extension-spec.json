@@ -1,0 +1,211 @@
+{
+  "dreamMechanism": {
+    "name": "窥缝与撤回",
+    "playerOperates": "玩家先在教学楼后移动窥视巨人吐烟，再在休息室门口反复推动压雪机器、撤回树苗倒下、最后选择踏入雪地。",
+    "worldRuleChanged": "被看见的楼缝会被烟填满并改写成雪门；被修补的雪坑必然震倒树苗，只有撤回能恢复，但不能让树真正长大。"
+  },
+  "heroMomentSpec": {
+    "trigger": "在雪树房间连续第二次推动机器并撤回后，选择直接跨出门。",
+    "beforeRead": "玩家以为雪地只是可编辑对象，树苗倒了可以撤回，雪坑可以重置。",
+    "changeFrames": [
+      "门框裂纹突然与校园楼缝对齐，室外雪幕中浮出巨型女子绿色衣纹的冷光。",
+      "玩家脚踩出门槛，所有UI感撤回痕迹熄灭，压雪机器被风雪半埋。",
+      "角色膝盖重重陷入雪中，雪面震出波纹但树苗保持直立，远处楼缝长出一棵白树影。"
+    ],
+    "afterRead": "系统循环失效，世界不再允许修补，玩家只剩在雪里承受和回看。",
+    "readabilityAnchors": [
+      "门框裂纹对齐楼缝",
+      "撤回痕迹熄灭",
+      "膝盖雪坑永久留下"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "customSprites": [
+    {
+      "id": "giant_kimono_woman",
+      "purpose": "校园压迫主视觉，提供巨物尺度、僵硬微笑、转头窥缝回应。",
+      "state": "always"
+    },
+    {
+      "id": "school_building_ring",
+      "purpose": "围合广场并用楼缝承接烟雾转场。",
+      "state": "always"
+    },
+    {
+      "id": "running_students",
+      "purpose": "表现群体恐惧，互动后逐渐逃空。",
+      "state": "before"
+    },
+    {
+      "id": "smoke_pipe",
+      "purpose": "巨人吐烟的梦内工具，把楼缝改写成雪门。",
+      "state": "always"
+    },
+    {
+      "id": "frost_gap_door",
+      "purpose": "由楼缝变成休息室门框的转场形体。",
+      "state": "after"
+    },
+    {
+      "id": "lounge_room_frame",
+      "purpose": "室内安全边界，与门外雪地形成系统窗口感。",
+      "state": "always"
+    },
+    {
+      "id": "small_sapling",
+      "purpose": "第二场景的脆弱核心，倒下、恢复、最后保持直立。",
+      "state": "always"
+    },
+    {
+      "id": "snow_compactor_machine",
+      "purpose": "玩家修补雪坑的交互物，也是失败循环来源。",
+      "state": "always"
+    },
+    {
+      "id": "undo_crack_marks",
+      "purpose": "可视化撤回次数，避免用纯文字表示系统循环。",
+      "state": "after"
+    },
+    {
+      "id": "kneeling_player_shadow",
+      "purpose": "结尾身体承受雪冷的读图锚点。",
+      "state": "after"
+    },
+    {
+      "id": "white_tree_gap_silhouette",
+      "purpose": "把雪树记忆带回校园楼缝，完成循环闭合。",
+      "state": "after"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "gap_smoke_invasion",
+      "trigger": "玩家窥视楼缝时",
+      "visualJob": "白烟沿楼缝纵向灌入，覆盖黑缝并在墙边生成霜，指向转场而非装饰。"
+    },
+    {
+      "id": "green_cloth_glow",
+      "trigger": "巨人靠近楼影或转头时",
+      "visualJob": "绿色衣料在阴影中发冷光，标记她不是普通人群角色。"
+    },
+    {
+      "id": "snowfield_vibration_wave",
+      "trigger": "推动压雪机器时",
+      "visualJob": "雪面从机器向树苗扩散像素波纹，解释树苗为何倒下。"
+    },
+    {
+      "id": "undo_reverse_snap",
+      "trigger": "按撤回时",
+      "visualJob": "树苗、雪坑、机器轨道逐帧倒放回原位，同时保留门框裂纹。"
+    },
+    {
+      "id": "cold_control_collapse",
+      "trigger": "玩家跨出门外时",
+      "visualJob": "角色移动帧被压低成跪姿，镜头低伏，雪粒变大遮挡下半屏。"
+    },
+    {
+      "id": "loop_tree_afterimage",
+      "trigger": "结尾淡回校园时",
+      "visualJob": "楼缝里短暂出现白树剪影，让两个梦段产生记忆回声。"
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "hidden_behind_school",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "在广场向右躲到楼后",
+      "after": "前景墙面遮住半个画面，学生从左向右逃散，巨人脚步声靠近。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "gap_smoked",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "按住楼缝窥视巨人",
+      "after": "巨人转头，烟管对准楼缝，黑缝被白烟和霜线填满。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "entered_snow_lounge",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "进入被烟霜改写的门缝",
+      "after": "教学楼缝拉伸成休息室门框，广场色彩褪成雪白。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-4",
+      "trigger": "sapling_fallen",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "推动压雪机器",
+      "after": "机器震动压实雪坑，树苗歪倒，雪地波纹扩散到门框。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-5",
+      "trigger": "undo_count_1",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "按撤回恢复雪坑",
+      "after": "树苗、雪坑、机器轨道倒放回位，但门框多一道裂纹。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-6",
+      "trigger": "undo_count_2",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "再次推动并撤回",
+      "after": "同样恢复，但旧压痕幽影残留，冷风吹进室内。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-7",
+      "trigger": "kneel_loop_return",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "跨出门外雪地",
+      "after": "角色跪倒，机器停用，雪地留下膝痕，远处楼缝浮现白树。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}
