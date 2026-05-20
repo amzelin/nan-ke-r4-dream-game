@@ -862,7 +862,7 @@
         "appModulePath": "apps/mobile/src/game/generated/music-classroom-stair-keys-v60/",
         "draftPath": "docs/generated/dream-game-drafts/music-classroom-stair-keys-v60/"
       },
-      "visibility": "hidden",
+      "visibility": "visible",
       "classification": "candidate",
       "scores": {
         "readability": null,
@@ -894,7 +894,7 @@
         "appModulePath": "apps/mobile/src/game/generated/freezer-snow-house-v60/",
         "draftPath": "docs/generated/dream-game-drafts/freezer-snow-house-v60/"
       },
-      "visibility": "hidden",
+      "visibility": "visible",
       "classification": "candidate",
       "scores": {
         "readability": null,
@@ -926,7 +926,7 @@
         "appModulePath": "apps/mobile/src/game/generated/hospital-drip-moon-v60/",
         "draftPath": "docs/generated/dream-game-drafts/hospital-drip-moon-v60/"
       },
-      "visibility": "hidden",
+      "visibility": "visible",
       "classification": "candidate",
       "scores": {
         "readability": null,
