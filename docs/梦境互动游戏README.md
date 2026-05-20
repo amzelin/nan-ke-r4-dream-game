@@ -19,11 +19,12 @@
 
 ```text
 active prompt: scripts/dream-game-prompt-pack.mjs
-baseline: 2026-05-19-runtime-v6.0-baseline
+active candidate: 2026-05-20-runtime-v6.1-composition-core
+saved baseline: 2026-05-19-runtime-v6.0-baseline
 archive: scripts/dream-game-prompt-packs/
 ```
 
-v6.2.x 目前只作为实验归档；默认生成路线回到 v6.0 baseline，并保留构建/schema/编码/传输边界等最小防护。
+v6.0 baseline 已保存为可回退版本。v6.1 composition-core 是下一轮测试候选，只针对场景编排和梦核表达做轻量修正；v6.2.x 仍只作为实验归档。
 
 ## 0. 当前固定状态地图
 
