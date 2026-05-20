@@ -352,6 +352,78 @@
         "All three candidates generated, assembled, and passed mobile build after one schema repair in freezer-snow-house-v60.",
         "One extension request returned HTTP 524 and succeeded on --resume without switching to streaming."
       ]
+    },
+    {
+      "runId": "runtime-v61-composition-core-comparison-2026-05-20",
+      "promptVersion": "2026-05-20-runtime-v6.1-composition-core",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-20-runtime-v6.1-composition-core.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.3-codex",
+      "qualityMode": "stable",
+      "transport": "stable-non-stream-with-one-resume-retry",
+      "generatedDreamSlugs": [
+        "music-classroom-stair-keys-v61",
+        "freezer-snow-house-v61",
+        "hospital-drip-moon-v61"
+      ],
+      "averageScores": {
+        "readability": 2.67,
+        "dreamCore": 3,
+        "interactionResponse": 3.33,
+        "motionProcess": 3.67,
+        "sceneComposition": 3,
+        "visualDetail": 3.67,
+        "overall": 3.22
+      },
+      "bestDreams": [
+        "music-classroom-stair-keys-v61"
+      ],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "v6.1 targeted comparison run using the same three inputs as runtime-v6-flow-smoke-2026-05-20.",
+        "User scores show v6.1 improves interaction/motion/detail over the v6.0 flow-smoke set, especially music-classroom-stair-keys-v61.",
+        "Do not promote v6.1 blindly yet: freezer still has unclear dream meaning, and hospital readability remains weak.",
+        "freezer-snow-house-v61 needed one --resume after schema validation caught object-level requiresFlag; no streaming was used."
+      ]
+    },
+    {
+      "runId": "runtime-v62-playable-space-music-classroom-2026-05-20",
+      "promptVersion": "2026-05-20-runtime-v6.2-playable-space",
+      "promptPath": "scripts/dream-game-prompt-packs/2026-05-20-runtime-v6.2-playable-space.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV2",
+      "generatorScript": "scripts/generate-dream-game-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.3-codex",
+      "qualityMode": "stable",
+      "transport": "stable-non-stream",
+      "generatedDreamSlugs": [
+        "music-classroom-stair-keys-v62",
+        "music-classroom-stair-keys-v62-continuous",
+        "music-classroom-stair-keys-v62-aligned",
+        "music-classroom-stair-keys-v62-source-grown",
+        "music-classroom-stair-keys-v62-source-grown-local",
+        "music-classroom-stair-keys-v62-llm-origin",
+        "music-classroom-stair-keys-v62-rooted-origin",
+        "music-classroom-stair-keys-v62-root-keybed",
+        "music-classroom-stair-keys-v62-general-origin"
+      ],
+      "averageScores": null,
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Targeted first v6.2 test for transformed carriers becoming playable space.",
+        "The LLM used walkableZones for the piano-key stair and placed a later climb/window hotspot at the new reachable height.",
+        "However the result is not a valid pure LLM quality sample after manual repair.",
+        "Failure mode: the walkable stair did not visibly grow from the original piano keys; collision and later hand repair produced a separate-feeling staircase instead of source-carrier continuity.",
+        "Later v6.2 diagnostic variants are hidden and preserved only to analyze playable-space failure modes; none are promoted as positive samples yet.",
+        "The over-specific keybed/root rule was removed after review because it risked template-locking future dreams."
+      ]
     }
   ]
 }

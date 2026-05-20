@@ -10,6 +10,7 @@ import type {
   PixelDreamV2Palette,
   PixelDreamV2TileLayerSpec,
   PixelDreamV2TileRectSpec,
+  PixelDreamV2WalkableZoneSpec,
 } from "../game/pixel-dream-v2-spec";
 import type { DreamRendererExtension, DreamRendererHelpers } from "../game/dream-renderer-extension";
 
@@ -417,9 +418,10 @@ function stepPlayer(player: PlayerState, level: PixelDreamV2LevelSpec, controls:
   nextX = clamp(nextX, 0, level.width - playerWidth);
   let nextY = player.y + nextVy;
   let grounded = false;
+  const landingSurfaceY = getLandingSurfaceY(player, nextX, nextY, level, activeFlags);
 
-  if (nextY + playerHeight >= level.groundY) {
-    nextY = level.groundY - playerHeight;
+  if (landingSurfaceY !== undefined) {
+    nextY = landingSurfaceY - playerHeight;
     nextVy = 0;
     grounded = true;
   }
@@ -431,6 +433,54 @@ function stepPlayer(player: PlayerState, level: PixelDreamV2LevelSpec, controls:
     facing,
     grounded,
   };
+}
+
+function getLandingSurfaceY(
+  player: PlayerState,
+  nextX: number,
+  nextY: number,
+  level: PixelDreamV2LevelSpec,
+  activeFlags: Record<string, number>,
+) {
+  const currentBottom = player.y + playerHeight;
+  const nextBottom = nextY + playerHeight;
+  const playerCenterX = nextX + playerWidth / 2;
+  const snapTolerance = player.grounded ? 28 : 8;
+  const walkableSurface = (level.walkableZones ?? [])
+    .filter((zone) => isWalkableZoneVisible(zone, activeFlags) && isPlayerOverWalkableZone(playerCenterX, zone))
+    .map((zone) => getWalkableSurfaceY(zone, playerCenterX))
+    .filter((surfaceY) => nextBottom >= surfaceY && currentBottom <= surfaceY + snapTolerance)
+    .sort((first, second) => first - second)[0];
+
+  if (walkableSurface !== undefined) {
+    return walkableSurface;
+  }
+  if (nextBottom >= level.groundY) {
+    return level.groundY;
+  }
+  return undefined;
+}
+
+function isWalkableZoneVisible(zone: PixelDreamV2WalkableZoneSpec, activeFlags: Record<string, number>) {
+  if (zone.hiddenWhenFlag && activeFlags[zone.hiddenWhenFlag] !== undefined) {
+    return false;
+  }
+  if (zone.visibleWhenFlag && activeFlags[zone.visibleWhenFlag] === undefined) {
+    return false;
+  }
+  return true;
+}
+
+function isPlayerOverWalkableZone(playerCenterX: number, zone: PixelDreamV2WalkableZoneSpec) {
+  return playerCenterX >= zone.x && playerCenterX <= zone.x + zone.width;
+}
+
+function getWalkableSurfaceY(zone: PixelDreamV2WalkableZoneSpec, playerCenterX: number) {
+  if (zone.endY === undefined || zone.width <= 0) {
+    return zone.y;
+  }
+  const progress = clamp((playerCenterX - zone.x) / zone.width, 0, 1);
+  return zone.y + (zone.endY - zone.y) * progress;
 }
 
 function getSoftObstacleSpeedMultiplier(player: PlayerState, level: PixelDreamV2LevelSpec, activeFlags: Record<string, number>) {

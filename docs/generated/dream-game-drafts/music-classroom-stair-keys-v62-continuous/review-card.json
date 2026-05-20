@@ -1,0 +1,89 @@
+{
+  "dreamId": "music-classroom-stair-keys-v62-continuous-v2",
+  "status": "candidate",
+  "title": "Music Classroom Stair Keys v6.2 Continuous",
+  "dreamCore": "旧音乐教室里的钢琴从乐器连续变成可攀爬的白键窄梯，玩家的移动直接改写窗外操场的尺度。",
+  "dreamMechanism": "琴键变梯与窗外升台",
+  "chosenStructure": "transform",
+  "whyThisStructure": "The playable short is a continuous transformation of one room system, not a sequence of separate destinations.",
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在夜晚旧小学音乐教室的木地板上，面对左侧主钢琴和右后方高窗。",
+    "mainSpatialRead": "同一间音乐教室内，钢琴白键从琴身向窗户方向伸出，形成连接地板与高窗视线的窄楼梯。",
+    "mustRecognize": [
+      "立式钢琴",
+      "黑板与粉笔音符",
+      "高窗外黑暗操场"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板",
+      "窗框",
+      "叠放椅子",
+      "钢琴琴身"
+    ],
+    "visualReadingOrder": [
+      "先读懂完整教室壳和高窗",
+      "再读懂钢琴是最大可操作物",
+      "最后读懂白键向窗户伸成可走楼梯"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都由钢琴触摸引出并朝窗户推进，平均展开会削弱白键变楼梯的主承载物。",
+    "mainChangeChain": [
+      "钢琴自奏建立异常",
+      "触摸后白键从琴身伸成窄梯",
+      "攀爬后窗外操场整体升起"
+    ],
+    "secondaryChanges": [
+      "黑板粉笔音符爬成五线谱指向窗户",
+      "叠椅只作为静止尺度参照"
+    ],
+    "readabilityRisk": "若黑板、窗外和钢琴同时同权变化，玩家会误读成杂乱音乐谜题而不是一条从琴键到窗外的空间改写。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦有清楚房间、主物、转化、攀爬和窗外尺度变化，适合一个厚实主场景内的连续三拍而非三次点击结束。",
+    "playableBeats": [
+      "建立夜间音乐教室与自奏钢琴",
+      "触摸钢琴让白键连续伸成可走窄梯",
+      "爬到窗边看操场升成安静舞台"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察黑板可见音符缓慢爬向窗户",
+      "靠近叠椅可强化玩家仍在教室内"
+    ],
+    "avoidCompression": "不能压掉白键从原琴键排连续长出的过程，也不能把窗外上升做成单帧背景替换。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-classroom",
+    "trigger": "initial",
+    "playerAction": "approach piano and wait briefly",
+    "visibleResponse": "one key at a time depresses by itself in the dusty upright piano.",
+    "whyItWorked": "Touching the piano physically rewrites the room’s traversable geometry because the white keys become the exact stair the player climbs."
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-classroom",
+    "trigger": "initial",
+    "before": "approach piano and wait briefly",
+    "after": "one key at a time depresses by itself in the dusty upright piano.",
+    "whyItWorked": "Touching the piano physically rewrites the room’s traversable geometry because the white keys become the exact stair the player climbs."
+  },
+  "weakPoint": {
+    "sceneId": "night-music-classroom",
+    "problem": "The final outside rise must not look like a normal background swap; fixed window frames and the receding classroom floor are mandatory.",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "single_key_autoplay_motion",
+    "white_key_stair_growth",
+    "chalk_staff_crawl",
+    "playground_stage_rise"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "Do not turn this into a music puzzle, portal stairway, collectible note game, or symbolic school-memory explanation."
+  ]
+}

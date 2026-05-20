@@ -29,4 +29,16 @@ export { libraryTideDrawerV623StreamRetestManifest } from "./library-tide-drawer
 export { musicClassroomStairKeysV60Manifest } from "./music-classroom-stair-keys-v60/manifest";
 export { freezerSnowHouseV60Manifest } from "./freezer-snow-house-v60/manifest";
 export { hospitalDripMoonV60Manifest } from "./hospital-drip-moon-v60/manifest";
+export { musicClassroomStairKeysV61Manifest } from "./music-classroom-stair-keys-v61/manifest";
+export { freezerSnowHouseV61Manifest } from "./freezer-snow-house-v61/manifest";
+export { hospitalDripMoonV61Manifest } from "./hospital-drip-moon-v61/manifest";
+export { musicClassroomStairKeysV62Manifest } from "./music-classroom-stair-keys-v62/manifest";
+export { musicClassroomStairKeysV62ContinuousManifest } from "./music-classroom-stair-keys-v62-continuous/manifest";
+export { musicClassroomStairKeysV62AlignedManifest } from "./music-classroom-stair-keys-v62-aligned/manifest";
+export { musicClassroomStairKeysV62SourceGrownManifest } from "./music-classroom-stair-keys-v62-source-grown/manifest";
+export { musicClassroomStairKeysV62SourceGrownLocalManifest } from "./music-classroom-stair-keys-v62-source-grown-local/manifest";
+export { musicClassroomStairKeysV62LlmOriginManifest } from "./music-classroom-stair-keys-v62-llm-origin/manifest";
+export { musicClassroomStairKeysV62RootedOriginManifest } from "./music-classroom-stair-keys-v62-rooted-origin/manifest";
+export { musicClassroomStairKeysV62RootKeybedManifest } from "./music-classroom-stair-keys-v62-root-keybed/manifest";
+export { musicClassroomStairKeysV62GeneralOriginManifest } from "./music-classroom-stair-keys-v62-general-origin/manifest";
 export { generatedManifests } from "./validate-generated-manifests";

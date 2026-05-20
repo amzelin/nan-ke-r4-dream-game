@@ -1,0 +1,90 @@
+{
+  "dreamId": "music-classroom-stair-keys-v62-aligned-v2",
+  "status": "candidate",
+  "title": "Music Classroom Stair Keys v6.2 Aligned",
+  "dreamCore": "旧音乐教室把钢琴白键变成仍连着琴身的窄楼梯，使玩家从室内地板被带到窗前观看操场升起。",
+  "dreamMechanism": "乐器承载空间改写",
+  "chosenStructure": "transform",
+  "whyThisStructure": "核心不是换地点，而是教室里的钢琴把可走空间伸向窗。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在夜晚旧小学音乐教室的木地板上，面对一架占据左中景的落灰立式钢琴。",
+    "mainSpatialRead": "同一间教室内，钢琴在内侧，黑板在后墙，高窗连接黑暗操场，白键楼梯从钢琴伸向窗下。",
+    "mustRecognize": [
+      "立式钢琴",
+      "白键楼梯",
+      "黑板五线谱",
+      "高窗外操场"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板线",
+      "窗框高度",
+      "叠放椅子",
+      "钢琴琴身"
+    ],
+    "visualReadingOrder": [
+      "先读懂夜间音乐教室和大钢琴",
+      "再看到白键伸长成窄阶并仍连着琴",
+      "最后看到窗外操场整体上升"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的全部异变都从钢琴触碰开始并朝窗推进，适合一条空间承载链而不是并列奇观。",
+    "mainChangeChain": [
+      "自弹钢琴建立压力",
+      "触碰后白键伸成可走窄阶",
+      "爬升后黑板音符指窗且操场升起"
+    ],
+    "secondaryChanges": [
+      "粉笔音符爬入五线谱",
+      "窗外地平线像舞台台口缓慢上推"
+    ],
+    "readabilityRisk": "若把黑板、窗外、钢琴分散成独立事件，玩家会误读成普通教室解谜而不是琴键改写空间。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦有清楚的房间、触碰、可爬变形、窗外升起四个锚点，需要一个厚实单空间短篇而非三次点击结束。",
+    "playableBeats": [
+      "建立夜间音乐教室并听见单键自弹",
+      "触碰琴键后白键持续伸成长阶并改变可走区域",
+      "登上键阶后窗外操场升起而教室地板留在身后"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "站在黑板前看粉笔音符爬向窗",
+      "停在椅子旁听单键声在空教室回响"
+    ],
+    "avoidCompression": "不能压掉白键从原键排连续生长和玩家真的爬到窗前的空间变化。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-room",
+    "trigger": "piano_touched",
+    "playerAction": "接近并触碰自弹钢琴",
+    "visibleResponse": "白键从琴身连续伸成窄楼梯。",
+    "whyItWorked": "白键从钢琴白键排原位伸成长阶并改变玩家可走空间。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-room",
+    "trigger": "piano_touched",
+    "before": "接近并触碰自弹钢琴",
+    "after": "白键从琴身连续伸成窄楼梯。",
+    "whyItWorked": "白键从钢琴白键排原位伸成长阶并改变玩家可走空间。"
+  },
+  "weakPoint": {
+    "sceneId": "night-music-room",
+    "problem": "需要严格对齐白键渲染和碰撞，否则可走变化会像贴图而不是空间改写。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "single_key_depress_loop",
+    "white_key_stretch_effect",
+    "chalk_staff_crawl_effect",
+    "playground_stage_rise_effect"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成钢琴解谜教室；核心是琴键承载路线、窗框承载外部升起。"
+  ]
+}

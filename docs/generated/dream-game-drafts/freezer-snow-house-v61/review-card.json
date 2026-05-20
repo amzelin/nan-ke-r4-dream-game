@@ -1,0 +1,103 @@
+{
+  "dreamId": "freezer-snow-house-v61-v2",
+  "status": "candidate",
+  "title": "Freezer Snow House v6.1",
+  "dreamCore": "午夜便利店的普通冷柜被一次开门改写成雪路和远处暖屋，玩家能在同一空间里亲手触发从商品陈列到梦境阈限的连续空间变形。",
+  "dreamMechanism": "冷柜门把商品空间拉成雪路",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩家不需要完成传统任务，而是触发并见证冷柜从陈列容器变成雪路阈限的转化。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在午夜便利店的狭窄货架通道里，左前方是横向压屏的冰淇淋冷柜，右后方可见收银台。",
+    "mainSpatialRead": "核心关系是玩家在便利店通道内面对冷柜门；冷柜玻璃是边界，打开后冷雾越过边界，把店内地面改写成通往冷柜远端暖屋的浅雪路。",
+    "mustRecognize": [
+      "便利店通道",
+      "冰淇淋冷柜",
+      "玻璃门和把手",
+      "印着小人的冰淇淋包装",
+      "冷雾变成的浅雪路",
+      "远端小暖屋和黄色窗户",
+      "逐次变暗的收银台"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "冷柜门框",
+      "货架高度",
+      "地砖网格",
+      "收银台柜面",
+      "包装袋尺寸",
+      "小屋窗户"
+    ],
+    "visualReadingOrder": [
+      "先读懂午夜便利店通道、货架和收银台",
+      "再读懂压过画面的冰淇淋冷柜及其玻璃边界",
+      "再注意包装小人敲玻璃和冷柜把手",
+      "打开后读懂冷雾沿地面变成雪路",
+      "最后看见冷柜远端包装后的小暖屋黄窗，以及回头时收银台更黑"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的核心不是多个独立事件，而是冷柜从商品容器变成通向暖屋的空间阈限；收银台变暗是回看压力，应服务这条主链。",
+    "mainChangeChain": [
+      "冷柜在便利店中建立为最大嗡鸣物",
+      "包装小人隔着玻璃成排敲击",
+      "玩家打开冷柜门",
+      "冷雾跨出门框并铺成货架间雪路",
+      "雪路把视线引向冷柜远端包装后的黄窗小屋",
+      "玩家回看收银台时黑暗加深，迫使注意力回到冷柜雪路"
+    ],
+    "secondaryChanges": [
+      "荧光灯在冷柜嗡鸣节奏中短暂闪白",
+      "玻璃反光随小人敲击轻微震动",
+      "收银台轮廓每次回看少一层细节"
+    ],
+    "readabilityRisk": "如果把小人、雪、房子、收银台平均散放，玩家会误读成便利店里随机出现许多奇怪物件，而不是冷柜门引发的一次空间改写。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦锚点虽少但链条完整，适合一个厚实主场景加多个状态阶段；压缩成三次点击会损失嗡鸣、敲击、开门、雾变雪路和回看变暗的渐进感。",
+    "playableBeats": [
+      "建立段：午夜便利店、冷柜嗡鸣、荧光灯闪烁和收银台位置被读懂",
+      "深化段：靠近冷柜后包装小人隔玻璃敲击，玻璃和包装开始成为活边界",
+      "阈限段：打开冷柜门，冷雾流出并持续铺成浅雪路，暖屋黄窗在包装后显现",
+      "闭合段：沿雪路前进或回头，收银台越来越黑，最终空间被冷柜雪路和黄窗主导"
+    ],
+    "spaceProgression": "same_level_zones",
+    "sideObservations": [
+      "观察收银台会让它更暗而不是给出信息",
+      "停在冷柜前不动时，小人敲击节奏会逐渐同步到荧光灯闪烁"
+    ],
+    "avoidCompression": "不能省掉冷柜门打开前的玻璃敲击，也不能把冷雾直接瞬间变成雪地；暖屋必须从冷柜远端和包装遮挡后被发现。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "midnight-freezer-aisle",
+    "trigger": "freezer_inspected",
+    "playerAction": "靠近并观察冷柜玻璃",
+    "visibleResponse": "包装上的小人从印刷图案变成隔玻璃敲击的成排手影，荧光灯随敲击轻微闪烁。",
+    "whyItWorked": "打开冷柜门后，冷雾不是装饰烟，而是沿便利店地砖和货架通道变成浅雪路，最终把普通店内空间连接到冷柜深处的黄窗小屋。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "midnight-freezer-aisle",
+    "trigger": "freezer_inspected",
+    "before": "靠近并观察冷柜玻璃",
+    "after": "包装上的小人从印刷图案变成隔玻璃敲击的成排手影，荧光灯随敲击轻微闪烁。",
+    "whyItWorked": "打开冷柜门后，冷雾不是装饰烟，而是沿便利店地砖和货架通道变成浅雪路，最终把普通店内空间连接到冷柜深处的黄窗小屋。"
+  },
+  "weakPoint": {
+    "sceneId": "midnight-freezer-aisle",
+    "problem": "暖屋容易被画成独立目的地或童话场景，必须始终被冷柜框、包装堆和店内雪路锚定。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "glass_tap_ripple",
+    "floor_fog_to_snow",
+    "counter_darkening_push",
+    "counter_second_blackout",
+    "yellow_window_breath"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要把它做成找钥匙开门、进入房子或逃离便利店的模板；梦的核心是一次冷柜边界打开后的空间改写和回看变暗。"
+  ]
+}

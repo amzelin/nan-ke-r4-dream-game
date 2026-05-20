@@ -20,6 +20,7 @@ export interface PixelDreamV2LevelSpec {
   palette: PixelDreamV2Palette;
   background: PixelDreamV2BackgroundSpec;
   tileLayers: PixelDreamV2TileLayerSpec[];
+  walkableZones?: PixelDreamV2WalkableZoneSpec[];
   objects: PixelDreamV2ObjectSpec[];
   effects: PixelDreamV2EffectSpec[];
   collectibles: PixelDreamV2CollectibleSpec[];
@@ -67,6 +68,17 @@ export interface PixelDreamV2TileRectSpec {
   y: number;
   columns: number;
   rows: number;
+}
+
+export interface PixelDreamV2WalkableZoneSpec {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height?: number;
+  endY?: number;
+  visibleWhenFlag?: string;
+  hiddenWhenFlag?: string;
 }
 
 export type PixelDreamV2Sprite =

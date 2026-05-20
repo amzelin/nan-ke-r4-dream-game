@@ -1,0 +1,88 @@
+{
+  "dreamId": "music-classroom-stair-keys-v62-rooted-origin-v2",
+  "status": "candidate",
+  "title": "音乐教室琴键楼梯 v6.2 rooted origin",
+  "dreamCore": "旧音乐教室里一排白键从乐器连续长成可攀窄梯，把独处、自动演奏和窗外操场升台压成一个可读的空间异变。",
+  "dreamMechanism": "琴键承载物变路",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩法核心是房间中一个真实物体被触摸后改写成路径，并改变玩家相对窗外的视点。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在夜晚旧小学音乐教室地板上，面前是靠墙的立式钢琴。",
+    "mainSpatialRead": "同一房间内从钢琴到高窗形成一条由白键长出的狭窄上行通道，窗外操场是边界外的升起背景。",
+    "mustRecognize": [
+      "立式钢琴与白键排",
+      "黑板和粉笔五线谱",
+      "高窗与黑暗操场"
+    ],
+    "scaleStrategy": "player_small",
+    "scaleReference": [
+      "钢琴高度",
+      "高窗框",
+      "教室地板与叠椅"
+    ],
+    "visualReadingOrder": [
+      "先读夜间音乐教室壳体和高窗",
+      "再读最大近景立式钢琴与键盘",
+      "最后读白键伸梯、黑板指向窗外升台"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的核心不是多地点冒险，而是同一音乐教室里钢琴、黑板和窗外按同一方向把玩家推向高窗。",
+    "mainChangeChain": [
+      "钢琴逐键自弹建立不受控源头",
+      "触摸后白键从键盘前缘连续伸成窄梯",
+      "攀上键梯时黑板谱线指窗且操场升成舞台"
+    ],
+    "secondaryChanges": [
+      "粉尘和月光沿键梯拉长",
+      "叠椅保持静止反衬房间地板留后"
+    ],
+    "readabilityRisk": "若把黑板、操场和琴键平铺同权，玩家会误读成找物教室而不是键盘变路的空间梦。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦有清楚的建立、触摸变形、攀爬阈限和窗外升台，适合一个厚实主场景内完成多阶段推进。",
+    "playableBeats": [
+      "在夜教室里听见钢琴逐键自弹并靠近",
+      "触摸钢琴后看白键从原键盘连续伸出成可走窄梯",
+      "爬到窗前看操场升台而教室地板远远留在后方"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察黑板可见粉笔音符尚未成线",
+      "停在叠椅旁只听到单键声从钢琴发出"
+    ],
+    "avoidCompression": "不能省掉原键盘到楼梯的连续生长，也不能省掉窗外操场升起与教室地板留下的关系。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-room",
+    "trigger": "initial",
+    "playerAction": "靠近钢琴等待或观察",
+    "visibleResponse": "无人触碰时白键逐个下沉，灰尘在键缝跳起。",
+    "whyItWorked": "触摸钢琴后，白键从原键盘前缘连续长成可走窄梯，玩家真的站到由乐器变成的路径上。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-room",
+    "trigger": "initial",
+    "before": "靠近钢琴等待或观察",
+    "after": "无人触碰时白键逐个下沉，灰尘在键缝跳起。",
+    "whyItWorked": "触摸钢琴后，白键从原键盘前缘连续长成可走窄梯，玩家真的站到由乐器变成的路径上。"
+  },
+  "weakPoint": {
+    "sceneId": "night-music-room",
+    "problem": "必须精确对齐白键渲染和碰撞，否则核心的 rooted origin 会失效。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "single_key_self_play",
+    "white_keys_stretch_stair",
+    "chalk_notes_to_staff",
+    "playground_stage_rise"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成收集音符、开门逃出教室或进入剧院的普通模板小游戏。"
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "dreamMechanism": {
+    "name": "滴落牵引走廊",
+    "playerOperates": "玩家沿低光走廊接近尽头，并触摸走廊里的金属床栏。",
+    "worldResponse": "窗外巨型吊瓶的每次慢滴先让地面泛水纹，触栏后吊瓶管线绷紧，窗框向内弯，走廊墙面和地砖被拉成吊瓶内壁般的弧面。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼在一条横向可行走的医院走廊内，前景有地砖、墙灯、病床栏杆，远端有一扇大窗。",
+    "mainSpatialRead": "玩家站在建筑内部走廊，尽头窗外悬着远大于建筑的吊瓶月亮，窗框是室内与巨物外部之间的边界。",
+    "mustRecognize": [
+      "低光医院走廊",
+      "尽头窗户及厚窗框",
+      "窗外巨型 IV 吊瓶",
+      "金属病床栏杆",
+      "沿墙移动的护士影子",
+      "被水滴激起涟漪的地板"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "走廊地砖",
+      "天花灯槽",
+      "病床栏杆",
+      "尽头窗框",
+      "窗外建筑窗格",
+      "护士影子的成人高度"
+    ],
+    "visualReadingOrder": [
+      "先读懂玩家在昏暗医院走廊里，可向尽头窗户走",
+      "再读懂窗外吊瓶像月亮一样巨大并压过建筑尺度",
+      "接着读懂慢滴落下会把走廊地面变成水面",
+      "最后读懂触摸床栏后室内走廊被吊瓶管线拉进吊瓶系统"
+    ],
+    "allowedReadabilityExpansion": [
+      "墙面低位扶手和门缝作为医院走廊识别物",
+      "窗外小楼边缘作为吊瓶巨大比例参照",
+      "吊瓶瓶塞、刻度线、挂环、透明液面作为 IV 吊瓶识别零件",
+      "地砖接缝随涟漪弯曲以显示地板变水",
+      "窗框弯曲时保留原框角和窗台厚度"
+    ],
+    "forbiddenExpansion": [
+      "新增主角病因或治疗目标",
+      "新增护士实体、对话或追逐",
+      "新增可抵达的月球、屋顶、病房或另一栋建筑",
+      "新增传送门、背包、药水、钥匙、通关文字",
+      "把吊瓶改成普通月亮或把走廊改成水下世界"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有意象都服务于同一条空间拉扯：走廊内部被窗外巨型吊瓶通过滴落和管线逐步占有，因此应集中为一条主链而不是把护士影、水纹、月亮平均做成独立小游戏。",
+    "mainChangeChain": [
+      "建立低光医院走廊与尽头窗外巨型吊瓶",
+      "吊瓶慢滴，地板每次响应成水纹",
+      "护士影子沿墙经过但实体缺席",
+      "玩家触摸金属床栏",
+      "吊瓶管线绷紧并拉弯窗框",
+      "走廊地砖和墙线弧化，空间读成吊瓶内部的一部分"
+    ],
+    "secondaryChanges": [
+      "天花灯随每滴短暂变暗再恢复",
+      "护士影被弯曲窗框拉长，仍不出现实体",
+      "病床栏杆反光变成类似吊瓶刻度的短亮线"
+    ],
+    "readabilityRisk": "如果各意象同权散放，玩家会误读成普通闹鬼医院收集场景，而不是建筑被窗外吊瓶月亮牵引改写。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "梦虽然地点单一，但锚点密度高且变化有明确过程；应做成一个厚实主场景里的横向推进和状态改写，而不是三次点击结束或扩写成多地点冒险。",
+    "playableBeats": [
+      "建立段：玩家在低光走廊中前行，远端窗外吊瓶月亮缓慢滴落，地面出现可见涟漪",
+      "深化段：靠近床栏和窗户时，护士影子在墙面移动，地砖水纹与吊瓶滴落同步",
+      "阈限/闭合段：触摸金属床栏后，管线绷紧、窗框内弯、走廊弧化成吊瓶的一部分并进入慢滴循环"
+    ],
+    "spaceProgression": "same_level_zones",
+    "sideObservations": [
+      "停在墙边可看护士影从门框后掠过但没有实体来源",
+      "站在窗前可观察窗外建筑小窗被巨大吊瓶遮压"
+    ],
+    "avoidCompression": "不能压掉走廊作为室内空间、窗框作为边界、巨型吊瓶的比例、慢滴造成地面涟漪、触栏后空间被拉紧这五个核心关系。"
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "一条固定横向医院走廊，左侧为起点暗走廊，中段有金属床栏，右端为大窗和窗外巨型吊瓶。",
+    "phaseVsSceneReason": "滴落、水纹、护士影、触栏、窗框弯曲和走廊弧化都发生在同一走廊内，是状态阶段；窗外吊瓶始终通过窗框被看见，不构成真正新地点；最终的吊瓶化是阈限视角压力，但仍保留原走廊地砖、床栏和窗框证据。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有变化必须从吊瓶滴落或触摸床栏触发；不使用通用转场。同一走廊阶段以 compositor 状态和时间动画推进，最终状态仍能看见原窗框、栏杆和走廊线条。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "window",
+      "corridor"
+    ],
+    "frame": "主框架是横向医院走廊壳体：天花灯槽、左墙门缝、地砖透视线、右端厚窗框。窗框要有内外两层边、窗台厚度和弯曲后的原角点残留。",
+    "inside": "玩家所在侧由地砖、墙面扶手、病床栏杆、低矮天花和门框剪影读成医院内部，人物移动被地面和墙面遮挡约束。",
+    "outside": "窗外是深蓝黑夜空与小尺度医院外墙边缘，巨型半透明 IV 吊瓶悬在外面，瓶身大到超过窗外建筑高度。",
+    "occlusion": "窗框前景遮挡吊瓶边缘和管线；病床栏杆遮挡玩家触摸点；墙面扶手与门框遮挡护士影的局部；最终弯曲窗框压到走廊前景上。",
+    "movingParts": [
+      "吊瓶液滴沿瓶嘴极慢下落",
+      "地板涟漪从落点向玩家脚下扩散",
+      "护士影沿墙从左向右滑过",
+      "触栏后吊瓶管线收紧",
+      "窗框向内弯曲",
+      "走廊地砖和墙线弧化为瓶壁线"
+    ],
+    "scaleReferences": [
+      "病床栏杆",
+      "地砖格",
+      "成人高度护士影",
+      "窗框厚度",
+      "窗外建筑小窗",
+      "吊瓶刻度与瓶塞"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "hospital_corridor_window_system",
+    "dominantFrame": "完整横向医院走廊与尽头窗户系统，包含室内走廊壳、窗框、窗外巨型吊瓶、地面水纹和最终弯曲状态。",
+    "ownsInternalSubjects": [
+      "天花灯槽",
+      "医院墙面与门缝",
+      "尽头窗框",
+      "窗外巨型吊瓶",
+      "吊瓶管线",
+      "地面涟漪",
+      "护士影子",
+      "窗框弯曲和走廊弧化"
+    ],
+    "stateFlags": [
+      "observed_drip_window",
+      "touched_bed_rail",
+      "watched_shadow_wall"
+    ],
+    "hotspotsOnlyObjects": [
+      "bed_rail_touch_hotspot",
+      "window_observe_hotspot",
+      "shadow_wall_observe_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见的巨型吊瓶 sprite",
+      "独立可见的护士影 sprite",
+      "独立可见的窗框 sprite",
+      "独立可见的地面涟漪 sprite",
+      "独立可见的吊瓶管线 sprite"
+    ],
+    "whyOneCompositor": "这个梦的可读性来自室内走廊、窗框边界、窗外巨物和地面响应之间的连续关系；若拆成散落对象，玩家会看见名词堆叠而看不见空间被同一吊瓶系统牵引。"
+  },
+  "heroMomentSpec": {
+    "trigger": "touched_bed_rail",
+    "preRead": "玩家先看懂床栏在走廊内部，窗外巨型吊瓶在窗框外部，二者通过可见管线和滴落建立微弱联系。",
+    "responseFrames": [
+      "金属床栏被触后沿栏杆出现冷白高光，吊瓶管线从松弛斜线慢慢绷直",
+      "绷紧管线牵动窗框，窗框上边和右边向走廊内部弯曲，遮挡部分瓶身和墙面",
+      "地砖、水纹、墙灯和窗框弯成同一瓶壁弧线，走廊成为吊瓶内部空间的延伸"
+    ],
+    "stateAfterOrLoop": "走廊保持瓶化状态，巨型吊瓶继续极慢滴落，每次水滴让弧形地面和墙面同步泛起涟漪。",
+    "playableConsequence": "玩家获得最终可读状态：不是离开医院，而是被留在已经连入吊瓶月亮的医院走廊里。",
+    "readabilityAnchors": [
+      "金属病床栏杆",
+      "厚窗框",
+      "巨型 IV 吊瓶",
+      "地砖涟漪"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "observed_drip_window",
+      "movingSubject": "巨型吊瓶液滴与走廊地面",
+      "pathOrChange": "液滴从瓶嘴下方极慢下移，到达窗外下缘对应点时，地板从远端向玩家脚边扩散同心涟漪并轻微扭曲地砖线。",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "开始帧：瓶嘴下悬一滴圆亮液体，地砖保持直线",
+        "中间帧：水滴缓慢下降，天花灯短暂变暗",
+        "结果帧：地面出现宽慢涟漪，地砖线像水面一样弯一下后不完全复原"
+      ],
+      "resultingState": "observed_drip_window",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "watched_shadow_wall",
+      "movingSubject": "护士影子",
+      "pathOrChange": "成人高度护士影沿左墙和门框边缘横向滑过，被门框切断数次，但没有对应实体进入走廊。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "开始帧：墙面门缝旁出现帽檐和肩部影子",
+        "中间帧：影子经过扶手，身体被门框和灯槽分段遮挡",
+        "结果帧：影子滑到窗光附近变淡消失，走廊内仍空无一人"
+      ],
+      "resultingState": "watched_shadow_wall",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "touched_bed_rail",
+      "movingSubject": "吊瓶管线",
+      "pathOrChange": "管线从窗外瓶塞处到窗框边缘的松弧逐步收紧，视觉方向指向玩家触摸的床栏。",
+      "timing": "other",
+      "readableFrames": [
+        "开始帧：管线松垂在窗外，床栏只有暗金属反光",
+        "中间帧：管线拉成直线，床栏高光朝窗户传播",
+        "结果帧：管线压住窗框内边，形成从床栏到巨瓶的连续牵引线"
+      ],
+      "resultingState": "touched_bed_rail",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "touched_bed_rail",
+      "movingSubject": "窗框与走廊结构",
+      "pathOrChange": "窗框四角向内弯曲，地砖透视线、墙灯和扶手跟随弧化，最终保留医院走廊证据但读成瓶壁内侧。",
+      "timing": "collapse_rewind",
+      "readableFrames": [
+        "开始帧：窗框是直角厚框，走廊线条水平延伸",
+        "中间帧：窗框右上角先向内压，墙线和护士影被拉长",
+        "结果帧：走廊整体成为透明瓶壁弧面，慢滴涟漪沿弧面循环"
+      ],
+      "resultingState": "touched_bed_rail",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "hospital_corridor_window_system",
+      "purpose": "主视觉 compositor，绘制医院走廊、窗框、窗外巨型吊瓶、地面涟漪、护士影和最终瓶化状态。",
+      "state": "always"
+    },
+    {
+      "id": "bed_rail_touch_hotspot",
+      "purpose": "透明交互热点，覆盖金属病床栏杆触摸区域，触发空间牵引主响应。",
+      "state": "always"
+    },
+    {
+      "id": "window_observe_hotspot",
+      "purpose": "透明观察热点，覆盖尽头窗户区域，触发或强化慢滴与巨型吊瓶读法。",
+      "state": "always"
+    },
+    {
+      "id": "shadow_wall_observe_hotspot",
+      "purpose": "透明观察热点，覆盖左墙影子经过区域，触发护士影运动。",
+      "state": "always"
+    },
+    {
+      "id": "player_corridor_silhouette",
+      "purpose": "小尺度玩家剪影，用地砖和栏杆建立人的比例，触栏时手部贴近栏杆。",
+      "state": "always"
+    },
+    {
+      "id": "corridor_walk_bounds",
+      "purpose": "不可见或极低调的行走边界，限制玩家在同一走廊内横向探索，避免误读成可去窗外。",
+      "state": "always"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "slow_drip_floor_ripple",
+      "trigger": "observed_drip_window",
+      "visualJob": "让吊瓶液滴以长周期下落，并在地砖上生成从窗端扩散到玩家脚下的宽慢涟漪。"
+    },
+    {
+      "id": "wall_shadow_pass",
+      "trigger": "watched_shadow_wall",
+      "visualJob": "沿墙面播放护士影移动，被门框、扶手和灯槽遮挡分段，保持无实体来源。"
+    },
+    {
+      "id": "tube_tension_pull",
+      "trigger": "touched_bed_rail",
+      "visualJob": "将窗外吊瓶管线从松弧动画成绷直，并让冷白高光从床栏朝窗框传递。"
+    },
+    {
+      "id": "window_corridor_bend",
+      "trigger": "touched_bed_rail",
+      "visualJob": "把窗框、地砖、墙灯和扶手逐步弯成瓶壁弧面，同时保留医院走廊识别零件。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "observed_drip_window",
+      "playerAction": "沿走廊向窗户方向移动并观察窗外",
+      "visibleResponse": "巨型 IV 吊瓶在窗外压过建筑尺度，液滴极慢下落，地板从远端泛起涟漪。",
+      "responseMode": "background_dynamic",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "watched_shadow_wall",
+      "playerAction": "在墙边停留或观察墙面影子",
+      "visibleResponse": "护士影子沿墙移动，被门框和扶手切断，但走廊内始终没有护士实体。",
+      "responseMode": "motion",
+      "persistent": false
+    },
+    {
+      "id": "response-3",
+      "trigger": "touched_bed_rail",
+      "playerAction": "触摸中段金属病床栏杆",
+      "visibleResponse": "吊瓶管线绷紧，窗框向内弯曲，走廊地砖和墙线逐步弧化成吊瓶内壁。",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-4",
+      "trigger": "touched_bed_rail",
+      "playerAction": "在弯曲后的走廊中继续行走或等待下一滴",
+      "visibleResponse": "玩家无法走出新地点，每滴都让瓶化走廊整体涟漪，床栏、窗框和巨瓶保持连接。",
+      "responseMode": "loop",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "observed_drip_window",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "沿走廊向窗户方向移动并观察窗外",
+      "after": "巨型 IV 吊瓶在窗外压过建筑尺度，液滴极慢下落，地板从远端泛起涟漪。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "touched_bed_rail",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "触摸中段金属病床栏杆",
+      "after": "吊瓶管线绷紧，窗框向内弯曲，走廊地砖和墙线逐步弧化成吊瓶内壁。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "touched_bed_rail",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "在弯曲后的走廊中继续行走或等待下一滴",
+      "after": "玩家无法走出新地点，每滴都让瓶化走廊整体涟漪，床栏、窗框和巨瓶保持连接。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

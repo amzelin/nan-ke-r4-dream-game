@@ -25,6 +25,7 @@ export default function PixelDreamPrototypeScreen() {
     : selectedBaseGame;
   const isV2 = selectedEntry.renderer === "v2";
   const selectedGameKey = selectedGame ? `${selectedGame.id}-${params.level ?? "start"}` : selectedEntry.id;
+  const selectedDreamDescription = selectedEntry.description ?? "暂无梦境描述记录。";
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.screen}>
@@ -50,6 +51,11 @@ export default function PixelDreamPrototypeScreen() {
         ) : (
           <PixelDreamSideScroller key={selectedGameKey} spec={selectedGame as PixelDreamGameSpec} />
         )}
+
+        <View style={styles.descriptionBox}>
+          <Text style={styles.descriptionTitle}>梦境描述</Text>
+          <Text style={styles.descriptionText}>{selectedDreamDescription}</Text>
+        </View>
 
         <View style={styles.specNote}>
           <Text style={styles.noteTitle}>{isV2 ? "PixelDream Renderer v2" : "GameSpec v0"}</Text>
@@ -122,6 +128,24 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(8, 18, 31, 0.18)",
     borderColor: "rgba(8, 18, 31, 0.22)",
     color: "#06121f",
+  },
+  descriptionBox: {
+    backgroundColor: "rgba(15, 23, 42, 0.7)",
+    borderColor: "#1e3a5f",
+    borderRadius: 6,
+    borderWidth: 1,
+    marginTop: 18,
+    padding: 14,
+  },
+  descriptionTitle: {
+    color: "#e0f2fe",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  descriptionText: {
+    color: "#cbd5e1",
+    lineHeight: 22,
+    marginTop: 8,
   },
   specNote: {
     backgroundColor: "rgba(15, 23, 42, 0.7)",

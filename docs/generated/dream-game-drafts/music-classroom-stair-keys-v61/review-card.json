@@ -1,0 +1,98 @@
+{
+  "dreamId": "music-classroom-stair-keys-v61-v2",
+  "status": "candidate",
+  "title": "Music Classroom Stair Keys v6.1",
+  "dreamCore": "夜晚空音乐教室把钢琴、黑板、窗外操场连成一条会变形的空间乐谱，玩家不是解谜，而是在房间被拉成长阶时亲自跨过教室与窗外的边界。",
+  "dreamMechanism": "琴键把房间谱成楼梯",
+  "chosenStructure": "transform",
+  "whyThisStructure": "玩法核心是触摸钢琴后空间承载物持续变形，最后把房间地板与窗外操场拉成不稳定的上下关系。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在旧小学音乐教室木地板上，面对一架靠左前方的立式钢琴，右后方是黑板，远处是一排高窗和黑暗操场。",
+    "mainSpatialRead": "同一间音乐教室内，从地板到钢琴，再由钢琴白键延伸成通向高窗的窄楼梯；窗框内的操场是外部空间，会在玩家上升时抬起。",
+    "mustRecognize": [
+      "旧音乐教室",
+      "立式钢琴",
+      "黑板与粉笔五线谱",
+      "堆叠椅子",
+      "高窗与黑暗操场",
+      "白键楼梯"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板透视线",
+      "钢琴高度与踏板",
+      "高窗窗框",
+      "堆叠椅子的座面和椅腿",
+      "黑板边框",
+      "窗外秋千和操场地线"
+    ],
+    "visualReadingOrder": [
+      "先读懂夜晚旧音乐教室的房间壳、地板、黑板和高窗",
+      "再读懂钢琴是最大可操作主体且正在自己弹奏",
+      "最后读懂白键变成通向窗户的窄阶，窗外操场随攀爬升起"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有异变都从同一核心空间中的钢琴触摸开始，并按钢琴键、黑板音符、窗外操场的方向性串联；平均铺开会把主因果读成杂乱闹鬼教室。",
+    "mainChangeChain": [
+      "空音乐教室建立，钢琴一键一键自奏",
+      "触摸钢琴后白键向窗户缓慢伸长成窄楼梯",
+      "粉笔音符爬入五线谱并指向高窗",
+      "玩家爬上琴键楼梯，窗外操场整体升成安静舞台",
+      "教室地板在下方远离，形成未抵达又离开的阈限状态"
+    ],
+    "secondaryChanges": [
+      "粉尘在月光中随琴声轻抖",
+      "堆叠椅子只作为比例参照和孤独感，不主动变形",
+      "窗外秋千剪影随操场上升一起抬高"
+    ],
+    "readabilityRisk": "如果黑板、窗户、钢琴同时独立乱动，玩家会误读成普通闹鬼教室或多点解谜，而不是琴键把房间改写成楼梯。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦锚点明确且有连续空间变形，适合做成一个厚实主场景的三段推进；压成一次点击会丢失自奏、触摸、攀爬和窗外上升的过程，硬拆多关又会稀释教室这个核心承载物。",
+    "playableBeats": [
+      "建立段：夜晚旧音乐教室中钢琴单键自奏，玩家确认房间、黑板、高窗和操场",
+      "深化段：触摸钢琴，白键按节奏伸成窄楼梯，黑板音符爬行指向窗户",
+      "阈限/闭合段：沿琴键楼梯上行，窗外操场升成静默舞台，地板落在身后"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察黑板可提前看到粉笔音符抖动但不改变主线",
+      "靠近高窗可看到操场黑暗且低于窗台，等待琴键楼梯到来"
+    ],
+    "avoidCompression": "不能省掉钢琴先自奏、白键慢慢伸长、黑板音符指向窗户、操场升起和地板留在身后的连续关系。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-classroom",
+    "trigger": "initial",
+    "playerAction": "进入并移动观察夜晚音乐教室",
+    "visibleResponse": "钢琴单键自奏循环，月光尘束在高窗边轻微漂动，房间空间先稳定可读。",
+    "whyItWorked": "触摸钢琴后白键不是瞬间出现，而是从钢琴本体一阶一阶伸向高窗；攀上去时窗外操场在窗框内升成舞台，身后地板仍可见。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-classroom",
+    "trigger": "initial",
+    "before": "进入并移动观察夜晚音乐教室",
+    "after": "钢琴单键自奏循环，月光尘束在高窗边轻微漂动，房间空间先稳定可读。",
+    "whyItWorked": "触摸钢琴后白键不是瞬间出现，而是从钢琴本体一阶一阶伸向高窗；攀上去时窗外操场在窗框内升成舞台，身后地板仍可见。"
+  },
+  "weakPoint": {
+    "sceneId": "night-music-classroom",
+    "problem": "最终阈限视角若画得太像切换到操场，会破坏梦里“教室地板留在身后”的关系；必须保留窗框、琴键根部和后下方教室。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "single_key_self_play",
+    "white_keys_stretch_stair",
+    "chalk_notes_crawl_staff",
+    "playground_stage_rise",
+    "moonlight_on_key_stair"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成普通闹鬼学校解谜或音乐键收集游戏；核心是同一房间的钢琴键把空间改写成通往窗外上升操场的窄阶。"
+  ]
+}

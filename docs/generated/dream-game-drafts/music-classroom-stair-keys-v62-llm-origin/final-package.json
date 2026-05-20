@@ -1,0 +1,11 @@
+{
+  "slug": "music-classroom-stair-keys-v62-llm-origin",
+  "id": "music-classroom-stair-keys-v62-llm-origin-v2",
+  "label": "音乐教室琴键楼梯 v6.2 LLM origin",
+  "status": "candidate",
+  "aliases": [
+    "music-classroom-stair-keys-v62-llm-origin"
+  ],
+  "appModule": "apps/mobile/src/game/generated/music-classroom-stair-keys-v62-llm-origin",
+  "preview": "/pixel-dream?dream=music-classroom-stair-keys-v62-llm-origin"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "music-classroom-stair-keys-v62-aligned",
+  "id": "music-classroom-stair-keys-v62-aligned-v2",
+  "label": "Music Classroom Stair Keys v6.2 Aligned",
+  "status": "candidate",
+  "aliases": [
+    "music-classroom-stair-keys-v62-aligned"
+  ],
+  "appModule": "apps/mobile/src/game/generated/music-classroom-stair-keys-v62-aligned",
+  "preview": "/pixel-dream?dream=music-classroom-stair-keys-v62-aligned"
+}

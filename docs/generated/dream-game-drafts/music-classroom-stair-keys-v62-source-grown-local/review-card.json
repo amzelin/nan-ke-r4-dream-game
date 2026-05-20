@@ -1,0 +1,90 @@
+{
+  "dreamId": "music-classroom-stair-keys-v62-source-grown-local-v2",
+  "status": "candidate",
+  "title": "音乐教室琴键楼梯 v6.2 源生成 local",
+  "dreamCore": "一个熟悉教室被钢琴白键连续改写成可攀爬阈限，能把孤独、夜校和窗外舞台的尺度变化做成清楚的可玩空间。",
+  "dreamMechanism": "琴键把教室改写成通向窗外舞台的窄梯",
+  "chosenStructure": "transform",
+  "whyThisStructure": "核心不是换地点，而是教室内的钢琴把房间行走规则改写。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在夜晚旧音乐教室的木地板上，面对一架靠墙的落灰立式钢琴。",
+    "mainSpatialRead": "同一教室内从钢琴到高窗形成一条新生白键楼梯，窗外操场是被窗框限制的外部空间。",
+    "mustRecognize": [
+      "立式钢琴和白键排",
+      "高窗与黑暗操场",
+      "黑板粉笔音符",
+      "叠放椅子和木地板"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板板缝",
+      "高窗窗框",
+      "钢琴琴身",
+      "叠椅高度"
+    ],
+    "visualReadingOrder": [
+      "先读懂旧音乐教室和钢琴位置",
+      "再读懂白键从琴身伸出成为窄楼梯",
+      "最后读懂窗外操场升成舞台且地板留在身后"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都从钢琴触摸后沿教室到窗户推进，适合一条从物件到路径再到窗外尺度变化的主链。",
+    "mainChangeChain": [
+      "钢琴自弹建立不安",
+      "触摸后白键连续伸成窄楼梯",
+      "攀爬时粉笔谱线指向窗户且操场抬升"
+    ],
+    "secondaryChanges": [
+      "灰尘从琴盖轻震落下",
+      "叠椅影子被窗外上升的暗光拉长"
+    ],
+    "readabilityRisk": "若把黑板、椅子和窗外都做成同权互动，会误读成找物教室而不是钢琴改写空间。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦有完整的建立、触发、攀爬和窗外阈限变化，压成一次点击会丢失白键变成可走空间的过程。",
+    "playableBeats": [
+      "建立段：夜教室内听到钢琴一键一键自弹",
+      "深化段：触摸钢琴后白键慢慢伸出并成为可走窄梯",
+      "阈限段：爬到窗前看见操场升成安静舞台而地板远在后方"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "停在黑板前可看粉笔音符开始爬入五线谱",
+      "停在叠椅旁可看椅影被琴键楼梯遮断"
+    ],
+    "avoidCompression": "不能省掉白键从原键排连续生长的中间帧，也不能省掉窗框内外的空间关系。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "night-music-room",
+    "trigger": "piano_observed",
+    "playerAction": "接近并观察钢琴",
+    "visibleResponse": "无人钢琴持续一键一键自弹，灰尘随键音轻震。",
+    "whyItWorked": "白键从钢琴原键排连续长成可走楼梯，并把玩家带到窗前看到操场上升。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "night-music-room",
+    "trigger": "piano_observed",
+    "before": "接近并观察钢琴",
+    "after": "无人钢琴持续一键一键自弹，灰尘随键音轻震。",
+    "whyItWorked": "白键从钢琴原键排连续长成可走楼梯，并把玩家带到窗前看到操场上升。"
+  },
+  "weakPoint": {
+    "sceneId": "night-music-room",
+    "problem": "窗外舞台如果画得太像新地点会破坏教室地板留在身后的梦感。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "key_press_dust_tremor",
+    "white_key_stair_growth",
+    "chalk_staff_crawl",
+    "playground_stage_rise"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成找音符、开门、传送或演奏闯关；核心是无人教室里的琴键路径生长。"
+  ]
+}

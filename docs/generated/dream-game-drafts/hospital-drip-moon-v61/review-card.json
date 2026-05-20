@@ -1,0 +1,99 @@
+{
+  "dreamId": "hospital-drip-moon-v61-v2",
+  "status": "candidate",
+  "title": "Hospital Drip Moon v6.1",
+  "dreamCore": "玩家在一个低光医院走廊里亲手把室内栏杆、窗外巨型吊瓶月亮和脚下水纹连成同一个空间系统，梦的恐惧来自尺度关系被缓慢拉紧而非怪物出现。",
+  "dreamMechanism": "滴落牵引走廊",
+  "chosenStructure": "transform",
+  "whyThisStructure": "核心不是抵达新地点，而是原走廊在玩家触摸栏杆后被窗外吊瓶的管线和滴落改写成吊瓶的一部分。",
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼在一条横向可行走的医院走廊内，前景有地砖、墙灯、病床栏杆，远端有一扇大窗。",
+    "mainSpatialRead": "玩家站在建筑内部走廊，尽头窗外悬着远大于建筑的吊瓶月亮，窗框是室内与巨物外部之间的边界。",
+    "mustRecognize": [
+      "低光医院走廊",
+      "尽头窗户及厚窗框",
+      "窗外巨型 IV 吊瓶",
+      "金属病床栏杆",
+      "沿墙移动的护士影子",
+      "被水滴激起涟漪的地板"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "走廊地砖",
+      "天花灯槽",
+      "病床栏杆",
+      "尽头窗框",
+      "窗外建筑窗格",
+      "护士影子的成人高度"
+    ],
+    "visualReadingOrder": [
+      "先读懂玩家在昏暗医院走廊里，可向尽头窗户走",
+      "再读懂窗外吊瓶像月亮一样巨大并压过建筑尺度",
+      "接着读懂慢滴落下会把走廊地面变成水面",
+      "最后读懂触摸床栏后室内走廊被吊瓶管线拉进吊瓶系统"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有意象都服务于同一条空间拉扯：走廊内部被窗外巨型吊瓶通过滴落和管线逐步占有，因此应集中为一条主链而不是把护士影、水纹、月亮平均做成独立小游戏。",
+    "mainChangeChain": [
+      "建立低光医院走廊与尽头窗外巨型吊瓶",
+      "吊瓶慢滴，地板每次响应成水纹",
+      "护士影子沿墙经过但实体缺席",
+      "玩家触摸金属床栏",
+      "吊瓶管线绷紧并拉弯窗框",
+      "走廊地砖和墙线弧化，空间读成吊瓶内部的一部分"
+    ],
+    "secondaryChanges": [
+      "天花灯随每滴短暂变暗再恢复",
+      "护士影被弯曲窗框拉长，仍不出现实体",
+      "病床栏杆反光变成类似吊瓶刻度的短亮线"
+    ],
+    "readabilityRisk": "如果各意象同权散放，玩家会误读成普通闹鬼医院收集场景，而不是建筑被窗外吊瓶月亮牵引改写。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "梦虽然地点单一，但锚点密度高且变化有明确过程；应做成一个厚实主场景里的横向推进和状态改写，而不是三次点击结束或扩写成多地点冒险。",
+    "playableBeats": [
+      "建立段：玩家在低光走廊中前行，远端窗外吊瓶月亮缓慢滴落，地面出现可见涟漪",
+      "深化段：靠近床栏和窗户时，护士影子在墙面移动，地砖水纹与吊瓶滴落同步",
+      "阈限/闭合段：触摸金属床栏后，管线绷紧、窗框内弯、走廊弧化成吊瓶的一部分并进入慢滴循环"
+    ],
+    "spaceProgression": "same_level_zones",
+    "sideObservations": [
+      "停在墙边可看护士影从门框后掠过但没有实体来源",
+      "站在窗前可观察窗外建筑小窗被巨大吊瓶遮压"
+    ],
+    "avoidCompression": "不能压掉走廊作为室内空间、窗框作为边界、巨型吊瓶的比例、慢滴造成地面涟漪、触栏后空间被拉紧这五个核心关系。"
+  },
+  "bestWorldResponse": {
+    "sceneId": "low-lit-corridor",
+    "trigger": "observed_drip_window",
+    "playerAction": "沿走廊向窗户方向移动并观察窗外",
+    "visibleResponse": "巨型 IV 吊瓶在窗外压过建筑尺度，液滴极慢下落，地板从远端泛起涟漪。",
+    "whyItWorked": "触摸金属床栏后，窗外吊瓶管线真实绷紧并把窗框和整条走廊拉弯，让玩家看见室内空间被巨型吊瓶占有。"
+  },
+  "bestSceneMutation": {
+    "sceneId": "low-lit-corridor",
+    "trigger": "observed_drip_window",
+    "before": "沿走廊向窗户方向移动并观察窗外",
+    "after": "巨型 IV 吊瓶在窗外压过建筑尺度，液滴极慢下落，地板从远端泛起涟漪。",
+    "whyItWorked": "触摸金属床栏后，窗外吊瓶管线真实绷紧并把窗框和整条走廊拉弯，让玩家看见室内空间被巨型吊瓶占有。"
+  },
+  "weakPoint": {
+    "sceneId": "low-lit-corridor",
+    "problem": "最大风险是最终状态过抽象；必须始终保留床栏、窗框、地砖和医院墙面作为来源证据。",
+    "fix": "If fatal, repair only the generated dream module once; if the direction is weak, regenerate from the director or improve the prompt pack."
+  },
+  "extensionCapabilities": [
+    "slow_drip_floor_ripple",
+    "wall_shadow_pass",
+    "tube_tension_pull",
+    "window_corridor_bend"
+  ],
+  "engineNeeds": [],
+  "reusableLessons": [],
+  "doNotOvergeneralize": [
+    "不要做成医院恐怖追逐、月亮传送门、收集药品或看护士现身；这个梦的主角是走廊、窗框、吊瓶和慢滴造成的空间牵引。"
+  ]
+}

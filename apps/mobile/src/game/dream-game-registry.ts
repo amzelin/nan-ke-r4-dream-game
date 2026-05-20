@@ -12,6 +12,7 @@ import {
   saturnHighwayV2Game,
   type PixelDreamV2GameSpec,
 } from "./pixel-dream-v2-spec";
+import { dreamDescriptions } from "./dream-game-descriptions";
 import { generatedManifests } from "./generated";
 
 export type PixelDreamRegistryEntry =
@@ -22,6 +23,7 @@ export type PixelDreamRegistryEntry =
       spec: PixelDreamV2GameSpec;
       extension?: DreamRendererExtension;
       aliases?: string[];
+      description?: string;
       quality?: "excellent";
     }
   | {
@@ -30,6 +32,7 @@ export type PixelDreamRegistryEntry =
       renderer: "v1";
       spec: PixelDreamGameSpec;
       aliases?: string[];
+      description?: string;
       quality?: "excellent";
     };
 
@@ -51,9 +54,9 @@ const visiblePixelDreamEntryIds = new Set([
   "mirror-barbershop-runtime-v6-v2",
   "night-bus-sea-window-runtime-v6-v2",
   "glass-corridor-giant-doctor-v6-v2",
-  "music-classroom-stair-keys-v60-v2",
-  "freezer-snow-house-v60-v2",
-  "hospital-drip-moon-v60-v2",
+  "music-classroom-stair-keys-v61-v2",
+  "freezer-snow-house-v61-v2",
+  "hospital-drip-moon-v61-v2",
   "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
   "saturn-highway-side-scroller-legacy",
@@ -64,6 +67,7 @@ const excellentPixelDreamEntryIds = new Set([
   "school-giant-snow-tree-motion-v2",
   "death-elevator-return-cabin-readable-v1",
   "night-bus-sea-window-runtime-v6-v2",
+  "music-classroom-stair-keys-v61-v2",
   "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
 ]);
@@ -79,6 +83,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
       spec: manifest.spec,
       extension: manifest.extension,
       aliases: uniqueAliases([manifest.slug, ...(manifest.aliases ?? [])]),
+      description: dreamDescriptions[manifest.slug] ?? dreamDescriptions[manifest.id],
     }),
   ),
   deepseaMallVisualEntry,
@@ -88,6 +93,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v2",
     spec: paperOrchardV2Game,
     aliases: ["paper-orchard", "paper"],
+    description: dreamDescriptions["paper-orchard"],
   },
   {
     id: rainBusStopLoopV2Game.id,
@@ -95,6 +101,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v2",
     spec: rainBusStopLoopV2Game,
     aliases: ["rain-bus-stop", "rain"],
+    description: dreamDescriptions["rain-bus-stop"],
   },
   {
     id: saturnHighwayV2Game.id,
@@ -102,6 +109,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v2",
     spec: saturnHighwayV2Game,
     aliases: ["saturn-v2"],
+    description: dreamDescriptions["saturn-highway-v2"],
   },
   {
     id: samplePixelDreamGame.id,
@@ -109,6 +117,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v1",
     spec: samplePixelDreamGame,
     aliases: ["trees"],
+    description: dreamDescriptions.trees,
   },
   {
     id: saturnHighwayPixelDreamGame.id,
@@ -116,6 +125,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v1",
     spec: saturnHighwayPixelDreamGame,
     aliases: ["saturn-v1"],
+    description: dreamDescriptions["saturn-v1"],
   },
   {
     id: saturnHighwayPixelDreamGameLegacy.id,
@@ -123,6 +133,7 @@ const unmarkedPixelDreamRegistryEntries: PixelDreamRegistryEntry[] = [
     renderer: "v1",
     spec: saturnHighwayPixelDreamGameLegacy,
     aliases: ["saturn-legacy"],
+    description: dreamDescriptions["saturn-legacy"],
   },
 ];
 

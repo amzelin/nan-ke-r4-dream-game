@@ -94,7 +94,7 @@ function main() {
     console.log(`dream-game: director ${directorModel}`);
     director = callJsonStage({
       config,
-      maxTokens: readPositiveInt(process.env.DREAM_GAME_DIRECTOR_MAX_TOKENS, 2600),
+      maxTokens: readPositiveInt(process.env.DREAM_GAME_DIRECTOR_MAX_TOKENS, 2100),
       model: directorModel,
       prompt: buildDirectorPrompt({ dreamText, label, qualityMode, slug }),
       stage: "director",
@@ -177,6 +177,7 @@ function main() {
     gameId: `${slug}-v2`,
     producedStateFlags,
     spriteIds,
+    usesWalkableZones: /\bwalkableZones\s*:/.test(gameSpecSource),
   });
   if (!extensionReport.ok || extensionReport.warnings.length > 0) {
     writeJson(path.join(generationDir, "extension-validation.json"), extensionReport);
@@ -342,10 +343,12 @@ function callJsonStage({ config, maxTokens, model, prompt, stage, stream, timeou
 
 function runFetchSync({ body, headers, timeoutMs, url }) {
   const runner = `
-const url = process.argv[1];
-const timeoutMs = Number(process.argv[2]);
-const headers = JSON.parse(process.argv[3]);
-const body = JSON.parse(process.argv[4]);
+const fs = require("node:fs");
+const request = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const url = request.url;
+const timeoutMs = Number(request.timeoutMs);
+const headers = request.headers;
+const body = request.body;
 const started = Date.now();
 fetch(url, {
   method: "POST",
@@ -359,26 +362,17 @@ fetch(url, {
   process.stdout.write(JSON.stringify({ ok: false, status: 0, rawText: String(error && error.stack ? error.stack : error), ms: Date.now() - started }));
 });
 `;
-  const child = spawnSync(process.execPath, ["-e", runner, url, String(timeoutMs), JSON.stringify(headers), JSON.stringify(body)], {
-    cwd: repoRoot,
-    encoding: "utf8",
-    maxBuffer: 20 * 1024 * 1024,
-  });
-  if (child.error) {
-    throw child.error;
-  }
-  if (child.status !== 0) {
-    throw new Error(`fetch helper failed: ${child.stderr || child.stdout}`);
-  }
-  return JSON.parse(child.stdout);
+  return runFetchHelperFromFile({ body, headers, maxBuffer: 20 * 1024 * 1024, runner, timeoutMs, url, label: "fetch" });
 }
 
 function runFetchStreamSync({ body, headers, timeoutMs, url }) {
   const runner = `
-const url = process.argv[1];
-const timeoutMs = Number(process.argv[2]);
-const headers = JSON.parse(process.argv[3]);
-const body = JSON.parse(process.argv[4]);
+const fs = require("node:fs");
+const request = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const url = request.url;
+const timeoutMs = Number(request.timeoutMs);
+const headers = request.headers;
+const body = request.body;
 const started = Date.now();
 const decoder = new TextDecoder();
 let rawText = "";
@@ -464,16 +458,29 @@ fetch(url, {
   process.stdout.write(JSON.stringify({ ok: false, status: 0, rawText: String(error && error.stack ? error.stack : error), ms: Date.now() - started }));
 });
 `;
-  const child = spawnSync(process.execPath, ["-e", runner, url, String(timeoutMs), JSON.stringify(headers), JSON.stringify(body)], {
+  return runFetchHelperFromFile({ body, headers, maxBuffer: 30 * 1024 * 1024, runner, timeoutMs, url, label: "stream fetch" });
+}
+
+function runFetchHelperFromFile({ body, headers, label, maxBuffer, runner, timeoutMs, url }) {
+  const requestDir = path.join(tmpRoot, "_requests");
+  fs.mkdirSync(requestDir, { recursive: true });
+  const requestPath = path.join(requestDir, `request-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+  fs.writeFileSync(requestPath, JSON.stringify({ body, headers, timeoutMs, url }), "utf8");
+  const child = spawnSync(process.execPath, ["-e", runner, requestPath], {
     cwd: repoRoot,
     encoding: "utf8",
-    maxBuffer: 30 * 1024 * 1024,
+    maxBuffer,
   });
+  try {
+    fs.unlinkSync(requestPath);
+  } catch (_error) {
+    // Best-effort cleanup only.
+  }
   if (child.error) {
     throw child.error;
   }
   if (child.status !== 0) {
-    throw new Error(`stream fetch helper failed: ${child.stderr || child.stdout}`);
+    throw new Error(`${label} helper failed: ${child.stderr || child.stdout}`);
   }
   return JSON.parse(child.stdout);
 }
@@ -492,6 +499,11 @@ ${dreamText}
 
 目标: 接近“午夜照相馆 v2”的质量，不要普通模板小游戏。
 请输出紧凑导演方案:
+Director compactness:
+- Keep field values concise. One sentence per string field unless the field explicitly asks for frames or lists.
+- Arrays should usually contain 1-3 items; literalAnchors may contain up to 8.
+- Do not write long aesthetic essays. Preserve only decisions that change GameSpec layout, renderer composition, motion, interaction, or validation.
+- If a detail does not affect layout, motion, scale, interaction, or readability, omit it.
 {
   "slug": "${slug}",
   "id": "${slug}-v2",
@@ -550,6 +562,18 @@ ${dreamText}
     "forbiddenExternalVisibleObjects": ["不要作为独立可见 object 摆放的内部主体"],
     "whyOneCompositor": "为什么用一个主视觉组件比多个散落对象更可读"
   },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "Only true when a dream object or boundary should become a place the player can physically traverse, stand on, or reach from.",
+    "beforeCarrier": "",
+    "originSurface": "the exact old object edge/row/border that visibly grows into the route",
+    "continuousGrowthFrames": ["before frame showing original surface", "middle frame showing it stretching/unfolding", "result frame with the route still connected"],
+    "afterAffordance": "path|stair|bridge|raised_floor|doorway|window_ledge|none",
+    "unlockFlag": "",
+    "playerRoute": "where the player can move after the change, if any",
+    "visualCollisionMapping": "how rendered top surfaces and walkableZones use the same coordinates",
+    "nextInteractionPosition": "where the next meaningful interaction becomes available after moving"
+  },
   "structureIntent": {"type":"single|multi|transform|loop|endless_loop|sandbox","why":"","sceneCountReason":""},
   "closureIntent": {"type":"terminal|loop|endless|sandbox","intent":"","finalRead":""},
   "scenes": [
@@ -596,15 +620,15 @@ ${dreamText}
 
 规则:
 - 先判断核心空间，再判断物件。不要只把梦里的名词摆到画面上；必须让玩家第一眼知道自己是在什么空间里，以及主物体和玩家的关系。
-- 先判断“场景还是阶段”。同一电梯、车厢、房间、门缝、窗内视角里的连续变化是 phase，通常应保持在一个核心空间里用状态/动画推进；只有玩家真的抵达另一个地点或梦明确切换视角，才拆成新 scene/level。
+- 先判断“场景还是阶段”。同一电梯、车厢、房间、门缝、窗内视角里的连续变化是 phase，通常应保持在一个核心空间里用状态/动画推进；只有玩家真的抵达另一个地点或梦明确切换视角，才拆成新 scene/level。但不要因此默认所有梦都是单场景；真实地点变化、多空间序列和来源明确的闪回必须保留。
 - 额外判断“阈限视角”：门、窗、缝隙、镜面、水面、照片、框架等边界如果从物件变成主视觉环境，可以生成一个短 threshold level 或 viewpoint shift。它不是普通新地点，必须保留原空间证据，不能扩写成新剧情。
 - 允许为了可读性补空间、参照物、物件细节和动作过程；不允许新增主剧情、新人物、新命名地点或新的象征解释。把被拒绝的扩展写入 sourceAnchorAudit.rejectedExpansions。
-- 场景数量由梦决定；多数短篇可用 1-4 个场景，但不为了凑数增加场景，也不强制三幕或传统结尾。transition 必须有梦内功能，不是加载。
+- 场景数量由梦决定；多数短篇可用 1-4 个场景，但不为了凑数增加场景，也不强制三幕、单场景或传统结尾。transition 必须有梦内功能，不是加载。
 - 转场来自场内物件状态变化，不放通用传送门。
 - 每个核心场景至少一个可读梦境响应单元。它可以是持久改写、持续运动、背景动态、空间压迫、循环、停滞或无法改变的清楚表达，不强制 before/after/persistent 三段式。
 - 变化组织由梦境决定，不强制“每个梦只有一个主变化链”。短单空间梦通常需要一条清楚主链；多地点梦可以每个核心场景各有主变化；并列状态梦可以多点变化，但必须用 visualReadingOrder、尺度、光线、遮挡、触发顺序或运动节奏建立主次，避免所有意象同等权重同时发生。
 - 视觉阅读秩序不是内容压缩。若原梦有足够锚点，必须保留体验密度：建立段、深化段、阈限/闭合段，或用横向区段/phase areas/few levels 形成可体验的空间推进。不要把清楚做成一个房间里三次点击就结束。
-- 非回归底线：体验密度不能破坏 v6.1 已经稳定的空间锚定、第一眼读法、比例参照、承载物先行和可达状态。若“更丰富”和“不漂移/能看懂”冲突，优先删减丰富度。
+- 非回归底线：体验密度不能破坏 v6.0 baseline 已经稳定的空间锚定、第一眼读法、比例参照、承载物先行和可达状态。若“更丰富”和“不漂移/能看懂”冲突，优先删减丰富度。
 - 画面密度也是非回归底线：结构更正确但画面更少、更空、更粗糙，仍然是失败。阈限视角不能把视觉预算拆薄；如果拆 level 会降低像素精细度，优先做一个厚实主场景，或只做一个足够密的最终阈限场景。
 - 体验密度必须有父级锚点。每个新增 beat、支线观察或运动细节都要依附到已读懂的承载物或空间框架上，例如钟面、抽屉、书架、门框、窗框、车厢、地面、人物身体或巨物轮廓；不要用漂浮物、全局乱动的小部件、无父级的装饰来凑丰富。
 - 先建立承载物，再让承载物异变。比如车窗外海面上升、地板头发变鱼、照片显影、门缝开光都成立，是因为玩家先看懂了车窗/地板/照片/门缝。
@@ -616,6 +640,8 @@ ${dreamText}
 - heroCompositor.spriteId 必须加入 spriteList；forbiddenExternalVisibleObjects 中的主体不能再作为独立 visible sprite 加进 spriteList，除非它只是空热点或极简 inspect object。
 - 控制实现规模：spriteList 以 5-8 个为宜，effectList 以 3-5 个为宜；把同类小变化合并到共享 sprite/effect。
 - 所有 stateFlag 必须可达。不要设计“等待后自动出现”的中间 flag，除非有可见 object interaction 能触发它。
+- 如果梦的核心变化是物体变成可走的路、阶梯、桥、窗台、门槛或新可达区域，把它写进 playableSpacePlan。它不是强制字段；只有当“玩家移动到新位置”本身能加强梦核时才使用。
+- playableSpacePlan 不是“生成一条新路”。它必须说明新可走面从原物体的哪个具体表面连续长出来，例如钢琴白键排、收银机收据口、照片边框、抽屉边缘、窗台或头发堆。不能在旁边另画一个楼梯/桥/坡。
 - 不要把动画完成态设计成新的 required flag。当前 Stable Engine 不会在 flagAge 动画播完后自动设置新 flag；如果“书架漂开后才能看门缝”，GameSpec 应该用触发动画的真实 flag（例如 drawer_opened）作为 requiresFlag，除非另有一个真实交互触发 shelves_adrift。
 - 每个场景先确定 largestShape、scaleIntent 和 scaleReference。比例服从梦的叙事：可以是压满天幕的巨物、近景主体、人物尺度、玩家偏小或可拾取小物，但比例异常必须有参照物支撑，不能把核心场景物件画成角落里的小图标。
 - 画面要有 background/midground/ground/world/foreground/effects 的分层意识。`;
@@ -639,10 +665,11 @@ ${JSON.stringify(compactDirectorForGameSpec(director))}
 
 Exact API:
 PixelDreamV2GameSpec = { id,title,subtitle,player:{label,startLevelId},levels,endings }.
-Level = { id,name,objective,width,groundY,startX,palette,background,tileLayers,objects,effects,collectibles,exit }.
+Level = { id,name,objective,width,groundY,startX,palette,background,tileLayers,walkableZones?,objects,effects,collectibles,exit }.
 Palette keys exactly: skyTop, skyBottom, far, mid, tileDark, tileMid, tileLight, accent, glow, shadow, text.
 background = { stars:number, parallax:[{id,kind,x,y,width,height,color,opacity?}] }, kind cloud|ridge|nebula|lights.
 tileLayers = [{id,tileSize,tiles:[{id,tile,x,y,columns,rows}]}], tile road|platform|cabin_floor|wilderness|wood_floor|wet_tile|photo_floor.
+walkableZones = [{id,x,y,width,height?,endY?,visibleWhenFlag?,hiddenWhenFlag?}]. These are invisible collision top surfaces only; height is an optional visual thickness hint for extension art and does not affect collision.
 object = {id,sprite,layer,label,x,y,width,height,message,hiddenWhenFlag?,visibleWhenFlag?,softObstacle?,interaction?}; layer backdrop|world|foreground.
 interaction = {triggerFlag,message,repeatMessage,nextLevelId?,transitionDelayMs?,requiresFlag?,requiresMessage?}.
 effect = {id,triggerFlag,type,layer,x,y,width,height,color?,secondaryColor?,count?,durationMs?}; layer backdrop|foreground.
@@ -666,6 +693,16 @@ Rules:
 - The first screen must support director.readabilityStrategy: playerWhere, mainSpatialRead, mustRecognize, and scaleReference must be visible in layout. For example, an elevator interior needs cabin walls/doors/panel/black shaft; a bus interior needs windows/seats/door; a giant or planet needs horizon/buildings/people as scale references.
 - The layout must support director.spatialSystemRecipe. For frame/inside/outside/occlusion/movingParts, create object/effect rectangles large enough for the extension to draw the spatial system: door frames, window masks, cabin shell, black outside, moving panels, ground contact, foreground occluders, and scale references.
 - If director.heroCompositor.needed is true, create exactly one dominant visible object using director.heroCompositor.spriteId. It should cover the primary readable space and carry the main visual. Keep GameSpec object count tight: use only small hotspot/inspect objects for interactions. Do not create separate visible objects for subjects listed in heroCompositor.ownsInternalSubjects or forbiddenExternalVisibleObjects.
+- Use walkableZones only when the dream change visibly creates a new traversable surface or route. Gate the zone with visibleWhenFlag using the same reachable flag that animates the transformation. Do not add invisible floors without a matching visible path/stair/bridge/window ledge drawn by the extension.
+- For discrete treads, planks, keys, shelves, or ledges, set height to the visual block thickness the extension should draw. This is not the collision depth; collision still uses x/y/width/endY only.
+- WalkableZones for transformed routes must start from or overlap the source carrier's originSurface. A route that appears near the object but does not visibly grow from it is invalid for playableSpacePlan.
+- For source-carrier transformations, provide enough coordinate continuity for the extension to draw the origin seam. The transformed traversable surface should touch, overlap, or visibly emerge from the carrier's originSurface; do not create a decorative carrier in one place and a playable route somewhere else.
+- Never encode the base floor, normal ground, or default room floor as a walkableZone. level.groundY already handles ordinary ground; walkableZones are only for extra transformed or special surfaces.
+- WalkableZones must be physically reachable. If a new route starts above the floor, provide a visible ramp/foot segment or a clear reason to jump; do not strand the route in midair.
+- For stairs, keys, shelves, bridge planks, or other blocky traversable shapes, prefer several short flat walkableZones whose x/y/width match the visible top surfaces. Avoid a long invisible diagonal ramp unless the artwork is also a continuous visible ramp.
+- For discrete treads such as piano keys, omit endY and use flat zones. Use endY only for a continuous visible ramp surface.
+- If the dream says piano keys stretch forward like a staircase, the extension should draw the original keyboard row first, then stretch/clone the same white-key pieces outward from that row; do not draw a separate stair object.
+- If a transformed route should lead to a later interaction, place that later hotspot at the new reachable height/position and gate it with requiresFlag or visibleWhenFlag. This should make the player move through the changed space, not just click the same place again.
 - Non-regression floor: do not add objects or effects for experienceDensity if they weaken the main spatial read. Richness must be arranged as anchored zones, phase areas, or hotspots attached to physical carriers, not as scattered visible sprites.
 - Visual density floor: each playable level must have a substantial readable composition, not only a background, a frame, and a small effect. If adding a level would produce a thin composition, do not add that level.
 - Parent-frame layout: when the dream includes a clock, drawer, bookshelf, door, window, vehicle, elevator, room, body, or giant feature, the GameSpec must give the extension a large parent rectangle for that carrier. Child details should be drawn inside that parent by the extension, not placed as independent visible objects unless the source explicitly says they detach.
@@ -746,6 +783,14 @@ Visual target:
 - Richness must be stable before it is animated. If a detail cannot be attached to a parent frame with a clear start/middle/result position, render it as static texture or remove it. Do not animate multiple unrelated decorative parts just to make the scene feel denser.
 - For hotspot sprites, return an empty or very subtle component unless the director says the hotspot itself is visually important. Do not redraw internal subjects as separate icons.
 - In heroCompositor dreams, hotspot sprites should normally render transparent hit areas only: an empty <View> inside SpriteBox is enough. Avoid visible borders/glow/labels for hotspots; they make the scene feel like a UI overlay.
+- If GameSpec uses walkableZones, the extension must visibly draw the corresponding transformed carrier/path/stair/bridge/window ledge in the same coordinates. The player collision is invisible; the art must make the route obvious enough to try.
+- When drawing walkableZones, derive the rendered top surfaces from the same world x/y/width values. Do not draw a decorative stair/path in unrelated local coordinates while collision uses a separate route.
+- If GameSpec includes walkableZones, the extension must read context.level.walkableZones and derive the visible traversable top surfaces from those zones. This is required, not optional.
+- Object sprites are positioned by SpriteBox. When drawing world-space walkableZones inside an object sprite, convert to object-local coordinates: const localX = z.x - object.x; const localY = z.y - object.y. Do not use left: z.x * scale or top: z.y * scale inside SpriteBox.
+- For source-carrier transformations, draw an explicit origin seam in the same coordinate system as the walkableZones and the source carrier. Use whatever local constants or helper names fit the dream; the requirement is spatial continuity, not a prescribed variable name.
+- When reading a walkable zone's visual thickness, use const zoneHeight = z.height ?? 10 (or another local default). Do not pass z.height directly to a numeric helper unless the GameSpec explicitly sets height on every zone.
+- endY is optional. If drawing a ramp, use const zoneEndY = z.endY ?? z.y before arithmetic. If drawing flat treads, do not use endY at all; draw the top at z.y and thickness from z.height ?? 10.
+- Render the origin seam. The player must see the route connected to the original carrier surface throughout the animation: old surface -> stretching/unfolding -> walkable route.
 - If heroCompositor or motionPlan uses flagAge over time, set needsContinuousClock: true on dreamRendererExtension so object sprites keep animating while the state is active.
 - Characters and objects should touch or pass behind scene structure when appropriate: feet on floor, body clipped by doorframe, vehicle behind window edge, smoke entering a gap, light spilling across panels.
 - Show the actual dream transformation; effects must not be generic sparkles.
@@ -859,6 +904,7 @@ function compactDirectorForGameSpec(director) {
     readabilityStrategy: director.readabilityStrategy,
     changeOrganization: director.changeOrganization,
     experienceDensity: director.experienceDensity,
+    playableSpacePlan: director.playableSpacePlan,
     continuityStrategy: director.continuityStrategy,
     spatialSystemRecipe: director.spatialSystemRecipe,
     heroCompositor: director.heroCompositor,
@@ -893,6 +939,7 @@ function compactDirectorForExtension(director) {
     readabilityStrategy: director.readabilityStrategy,
     changeOrganization: director.changeOrganization,
     experienceDensity: director.experienceDensity,
+    playableSpacePlan: director.playableSpacePlan,
     continuityStrategy: director.continuityStrategy,
     spatialSystemRecipe: director.spatialSystemRecipe,
     heroCompositor: director.heroCompositor,
@@ -1150,6 +1197,20 @@ function collectDirectorText(director, scenes) {
       }
     }
   }
+  if (director.playableSpacePlan) {
+    parts.push(
+      director.playableSpacePlan.why,
+      director.playableSpacePlan.beforeCarrier,
+      director.playableSpacePlan.originSurface,
+      director.playableSpacePlan.visualCollisionMapping,
+      director.playableSpacePlan.afterAffordance,
+      director.playableSpacePlan.playerRoute,
+      director.playableSpacePlan.nextInteractionPosition,
+    );
+    if (Array.isArray(director.playableSpacePlan.continuousGrowthFrames)) {
+      parts.push(...director.playableSpacePlan.continuousGrowthFrames);
+    }
+  }
   for (const scene of scenes) {
     parts.push(
       scene.role,
@@ -1209,6 +1270,13 @@ function needsMotionPlan(progression, text) {
 
 function needsParentLocalAnchoring(text) {
   return /clock|hand|drawer|shelf|book|bookcase|door|window|vehicle|bus|elevator|cabin|body|giant|eye|hair|floor|frame|钟|指针|抽屉|把手|书架|书|门|窗|车|电梯|轿厢|身体|巨人|眼睛|头发|地板/.test(text);
+}
+
+function needsWalkableSpacePlan(text, playableSpacePlan) {
+  if (playableSpacePlan?.needed === true) {
+    return true;
+  }
+  return /walkable|traversable|climb|stand on|step onto|stair|stairs|path|bridge|ledge|raised floor|route|new reachable|走上|可走|站上|阶梯|楼梯|路|桥|窗台|门槛|可达/.test(text);
 }
 
 function hasParentLocalAnchorSignal(source) {
@@ -1376,6 +1444,7 @@ function validateGameSpecSource(source, { director } = {}) {
   }
   validateForbiddenSourceScope(source, "gameSpecSource", fatal);
   const levelCount = countDeclaredLevels(source);
+  const directorText = collectDirectorText(director ?? {}, Array.isArray(director?.scenes) ? director.scenes : []);
   if (!/nextLevelId\s*:/.test(source) && levelCount > 1 && !isSameCoreSpaceContinuity(directorContinuity)) {
     warnings.push("gameSpecSource has no object/exit nextLevelId; verify progression is intentional");
   }
@@ -1390,6 +1459,19 @@ function validateGameSpecSource(source, { director } = {}) {
   }
   if (hasSpatialSystemRecipe(director?.spatialSystemRecipe) && !/(frame|door|window|cabin|panel|mask|occlusion|门框|门板|窗|车厢|轿厢|遮挡|缝|黑暗)/i.test(source)) {
     warnings.push("gameSpecSource may not allocate recognizable frame/inside/outside/occlusion objects for spatialSystemRecipe");
+  }
+  if (needsWalkableSpacePlan(directorText, director?.playableSpacePlan) && !/\bwalkableZones\s*:/.test(source)) {
+    warnings.push("director suggests transformed playable space, but gameSpecSource has no walkableZones; verify this is intentionally visual-only");
+  }
+  if (/\bwalkableZones\s*:/.test(source) && !/\bvisibleWhenFlag\s*:/.test(source)) {
+    warnings.push("gameSpecSource uses walkableZones without visibleWhenFlag; verify the route should be walkable before any transformation");
+  }
+  if (/\bwalkableZones\s*:[\s\S]*\bid\s*:\s*["'][^"']*(?:key|step|stair)[^"']*["'][\s\S]{0,180}?\bendY\s*:/.test(source)) {
+    warnings.push("key/stair walkableZones use endY; discrete treads usually need flat zones with no endY so the player stands on visible blocks");
+  }
+  const effectBlocks = Array.from(source.matchAll(/\beffects\s*:\s*\[([\s\S]*?)\]\s*,\s*\bcollectibles\s*:/g)).map((match) => match[1]);
+  if (effectBlocks.some((block) => /\blayer\s*:\s*["']world["']/.test(block))) {
+    fatal.push("effect.layer must be backdrop or foreground; use object sprites for world-layer geometry");
   }
   if (hasHeroCompositor(director?.heroCompositor)) {
     const spriteId = director.heroCompositor.spriteId;
@@ -1413,7 +1495,7 @@ function validateGameSpecSource(source, { director } = {}) {
   return { fatal, ok: fatal.length === 0, warnings };
 }
 
-function validateExtensionSource(source, { director, effectTypes, gameId, producedStateFlags, spriteIds }) {
+function validateExtensionSource(source, { director, effectTypes, gameId, producedStateFlags, spriteIds, usesWalkableZones }) {
   const fatal = [];
   const warnings = [];
   for (const importLine of exactExtensionImports) {
@@ -1474,6 +1556,21 @@ function validateExtensionSource(source, { director, effectTypes, gameId, produc
   }
   if (hasSpatialSystemRecipe(director?.spatialSystemRecipe) && !/(overflow\s*:\s*["']hidden|clip|mask|occlusion|frame|door|window|cabin|门框|窗框|遮挡|轿厢|车厢|缝)/i.test(source)) {
     warnings.push("extensionSource may not render spatialSystemRecipe as a framed/occluded spatial system");
+  }
+  if (usesWalkableZones && !/\bwalkableZones\b/.test(source)) {
+    fatal.push("gameSpecSource uses walkableZones; extensionSource must read level.walkableZones so visual surfaces align with collision");
+  }
+  if (usesWalkableZones && !/\b\w+\.x\s*-\s*object\.x\b/.test(source)) {
+    fatal.push("extensionSource draws walkableZones inside object sprites without converting world x to local x; use z.x - object.x");
+  }
+  if (usesWalkableZones && !/\b\w+\.y\s*-\s*object\.y\b/.test(source)) {
+    fatal.push("extensionSource draws walkableZones inside object sprites without converting world y to local y; use z.y - object.y");
+  }
+  if (usesWalkableZones && !/(?:origin|seam|carrier|source|touch|overlap|from|root|emerge|grow|unfold|stretch|缝|源|承载|连接|贴合|长出|展开|伸出)/i.test(source)) {
+    warnings.push("extensionSource draws walkableZones but may not explicitly render the source-carrier origin seam; verify the visible route is not detached from the dream object");
+  }
+  if (usesWalkableZones && /\.endY\b/.test(source) && !/\.endY\s*\?\?/.test(source)) {
+    fatal.push("extensionSource reads optional walkable zone endY without a fallback; use z.endY ?? z.y before arithmetic");
   }
   if (hasHeroCompositor(director?.heroCompositor)) {
     const spriteId = director.heroCompositor.spriteId;

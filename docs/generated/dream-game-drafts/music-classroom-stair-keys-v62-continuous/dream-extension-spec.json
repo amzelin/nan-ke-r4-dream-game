@@ -1,0 +1,323 @@
+{
+  "dreamMechanism": {
+    "name": "琴键变梯与窗外升台",
+    "playerOperates": "玩家先接近并触摸积灰立式钢琴，再沿伸出的白键窄梯走向高窗。",
+    "worldResponse": "钢琴一键一键自奏后白键从琴身连续伸长成楼梯，粉笔音符爬入五线谱，窗外操场随攀爬上升成安静舞台。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家站在夜晚旧小学音乐教室的木地板上，面对左侧主钢琴和右后方高窗。",
+    "mainSpatialRead": "同一间音乐教室内，钢琴白键从琴身向窗户方向伸出，形成连接地板与高窗视线的窄楼梯。",
+    "mustRecognize": [
+      "立式钢琴",
+      "黑板与粉笔音符",
+      "高窗外黑暗操场"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板",
+      "窗框",
+      "叠放椅子",
+      "钢琴琴身"
+    ],
+    "visualReadingOrder": [
+      "先读懂完整教室壳和高窗",
+      "再读懂钢琴是最大可操作物",
+      "最后读懂白键向窗户伸成可走楼梯"
+    ],
+    "allowedReadabilityExpansion": [
+      "门框边缘压出室内尺度",
+      "窗外用操场线和舞台幕口支撑上升",
+      "白键顶面加阴影显示可踩"
+    ],
+    "forbiddenExpansion": [
+      "不新增校外目的地",
+      "不加入人物引导",
+      "不把黑板变成单独关卡",
+      "不把操场变成普通舞台剧情"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的所有变化都由钢琴触摸引出并朝窗户推进，平均展开会削弱白键变楼梯的主承载物。",
+    "mainChangeChain": [
+      "钢琴自奏建立异常",
+      "触摸后白键从琴身伸成窄梯",
+      "攀爬后窗外操场整体升起"
+    ],
+    "secondaryChanges": [
+      "黑板粉笔音符爬成五线谱指向窗户",
+      "叠椅只作为静止尺度参照"
+    ],
+    "readabilityRisk": "若黑板、窗外和钢琴同时同权变化，玩家会误读成杂乱音乐谜题而不是一条从琴键到窗外的空间改写。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦有清楚房间、主物、转化、攀爬和窗外尺度变化，适合一个厚实主场景内的连续三拍而非三次点击结束。",
+    "playableBeats": [
+      "建立夜间音乐教室与自奏钢琴",
+      "触摸钢琴让白键连续伸成可走窄梯",
+      "爬到窗边看操场升成安静舞台"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "观察黑板可见音符缓慢爬向窗户",
+      "靠近叠椅可强化玩家仍在教室内"
+    ],
+    "avoidCompression": "不能压掉白键从原琴键排连续长出的过程，也不能把窗外上升做成单帧背景替换。"
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "夜晚旧小学音乐教室，包含钢琴、黑板、叠椅、木地板和高窗。",
+    "phaseVsSceneReason": "自奏、触摸、白键伸展、攀爬和窗外上升都是同一教室内的阶段，窗边只是由白键楼梯抵达的阈限视角。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有推进都来自钢琴琴键和高窗状态，同一房间阶段不拆 level，窗外阈限必须保留窗框、地板远端和钢琴尾部证据。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window"
+    ],
+    "frame": "房间由后墙、木地板透视线、黑板边框和三扇高窗框组成，窗框在前景压住窗外操场。",
+    "inside": "玩家侧是昏暗木地板和积灰教学物，钢琴琴身贴地且白键从可识别键盘排伸出。",
+    "outside": "窗外先是低处黑暗操场线、栏杆和远处器械，攀爬后这些线整体抬升成舞台台口。",
+    "occlusion": "窗框遮挡升起的操场边缘，钢琴前板遮住白键根部下缘，叠椅压在地板前景作比例锁定。",
+    "movingParts": [
+      "钢琴白键",
+      "黑板粉笔音符",
+      "窗外操场地平线"
+    ],
+    "scaleReferences": [
+      "高窗框",
+      "钢琴琴身",
+      "叠放椅子",
+      "木地板透视线"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "music_room_key_stair_system",
+    "dominantFrame": "完整夜间音乐教室剖面，包含钢琴、后墙黑板、高窗、窗外操场和从琴身伸出的白键楼梯。",
+    "ownsInternalSubjects": [
+      "钢琴琴身与琴键",
+      "黑板粉笔音符",
+      "高窗框",
+      "窗外操场升台",
+      "叠放椅子"
+    ],
+    "stateFlags": [
+      "piano_touched",
+      "key_stair_climbed"
+    ],
+    "hotspotsOnlyObjects": [
+      "piano_touch_hotspot",
+      "blackboard_observe_hotspot",
+      "key_stair_climb_hotspot",
+      "window_watch_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立钢琴可见物",
+      "独立窗外背景",
+      "独立粉笔音符群",
+      "独立楼梯 sprite"
+    ],
+    "whyOneCompositor": "琴键楼梯必须从钢琴键盘排连续长出并对准高窗，房间框、遮挡和窗外升台放在同一组件内最容易读清。"
+  },
+  "heroMomentSpec": {
+    "trigger": "piano_touched",
+    "preRead": "The dusty piano is already self-playing one isolated key at a time.",
+    "responseFrames": [
+      "original white-key row visible inside upright piano",
+      "white keys slide forward sequentially, each becoming a step while black keys stay close to the piano",
+      "connected white-key staircase holds in place and points to the high windows"
+    ],
+    "stateAfterOrLoop": "key stair remains as new walkable space until the final window view",
+    "playableConsequence": "Movement range changes from floor-only to floor-plus-key-stair, enabling the window threshold view.",
+    "readabilityAnchors": [
+      "piano body",
+      "white key root seam",
+      "high window target"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "initial",
+      "movingSubject": "single piano keys",
+      "pathOrChange": "one white key depresses and rises, then another, with no visible player input.",
+      "timing": "other",
+      "readableFrames": [
+        "all keys still",
+        "one key drops with tiny shadow change",
+        "key returns as another begins"
+      ],
+      "resultingState": "self-playing piano is readable before interaction",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "piano_touched",
+      "movingSubject": "white key row",
+      "pathOrChange": "white keys stretch forward from the keyboard lip into staggered stair treads aimed at the windows.",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "keys flush in piano",
+        "front edges extend and cast longer floor shadows",
+        "connected narrow stair locks into walkable alignment"
+      ],
+      "resultingState": "piano_touched",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "piano_touched",
+      "movingSubject": "chalk notes on blackboard",
+      "pathOrChange": "loose chalk marks crawl into staff lines and angle toward the windows.",
+      "timing": "other",
+      "readableFrames": [
+        "scattered notes on blackboard",
+        "notes drag short chalk tails into five lines",
+        "staff lines point toward the window side of the room"
+      ],
+      "resultingState": "piano_touched",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "key_stair_climbed",
+      "movingSubject": "playground outside the windows",
+      "pathOrChange": "the dark playground horizon and ground markings rise behind the fixed window frames like a silent stage platform.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "playground sits low beyond windows",
+        "ground line slides upward behind mullions while classroom floor stays fixed",
+        "raised playground fills the window like a quiet stage"
+      ],
+      "resultingState": "key_stair_climbed",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "music_room_key_stair_system",
+      "purpose": "dominant compositor for classroom, piano, blackboard, windows, key-stair, and rising playground",
+      "state": "always"
+    },
+    {
+      "id": "piano_touch_hotspot",
+      "purpose": "transparent interaction zone over the readable piano keyboard",
+      "state": "before"
+    },
+    {
+      "id": "key_stair_climb_hotspot",
+      "purpose": "transparent route interaction aligned to the extended white-key treads",
+      "state": "after"
+    },
+    {
+      "id": "window_watch_hotspot",
+      "purpose": "transparent final observation point at the upper key landing near the high window",
+      "state": "after"
+    },
+    {
+      "id": "blackboard_observe_hotspot",
+      "purpose": "optional transparent inspection zone for chalk notes crawling into staff lines",
+      "state": "always"
+    },
+    {
+      "id": "floor_shadow_grid",
+      "purpose": "subtle ground reference tying piano feet, chairs, and key-stair shadows to the same room floor",
+      "state": "always"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "single_key_autoplay_motion",
+      "trigger": "initial",
+      "visualJob": "cycle isolated key depressions so the piano feels active before touch"
+    },
+    {
+      "id": "white_key_stair_growth",
+      "trigger": "piano_touched",
+      "visualJob": "animate key tops stretching from the original keyboard row into connected stair treads"
+    },
+    {
+      "id": "chalk_staff_crawl",
+      "trigger": "piano_touched",
+      "visualJob": "move chalk notes into staff lines pointing toward the high windows"
+    },
+    {
+      "id": "playground_stage_rise",
+      "trigger": "key_stair_climbed",
+      "visualJob": "scroll the playground upward behind stationary window mullions while preserving classroom foreground"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "initial",
+      "playerAction": "approach piano and wait briefly",
+      "visibleResponse": "one key at a time depresses by itself in the dusty upright piano.",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "piano_touched",
+      "playerAction": "touch piano",
+      "visibleResponse": "white keys stretch forward from the original keyboard row into a narrow walkable stair while chalk notes crawl toward the windows.",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-3",
+      "trigger": "key_stair_climbed",
+      "playerAction": "climb key-stair to window",
+      "visibleResponse": "the playground outside rises behind the fixed window frames while the classroom floor remains visibly below and behind.",
+      "responseMode": "background_dynamic",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "initial",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "approach piano and wait briefly",
+      "after": "one key at a time depresses by itself in the dusty upright piano.",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "piano_touched",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "touch piano",
+      "after": "white keys stretch forward from the original keyboard row into a narrow walkable stair while chalk notes crawl toward the windows.",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "key_stair_climbed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "climb key-stair to window",
+      "after": "the playground outside rises behind the fixed window frames while the classroom floor remains visibly below and behind.",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}

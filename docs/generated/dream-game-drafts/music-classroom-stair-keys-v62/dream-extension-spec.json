@@ -1,0 +1,367 @@
+{
+  "dreamMechanism": {
+    "name": "琴键把房间边界改写成可攀爬阈限",
+    "playerOperates": "玩家先靠近并触摸自弹的 upright piano，然后沿伸出的白键窄梯向窗户方向移动。",
+    "worldResponse": "钢琴键以时间动画一节节向前伸出，黑板粉笔音符爬入五线谱指窗，窗外 playground 随玩家升高而像无声舞台一样抬起。"
+  },
+  "readabilityStrategy": {
+    "playerWhere": "玩家第一眼站在夜晚旧小学音乐教室木地板上，面前偏左是 dusty upright piano，右后方是黑板，远端是一排高窗。",
+    "mainSpatialRead": "同一间音乐教室内，钢琴键盘从房间内部伸向窗户，成为跨越地板与窗外夜 playground 的窄楼梯。",
+    "mustRecognize": [
+      "旧音乐教室房间壳",
+      "dusty upright piano",
+      "高窗和窗外黑暗 playground",
+      "黑板上的粉笔音符与五线谱",
+      "白键变成窄楼梯",
+      "留在身后的教室地板"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "木地板缝和踢脚线",
+      "钢琴高度与琴凳尺度",
+      "高窗窗框",
+      "叠椅高度",
+      "窗外秋千架和 playground 栏杆",
+      "黑板与粉笔托盘"
+    ],
+    "visualReadingOrder": [
+      "先读懂自己在一间夜晚小学音乐教室里",
+      "再读懂最大可操作物是 dusty upright piano，且它正在一个键一个键自弹",
+      "然后读懂黑板音符和窗户都把注意力引向远端",
+      "最后读懂白键楼梯把玩家从地板推向窗边，而窗外 playground 正在上升"
+    ],
+    "allowedReadabilityExpansion": [
+      "增加琴凳、谱架灰尘、黑板托盘、窗框分格、地板透视线",
+      "让窗外 playground 有秋千、低栏、地面线来支撑上升舞台感",
+      "让键梯带有黑键侧影和琴键缝，避免像普通白台阶",
+      "用前景窗框遮挡窗外上升背景，强调 inside/outside 边界"
+    ],
+    "forbiddenExpansion": [
+      "不能新增追逐、逃离学校、寻找钥匙或演出任务",
+      "不能把 playground 变成真实剧院或舞台剧情",
+      "不能加入其他人物",
+      "不能把音符做成可收集物",
+      "不能用普通传送门替代琴键楼梯"
+    ]
+  },
+  "changeOrganization": {
+    "mode": "single_main_chain",
+    "whyThisMode": "梦的核心不是多个并列谜题，而是一条从自弹钢琴到琴键伸展、再到窗外空间抬升的连续空间改写链；所有物件都应服务这条方向线。",
+    "mainChangeChain": [
+      "夜音乐教室建立，钢琴一个键一个键自弹",
+      "玩家触摸钢琴，白键从键盘向窗户缓慢伸长",
+      "黑板音符爬进五线谱并形成指向窗户的粉笔箭线",
+      "玩家爬上键梯，地板在下方和身后变远",
+      "窗外 playground 在窗框后安静升起成舞台般高度"
+    ],
+    "secondaryChanges": [
+      "叠椅阴影被琴键伸长切开，强化窄路穿过教室",
+      "窗框月光随 playground 上升拉长到键面上",
+      "钢琴自弹节奏继续作为楼梯伸展的时间参照"
+    ],
+    "readabilityRisk": "如果把音符、椅子、窗外景和钢琴同等散放，玩家会误读成普通音乐教室找物游戏，而不是房间被琴键改写成通向窗边阈限。"
+  },
+  "experienceDensity": {
+    "mode": "rich",
+    "whyThisDensity": "原梦锚点足够密集且有明确的建立、触发、攀爬、窗外升起四个体验段，压成一次点击会丢失楼梯变形和地板留后的身体感。",
+    "playableBeats": [
+      "建立段：玩家在旧音乐教室中听见钢琴自弹并识别窗、黑板、叠椅",
+      "深化段：触摸钢琴后白键一节节伸出，黑板音符爬行指窗",
+      "阈限段：玩家沿键梯上行，教室地板留在低处身后",
+      "闭合段：窗外 playground 在窗框内安静升起为剧场舞台般的最终画面"
+    ],
+    "spaceProgression": "phase_areas",
+    "sideObservations": [
+      "靠近黑板可观察粉笔音符尚未移动前散乱在板面",
+      "靠近高窗可先看见低暗 playground，作为后续上升的前后对照"
+    ],
+    "avoidCompression": "不能压掉钢琴自弹的逐键节奏、白键缓慢伸长过程、玩家实际爬上键梯后的高度变化，以及窗外 playground 上升。"
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "一间夜晚旧小学音乐教室，远端高窗是唯一边界，钢琴键梯从室内延伸到窗边。",
+    "phaseVsSceneReason": "钢琴自弹、琴键伸长、黑板音符爬行都发生在同一教室内，属于状态阶段；玩家爬上键梯后视角靠近高窗，是阈限视角扩张而不是真正抵达 playground。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "所有变化必须由触摸钢琴和沿键梯移动触发；阈限视角必须保留窗框、键梯尾端和身后教室地板证据，不拆成独立 playground 关卡。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window"
+    ],
+    "frame": "房间用左墙钢琴、后墙黑板、远端高窗、木地板透视线形成壳；高窗用粗旧窗框和分格玻璃作为室内外边界。",
+    "inside": "玩家在木地板上，钢琴和叠椅接地，黑板挂在墙面，键梯从钢琴键盘向房间深处伸出。",
+    "outside": "窗外是黑暗 playground，先低于窗框中线，后像舞台平台一样在窗框后上升，仍被窗框切割和遮挡。",
+    "occlusion": "窗框前景遮挡上升 playground；钢琴前沿遮挡键梯根部；叠椅和黑板托盘部分遮挡粉笔线；键梯远端被窗台裁切。",
+    "movingParts": [
+      "钢琴白键逐节伸长",
+      "个别黑键随白键拉出形成侧向节奏标记",
+      "黑板粉笔音符爬入五线谱",
+      "窗外 playground 背景整体上升",
+      "月光从窗框投到键梯上"
+    ],
+    "scaleReferences": [
+      "钢琴高度",
+      "琴凳",
+      "木地板缝",
+      "高窗窗格",
+      "叠椅",
+      "playground 秋千架",
+      "窗台厚度"
+    ]
+  },
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "music_classroom_window_piano_system",
+    "dominantFrame": "完整音乐教室空间系统：钢琴、黑板、高窗、木地板、窗外 playground 和从钢琴伸向窗户的键梯都在同一主视觉组件中对齐。",
+    "ownsInternalSubjects": [
+      "upright piano 外壳与键盘",
+      "伸长的白键楼梯",
+      "黑板与爬行粉笔音符",
+      "叠放椅子",
+      "高窗窗框",
+      "窗外 dark playground",
+      "上升舞台般 playground 平台",
+      "月光投影"
+    ],
+    "stateFlags": [
+      "piano_touched",
+      "blackboard_observed",
+      "window_observed",
+      "key_stair_climbed"
+    ],
+    "hotspotsOnlyObjects": [
+      "piano_touch_hotspot",
+      "blackboard_observe_hotspot",
+      "window_observe_hotspot",
+      "key_stair_climb_hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "独立可见钢琴 sprite",
+      "独立可见窗外 playground sprite",
+      "独立可见粉笔音符 sprite",
+      "独立可见白键楼梯 sprite",
+      "独立可见叠椅 sprite"
+    ],
+    "whyOneCompositor": "这个梦依赖钢琴、房间地板、黑板指向和窗外上升之间的透视关系；拆成散落物件会破坏琴键从室内变成路径并推向窗框的连续读法。"
+  },
+  "heroMomentSpec": {
+    "trigger": "piano_touched",
+    "preRead": "钢琴在无人教室里一个白键一个白键按下，玩家能看到键面下沉和灰尘轻震。",
+    "responseFrames": [
+      "触摸点附近白键缓慢伸出，仍保持琴键缝和黑键参照",
+      "伸出的键面跨过木地板，形成窄而不稳定的楼梯，黑板音符爬成指向窗户的五线谱",
+      "玩家爬上后，窗外 playground 在窗框后整体上升，教室地板停在身后低处"
+    ],
+    "stateAfterOrLoop": "键梯保持，窗外 playground 停在舞台般高度，钢琴仍间隔自弹，梦停在无法解释的阈限构图。",
+    "playableConsequence": "玩家获得新的可走路径和窗边高视角，而不是只看见钢琴换图。",
+    "readabilityAnchors": [
+      "钢琴外壳与键盘根部",
+      "木地板和身后教室",
+      "高窗窗框与窗外 playground"
+    ],
+    "mustNotFallbackTo": [
+      "通用粒子",
+      "只显示文字",
+      "只闪一下"
+    ]
+  },
+  "motionPlan": [
+    {
+      "trigger": "initial",
+      "movingSubject": "self-playing piano keys",
+      "pathOrChange": "单个白键按下后抬起，下一枚相邻白键再下沉，沿键盘慢速移动。",
+      "timing": "other",
+      "readableFrames": [
+        "一枚白键下沉并露出暗缝",
+        "相邻键接替下沉，灰尘从键缝轻起",
+        "键盘回到静止一拍后继续下一键"
+      ],
+      "resultingState": "玩家理解钢琴在无人操作下自弹。",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "piano_touched",
+      "movingSubject": "white piano keys",
+      "pathOrChange": "白键从钢琴键盘向高窗方向一段段拉长，保持琴键宽度，变成窄楼梯。",
+      "timing": "other",
+      "readableFrames": [
+        "触摸处白键向前探出短平台",
+        "多枚白键错落延伸跨过木地板",
+        "键梯抵近窗台，根部仍嵌在钢琴里"
+      ],
+      "resultingState": "key stair is walkable under piano_touched",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "piano_touched",
+      "movingSubject": "chalk notes on blackboard",
+      "pathOrChange": "散乱粉笔音符沿黑板表面爬行，进入五线谱，线尾弯成指向窗户的方向。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "音符从黑板角落挪动并留下粉笔屑",
+        "音符排入五条粉笔线中",
+        "五线谱整体形成朝窗框延伸的箭头感"
+      ],
+      "resultingState": "blackboard reinforces route to window",
+      "mustUseTimeProgress": true
+    },
+    {
+      "trigger": "key_stair_climbed",
+      "movingSubject": "dark playground outside windows",
+      "pathOrChange": "窗外 playground 背景在窗框后垂直上升，秋千架和栏杆像舞台布景被托起。",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "playground 仍低在窗外黑暗处",
+        "秋千架和地面线缓慢升到窗框中段",
+        "playground 平台停在窗内高处，像安静剧场舞台"
+      ],
+      "resultingState": "final raised playground view",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "customSprites": [
+    {
+      "id": "music_classroom_window_piano_system",
+      "purpose": "主 compositor，绘制教室壳、钢琴、黑板、高窗、窗外 playground、键梯和状态变化",
+      "state": "always"
+    },
+    {
+      "id": "piano_touch_hotspot",
+      "purpose": "透明交互区，位于钢琴键盘前沿，触发 piano_touched",
+      "state": "always"
+    },
+    {
+      "id": "blackboard_observe_hotspot",
+      "purpose": "透明观察区，位于黑板前，提供粉笔音符前置读法",
+      "state": "before"
+    },
+    {
+      "id": "window_observe_hotspot",
+      "purpose": "透明观察区，位于高窗下方，建立低暗 playground 前置读法",
+      "state": "before"
+    },
+    {
+      "id": "key_stair_climb_hotspot",
+      "purpose": "透明路径交互区，piano_touched 后沿白键楼梯开放，触发 key_stair_climbed",
+      "state": "after"
+    },
+    {
+      "id": "player_shadow_on_keys",
+      "purpose": "在键梯阶段显示玩家位置影子和高度感，不作为独立角色剧情",
+      "state": "after"
+    }
+  ],
+  "customLayers": [],
+  "customEffects": [
+    {
+      "id": "single_key_press_rhythm",
+      "trigger": "initial",
+      "visualJob": "让钢琴键按时间逐个下沉和抬起，带少量灰尘震动，建立无人自弹。"
+    },
+    {
+      "id": "key_stair_extension",
+      "trigger": "piano_touched",
+      "visualJob": "把白键从钢琴根部连续拉长为窄楼梯，保留琴键缝、黑键侧齿和与地板的遮挡关系。"
+    },
+    {
+      "id": "chalk_staff_crawl",
+      "trigger": "piano_touched",
+      "visualJob": "粉笔音符沿黑板爬入五线谱，形成指向窗户的路线提示而不是可收集图标。"
+    },
+    {
+      "id": "playground_stage_rise",
+      "trigger": "key_stair_climbed",
+      "visualJob": "窗外 playground 在窗框遮挡后缓慢上升，最终停成安静剧场舞台般构图。"
+    },
+    {
+      "id": "floor_left_behind_parallax",
+      "trigger": "key_stair_climbed",
+      "visualJob": "轻微拉开木地板、钢琴根部和玩家影子的视差，让地板留在身后读得清楚。"
+    }
+  ],
+  "dreamResponseUnits": [
+    {
+      "id": "response-1",
+      "trigger": "initial",
+      "playerAction": "进入教室并靠近钢琴",
+      "visibleResponse": "无人钢琴保持逐键自弹，dusty 键缝与琴身震动建立异常源。",
+      "responseMode": "motion",
+      "persistent": true
+    },
+    {
+      "id": "response-2",
+      "trigger": "blackboard_observed",
+      "playerAction": "观察黑板",
+      "visibleResponse": "玩家读到散乱粉笔音符和空五线谱位置，但它们尚未爬动。",
+      "responseMode": "stillness",
+      "persistent": false
+    },
+    {
+      "id": "response-3",
+      "trigger": "window_observed",
+      "playerAction": "观察高窗",
+      "visibleResponse": "窗外 playground 低暗、安静，秋千和栏杆给后续上升作参照。",
+      "responseMode": "stillness",
+      "persistent": false
+    },
+    {
+      "id": "response-4",
+      "trigger": "piano_touched",
+      "playerAction": "触摸自弹钢琴",
+      "visibleResponse": "白键缓慢伸成窄楼梯，粉笔音符爬入五线谱并指向窗户。",
+      "responseMode": "space_rewrite",
+      "persistent": true
+    },
+    {
+      "id": "response-5",
+      "trigger": "key_stair_climbed",
+      "playerAction": "爬上白键楼梯到窗边",
+      "visibleResponse": "玩家视角升高，身后木地板留在下方，窗外 playground 在窗框后升成安静舞台。",
+      "responseMode": "background_dynamic",
+      "persistent": true
+    }
+  ],
+  "sceneMutations": [
+    {
+      "id": "mutation-1",
+      "trigger": "initial",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "进入教室并靠近钢琴",
+      "after": "无人钢琴保持逐键自弹，dusty 键缝与琴身震动建立异常源。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-2",
+      "trigger": "piano_touched",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "触摸自弹钢琴",
+      "after": "白键缓慢伸成窄楼梯，粉笔音符爬入五线谱并指向窗户。",
+      "persistent": true
+    },
+    {
+      "id": "mutation-3",
+      "trigger": "key_stair_climbed",
+      "affectsLayers": [
+        "background",
+        "midground",
+        "ground",
+        "foreground"
+      ],
+      "before": "爬上白键楼梯到窗边",
+      "after": "玩家视角升高，身后木地板留在下方，窗外 playground 在窗框后升成安静舞台。",
+      "persistent": true
+    }
+  ],
+  "engineNeeds": []
+}
