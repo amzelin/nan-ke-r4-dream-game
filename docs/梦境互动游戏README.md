@@ -73,7 +73,7 @@ hospital-drip-moon-v60
 
 ```text
 主流程可以跑通：director -> game spec -> extension -> assemble -> build。
-这 3 个样本已加入默认页面白名单，作为待评分页面候选。
+这 3 个样本已加入默认页面白名单并完成评分；本轮短板集中在场景编排和梦核表达。
 直接 URL 可用于试玩 hidden/generated 候选。
 一次 extension 请求出现 HTTP 524，使用 --resume 重跑失败阶段后成功；主流程仍保持 non-stream。
 一次 generated spec 出现 object-level requiresFlag，已补 generator schema 校验，后续应在生成阶段提前拦截。
