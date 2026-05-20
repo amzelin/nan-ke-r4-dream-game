@@ -187,12 +187,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 2,
+        "dreamCore": 3,
+        "interactionResponse": 1,
+        "motionProcess": 2,
+        "sceneComposition": 2,
+        "visualDetail": 3
       },
       "strengths": [
         "早期 generated + extension 接入样本，可用于检查装配链路和页面入口。"
@@ -200,8 +200,8 @@
       "issues": [
         "不是当前最高质量标杆，具体画面和互动评分待补。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
@@ -221,12 +221,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 4,
+        "dreamCore": 3,
+        "interactionResponse": 3,
+        "motionProcess": 2,
+        "sceneComposition": 3,
+        "visualDetail": 3
       },
       "strengths": [
         "保留为早期 generated 候选，可和照相馆等高质量样本对照。"
@@ -234,8 +234,8 @@
       "issues": [
         "还没有正式评分，不能作为 prompt 正向经验。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
@@ -255,12 +255,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 3,
+        "dreamCore": 2,
+        "interactionResponse": 2,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 2
       },
       "strengths": [
         "保留为巨人雪树梦的导演版对照。"
@@ -268,8 +268,8 @@
       "issues": [
         "整体动作和尺度压迫不如 motion 版稳定。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "用于和 school-giant-snow-tree-motion 比较。"
     },
     {
@@ -289,12 +289,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 2,
+        "dreamCore": 3,
+        "interactionResponse": 3,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3
       },
       "strengths": [
         "地板头发变成鱼的场景变化较成立，说明 v6.0 能做出局部梦境回应。"
@@ -302,8 +302,8 @@
       "issues": [
         "还没有被评为 excellent，需要补正式分数确认稳定性。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "v6.0 baseline 的正向候选之一。"
     },
     {
@@ -323,12 +323,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 2,
+        "dreamCore": 2,
+        "interactionResponse": 3,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 3
       },
       "strengths": [
         "窗外大眼睛变化有效，玻璃边界和压迫感有参考价值。"
@@ -336,8 +336,8 @@
       "issues": [
         "玩家一开始不一定意识到眼睛来自巨人，巨物铺垫不足。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "用于分析巨物必须先建立主体再出现局部特写。"
     },
     {
@@ -561,12 +561,12 @@
       "visibility": "visible",
       "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 3,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3
       },
       "strengths": [
         "可作为早期土星实现对照。"
@@ -574,8 +574,8 @@
       "issues": [
         "旧版不是当前目标质量上限。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {

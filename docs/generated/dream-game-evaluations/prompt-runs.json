@@ -20,13 +20,13 @@
         "library-tide-drawer-v6"
       ],
       "averageScores": {
-        "readability": 3,
-        "dreamCore": 4,
-        "interactionResponse": 5,
-        "motionProcess": 4,
-        "sceneComposition": 4,
+        "readability": 2.33,
+        "dreamCore": 3,
+        "interactionResponse": 3.67,
+        "motionProcess": 3.67,
+        "sceneComposition": 3,
         "visualDetail": 3,
-        "overall": 3.83
+        "overall": 3.11
       },
       "bestDreams": [
         "night-bus-sea-window-runtime-v6",
@@ -94,12 +94,12 @@
       ],
       "averageScores": {
         "readability": 3,
-        "dreamCore": 3,
-        "interactionResponse": 3.5,
-        "motionProcess": 4,
-        "sceneComposition": 3,
-        "visualDetail": 3.5,
-        "overall": 3.33
+        "dreamCore": 2.67,
+        "interactionResponse": 3,
+        "motionProcess": 3.67,
+        "sceneComposition": 2.67,
+        "visualDetail": 3,
+        "overall": 3
       },
       "bestDreams": [
         "death-elevator-return-cabin-readable",
@@ -130,13 +130,13 @@
         "saturn-legacy"
       ],
       "averageScores": {
-        "readability": 3.5,
-        "dreamCore": 3.5,
-        "interactionResponse": 4,
-        "motionProcess": 3.5,
+        "readability": 3.33,
+        "dreamCore": 3.33,
+        "interactionResponse": 3.67,
+        "motionProcess": 3.67,
         "sceneComposition": 3,
         "visualDetail": 3,
-        "overall": 3.42
+        "overall": 3.33
       },
       "bestDreams": [
         "saturn-highway-v2",
@@ -167,13 +167,13 @@
         "midnight-book-train"
       ],
       "averageScores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null,
-        "overall": null
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 2,
+        "motionProcess": 2,
+        "sceneComposition": 2.5,
+        "visualDetail": 3,
+        "overall": 2.58
       },
       "bestDreams": [],
       "regressions": [
