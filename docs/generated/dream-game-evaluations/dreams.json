@@ -5,7 +5,7 @@
     {
       "slug": "midnight-photo-studio",
       "label": "午夜照相馆 v2",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】梦见自己误入一间午夜旧照相馆，窗外下着无声的雨，墙上的黑白照片都低着头。柜台上有一台老式相机，按下快门后，满墙照片同时转头看向自己，照片里的雨从相纸边缘流到地板上。随后出现通往暗房的红光门，暗房里空白相纸逐渐显影，最后照片变成一扇可以走近的门。",
       "promptVersion": "manual-reference",
       "promptRunId": null,
       "rendererVersion": "PixelDreamRendererV2",
@@ -34,7 +34,7 @@
       ],
       "ratedBy": "user",
       "ratedAt": "2026-05-20",
-      "notes": "需要后续补 accepted reference card。"
+      "notes": "需要后续补 accepted reference card。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "school-giant-snow-tree-motion",
@@ -107,7 +107,7 @@
     {
       "slug": "night-bus-sea-window-runtime-v6",
       "label": "夜车海窗 runtime v6",
-      "userInput": null,
+      "userInput": "梦见我坐在一辆深夜行驶的公交车最后一排，车里几乎没有人。窗外不是城市，而是一片缓慢移动的海，路灯像浮标一样从车窗外倒退。司机一直没有回头，报站器只报我已经忘记的名字。每次我按下停车铃，窗外的海面就升高一点，水光贴近玻璃。最后车厢灯熄灭，海水几乎贴住整面车窗，远处只有一个小站台还亮着。",
       "promptVersion": "2026-05-19-runtime-v6.0-baseline",
       "promptRunId": "runtime-v6-baseline-pressure-test",
       "rendererVersion": "PixelDreamRendererV2",
@@ -134,12 +134,12 @@
       "issues": [],
       "ratedBy": "user",
       "ratedAt": "2026-05-20",
-      "notes": "优秀参考集样本。"
+      "notes": "优秀参考集样本。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "library-tide-drawer-v623-stream-retest",
       "label": "图书馆潮汐抽屉 v6.2.3 stream retest",
-      "userInput": null,
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
       "promptVersion": "2026-05-19-runtime-v6.2.3",
       "promptRunId": "runtime-v623-stream-retest",
       "rendererVersion": "PixelDreamRendererV2",
@@ -168,12 +168,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用于对比 v6.0 与 v6.2.3，不作为正向 prompt 经验。"
+      "notes": "用于对比 v6.0 与 v6.2.3，不作为正向 prompt 经验。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "lost-property-station",
       "label": "失物招领处 v2",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】梦见自己半夜来到失物招领处，柜台后挂满姓名标签，角落里有一把写着自己名字的湿雨伞。拿起雨伞后，所有姓名标签逐排翻面，柜台折成检票口；穿过后进入一条黑色传送带，最后无主雨伞形成像森林一样的空间。",
       "promptVersion": "early-generated-draft",
       "promptRunId": "early-generated-page-candidates",
       "rendererVersion": "PixelDreamRendererV2",
@@ -202,12 +202,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。"
+      "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "midnight-laundry",
       "label": "午夜洗衣房 v2",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】梦见半夜去公共洗衣房取衣服，一排洗衣机圆窗像黑玻璃。投币后，所有机门变成发光的月亮，尽头烘干机门打开；机器背后是一条滚筒走廊，棉絮被拉成白线桥，最终通往月亮下的天台晾衣线。把湿衣服夹上去后，整间洗衣房像衣服一样被挂到月亮下面。",
       "promptVersion": "early-generated-draft",
       "promptRunId": "early-generated-page-candidates",
       "rendererVersion": "PixelDreamRendererV2",
@@ -236,7 +236,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。"
+      "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "school-snow-giant-director",
@@ -343,7 +343,7 @@
     {
       "slug": "library-tide-drawer-v622-threshold-stable",
       "label": "图书馆潮汐抽屉 v6.2.2 stable",
-      "userInput": null,
+      "userInput": "我梦见自己在一间旧图书馆的阅览室里，所有书桌都排得很整齐，但桌面像很浅的水面一样晃。墙上的钟停在三点，秒针却在玻璃后面游动。管理员没有说话，只把一张借书卡推给我。后来我拉开最底层书架的抽屉，书页之间开始渗水，整排书架像船一样慢慢离开墙面。阅览室的门缝里出现黑色海面，门后传来翻书声。我拿着借书卡走过去时，门框变成码头，图书馆的窗户在远处像灯塔一样亮着。",
       "promptVersion": "runtime-v6.2.2-experimental",
       "promptRunId": "runtime-v62-threshold-experiments",
       "rendererVersion": "PixelDreamRendererV2",
@@ -372,12 +372,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "保留在页面作为阈限场景对照，不作为 active baseline。"
+      "notes": "保留在页面作为阈限场景对照，不作为 active baseline。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "cinema-rain-screen-v623-stable",
       "label": "老电影院银幕下雨 v6.2.3 stable",
-      "userInput": null,
+      "userInput": "我梦见自己坐在一间很旧的小电影院里，观众席几乎是空的，只有前排几把红色椅子。银幕上放着我小时候住过的一条巷子，但画面像老录像一样抖。放映机的光束里有很多灰尘。后来银幕里的巷子开始下雨，雨水不是在画面里，而是从银幕下沿流到电影院地板上。前排座椅的影子被水拉长，像有人坐在那里。检票员站在侧门旁边，没有看我，只把一张湿掉的电影票撕成两半。等我走近银幕时，银幕框变成巷子的门洞，门洞外仍能看到电影院的红椅子倒影。",
       "promptVersion": "2026-05-19-runtime-v6.2.3",
       "promptRunId": "runtime-v623-stream-retest",
       "rendererVersion": "PixelDreamRendererV2",
@@ -406,12 +406,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。"
+      "notes": "用户选择保留在页面。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "convenience-store-receipt-road-v623-stable",
       "label": "深夜便利店收据路 v6.2.3 stable",
-      "userInput": null,
+      "userInput": "我半夜走进一间很亮的便利店，店里没有店员，只有收银台上的小铃。冰柜玻璃里漂着一轮月亮，货架上的面包和饮料都摆得很整齐，但我总觉得它们在看我。我按下小铃以后，货架一排一排慢慢往后退，商品包装上浮出睡着的人脸；收银机吐出的收据垂到地上，慢慢卷成一条白色的小路。沿着收据路往前走，门外不是街道，而是另一间一模一样的便利店，灯光更白，铃声还在里面响。",
       "promptVersion": "2026-05-19-runtime-v6.2.3",
       "promptRunId": "runtime-v623-stream-retest",
       "rendererVersion": "PixelDreamRendererV2",
@@ -440,12 +440,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。"
+      "notes": "用户选择保留在页面。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "clock-stair-courtyard-v623-stream-fallback",
       "label": "钟楼楼梯庭院 v6.2.3 stream fallback",
-      "userInput": null,
+      "userInput": "我在一座旧钟楼的楼梯间里往上走，楼梯很窄，墙上挂着很多小钟。每走一层，钟声都会慢一点。到最上面时，我推开一扇低矮的木门，门后不是钟楼外面，而是一个很小的庭院，庭院中间有一张餐桌。桌上的盘子里没有食物，只有一段正在转动的楼梯。等我靠近餐桌，盘子里的楼梯开始慢慢长出来，穿过桌面，接到我身后的楼梯上，所有小钟的指针都停在同一个方向。",
       "promptVersion": "2026-05-19-runtime-v6.2.3",
       "promptRunId": "runtime-v623-stream-retest",
       "rendererVersion": "PixelDreamRendererV2",
@@ -474,12 +474,12 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面，但应谨慎使用。"
+      "notes": "用户选择保留在页面，但应谨慎使用。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
     },
     {
       "slug": "saturn-highway-v2",
       "label": "公路土星 v2",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】梦见自己在公路公交站等车，地平线上有一个巨大到几乎占满天幕的土星。与公交站牌交互后，车从土星光里开来；第二幕进入公交车厢，只能从车窗看到土星和后退的路；第三幕下车来到荒野，公交车停在身后或远去，土星变得遥远。",
       "promptVersion": "manual-codex-iteration",
       "promptRunId": "historical-inline-reference",
       "rendererVersion": "PixelDreamRendererV2",
@@ -508,12 +508,12 @@
       ],
       "ratedBy": "user",
       "ratedAt": "2026-05-20",
-      "notes": "优秀参考集样本。"
+      "notes": "优秀参考集样本。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "trees",
       "label": "树叶变鸟 v1",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】梦见走在乡间小路上，路边有许多树。触发后，整棵树的叶子从各自树干上变成小鸟飞走，树枝逐渐空下来，鸟群飞向天空，场景从路边树下推进到更高、更空的天空边缘。",
       "promptVersion": "manual-codex-iteration",
       "promptRunId": "historical-inline-reference",
       "rendererVersion": "PixelDreamRendererV1",
@@ -542,12 +542,12 @@
       ],
       "ratedBy": "user",
       "ratedAt": "2026-05-20",
-      "notes": "优秀参考集样本。"
+      "notes": "优秀参考集样本。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "saturn-legacy",
       "label": "公路土星旧版",
-      "userInput": null,
+      "userInput": "【重建摘要，不是原始输入】公路土星梦的早期旧版实现：玩家在土星压近地平线的公路站点附近行动，找到会停不下来的公交车，进入车厢后从车窗看见土星远离，最后来到荒野回望远处土星。",
       "promptVersion": "manual-codex-iteration",
       "promptRunId": "historical-inline-reference",
       "rendererVersion": "PixelDreamRendererV1",
@@ -576,7 +576,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。"
+      "notes": "用户选择保留在页面。userInput 为根据现有 playable/draft/doc 重建的来源摘要，不等同于原始用户输入。"
     },
     {
       "slug": "library-tide-drawer-v6",
@@ -649,7 +649,7 @@
     {
       "slug": "midnight-book-train",
       "label": "午夜书店列车",
-      "userInput": null,
+      "userInput": "【不可恢复】该候选的标题和 draft 文本已经损坏为问号乱码，原始输入不可可靠恢复；当前只作为 broken 反例保留，不作为正向经验或 prompt 样本。",
       "promptVersion": "early-generated-draft",
       "promptRunId": "early-generated-page-candidates",
       "rendererVersion": "PixelDreamRendererV2",
@@ -676,7 +676,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "不要作为经验正例。"
+      "notes": "不要作为经验正例。该记录的原始输入不可恢复；当前仅作为 broken 反例保留。"
     },
     {
       "slug": "death-elevator-return-v4-llm",
