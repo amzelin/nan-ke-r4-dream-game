@@ -2,6 +2,14 @@
 
 ## Dream Game
 
+Script naming boundary:
+
+```text
+check-*     read-only validation, never writes project files
+generate-*  calls the text model and creates a draft bundle
+assemble-*  converts an existing bundle into playable generated modules
+```
+
 `generate-dream-game-bundle.mjs` runs the current high-quality text-API workflow:
 
 ```bash
@@ -40,6 +48,29 @@ Current quality baseline:
 
 ```bash
 node scripts/assemble-dream-game-bundle.mjs docs/generated/dream-game-drafts/[slug]/input-bundle.json
+```
+
+`check-dream-game-evaluations.mjs` is a read-only consistency check for the evaluation database and page registry:
+
+```bash
+node scripts/check-dream-game-evaluations.mjs
+```
+
+It checks:
+
+```text
+docs/generated/dream-game-evaluations/dreams.json
+docs/generated/dream-game-evaluations/prompt-runs.json
+apps/mobile/src/game/dream-game-registry.ts
+apps/mobile/src/game/generated/**
+```
+
+It verifies that page-visible dreams are recorded in `dreams.json`, prompt run references are valid, excellent page badges match excellent classifications, generated paths exist, and average scores match the rated samples. It may print warnings for missing historical `userInput`, but warnings do not fail the check.
+
+`check-utf8.mjs` is a read-only encoding check:
+
+```bash
+node scripts/check-utf8.mjs
 ```
 
 These scripts only target the pixel dream game flow. They must not be used to edit the existing API/video/Veo pipeline.

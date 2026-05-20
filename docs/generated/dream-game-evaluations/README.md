@@ -22,6 +22,25 @@ docs/generated/dream-game-evaluations/
   prompt-runs.json
 ```
 
+## 校验脚本
+
+只读一致性检查：
+
+```bash
+node scripts/check-dream-game-evaluations.mjs
+```
+
+它只回答“数据库、prompt run、页面白名单和 generated 文件是否对得上”，不生成新梦、不修改评分、不改 prompt、不改 renderer。
+
+检查范围：
+
+- `dreams.json` 的 slug、分类、可见性、评分格式、文件路径。
+- `prompt-runs.json` 的 runId、slug 引用、决策字段和已评分样本平均分。
+- `apps/mobile/src/game/dream-game-registry.ts` 的页面可见列表和优秀标记。
+- `apps/mobile/src/game/generated/**` 的 manifest/spec 基础关系。
+
+脚本可能提示历史样本缺少 `userInput`，这是 warning，不会让检查失败。真正失败的是引用断裂、页面白名单和数据库不一致、平均分错误、文件路径不存在、优秀标记不一致等结构问题。
+
 ## 文件职责
 
 - `scoring-rubric.md`
@@ -57,6 +76,11 @@ promptVersion
 3. 如果一批梦都来自同一个 prompt 版本，在 `prompt-runs.json` 更新该 prompt 的产出列表和评分汇总。
 4. 只有多个样本稳定达到高分，才把 prompt 归档或提升为 baseline。
 5. 不把失败样本删掉；失败样本用于分析退化原因。
+6. 每次新增样本、修改页面白名单、修改分类或更新评分后，运行：
+
+   ```bash
+   node scripts/check-dream-game-evaluations.mjs
+   ```
 
 ## 不存放
 

@@ -56,7 +56,7 @@ const visiblePixelDreamEntryIds = new Set([
   "convenience-store-receipt-road-v623-stable-v2",
   "clock-stair-courtyard-v623-stream-fallback-v2",
   "library-tide-drawer-v623-stream-retest-v2",
-  "saturn-highway-v2",
+  "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
   "saturn-highway-side-scroller-legacy",
 ]);
@@ -66,7 +66,7 @@ const excellentPixelDreamEntryIds = new Set([
   "school-giant-snow-tree-motion-v2",
   "death-elevator-return-cabin-readable-v1",
   "night-bus-sea-window-runtime-v6-v2",
-  "saturn-highway-v2",
+  "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
 ]);
 
