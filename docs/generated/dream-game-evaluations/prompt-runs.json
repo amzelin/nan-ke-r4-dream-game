@@ -336,13 +336,13 @@
         "hospital-drip-moon-v60"
       ],
       "averageScores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null,
-        "overall": null
+        "readability": 3,
+        "dreamCore": 2.67,
+        "interactionResponse": 3,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 3,
+        "overall": 2.78
       },
       "bestDreams": [],
       "regressions": [],

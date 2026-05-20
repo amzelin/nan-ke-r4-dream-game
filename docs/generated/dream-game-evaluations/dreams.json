@@ -865,19 +865,20 @@
       "visibility": "visible",
       "classification": "candidate",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 4,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 3
       },
       "strengths": [],
       "issues": [
-        "Pending user playtest and scoring."
+        "跳动的钢琴是有效表达，但后续钢琴键变形的用途不清楚。",
+        "场景编排偏弱，结尾发生了什么不够明确。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "Flow smoke candidate. Generated and assembled successfully on the first non-stream attempt."
     },
     {
@@ -897,19 +898,20 @@
       "visibility": "visible",
       "classification": "candidate",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 2,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 3
       },
       "strengths": [],
       "issues": [
-        "Pending user playtest and scoring."
+        "冰柜主体相对可读，但手印等细节没有被看懂。",
+        "凝视黄色窗的意义不清楚，互动回应偏弱。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "Flow smoke candidate. Extension stage hit one HTTP 524, then succeeded with --resume. A generated object-level requiresFlag schema issue was repaired and the generator validator was patched."
     },
     {
@@ -929,19 +931,20 @@
       "visibility": "visible",
       "classification": "candidate",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 3,
+        "dreamCore": 2,
+        "interactionResponse": 3,
+        "motionProcess": 3,
+        "sceneComposition": 2,
+        "visualDetail": 3
       },
       "strengths": [],
       "issues": [
-        "Pending user playtest and scoring."
+        "窗外月亮吊瓶一开始不够可读，巨物意象建立不足。",
+        "护士身影的动画质量不好，梦核表达偏弱。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
+      "ratedBy": "user",
+      "ratedAt": "2026-05-20",
       "notes": "Flow smoke candidate. Generated and assembled successfully on the first non-stream attempt."
     }
   ]
