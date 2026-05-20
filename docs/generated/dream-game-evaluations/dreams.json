@@ -150,7 +150,7 @@
         "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v623-stream-retest/",
         "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v623-stream-retest/"
       },
-      "visibility": "visible",
+      "visibility": "hidden",
       "classification": "regression",
       "scores": {
         "readability": null,
@@ -168,7 +168,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用于对比 v6.0 与 v6.2.3，不作为正向 prompt 经验。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
+      "notes": "用于对比 v6.0 与 v6.2.3，不作为正向 prompt 经验。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。已从默认页面白名单移出，保留为数据库/直接 URL 对照样本。"
     },
     {
       "slug": "lost-property-station",
@@ -354,7 +354,7 @@
         "appModulePath": "apps/mobile/src/game/generated/library-tide-drawer-v622-threshold-stable/",
         "draftPath": "docs/generated/dream-game-drafts/library-tide-drawer-v622-threshold-stable/"
       },
-      "visibility": "visible",
+      "visibility": "hidden",
       "classification": "keep",
       "scores": {
         "readability": null,
@@ -372,7 +372,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "保留在页面作为阈限场景对照，不作为 active baseline。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
+      "notes": "保留为阈限场景对照，不作为 active baseline。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。已从默认页面白名单移出，保留为数据库/直接 URL 对照样本。"
     },
     {
       "slug": "cinema-rain-screen-v623-stable",
@@ -388,7 +388,7 @@
         "appModulePath": "apps/mobile/src/game/generated/cinema-rain-screen-v623-stable/",
         "draftPath": "docs/generated/dream-game-drafts/cinema-rain-screen-v623-stable/"
       },
-      "visibility": "visible",
+      "visibility": "hidden",
       "classification": "keep",
       "scores": {
         "readability": null,
@@ -406,7 +406,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
+      "notes": "userInput 已从 draft input-bundle 的 sourceDreamText 恢复。已从默认页面白名单移出，保留为数据库/直接 URL 对照样本。"
     },
     {
       "slug": "convenience-store-receipt-road-v623-stable",
@@ -422,7 +422,7 @@
         "appModulePath": "apps/mobile/src/game/generated/convenience-store-receipt-road-v623-stable/",
         "draftPath": "docs/generated/dream-game-drafts/convenience-store-receipt-road-v623-stable/"
       },
-      "visibility": "visible",
+      "visibility": "hidden",
       "classification": "keep",
       "scores": {
         "readability": null,
@@ -440,7 +440,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
+      "notes": "userInput 已从 draft input-bundle 的 sourceDreamText 恢复。已从默认页面白名单移出，保留为数据库/直接 URL 对照样本。"
     },
     {
       "slug": "clock-stair-courtyard-v623-stream-fallback",
@@ -456,7 +456,7 @@
         "appModulePath": "apps/mobile/src/game/generated/clock-stair-courtyard-v623-stream-fallback/",
         "draftPath": "docs/generated/dream-game-drafts/clock-stair-courtyard-v623-stream-fallback/"
       },
-      "visibility": "visible",
+      "visibility": "hidden",
       "classification": "keep",
       "scores": {
         "readability": null,
@@ -474,7 +474,7 @@
       ],
       "ratedBy": null,
       "ratedAt": null,
-      "notes": "用户选择保留在页面，但应谨慎使用。userInput 已从 draft input-bundle 的 sourceDreamText 恢复。"
+      "notes": "userInput 已从 draft input-bundle 的 sourceDreamText 恢复。已从默认页面白名单移出，保留为数据库/直接 URL 对照样本；该样本仍应谨慎使用。"
     },
     {
       "slug": "saturn-highway-v2",
