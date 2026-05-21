@@ -1,0 +1,45 @@
+# Dream Game V3 Drafts
+
+This directory stores Renderer V3 draft bundles and diagnostics. These files are development artifacts, not accepted production samples by default.
+
+## Boundary
+
+- V3 drafts belong to the isolated V3 path.
+- V2 stable drafts remain under `docs/generated/dream-game-drafts/`.
+- Generated app modules for these drafts live under `apps/mobile/src/game/generated-v3/`.
+- A draft may be accessible by direct URL without being visible in the page switcher.
+- Do not treat `candidate` status as a quality endorsement.
+
+## Current Samples
+
+| Slug | Role | Page switcher | Current judgment |
+|---|---|---:|---|
+| `_smoke` | Prompt/director fixtures | No | Internal fixtures only. |
+| `v3-assembled-smoke` | Assemble path smoke | Yes | Confirms generated-v3 assembly path only. |
+| `glass-library-v3-llm-smoke` | Early LLM smoke | Yes | Buildable smoke, not quality baseline. |
+| `paint-corridor-playground-v3` | Early three-space test | No | Failed visual/interaction quality. |
+| `paint-corridor-playground-v3-responses-test` | Responses/524 technical test | No | Proved streaming path; visual quality failed. |
+| `paint-corridor-playground-v3-anchored` | Anchor alignment test | No | Diagnostic only. |
+| `paint-corridor-playground-v3-anchored-readable` | Readability/anchor test | No | Failed expression closure. |
+| `paint-corridor-playground-v3-expression-closure` | Expression-closure test | No | Diagnostic only. |
+| `paint-corridor-playground-v3-skybrush` | Improved expression test | Yes | Candidate, not accepted. |
+| `mirror-waiting-room-v3-director-smoke` | Automatic director smoke | No | Flow smoke; content compact. |
+| `night-dining-car-aquarium-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
+| `giant-umbrella-stairwell-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
+| `fish-clock-market-v3-quality-gate` | Quality-gate diagnostic | No | Creative atmosphere/expression; quality still average. |
+
+## Current V3 Stage
+
+V3 has completed a development checkpoint:
+
+```text
+dream text
+-> generate-dream-game-v3-director
+-> build-dream-game-v3-prompts
+-> generate-dream-game-v3-bundle
+-> assemble-dream-game-v3-bundle
+-> mobile build / direct preview
+-> quality-gate report
+```
+
+This proves the V3 loop can run and produce creative diagnostic candidates. It does not yet prove product-level visual quality.

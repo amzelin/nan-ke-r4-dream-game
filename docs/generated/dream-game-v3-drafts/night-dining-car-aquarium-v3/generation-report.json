@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "slug": "night-dining-car-aquarium-v3",
+  "id": "night-dining-car-aquarium-v3-lab",
+  "label": "V3 Night Dining Car Aquarium",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/night-dining-car-aquarium-v3",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "conductor_door_actor",
+        "dining_car_space_system",
+        "fish_group",
+        "table_glass_station",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "conductor_door_actor",
+        "dining_car_space_system",
+        "fish_group",
+        "table_glass_station"
+      ],
+      "specEffects": [
+        "light_mask_bands",
+        "ripple_floor",
+        "water_glint_burst"
+      ],
+      "extensionEffects": [
+        "light_mask_bands",
+        "ripple_floor",
+        "water_glint_burst"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 5,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 1,
+        "anchoredRecords": 12,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 68,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 48
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/night-dining-car-aquarium-v3"
+}

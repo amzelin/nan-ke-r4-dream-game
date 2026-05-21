@@ -50,6 +50,37 @@ Current quality baseline:
 node scripts/assemble-dream-game-bundle.mjs docs/generated/dream-game-drafts/[slug]/input-bundle.json
 ```
 
+Renderer V3 uses an isolated draft/generated path. It must not reuse the v2 stable generator or generated directory:
+
+```bash
+node scripts/build-dream-game-v3-prompts.mjs --director docs/generated/dream-game-v3-drafts/_smoke/mock-director.json --slug glass-library-v3-llm-smoke --id glass-library-v3-llm-smoke-lab --label "V3 LLM 烟测：玻璃图书馆"
+node scripts/generate-dream-game-v3-bundle.mjs --prompt-dir .tmp/dream-game-v3-prompt-smoke/glass-library-v3-llm-smoke --resume
+node scripts/assemble-dream-game-v3-bundle.mjs docs/generated/dream-game-v3-drafts/glass-library-v3-llm-smoke/input-bundle.json
+```
+
+V3 output goes to:
+
+```text
+docs/generated/dream-game-v3-drafts/**
+apps/mobile/src/game/generated-v3/**
+```
+
+V3 automatic director entry:
+
+```bash
+node scripts/generate-dream-game-v3-director.mjs --slug mirror-waiting-room-v3 --id mirror-waiting-room-v3-lab --label "V3 Mirror Waiting Room" --dream "dream text"
+```
+
+The V3 director entry writes only `docs/generated/dream-game-v3-drafts/[slug]/director.json` plus `.tmp` diagnostics. The full V3 flow is:
+
+```text
+dream text -> generate-dream-game-v3-director -> build-dream-game-v3-prompts -> generate-dream-game-v3-bundle -> assemble-dream-game-v3-bundle -> mobile build
+```
+
+Current V3 generation status: V3 can produce assembled buildable candidates and has geometry anchors, occluding frames, debug overlay, and improved walkable-surface support. It is not yet a stable quality baseline because the V3 generation path still needs to inherit the V2 director discipline: director lock, heroCompositor, and flagAge-driven animation.
+
+V3 prompt generation now uses a short base engineering contract by default. The contract must be understood as `V2 successful workflow + Phaser-inspired engine abilities rebuilt inside PixelDream`, not as a separate V3-only template or a direct Phaser runtime replacement. The capability-card library remains a research/reference directory and is not part of the default generation flow.
+
 `check-dream-game-evaluations.mjs` is a read-only consistency check for the evaluation database and page registry:
 
 ```bash

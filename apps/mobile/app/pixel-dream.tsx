@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { PixelDreamRendererV2 } from "../src/components/pixel-dream-renderer-v2";
+import { PixelDreamRendererV3 } from "../src/components/pixel-dream-renderer-v3";
 import { PixelDreamSideScroller } from "../src/components/pixel-dream-side-scroller";
 import { allPixelDreamRegistryEntries, pixelDreamRegistryEntries, resolvePixelDreamEntryId } from "../src/game/dream-game-registry";
 import type { PixelDreamGameSpec } from "../src/game/pixel-dream-game-spec";
 import type { PixelDreamV2GameSpec } from "../src/game/pixel-dream-v2-spec";
+import type { PixelDreamV3GameSpec } from "../src/game/pixel-dream-v3-runtime-types";
 
 export default function PixelDreamPrototypeScreen() {
   const params = useLocalSearchParams<{ dream?: string; level?: string }>();
@@ -24,6 +26,7 @@ export default function PixelDreamPrototypeScreen() {
       }
     : selectedBaseGame;
   const isV2 = selectedEntry.renderer === "v2";
+  const isV3 = selectedEntry.renderer === "v3";
   const selectedGameKey = selectedGame ? `${selectedGame.id}-${params.level ?? "start"}` : selectedEntry.id;
   const selectedDreamDescription = selectedEntry.description ?? "暂无梦境描述记录。";
 
@@ -46,7 +49,9 @@ export default function PixelDreamPrototypeScreen() {
           })}
         </View>
 
-        {isV2 ? (
+        {isV3 ? (
+          <PixelDreamRendererV3 key={selectedGameKey} spec={selectedGame as PixelDreamV3GameSpec} extension={selectedEntry.renderer === "v3" ? selectedEntry.extension : undefined} />
+        ) : isV2 ? (
           <PixelDreamRendererV2 key={selectedGameKey} spec={selectedGame as PixelDreamV2GameSpec} extension={selectedEntry.renderer === "v2" ? selectedEntry.extension : undefined} />
         ) : (
           <PixelDreamSideScroller key={selectedGameKey} spec={selectedGame as PixelDreamGameSpec} />
@@ -58,9 +63,11 @@ export default function PixelDreamPrototypeScreen() {
         </View>
 
         <View style={styles.specNote}>
-          <Text style={styles.noteTitle}>{isV2 ? "PixelDream Renderer v2" : "GameSpec v0"}</Text>
+          <Text style={styles.noteTitle}>{isV3 ? "PixelDream Renderer v3 lab" : isV2 ? "PixelDream Renderer v2" : "GameSpec v0"}</Text>
           <Text style={styles.noteText}>
-            {isV2
+            {isV3
+              ? "Renderer v3 lab 当前用于验证 V2 导演纪律加 V3 底层能力：可走表面、遮挡 frame、连续动作、主体绑定特效、geometry anchors 和质量门。它仍是研发线，不替换 v2 稳定线。"
+              : isV2
               ? "Renderer v2 负责稳定的移动、跳跃、互动、状态、场景切换和分层绘制；深海商场现在也走同一套试玩手感。"
               : "GameSpec v0 是早期固定播放器原型，只保留用来对比。"}
           </Text>

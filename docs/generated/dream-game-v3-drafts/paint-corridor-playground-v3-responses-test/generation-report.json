@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "slug": "paint-corridor-playground-v3-responses-test",
+  "id": "paint-corridor-playground-v3-responses-test-lab",
+  "label": "V3 responses 524 test",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "v3_empty_hotspot",
+        "v3_giant_brush",
+        "v3_scene_art_classroom",
+        "v3_scene_paint_corridor",
+        "v3_scene_playground_wash"
+      ],
+      "extensionSprites": [
+        "v3_giant_brush",
+        "v3_scene_art_classroom",
+        "v3_scene_paint_corridor",
+        "v3_scene_playground_wash"
+      ],
+      "specEffects": [
+        "classroom-light-recedes",
+        "corridor-extends-from-painting",
+        "frame-tremble",
+        "paint-drips",
+        "washed-sky",
+        "wet-footprints"
+      ],
+      "extensionEffects": [
+        "classroom-light-recedes",
+        "corridor-extends-from-painting",
+        "frame-tremble",
+        "paint-drips",
+        "washed-sky",
+        "wet-footprints"
+      ],
+      "smallLevels": []
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/paint-corridor-playground-v3-responses-test"
+}

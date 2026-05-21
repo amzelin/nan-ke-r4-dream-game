@@ -1,0 +1,15 @@
+{
+  "slug": "v3-assembled-smoke",
+  "id": "v3-assembled-smoke-lab",
+  "label": "V3 装配烟测",
+  "status": "candidate",
+  "aliases": ["v3-assembled-smoke"],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "notes": {
+    "purpose": "Phase 6.2 smoke sample for isolated generated-v3 assemble path.",
+    "notQualitySample": true
+  }
+}

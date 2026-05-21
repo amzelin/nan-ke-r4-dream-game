@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "classroom_extended_paint_corridor",
+        "corridor_open_tiny_door",
+        "giant_brush_drop_splash",
+        "giant_playground_paintbrush",
+        "paint_corridor_classroom_compositor",
+        "playground_scale_marks",
+        "v3_empty_hotspot",
+        "washed_paper_playground_compositor",
+        "wet_paint_corridor_compositor"
+      ],
+      "extensionSprites": [
+        "classroom_extended_paint_corridor",
+        "corridor_open_tiny_door",
+        "giant_brush_drop_splash",
+        "giant_playground_paintbrush",
+        "paint_corridor_classroom_compositor",
+        "playground_scale_marks",
+        "washed_paper_playground_compositor",
+        "wet_paint_corridor_compositor"
+      ],
+      "specEffects": [
+        "giant_brush_drip",
+        "receding_door_crack_light",
+        "slow_paint_drips",
+        "tiny_frame_tremble",
+        "washed_sky_bands",
+        "wet_footprints",
+        "wet_surface_spread"
+      ],
+      "extensionEffects": [
+        "giant_brush_drip",
+        "receding_door_crack_light",
+        "slow_paint_drips",
+        "tiny_frame_tremble",
+        "washed_sky_bands",
+        "wet_footprints",
+        "wet_surface_spread"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 19,
+        "walkableZones": 4,
+        "occludingFrames": 4,
+        "emptyHotspots": 7,
+        "anchoredRecords": 33,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 86,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 53
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

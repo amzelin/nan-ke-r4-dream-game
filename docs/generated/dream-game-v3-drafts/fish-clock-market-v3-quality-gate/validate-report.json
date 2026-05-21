@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: walkableZone market-start-dry-landing has no anchorId; visible surface and collision may drift apart"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone market-start-dry-landing has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "fish_clock_head",
+        "fish_clock_shadow",
+        "market_freezer_space_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "fish_clock_head",
+        "fish_clock_shadow",
+        "market_freezer_space_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "clock_shadow_swim",
+        "corridor_lights_dimming",
+        "door_condensation_glint",
+        "sound_gate_muffle",
+        "waterline_retreat_effect"
+      ],
+      "extensionEffects": [
+        "clock_shadow_swim",
+        "corridor_lights_dimming",
+        "door_condensation_glint",
+        "sound_gate_muffle",
+        "waterline_retreat_effect"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 10,
+        "occludingFrames": 4,
+        "emptyHotspots": 4,
+        "anchoredRecords": 29,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 57,
+        "highLuminanceCount": 10,
+        "lowLuminanceCount": 35
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 57,
+        "compositorAnchors": 2,
+        "extensionLineCount": 971,
+        "extensionViewCount": 66,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 10,
+        "nonGroundWalkableZones": 7,
+        "objectCount": 8,
+        "stepReachWarningCount": 0,
+        "effectCount": 6
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

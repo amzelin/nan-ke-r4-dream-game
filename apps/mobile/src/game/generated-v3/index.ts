@@ -1,0 +1,13 @@
+export { fishClockMarketV3QualityGateV3Manifest } from "./fish-clock-market-v3-quality-gate/manifest";
+export { giantUmbrellaStairwellV3V3Manifest } from "./giant-umbrella-stairwell-v3/manifest";
+export { glassLibraryV3LlmSmokeV3Manifest } from "./glass-library-v3-llm-smoke/manifest";
+export { mirrorWaitingRoomV3DirectorSmokeV3Manifest } from "./mirror-waiting-room-v3-director-smoke/manifest";
+export { nightDiningCarAquariumV3V3Manifest } from "./night-dining-car-aquarium-v3/manifest";
+export { paintCorridorPlaygroundV3V3Manifest } from "./paint-corridor-playground-v3/manifest";
+export { paintCorridorPlaygroundV3AnchoredV3Manifest } from "./paint-corridor-playground-v3-anchored/manifest";
+export { paintCorridorPlaygroundV3AnchoredReadableV3Manifest } from "./paint-corridor-playground-v3-anchored-readable/manifest";
+export { paintCorridorPlaygroundV3ExpressionClosureV3Manifest } from "./paint-corridor-playground-v3-expression-closure/manifest";
+export { paintCorridorPlaygroundV3ResponsesTestV3Manifest } from "./paint-corridor-playground-v3-responses-test/manifest";
+export { paintCorridorPlaygroundV3SkybrushV3Manifest } from "./paint-corridor-playground-v3-skybrush/manifest";
+export { v3AssembledSmokeV3Manifest } from "./v3-assembled-smoke/manifest";
+export { generatedV3Manifests } from "./validate-generated-v3-manifests";

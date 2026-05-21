@@ -1,0 +1,124 @@
+{
+  "slug": "paint-corridor-playground-v3",
+  "id": "paint-corridor-playground-v3-lab",
+  "label": "V3 三空间测试：颜料走廊操场",
+  "directorVersion": "three-space-expression-director-2026-05-21",
+  "sourceDreamText": "我在一间关灯后的美术教室里，墙上挂着三幅还没干的画。第一幅画里有一条湿湿的走廊，颜料一直往地面滴。我触碰画框后，画里的走廊从画布里延伸出来，变成能走进去的窄路。我沿着颜料走廊往前走，左右两边的墙像还没干的画纸，脚下的颜色会被踩出脚印。走廊尽头有一扇很小的门，门缝里可以看见原来教室里的灯光，但灯光越来越远。我推开小门后到了一个空操场，操场中央竖着一只巨大的画笔，天空像一张被水洗过的纸。回头看，刚才的美术教室只剩一幅小画挂在远处的门上。",
+  "dreamCore": "画里的空间变成真实路径，起点在远离过程中被压缩成小画，巨大的画笔把洗过的天空重新画上一笔。",
+  "continuityStrategy": {
+    "type": "three-real-spaces",
+    "reason": "美术教室、颜料走廊、空操场是三个真实空间；第二幕是过路/阈限空间，但仍应有清晰空间系统。"
+  },
+  "scenePlan": [
+    {
+      "id": "dark-art-classroom",
+      "role": "origin-and-source-object-transformation",
+      "place": "关灯后的美术教室",
+      "readableObjects": ["课桌", "墙上三幅湿画", "第一幅厚画框", "画框内的湿走廊", "滴落颜料", "从画框下沿伸出的颜料路"],
+      "mainInteraction": "触碰第一幅湿画的画框下沿",
+      "spaceChange": "画框里的湿走廊不是旁边新出现的桥，而是从画布下沿一段段拉出，落成几段能站上去的湿颜料路。"
+    },
+    {
+      "id": "wet-paint-corridor",
+      "role": "threshold-passage",
+      "place": "画纸一样的颜料走廊",
+      "readableObjects": ["两侧未干画纸墙", "湿颜料地面", "脚印轨迹", "尽头小门", "门缝里的教室灯"],
+      "mainInteraction": "靠近并推开尽头小门",
+      "spaceChange": "门缝里的教室灯缩小并向深处退去，说明原来的教室正在远离；门打开后通向空操场。"
+    },
+    {
+      "id": "washed-paper-playground",
+      "role": "arrival-and-final-action",
+      "place": "被水洗过天空的空操场",
+      "readableObjects": ["空操场", "巨大的画笔", "画笔落在地面的影子", "可触达的低垂笔尖/颜料滴", "远处门上的小画", "被画笔涂过的天空"],
+      "mainInteraction": "在巨大的笔影下触碰低垂的颜料滴，然后回头看远处门上的小画",
+      "spaceChange": "巨大画笔不是只滴一滴，而是缓慢压低并在水洗天空上拖出一条可见色带；远处门上的小画同时颤动，起点教室被固定成画。"
+    }
+  ],
+  "playableSpacePlan": {
+    "needed": true,
+    "meaning": "第一幕需要源物体变成可走表面；玩家应能看出自己踩的是从画框里拉出的湿颜料路。",
+    "surfaceSource": "the corridor painted inside the first wet frame",
+    "surfacePieces": ["frame lip", "first pulled paint plank", "middle wet corridor plank", "raised threshold plank"],
+    "mustAlignVisibleSurface": true,
+    "dropThroughAllowed": false
+  },
+  "spatialSystemRecipe": {
+    "type": "framed-thresholds-and-giant-tool",
+    "frames": [
+      {
+        "frameObject": "first wet painting frame",
+        "insideSpace": "corridor inside the painting",
+        "outsideSpace": "dark art classroom",
+        "occlusionRequirement": "before interaction the corridor and drips stay inside the frame; during interaction the lower edge visibly pulls down into walkable paint pieces"
+      },
+      {
+        "frameObject": "tiny door crack",
+        "insideSpace": "receding classroom light",
+        "outsideSpace": "wet paint corridor",
+        "occlusionRequirement": "light must stay inside the door crack while shrinking and retreating"
+      },
+      {
+        "frameObject": "small painting on distant door",
+        "insideSpace": "compressed origin classroom",
+        "outsideSpace": "empty playground",
+        "occlusionRequirement": "the origin image remains tiny and framed while the sky stroke happens above"
+      }
+    ],
+    "giantSubject": {
+      "subject": "paintbrush",
+      "scaleCue": "player and door are tiny beside the brush",
+      "reachableContact": "brush shadow or low hanging paint drop at player height",
+      "action": "brush tip lowers and paints a wide stroke across the washed paper sky"
+    }
+  },
+  "motionPlan": [
+    {
+      "id": "corridor-extends-from-painting",
+      "trigger": "touch wet painting frame",
+      "start": "the corridor is visible only inside the frame",
+      "middle": "the lower edge softens and several wet paint pieces pull outward/downward from the frame",
+      "result": "the same pieces settle as a readable walkable route into the painting"
+    },
+    {
+      "id": "classroom-light-recedes",
+      "trigger": "push the tiny corridor door",
+      "start": "the door crack contains warm classroom light",
+      "middle": "the light narrows, shrinks, and slides backward inside the crack",
+      "result": "the door opens to a much larger empty playground"
+    },
+    {
+      "id": "giant-brush-paints-sky",
+      "trigger": "touch the low brush drop / stand in the brush shadow",
+      "start": "the brush stands over the playground and a drop gathers near player height",
+      "middle": "the brush lowers and drags color across the washed paper sky",
+      "result": "a broad sky stroke remains while the distant classroom picture trembles"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "paint-drips",
+      "meaning": "wetness from frame and brush",
+      "motion": "slow downward drip attached to the source object"
+    },
+    {
+      "id": "wet-footprints",
+      "meaning": "the corridor remembers the player's steps",
+      "motion": "footprints appear along the floor path"
+    },
+    {
+      "id": "sky-brush-stroke",
+      "meaning": "the giant brush acts on the washed sky",
+      "motion": "wide horizontal/diagonal stroke grows from brush direction across the sky"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "three real spaces connected by source-object transformations: painting frame becomes path, door crack recedes, giant brush paints sky",
+    "avoid": [
+      "do not draw a separate generic platform unrelated to the frame",
+      "do not make the second scene a pale empty corridor",
+      "do not leave the giant brush as a static prop",
+      "do not make the final action only a small drop on the floor"
+    ]
+  }
+}

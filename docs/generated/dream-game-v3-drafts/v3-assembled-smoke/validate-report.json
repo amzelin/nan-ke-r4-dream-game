@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "v3_empty_hotspot",
+        "v3_smoke_room_compositor"
+      ],
+      "extensionSprites": [
+        "v3_empty_hotspot",
+        "v3_smoke_room_compositor"
+      ],
+      "specEffects": [],
+      "extensionEffects": [],
+      "smallLevels": []
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

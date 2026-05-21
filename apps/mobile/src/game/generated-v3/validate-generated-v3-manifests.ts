@@ -1,0 +1,24 @@
+import { validateDreamGameManifest } from "../dream-game-manifest";
+import { fishClockMarketV3QualityGateV3Manifest } from "./fish-clock-market-v3-quality-gate/manifest";
+import { giantUmbrellaStairwellV3V3Manifest } from "./giant-umbrella-stairwell-v3/manifest";
+import { glassLibraryV3LlmSmokeV3Manifest } from "./glass-library-v3-llm-smoke/manifest";
+import { mirrorWaitingRoomV3DirectorSmokeV3Manifest } from "./mirror-waiting-room-v3-director-smoke/manifest";
+import { nightDiningCarAquariumV3V3Manifest } from "./night-dining-car-aquarium-v3/manifest";
+import { paintCorridorPlaygroundV3V3Manifest } from "./paint-corridor-playground-v3/manifest";
+import { paintCorridorPlaygroundV3AnchoredV3Manifest } from "./paint-corridor-playground-v3-anchored/manifest";
+import { paintCorridorPlaygroundV3AnchoredReadableV3Manifest } from "./paint-corridor-playground-v3-anchored-readable/manifest";
+import { paintCorridorPlaygroundV3ExpressionClosureV3Manifest } from "./paint-corridor-playground-v3-expression-closure/manifest";
+import { paintCorridorPlaygroundV3ResponsesTestV3Manifest } from "./paint-corridor-playground-v3-responses-test/manifest";
+import { paintCorridorPlaygroundV3SkybrushV3Manifest } from "./paint-corridor-playground-v3-skybrush/manifest";
+import { v3AssembledSmokeV3Manifest } from "./v3-assembled-smoke/manifest";
+
+const generatedV3Manifests = [fishClockMarketV3QualityGateV3Manifest, giantUmbrellaStairwellV3V3Manifest, glassLibraryV3LlmSmokeV3Manifest, mirrorWaitingRoomV3DirectorSmokeV3Manifest, nightDiningCarAquariumV3V3Manifest, paintCorridorPlaygroundV3V3Manifest, paintCorridorPlaygroundV3AnchoredV3Manifest, paintCorridorPlaygroundV3AnchoredReadableV3Manifest, paintCorridorPlaygroundV3ExpressionClosureV3Manifest, paintCorridorPlaygroundV3ResponsesTestV3Manifest, paintCorridorPlaygroundV3SkybrushV3Manifest, v3AssembledSmokeV3Manifest];
+
+for (const manifest of generatedV3Manifests) {
+  const report = validateDreamGameManifest(manifest);
+  if (!report.ok) {
+    throw new Error(`${manifest.id} failed validation: ${report.fatal.join("; ")}`);
+  }
+}
+
+export { generatedV3Manifests };

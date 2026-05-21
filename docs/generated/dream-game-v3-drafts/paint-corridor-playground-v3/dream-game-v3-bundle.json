@@ -1,0 +1,37 @@
+{
+  "slug": "paint-corridor-playground-v3",
+  "id": "paint-corridor-playground-v3-lab",
+  "label": "V3 三空间测试：颜料走廊操场",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "paint-corridor-playground-v3"
+  ],
+  "notes": {
+    "promptVersion": "2026-05-21-v3-base-contract",
+    "directorSource": "docs/generated/dream-game-v3-drafts/_smoke/paint-corridor-three-spaces-director.json",
+    "directorVersion": "three-space-director-2026-05-21",
+    "v3ContractVersion": "v3-base-engineering-contract-2026-05-21",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "model": "mixed",
+    "modelStages": {
+      "gameSpec": "gpt-5.4-medium",
+      "extension": "gpt-5.4-mini"
+    },
+    "postGenerationRepair": {
+      "type": "mechanical-build-fix",
+      "reason": "LLM extension used V3OccludingFrame props incorrectly, omitted LightBeam colors, and one effect layer used an invalid v2 layer value.",
+      "changedCreativeDesign": false
+    },
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3/manifest.ts"
+  }
+}

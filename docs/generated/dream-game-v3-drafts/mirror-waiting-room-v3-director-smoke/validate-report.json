@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: quality gate: single-space candidate is compact; this can be valid, but verify it does not feel like one interaction plus a short effect"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "quality gate: single-space candidate is compact; this can be valid, but verify it does not feel like one interaction plus a short effect"
+    ],
+    "stats": {
+      "specSprites": [
+        "blue_glow_spill",
+        "paper_step_contacts",
+        "ticket_stub_cluster",
+        "v3_empty_hotspot",
+        "waiting_room_mirror_system"
+      ],
+      "extensionSprites": [
+        "blue_glow_spill",
+        "paper_step_contacts",
+        "ticket_stub_cluster",
+        "waiting_room_mirror_system"
+      ],
+      "specEffects": [
+        "mirror_blue_glow",
+        "paper_hinge_flicker",
+        "stub_lift_wind"
+      ],
+      "extensionEffects": [
+        "mirror_blue_glow",
+        "paper_hinge_flicker",
+        "stub_lift_wind"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 7,
+        "walkableZones": 7,
+        "occludingFrames": 1,
+        "emptyHotspots": 1,
+        "anchoredRecords": 17,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 56,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 37
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 56,
+        "compositorAnchors": 1,
+        "extensionLineCount": 910,
+        "extensionViewCount": 56,
+        "frameCount": 1,
+        "levelCount": 1,
+        "motionBeatCount": 5,
+        "nonGroundWalkableZones": 5,
+        "objectCount": 5,
+        "stepReachWarningCount": 0,
+        "effectCount": 3
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

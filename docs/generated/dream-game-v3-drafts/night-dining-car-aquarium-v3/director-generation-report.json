@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "night-dining-car-aquarium-v3",
+  "id": "night-dining-car-aquarium-v3-lab",
+  "label": "V3 Night Dining Car Aquarium",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/night-dining-car-aquarium-v3/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/night-dining-car-aquarium-v3"
+}

@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "slug": "mirror-waiting-room-v3-director-smoke",
+  "id": "mirror-waiting-room-v3-director-smoke-lab",
+  "label": "V3 Mirror Waiting Room Smoke",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/mirror-waiting-room-v3-director-smoke",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone floor_zone has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "blue_glow_spill",
+        "paper_step_contacts",
+        "ticket_stub_cluster",
+        "v3_empty_hotspot",
+        "waiting_room_mirror_system"
+      ],
+      "extensionSprites": [
+        "blue_glow_spill",
+        "paper_step_contacts",
+        "ticket_stub_cluster",
+        "waiting_room_mirror_system"
+      ],
+      "specEffects": [
+        "mirror_blue_glow",
+        "paper_hinge_flicker",
+        "stub_lift_wind"
+      ],
+      "extensionEffects": [
+        "mirror_blue_glow",
+        "paper_hinge_flicker",
+        "stub_lift_wind"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 7,
+        "walkableZones": 7,
+        "occludingFrames": 1,
+        "emptyHotspots": 1,
+        "anchoredRecords": 16,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 56,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 37
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/mirror-waiting-room-v3-director-smoke"
+}

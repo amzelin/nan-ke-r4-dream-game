@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "fish-clock-market-v3-quality-gate",
+  "id": "fish-clock-market-v3-quality-gate-lab",
+  "label": "鱼钟地下市场",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/fish-clock-market-v3-quality-gate/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/fish-clock-market-v3-quality-gate"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "paint-corridor-playground-v3-anchored-readable",
+  "id": "paint-corridor-playground-v3-anchored-readable-lab",
+  "label": "V3 anchored readable paint corridor",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "paint-corridor-playground-v3-anchored-readable"
+  ],
+  "notes": {
+    "promptVersion": "2026-05-21-v3-readable-contract",
+    "directorSource": "docs/generated/dream-game-v3-drafts/_smoke/paint-corridor-three-spaces-director.json",
+    "directorVersion": "three-space-director-2026-05-21",
+    "v3ContractVersion": "v3-base-engineering-contract-2026-05-21f",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.5",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3-anchored-readable",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3-anchored-readable/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3-anchored-readable/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3-anchored-readable/manifest.ts"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "fatal": [
+    "v3 contract: objectSprites contains keys not used by GameSpec objects[].sprite: far_door_painting_frame, tiny_door_crack, wet_painting_frame",
+    "v3 contract: GameSpec uses dream-specific sprites that neither V3 base renderer nor extension renders: brush_tip, desk_cluster, desk_single, door_crack_light, far_door, frame_shadow, giant_brush, mini_classroom_painting, mini_painting_shiver, paint_corridor_depth, paint_drip, paint_footprints, paint_path, painting_frame, paper_wall, tiny_door, washed_sky, wet_path",
+    "v3 contract: GameSpec effects[].type lacks extension/base effect handler: corridor-extends-from-painting"
+  ],
+  "warnings": [
+    "v3 contract: level.width below 800 on a 960x540 renderer canvas: dark-art-classroom:360, wet-paint-corridor:520, washed-paper-playground:560"
+  ]
+}

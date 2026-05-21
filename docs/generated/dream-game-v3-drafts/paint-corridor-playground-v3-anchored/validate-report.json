@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: walkableZone yard-walk has no anchorId; visible surface and collision may drift apart"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone yard-walk has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "v3_compositor_dark_art_classroom",
+        "v3_compositor_washed_paper_playground",
+        "v3_compositor_wet_paint_corridor",
+        "v3_distant_door_small_painting",
+        "v3_empty_hotspot",
+        "v3_giant_paintbrush",
+        "v3_paint_corridor_extension",
+        "v3_painting_corridor_depth",
+        "v3_tiny_door_closed",
+        "v3_tiny_door_open",
+        "v3_triptych_wet_paintings"
+      ],
+      "extensionSprites": [
+        "v3_compositor_dark_art_classroom",
+        "v3_compositor_washed_paper_playground",
+        "v3_compositor_wet_paint_corridor",
+        "v3_distant_door_small_painting",
+        "v3_giant_paintbrush",
+        "v3_paint_corridor_extension",
+        "v3_painting_corridor_depth",
+        "v3_tiny_door_closed",
+        "v3_tiny_door_open",
+        "v3_triptych_wet_paintings"
+      ],
+      "specEffects": [
+        "frame-tremor",
+        "paint-drips",
+        "paint-ribbon-unfurl",
+        "receding-light",
+        "wet-footprints"
+      ],
+      "extensionEffects": [
+        "frame-tremor",
+        "paint-drips",
+        "paint-ribbon-unfurl",
+        "receding-light",
+        "wet-footprints"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 3,
+        "occludingFrames": 3,
+        "emptyHotspots": 4,
+        "anchoredRecords": 28,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 127,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 95
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

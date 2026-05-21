@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "slug": "glass-library-v3-llm-smoke",
+  "id": "glass-library-v3-llm-smoke-lab",
+  "label": "V3 LLM 烟测：玻璃图书馆",
+  "model": "mixed",
+  "modelStages": {
+    "gameSpec": "gpt-5.4-medium",
+    "extension": "gpt-5.4-mini"
+  },
+  "postGenerationRepair": {
+    "type": "mechanical-build-fix",
+    "reason": "LLM extension missed V3 primitive required props and DreamEffectRenderContext.effect access.",
+    "changedCreativeDesign": false
+  },
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/glass-library-v3-llm-smoke",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "tmp": ".tmp/dream-game-v3-generation/glass-library-v3-llm-smoke"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "glass-library-v3-llm-smoke",
+  "id": "glass-library-v3-llm-smoke-lab",
+  "label": "V3 LLM 烟测：玻璃图书馆",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "glass-library-v3-llm-smoke"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "notes": {
+    "promptVersion": "2026-05-21-v3-prompt-skeleton",
+    "directorSource": "docs/generated/dream-game-v3-drafts/_smoke/mock-director.json",
+    "directorVersion": "mock-director-2026-05-21",
+    "capabilityVersion": "v3-capability-min-2026-05-21",
+    "capabilityInjectionMode": "contract",
+    "selectedCapabilities": [
+      "walkable_surface_v3",
+      "occluding_frame",
+      "continuous_motion_timeline",
+      "attached_effects"
+    ],
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "model": "mixed",
+    "modelStages": {
+      "gameSpec": "gpt-5.4-medium",
+      "extension": "gpt-5.4-mini"
+    },
+    "postGenerationRepair": {
+      "type": "mechanical-build-fix",
+      "reason": "LLM extension missed V3 primitive required props and DreamEffectRenderContext.effect access.",
+      "changedCreativeDesign": false
+    },
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/glass-library-v3-llm-smoke",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  }
+}

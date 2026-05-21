@@ -1,0 +1,329 @@
+{
+  "slug": "night-dining-car-aquarium-v3",
+  "id": "night-dining-car-aquarium-v3-lab",
+  "label": "V3 Night Dining Car Aquarium",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "I am sitting in an empty train dining car at night. The windows show a black sea instead of tracks, and the sea moves beside the train. On the table there is a glass of water with a tiny station visible inside it. When I touch the glass, small fish swim out, but they only move inside the pale light cast by the windows. The aisle floor slowly ripples like shallow water. At the far end, the conductor opens the door, but behind the door is another view of the same dining car, smaller and blue.",
+  "dreamCore": "An empty night dining car holds a tiny station in a glass while fish obey the window light and a smaller blue car appears behind the far door.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "An empty train dining car at night.",
+      "The windows show a black sea moving beside the train.",
+      "A glass of water on the table contains a tiny station.",
+      "Touching the glass releases small fish.",
+      "The fish move only inside the pale window light.",
+      "The aisle floor ripples like shallow water.",
+      "A conductor opens the far door.",
+      "Behind the door is the same dining car, smaller and blue."
+    ],
+    "allowedReadabilityExpansion": [
+      "Use a side-on dining car shell with tables, seats, windows, aisle, and far door.",
+      "Show the station as a tiny lit platform silhouette inside the glass.",
+      "Render the fish path as clipped to visible light bands on the floor and seats."
+    ],
+    "rejectedExpansions": [
+      "Do not turn the sea into an explorable exterior.",
+      "Do not add passengers or dialogue.",
+      "Do not turn the blue car into a separate generic portal level."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as the player seated in a mostly side-on dining car bay.",
+    "mainSpatialRead": "The player, table glass, window light, aisle, and far door must share one clear car interior.",
+    "mustRecognize": [
+      "the table glass with tiny station",
+      "the black sea in the windows",
+      "the far conductor door"
+    ],
+    "scaleStrategy": "normal",
+    "scaleReference": [
+      "tables and paired seats",
+      "window height against the player"
+    ],
+    "visualReadingOrder": [
+      "car interior shell and sea windows",
+      "table glass with tiny station",
+      "far door and blue repeat beyond"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "the night dining car",
+    "phaseVsSceneReason": "Sea motion, fish release, and floor ripples are state changes in one car, while the blue repeat only becomes a threshold view when the far door opens.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "State changes come from touching the glass or reaching the far door."
+  },
+  "scenePlan": [
+    {
+      "id": "night-dining-car",
+      "role": "core",
+      "place": "the main dining car interior",
+      "coreSpaceRead": "A long car with windows on one side, tables in bays, a shallow central aisle, and a far end door.",
+      "largestShape": "the full car shell",
+      "scaleIntent": "The car should feel slightly empty and long but still human-sized.",
+      "scaleReference": [
+        "seat backs",
+        "table width",
+        "door height"
+      ],
+      "layers": {
+        "background": "Black sea bands slide through the windows.",
+        "midground": "Window light falls in pale vertical strips across tables and aisle.",
+        "ground": "The aisle floor is walkable and gently ripples.",
+        "world": "Tables, seats, glass, and far conductor door share one aligned interior.",
+        "foreground": "Near seat edges and table corners can partially frame the player."
+      },
+      "mainInteraction": {
+        "focus": "the glass on the table",
+        "playerGesture": "The player reaches and touches the glass.",
+        "preRead": "A tiny station is visible inside the still water.",
+        "worldResponse": "Small fish swim out and remain constrained to the pale window light bands.",
+        "responseFrames": [
+          "station visible in glass",
+          "fish emerge at the rim",
+          "fish circulate only in light strips"
+        ],
+        "playableConsequence": "The car gains moving fish guides and the far end becomes the next strong draw."
+      },
+      "visualRisk": "If the light mask is weak, the fish will look random instead of rule-bound.",
+      "mustShow": [
+        "black sea at windows",
+        "glass with tiny station",
+        "fish only inside pale window light",
+        "rippling aisle floor"
+      ]
+    },
+    {
+      "id": "blue-door-view",
+      "role": "threshold",
+      "place": "the view behind the far door",
+      "coreSpaceRead": "The opened door frames a smaller blue version of the same dining car.",
+      "largestShape": "the end door frame",
+      "scaleIntent": "The nested car should feel compressed and distant, not fully enterable.",
+      "scaleReference": [
+        "door frame size",
+        "smaller repeated tables"
+      ],
+      "layers": {
+        "background": "Blue-tinted repeat windows and bays recede inside the framed view.",
+        "midground": "The conductor and door leaf mark the threshold.",
+        "ground": "The main aisle still remains the player's footing.",
+        "world": "The blue repeat keeps the same layout but at reduced scale.",
+        "foreground": "The door frame clips the nested car hard."
+      },
+      "mainInteraction": {
+        "focus": "the far door area",
+        "playerGesture": "The player approaches the conductor end and pauses at the threshold.",
+        "preRead": "The closed door ends the long aisle.",
+        "worldResponse": "The conductor opens it to reveal the smaller blue repeat beyond.",
+        "responseFrames": [
+          "closed end door",
+          "door opening with conductor",
+          "blue smaller car framed behind"
+        ],
+        "playableConsequence": "The player gains a threshold viewpoint shift rather than a full new route."
+      },
+      "visualRisk": "If the nested car is too large or enterable, the source image becomes a normal portal.",
+      "mustShow": [
+        "conductor opens the far door",
+        "same dining car behind the door",
+        "smaller and blue repeat"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "dining_car_space_system",
+    "dominantFrame": "It owns the full dining car shell from near seats to far door and all window bays.",
+    "ownsInternalSubjects": [
+      "windows and black sea",
+      "tables seats aisle and floor ripple",
+      "far door and blue nested view"
+    ],
+    "stateFlags": [
+      "fish_released",
+      "door_revealed"
+    ],
+    "hotspotsOnlyObjects": [
+      "table_glass_station"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate windows",
+      "duplicate far door view",
+      "separate floating floor tiles"
+    ],
+    "whyOneCompositor": "One painted spatial system keeps the long car, clipped light bands, and nested door view coherent."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "vehicle",
+      "door",
+      "window"
+    ],
+    "frame": "Use the car wall, window frames, seat bays, and end door as fixed readable boundaries.",
+    "inside": "Keep the player side readable as a narrow aisle with repeated table bays and one reachable glass.",
+    "outside": "Show the sea only as a side-moving black band through the window rectangles.",
+    "occlusion": "Window frames bound the sea, light masks bound the fish, and the end door frame clips the blue repeat.",
+    "movingParts": [
+      "sea drift at windows",
+      "door swing at far end",
+      "floor ripple shading"
+    ],
+    "scaleReferences": [
+      "seat backs",
+      "tabletop",
+      "door frame"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "The aisle floor is already the traversable surface, and its ripple is a visual state rather than a new route.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The player stays in the main aisle and only gains the far threshold view.",
+    "visualCollisionMapping": "A simple aisle walkable zone aligns under the rippling floor texture.",
+    "nextInteractionPosition": "The far door hotspot waits at the aisle end."
+  },
+  "motionPlan": [
+    {
+      "id": "sea-beside-train",
+      "trigger": "scene_start",
+      "movingSubject": "black sea outside the windows",
+      "pathOrChange": "The sea scrolls laterally past each window frame at a steady rate.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "dark water line at left window edge",
+        "water band centered in windows",
+        "water line exits at right edge"
+      ],
+      "resultingState": "The car feels in motion while the interior stays still.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "aisle-water-ripple",
+      "trigger": "scene_start",
+      "movingSubject": "aisle floor surface",
+      "pathOrChange": "Shallow ripple bands travel slowly along the floor without changing the walkable contour.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "mostly flat floor sheen",
+        "crest lines bend across aisle",
+        "sheen settles and repeats"
+      ],
+      "resultingState": "The floor reads as solid but water-like.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "fish-from-glass",
+      "trigger": "fish_released",
+      "movingSubject": "small fish group",
+      "pathOrChange": "Fish emerge from the glass rim and redistribute only within the nearest visible window light bands.",
+      "timing": "gesture",
+      "readableFrames": [
+        "still glass with station",
+        "fish break from glass edge",
+        "fish orbit inside light strips"
+      ],
+      "resultingState": "The fish remain active only where pale light falls.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "conductor-opens-door",
+      "trigger": "door_revealed",
+      "movingSubject": "conductor and far door",
+      "pathOrChange": "The conductor opens the end door to expose a smaller blue repeat of the same car.",
+      "timing": "door_open",
+      "readableFrames": [
+        "closed door at aisle end",
+        "door swings with conductor silhouette",
+        "blue nested car held in frame"
+      ],
+      "resultingState": "The threshold view remains visible as a distant repeat.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Touch the table glass.",
+      "visibleChange": "Fish leave the glass and start obeying the window light.",
+      "responseMode": "group_behavior",
+      "stateFlag": "fish_released",
+      "persistent": true
+    },
+    {
+      "action": "Walk to the far end after the fish event.",
+      "visibleChange": "The conductor opens the end door and reveals the smaller blue repeat car.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "door_revealed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "dining_car_space_system",
+      "purpose": "Draw the full car shell, windows, sea framing, aisle, tables, door, and blue nested view states.",
+      "state": "always"
+    },
+    {
+      "id": "table_glass_station",
+      "purpose": "Draw the glass hotspot with the tiny station visible inside before release.",
+      "state": "before"
+    },
+    {
+      "id": "fish_group",
+      "purpose": "Draw the released fish moving within window light masks.",
+      "state": "after"
+    },
+    {
+      "id": "conductor_door_actor",
+      "purpose": "Draw the conductor silhouette and the readable door opening action.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "window_light_mask",
+      "trigger": "scene_start",
+      "visualJob": "Attach pale light bands to the window bays and use them as the fish movement mask."
+    },
+    {
+      "id": "aisle_ripple_surface",
+      "trigger": "scene_start",
+      "visualJob": "Attach animated ripple shading to the aisle floor while preserving clear footing."
+    },
+    {
+      "id": "glass_water_glint",
+      "trigger": "fish_released",
+      "visualJob": "Attach a brief water disturbance to the glass when the fish exit."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one heroCompositor for the whole car, small hotspot objects for interaction, and timeline state flags to reveal fish behavior and the framed blue repeat.",
+    "avoid": [
+      "Do not split the car into generic room chunks.",
+      "Do not let fish swim outside the light bands.",
+      "Do not make the blue repeat a free-roaming second map."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the glass releases fish that immediately prove the window light rule.",
+    "weakPoint": "The blue nested car can lose scale clarity if the door frame and repeat proportions are not strict.",
+    "doNotOvergeneralize": "This should stay a single long vehicle interior with one framed recursion, not a reusable portal train template."
+  }
+}

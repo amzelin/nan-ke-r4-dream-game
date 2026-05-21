@@ -1,0 +1,68 @@
+{
+  "slug": "v3-prompt-smoke-glass-library",
+  "id": "v3-prompt-smoke-glass-library-lab",
+  "label": "V3 Prompt 烟测：玻璃图书馆",
+  "directorVersion": "mock-director-2026-05-21",
+  "sourceDreamText": "我在一间像图书馆的玻璃走廊里，书架中间有一扇很窄的窗。窗后不是外面，而是一条黑色水道。几本书自己从书架上滑出来，页边一段段摊开，变成能踩过去的纸桥。我走到窗框前时，水道里浮起一盏小灯，灯光被窗框挡住，只照亮桥的尽头。",
+  "dreamCore": "熟悉的图书馆走廊突然变成通向窗内水道的通路，书页既是知识也是危险的桥。",
+  "continuityStrategy": {
+    "type": "single-core-space-with-phases",
+    "reason": "走廊、窗框、水道和纸桥属于同一空间系统，不应拆成多个真实地点。",
+    "levelsExpected": 1
+  },
+  "scenePlan": [
+    {
+      "id": "glass-library-corridor",
+      "role": "core",
+      "place": "玻璃图书馆走廊",
+      "readableObjects": ["玻璃墙", "书架", "窄窗框", "窗后黑水道", "书页纸桥", "小灯"],
+      "initialRead": "玩家站在走廊左侧，书架和窄窗框在中右侧，窗后是被框住的黑色水道。"
+    }
+  ],
+  "playableSpacePlan": {
+    "needed": true,
+    "meaning": "书页从书架滑出后成为可踩的纸桥，让玩家能从走廊走到窗框前。",
+    "surfaceSource": "visible pages unfolding from the shelf",
+    "mustAlignVisibleSurface": true,
+    "dropThroughAllowed": true
+  },
+  "spatialSystemRecipe": {
+    "type": "framed-inside-outside",
+    "frameObject": "narrow library window",
+    "insideSpace": "black canal behind the window",
+    "outsideSpace": "library corridor",
+    "occlusionRequirement": "canal light, ripples, and shadows stay inside the window frame"
+  },
+  "motionPlan": [
+    {
+      "id": "pages-unfold-bridge",
+      "trigger": "touch first sliding book",
+      "start": "books slide out of the shelf",
+      "middle": "page strips extend one by one and lower into steps",
+      "result": "paper bridge becomes walkable and reaches the window"
+    },
+    {
+      "id": "canal-light-rise",
+      "trigger": "approach the window after crossing the bridge",
+      "start": "black canal is almost empty",
+      "middle": "a small lamp rises and sends ripples against the frame",
+      "result": "warm light stays trapped inside the window and marks the ending"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "paper-dust",
+      "meaning": "old paper fibers drift down from unfolding pages",
+      "motion": "downward drift bound to paper bridge"
+    },
+    {
+      "id": "canal-ripple-light",
+      "meaning": "lamp light trembling on water inside the frame",
+      "motion": "bounded ripple and beam"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "visible pages become the route, then the route makes the framed canal readable",
+    "avoid": ["do not split the window canal into a separate level", "do not use a generic full-screen glow", "do not create invisible platforms away from the page strips"]
+  }
+}

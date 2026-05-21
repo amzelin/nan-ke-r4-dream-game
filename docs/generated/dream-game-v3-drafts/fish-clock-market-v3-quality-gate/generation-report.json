@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "slug": "fish-clock-market-v3-quality-gate",
+  "id": "fish-clock-market-v3-quality-gate-lab",
+  "label": "鱼钟地下市场",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/fish-clock-market-v3-quality-gate",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone market-start-dry-landing has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "fish_clock_head",
+        "fish_clock_shadow",
+        "market_freezer_space_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "fish_clock_head",
+        "fish_clock_shadow",
+        "market_freezer_space_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "clock_shadow_swim",
+        "corridor_lights_dimming",
+        "door_condensation_glint",
+        "sound_gate_muffle",
+        "waterline_retreat_effect"
+      ],
+      "extensionEffects": [
+        "clock_shadow_swim",
+        "corridor_lights_dimming",
+        "door_condensation_glint",
+        "sound_gate_muffle",
+        "waterline_retreat_effect"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 10,
+        "occludingFrames": 4,
+        "emptyHotspots": 4,
+        "anchoredRecords": 29,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 57,
+        "highLuminanceCount": 10,
+        "lowLuminanceCount": 35
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 57,
+        "compositorAnchors": 2,
+        "extensionLineCount": 970,
+        "extensionViewCount": 66,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 10,
+        "nonGroundWalkableZones": 7,
+        "objectCount": 8,
+        "stepReachWarningCount": 0,
+        "effectCount": 6
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/fish-clock-market-v3-quality-gate"
+}

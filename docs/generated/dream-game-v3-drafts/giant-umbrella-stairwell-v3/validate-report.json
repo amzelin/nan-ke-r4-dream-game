@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "stairwell_vertical_system",
+        "umbrella_bird_window_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "stairwell_vertical_system",
+        "umbrella_bird_window_system"
+      ],
+      "specEffects": [
+        "frozen_droplet_glint",
+        "rain_sheet_outside",
+        "shadow_step_edge",
+        "umbrella_fold_and_bird",
+        "wall_damp_climb"
+      ],
+      "extensionEffects": [
+        "frozen_droplet_glint",
+        "rain_sheet_outside",
+        "shadow_step_edge",
+        "umbrella_fold_and_bird",
+        "wall_damp_climb"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 13,
+        "walkableZones": 12,
+        "occludingFrames": 5,
+        "emptyHotspots": 4,
+        "anchoredRecords": 30,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 75,
+        "highLuminanceCount": 3,
+        "lowLuminanceCount": 56
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 75,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1158,
+        "extensionViewCount": 70,
+        "frameCount": 5,
+        "levelCount": 2,
+        "motionBeatCount": 10,
+        "nonGroundWalkableZones": 9,
+        "objectCount": 6,
+        "stepReachWarningCount": 0,
+        "effectCount": 5
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

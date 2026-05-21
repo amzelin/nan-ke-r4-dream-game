@@ -1,0 +1,348 @@
+{
+  "slug": "fish-clock-market-v3-quality-gate",
+  "id": "fish-clock-market-v3-quality-gate-lab",
+  "label": "鱼钟地下市场",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我在一个深夜的地下菜市场，所有摊位都关着卷帘门。顶上的旧鱼钟每跳一下，地面的水就向前退一格，露出一排像鱼骨一样的浅台阶。我需要踩着这些鱼骨台阶到水产摊的冰柜前。冰柜玻璃里不是鱼，而是一条很窄的走廊，走廊尽头有人把灯一盏盏关掉。和冰柜把手互动后，玻璃门缓慢打开，里面的走廊变成第二个空间；走进去后，卷帘门外的市场声音被关在身后，只剩下鱼钟的影子在墙上继续游动。",
+  "dreamCore": "A shut midnight market uses clock-timed water retreat to reveal fishbone steps into a freezer corridor.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "The underground market is at night with shuttered stalls.",
+      "An old fish clock above ticks and water retreats one step each tick.",
+      "Fishbone-like shallow steps lead to the seafood freezer.",
+      "The freezer glass shows a narrow corridor with lights shutting off one by one.",
+      "The freezer handle opens the glass and the corridor becomes a second space.",
+      "Market sound stays behind and only the fish clock shadow keeps moving inside."
+    ],
+    "allowedReadabilityExpansion": [
+      "The retreating water aligns to visible stair treads.",
+      "The freezer door frame stays readable as a threshold.",
+      "The corridor wall receives the moving clock shadow."
+    ],
+    "rejectedExpansions": [
+      "No extra vendors or creatures appear.",
+      "No chase, combat, or puzzle beyond timing and entry.",
+      "No symbolic fish world replaces the market."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as a flooded aisle in a closed basement market.",
+    "mainSpatialRead": "The player reads a clock above, steps emerging below, and the target freezer ahead.",
+    "mustRecognize": [
+      "old fish clock",
+      "fishbone steps",
+      "freezer with corridor inside"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "roll-up stall doors",
+      "freezer handle",
+      "shallow stair treads"
+    ],
+    "visualReadingOrder": [
+      "clock and closed market shell",
+      "retreating water and fishbone route",
+      "freezer corridor and handle"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "The market aisle and freezer threshold carry the dream.",
+    "phaseVsSceneReason": "Water retreat and door opening are market phases, while the entered corridor is a true threshold space.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Every transition comes from the clock state or the freezer door state."
+  },
+  "scenePlan": [
+    {
+      "id": "shuttered-market-aisle",
+      "role": "core",
+      "place": "The flooded aisle of the underground market.",
+      "coreSpaceRead": "A narrow aisle points toward a seafood freezer under an old fish clock.",
+      "largestShape": "The line of shuttered stalls and the freezer block.",
+      "scaleIntent": "The aisle feels cramped and walkable only where the source steps appear.",
+      "scaleReference": [
+        "stall shutters",
+        "freezer height",
+        "player against stair depth"
+      ],
+      "layers": {
+        "background": "Closed shutters and dim market wall.",
+        "midground": "Freezer front with corridor visible in glass.",
+        "ground": "Flooded floor with fishbone treads emerging forward.",
+        "world": "Clock above drives the water state.",
+        "foreground": "Door frame edges and wet reflections."
+      },
+      "mainInteraction": {
+        "focus": "The freezer handle.",
+        "playerGesture": "Cross the revealed treads and pull the handle.",
+        "preRead": "The corridor is visible but blocked behind glass.",
+        "worldResponse": "The glass door opens slowly and the corridor aligns as enterable depth.",
+        "responseFrames": [
+          "handle touched",
+          "door half open with frame still visible",
+          "open threshold with corridor walk-in"
+        ],
+        "playableConsequence": "A second space becomes reachable."
+      },
+      "visualRisk": "The steps may look like decoration unless each tread stays visibly above the water line.",
+      "mustShow": [
+        "shuttered stalls",
+        "fish clock",
+        "retreating water",
+        "fishbone steps",
+        "freezer corridor behind glass"
+      ]
+    },
+    {
+      "id": "freezer-corridor-inside",
+      "role": "closure",
+      "place": "Inside the narrow corridor beyond the freezer glass.",
+      "coreSpaceRead": "The market is now behind a door frame and a thin hall pulls forward into dimming light.",
+      "largestShape": "The corridor tube with a wall for the clock shadow.",
+      "scaleIntent": "The corridor feels tighter than the market and isolates the player.",
+      "scaleReference": [
+        "door frame behind",
+        "hall width against player body",
+        "ceiling light spacing"
+      ],
+      "layers": {
+        "background": "Far end where lights go dark in sequence.",
+        "midground": "Corridor walls with the swimming shadow.",
+        "ground": "Straight narrow walk strip.",
+        "world": "Muted outside market beyond the threshold.",
+        "foreground": "Freezer frame clipping the entry view."
+      },
+      "mainInteraction": {
+        "focus": "The act of stepping fully inside.",
+        "playerGesture": "Pass the frame until the market side is left behind.",
+        "preRead": "The open door still shows the market outside.",
+        "worldResponse": "Market sound cuts off and only the clock shadow keeps moving on the wall.",
+        "responseFrames": [
+          "one foot across threshold",
+          "sound boundary closes",
+          "inside stillness with moving shadow"
+        ],
+        "playableConsequence": "The dream resolves as sealed interior afterimage."
+      },
+      "visualRisk": "The corridor can become a generic hallway if the freezer frame and market origin disappear.",
+      "mustShow": [
+        "freezer doorway as origin",
+        "lights shutting off one by one",
+        "market sound left behind",
+        "moving fish clock shadow"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "market_freezer_space_system",
+    "dominantFrame": "It owns the whole aisle, freezer front, revealed treads, and corridor read through the glass.",
+    "ownsInternalSubjects": [
+      "shuttered stalls",
+      "flood water",
+      "fishbone treads",
+      "freezer frame",
+      "corridor interior"
+    ],
+    "stateFlags": [
+      "water_step_1",
+      "water_step_2",
+      "freezer_open",
+      "inside_corridor"
+    ],
+    "hotspotsOnlyObjects": [
+      "freezer_handle"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "corridor lights",
+      "glass door frame",
+      "fishbone step pieces"
+    ],
+    "whyOneCompositor": "One painted system keeps the route, threshold, and clipping aligned."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "corridor",
+      "door",
+      "window"
+    ],
+    "frame": "The freezer glass and door frame remain visible before and after entry.",
+    "inside": "The market side reads as a wet aisle with shallow exposed treads.",
+    "outside": "The second side reads as a thin corridor already present behind the glass.",
+    "occlusion": "The freezer frame clips corridor depth and hides the player during threshold crossing.",
+    "movingParts": [
+      "retreating water edge",
+      "opening glass door",
+      "sequential corridor lights"
+    ],
+    "scaleReferences": [
+      "stall shutters",
+      "handle size",
+      "light spacing"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The flooded floor must visibly transform into a standable route to the freezer.",
+    "beforeCarrier": "The route is hidden under shallow market water.",
+    "originSurface": "The first visible stair edge starts in the aisle floor directly ahead of the player.",
+    "continuousGrowthFrames": [
+      "water covers the aisle",
+      "one new fishbone tread emerges per clock tick",
+      "a full staggered line reaches the freezer"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "water_step_2",
+    "playerRoute": "The player crosses the exposed treads to the freezer handle, then enters the corridor.",
+    "visualCollisionMapping": "Each visible tread owns its walkable zone and the water gaps stay non-walkable.",
+    "nextInteractionPosition": "The next interaction sits at the freezer handle on the final tread."
+  },
+  "motionPlan": [
+    {
+      "id": "clock-water-retreat",
+      "trigger": "scene_start",
+      "movingSubject": "Fish clock and floor water edge.",
+      "pathOrChange": "Each clock tick pulls the water forward and reveals one more stair segment toward the freezer.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "clock poised and floor flooded",
+        "water edge slides one step and a tread appears",
+        "route segment holds until the next tick"
+      ],
+      "resultingState": "A readable staggered path remains exposed.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "freezer-door-open",
+      "trigger": "freezer_handle_pulled",
+      "movingSubject": "The freezer glass door.",
+      "pathOrChange": "The glass swings or slides slowly open while keeping the frame readable.",
+      "timing": "door_open",
+      "readableFrames": [
+        "closed glass with corridor inside",
+        "half-open frame with growing depth gap",
+        "open threshold aligned for entry"
+      ],
+      "resultingState": "The corridor is now a reachable interior.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "corridor-lights-dimming",
+      "trigger": "freezer_open",
+      "movingSubject": "The corridor lights at the far end.",
+      "pathOrChange": "Lights shut off one by one from deep end toward mid hall.",
+      "timing": "light_push",
+      "readableFrames": [
+        "all visible points lit",
+        "far lamp off and depth thins",
+        "only near darkness and wall shadow remain"
+      ],
+      "resultingState": "The corridor feels active but nearly silent.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "clock-shadow-swim",
+      "trigger": "inside_corridor",
+      "movingSubject": "The fish clock shadow on the corridor wall.",
+      "pathOrChange": "A fish-like shadow glides along the wall in a looping pass.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "wall empty for a beat",
+        "shadow crosses the wall",
+        "shadow exits and repeats later"
+      ],
+      "resultingState": "The only persistent motion is the clock shadow.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Wait through clock ticks and step onto each exposed tread.",
+      "visibleChange": "Water retreats in timed increments and the route extends.",
+      "responseMode": "transformation",
+      "stateFlag": "water_step_2",
+      "persistent": true
+    },
+    {
+      "action": "Pull the freezer handle.",
+      "visibleChange": "The glass door opens and the corridor becomes enterable depth.",
+      "responseMode": "motion",
+      "stateFlag": "freezer_open",
+      "persistent": true
+    },
+    {
+      "action": "Walk through the freezer frame.",
+      "visibleChange": "Market sound cuts off and the corridor keeps only the moving clock shadow.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "inside_corridor",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "player_avatar",
+      "purpose": "The player body and stepping read.",
+      "state": "always"
+    },
+    {
+      "id": "market_freezer_space_system",
+      "purpose": "The aisle, water, steps, freezer, and embedded corridor.",
+      "state": "always"
+    },
+    {
+      "id": "fish_clock_head",
+      "purpose": "The visible clock source above the aisle.",
+      "state": "always"
+    },
+    {
+      "id": "freezer_handle",
+      "purpose": "The only explicit hotspot before entry.",
+      "state": "always"
+    },
+    {
+      "id": "fish_clock_shadow",
+      "purpose": "The corridor wall shadow after entry.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "waterline_retreat_effect",
+      "trigger": "scene_start",
+      "visualJob": "It attaches to the floor water edge and marks each retreat step."
+    },
+    {
+      "id": "door_condensation_glint",
+      "trigger": "freezer_handle_pulled",
+      "visualJob": "It attaches to the freezer glass and keeps the threshold readable while opening."
+    },
+    {
+      "id": "sound_gate_muffle",
+      "trigger": "inside_corridor",
+      "visualJob": "It attaches to the freezer frame and marks the market sound cutoff."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful market compositor with timed surface reveal, then a framed threshold shift into the corridor.",
+    "avoid": [
+      "Do not spawn floating platforms unrelated to the floor pattern.",
+      "Do not lose the freezer frame when the corridor becomes playable.",
+      "Do not turn the corridor into a long generic level."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "The water retreats on each fish clock tick and exposes a visible source-shaped route.",
+    "weakPoint": "The corridor must stay legible as freezer interior before and after entry.",
+    "doNotOvergeneralize": "This is a clock-timed threshold market, not a reusable sewer or platform corridor template."
+  }
+}

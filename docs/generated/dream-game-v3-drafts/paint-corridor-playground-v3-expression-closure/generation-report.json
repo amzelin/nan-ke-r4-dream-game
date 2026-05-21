@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "slug": "paint-corridor-playground-v3-expression-closure",
+  "id": "paint-corridor-playground-v3-expression-closure-lab",
+  "label": "V3 expression closure paint corridor",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3-expression-closure",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "paint_corridor_v3_dark_classroom_compositor",
+        "paint_corridor_v3_washed_playground_compositor",
+        "paint_corridor_v3_wet_corridor_compositor",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "paint_corridor_v3_dark_classroom_compositor",
+        "paint_corridor_v3_washed_playground_compositor",
+        "paint_corridor_v3_wet_corridor_compositor"
+      ],
+      "specEffects": [
+        "paint-corridor-pulls-out",
+        "paint-drips-from-frame",
+        "receding-classroom-light-in-crack",
+        "single-heavy-brush-drip",
+        "tiny-framed-origin-tremble",
+        "washed-paper-sky-bands",
+        "wet-footprints-remember-steps"
+      ],
+      "extensionEffects": [
+        "paint-corridor-pulls-out",
+        "paint-drips-from-frame",
+        "receding-classroom-light-in-crack",
+        "single-heavy-brush-drip",
+        "tiny-framed-origin-tremble",
+        "washed-paper-sky-bands",
+        "wet-footprints-remember-steps"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 18,
+        "walkableZones": 10,
+        "occludingFrames": 3,
+        "emptyHotspots": 7,
+        "anchoredRecords": 33,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 96,
+        "highLuminanceCount": 4,
+        "lowLuminanceCount": 59
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/paint-corridor-playground-v3-expression-closure"
+}

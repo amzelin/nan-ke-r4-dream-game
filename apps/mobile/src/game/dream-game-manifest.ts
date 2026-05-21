@@ -1,7 +1,8 @@
 import type { DreamRendererExtension } from "./dream-renderer-extension";
 import type { PixelDreamV2GameSpec } from "./pixel-dream-v2-spec";
+import type { PixelDreamV3GameSpec } from "./pixel-dream-v3-runtime-types";
 
-export interface DreamGameManifest {
+export interface DreamGameV2Manifest {
   id: string;
   slug: string;
   label: string;
@@ -11,6 +12,19 @@ export interface DreamGameManifest {
   extension?: DreamRendererExtension;
   aliases?: string[];
 }
+
+export interface DreamGameV3Manifest {
+  id: string;
+  slug: string;
+  label: string;
+  renderer: "v3";
+  status: "accepted" | "candidate";
+  spec: PixelDreamV3GameSpec;
+  extension?: DreamRendererExtension;
+  aliases?: string[];
+}
+
+export type DreamGameManifest = DreamGameV2Manifest | DreamGameV3Manifest;
 
 export interface DreamGameValidationReport {
   ok: boolean;

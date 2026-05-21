@@ -1,0 +1,298 @@
+{
+  "slug": "mirror-waiting-room-v3-director-smoke",
+  "id": "mirror-waiting-room-v3-director-smoke-lab",
+  "label": "V3 Mirror Waiting Room Smoke",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "I am in an old waiting room. On the wall there is a very narrow mirror. Inside the mirror I do not see myself; I see a night bus cabin slowly passing. Paper ticket stubs on the counter are lifted by wind, stick to the mirror edge, and unfold into small paper steps I can climb. When I stand close to the mirror, someone in the bus window turns off the lights, and the whole waiting room is left with only a little blue glow inside the mirror.",
+  "dreamCore": "An old waiting room where ticket stubs climb a narrow mirror that contains a passing night bus instead of the player's reflection.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "old waiting room",
+      "very narrow wall mirror",
+      "no self reflection",
+      "night bus cabin slowly passing inside mirror",
+      "paper ticket stubs on counter",
+      "wind lifts stubs",
+      "stubs stick to mirror edge",
+      "stubs unfold into small paper steps",
+      "player can climb them",
+      "standing close to mirror triggers lights off in bus window",
+      "waiting room left with little blue glow inside mirror"
+    ],
+    "allowedReadabilityExpansion": [
+      "bench or counter shape to establish waiting room scale",
+      "mirror frame and edge thickness for readable attachment points",
+      "visible bus window row and seat silhouettes inside mirror",
+      "paper hinge-like unfolding so steps read as walkable",
+      "blue spill light touching nearby wall and floor after blackout"
+    ],
+    "rejectedExpansions": [
+      "entering a full bus interior as a separate level",
+      "new identities or dialogue for the person in the bus window",
+      "backstory for the station or bus route",
+      "symbolic explanation of mirror or smoke",
+      "extra hazards, chase, or puzzle systems"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "In a worn waiting room beside a counter facing a wall with a thin vertical mirror.",
+    "mainSpatialRead": "Counter and loose ticket stubs sit below the narrow mirror; the mirror contains a moving bus view and later becomes reachable by paper steps growing up its edge.",
+    "mustRecognize": [
+      "narrow mirror",
+      "counter with ticket stubs",
+      "bus cabin visible inside mirror",
+      "paper steps attached to mirror edge",
+      "figure in bus window"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "counter height",
+      "bench or chair",
+      "mirror narrower than player body",
+      "bus seat silhouettes inside mirror"
+    ],
+    "visualReadingOrder": [
+      "old waiting room and thin mirror",
+      "moving night bus inside mirror instead of reflection",
+      "ticket stubs lifting into climbable steps and final blue blackout glow"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "old waiting room with narrow mirror wall and counter",
+    "phaseVsSceneReason": "Bus motion, paper stair growth, and blackout are state changes in one room centered on one mirror boundary, not separate places.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "All changes must emerge from mirror, tickets, wind, proximity, and light state."
+  },
+  "scenePlan": [
+    {
+      "id": "waiting-room-core",
+      "role": "core",
+      "place": "old waiting room facing the narrow mirror wall",
+      "coreSpaceRead": "A shallow room with counter below a very thin mirror; the mirror alone shows a slowly passing bus cabin.",
+      "largestShape": "the wall with narrow mirror slit",
+      "scaleIntent": "cramped human scale with the mirror feeling too narrow to trust",
+      "scaleReference": [
+        "counter",
+        "bench",
+        "ticket stubs",
+        "player against mirror width"
+      ],
+      "layers": {
+        "background": "aged wall, dim room shell",
+        "midground": "narrow mirror with bus windows sliding within it",
+        "ground": "floor and player standing space",
+        "world": "counter with loose ticket stubs under mirror",
+        "foreground": "occluding frame edge and occasional lifted paper near camera"
+      },
+      "mainInteraction": {
+        "focus": "ticket stubs at the counter and mirror edge",
+        "playerGesture": "approach the counter, trigger the lift, climb the unfolded paper steps, stand close to the mirror",
+        "preRead": "Stubs lie flat while bus windows drift slowly inside the mirror.",
+        "worldResponse": "Wind lifts stubs, they stick and hinge outward into tiny steps along the mirror edge; near the top, a figure in the bus window cuts the bus lights and the room drops into blue mirror glow.",
+        "responseFrames": [
+          "flat stubs and lit bus cabin",
+          "stubs flutter, attach, and unfold into steps",
+          "player near mirror, bus lights off, room dimmed to blue"
+        ],
+        "playableConsequence": "A new climb route appears and the room state changes to dark blue closure."
+      },
+      "visualRisk": "The mirror may read as a normal reflection or the paper steps may look like floating platforms if attachment and scale are weak.",
+      "mustShow": [
+        "very narrow mirror",
+        "night bus cabin slowly passing inside mirror",
+        "ticket stubs becoming steps on mirror edge",
+        "blue glow after bus lights go off"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "waiting_room_mirror_system",
+    "dominantFrame": "The whole waiting-room wall system with counter, narrow mirror frame, bus interior seen within it, and attached paper stair growth.",
+    "ownsInternalSubjects": [
+      "mirror frame",
+      "bus window row",
+      "seat silhouettes",
+      "figure in bus window",
+      "ticket attachment points",
+      "blue interior glow"
+    ],
+    "stateFlags": [
+      "paper_steps_grown",
+      "player_near_mirror",
+      "bus_lights_off"
+    ],
+    "hotspotsOnlyObjects": [
+      "loose counter stubs before lift",
+      "climb contact points on paper steps"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "separate full bus sprite outside the mirror",
+      "duplicate bus figure outside the mirror",
+      "free-floating generic stair tiles"
+    ],
+    "whyOneCompositor": "The dream depends on one coherent boundary image where room, mirror, bus, paper steps, occlusion, and blackout stay perfectly aligned."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "mirror",
+      "vehicle"
+    ],
+    "frame": "Read the waiting room as a shallow wall-and-counter setup dominated by a thin vertical mirror slit with a clear frame edge.",
+    "inside": "Player side is a dim room with tangible counter and floor beneath the mirror.",
+    "outside": "The mirror contains a lateral night bus cabin view moving continuously past the slit.",
+    "occlusion": "Mirror frame must clip bus motion; paper steps must visibly attach to and partly overlap the mirror edge; room darkening must leave only blue spill from the mirror.",
+    "movingParts": [
+      "bus cabin lateral drift",
+      "ticket flutter and unfold",
+      "figure arm or light switch gesture",
+      "light drop to blue glow"
+    ],
+    "scaleReferences": [
+      "counter height",
+      "mirror width versus player",
+      "bus seats and window spacing"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The mirror edge becomes physically climbable only when visible ticket stubs transform into attached steps.",
+    "beforeCarrier": "paper ticket stubs lying on the counter under the mirror",
+    "originSurface": "the mirror side edge where each lifted stub sticks and hinges out",
+    "continuousGrowthFrames": [
+      "flat stubs on counter",
+      "stubs caught by wind and pinning to mirror edge",
+      "unfolded paper steps forming a narrow climb"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "paper_steps_grown",
+    "playerRoute": "From floor to counter-adjacent climb space up the mirror edge to a close position at the mirror.",
+    "visualCollisionMapping": "Each visible paper fold is the walkable zone; step tops align to their drawn creases with debug anchors at hinge roots and tread edges.",
+    "nextInteractionPosition": "top of the paper steps directly beside the mirror surface"
+  },
+  "motionPlan": [
+    {
+      "id": "mirror-bus-pass",
+      "trigger": "scene_start",
+      "movingSubject": "night bus cabin inside mirror",
+      "pathOrChange": "Bus windows and seat silhouettes drift laterally through the narrow mirror view at a steady slow pace.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "bus window enters slit",
+        "window and seat row centered in mirror",
+        "window exits while next section passes"
+      ],
+      "resultingState": "The mirror continuously reads as a moving bus interior, never a reflection.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "ticket-stubs-rise",
+      "trigger": "player_near_counter",
+      "movingSubject": "paper ticket stubs",
+      "pathOrChange": "Stubs lift from the counter in wind, arc upward to the mirror edge, then unfold one by one into small steps.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "stubs quiver on counter",
+        "stubs flutter and stick to mirror edge",
+        "creased steps fully unfolded into a climb"
+      ],
+      "resultingState": "A narrow paper stair remains attached to the mirror edge.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "bus-lights-cut",
+      "trigger": "player_near_mirror",
+      "movingSubject": "figure in bus window and room lighting",
+      "pathOrChange": "A figure inside the mirror bus makes a small switch-off gesture; warm bus interior light collapses and the waiting room falls into near darkness with only blue mirror glow.",
+      "timing": "light_push",
+      "readableFrames": [
+        "lit bus window with visible figure",
+        "hand or body gesture at the window and light dropping",
+        "bus dark, room blue-lit by mirror"
+      ],
+      "resultingState": "The room enters its final dim blue state while the mirror still holds faint bus presence.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "approach the counter beneath the mirror",
+      "visibleChange": "Ticket stubs lift in wind and build a paper stair on the mirror edge",
+      "responseMode": "transformation",
+      "stateFlag": "paper_steps_grown",
+      "persistent": true
+    },
+    {
+      "action": "climb the paper steps and stand close to the mirror",
+      "visibleChange": "A figure in the bus window turns off the lights and the room is reduced to blue glow",
+      "responseMode": "light_weather",
+      "stateFlag": "bus_lights_off",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "waiting_room_mirror_system",
+      "purpose": "Main wall system with mirror frame, bus interior view, attachment points, and blackout states",
+      "state": "always"
+    },
+    {
+      "id": "ticket_stub_cluster",
+      "purpose": "Loose paper stubs before they are absorbed into the mirror stair",
+      "state": "before"
+    },
+    {
+      "id": "paper_step_contacts",
+      "purpose": "Climbable step tops and foothold cues aligned to unfolded paper treads",
+      "state": "after"
+    },
+    {
+      "id": "blue_glow_spill",
+      "purpose": "Localized room spill light emitted from the darkened mirror state",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "stub_lift_wind",
+      "trigger": "player_near_counter",
+      "visualJob": "Attach gust motion to the ticket stubs so their lift from the counter reads as one continuous cause."
+    },
+    {
+      "id": "paper_hinge_flicker",
+      "trigger": "paper_steps_grown",
+      "visualJob": "Attach subtle crease motion to the unfolded paper steps so they feel recently opened, thin, and real."
+    },
+    {
+      "id": "mirror_blue_glow",
+      "trigger": "bus_lights_off",
+      "visualJob": "Attach cold blue emission to the mirror interior and nearby wall/floor to define the final room state."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero spatial compositor for the waiting-room wall and mirror, with timeline bus motion, geometry-anchored paper-step growth on the mirror edge, and a proximity-triggered light-state rewrite.",
+    "avoid": [
+      "splitting the bus into a separate explorable level",
+      "turning paper steps into detached platform tiles",
+      "showing the player's reflection at any point",
+      "making the blackout instantaneous without visible bus-side agency",
+      "overfilling the room with extra props that dilute the mirror image"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Ticket stubs visibly leave the counter, latch to the mirror edge, and become the exact climb route to the trigger position.",
+    "weakPoint": "If bus motion, mirror framing, and paper attachment are not tightly aligned, the dream loses its single-image coherence.",
+    "doNotOvergeneralize": "This is not a generic portal mirror or platform staircase pattern; the route must stay specifically made of ticket stubs on a narrow mirror in one old waiting room."
+  }
+}

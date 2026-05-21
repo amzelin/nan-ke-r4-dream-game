@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "slug": "paint-corridor-playground-v3-anchored-readable",
+  "id": "paint-corridor-playground-v3-anchored-readable-lab",
+  "label": "V3 anchored readable paint corridor",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3-anchored-readable",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "classroom_extended_paint_corridor",
+        "corridor_open_tiny_door",
+        "giant_brush_drop_splash",
+        "giant_playground_paintbrush",
+        "paint_corridor_classroom_compositor",
+        "playground_scale_marks",
+        "v3_empty_hotspot",
+        "washed_paper_playground_compositor",
+        "wet_paint_corridor_compositor"
+      ],
+      "extensionSprites": [
+        "classroom_extended_paint_corridor",
+        "corridor_open_tiny_door",
+        "giant_brush_drop_splash",
+        "giant_playground_paintbrush",
+        "paint_corridor_classroom_compositor",
+        "playground_scale_marks",
+        "washed_paper_playground_compositor",
+        "wet_paint_corridor_compositor"
+      ],
+      "specEffects": [
+        "giant_brush_drip",
+        "receding_door_crack_light",
+        "slow_paint_drips",
+        "tiny_frame_tremble",
+        "washed_sky_bands",
+        "wet_footprints",
+        "wet_surface_spread"
+      ],
+      "extensionEffects": [
+        "giant_brush_drip",
+        "receding_door_crack_light",
+        "slow_paint_drips",
+        "tiny_frame_tremble",
+        "washed_sky_bands",
+        "wet_footprints",
+        "wet_surface_spread"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 19,
+        "walkableZones": 4,
+        "occludingFrames": 4,
+        "emptyHotspots": 7,
+        "anchoredRecords": 33,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 86,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 53
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/paint-corridor-playground-v3-anchored-readable"
+}

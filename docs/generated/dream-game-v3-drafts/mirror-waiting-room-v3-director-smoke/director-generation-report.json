@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "mirror-waiting-room-v3-director-smoke",
+  "id": "mirror-waiting-room-v3-director-smoke-lab",
+  "label": "V3 Mirror Waiting Room Smoke",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/mirror-waiting-room-v3-director-smoke/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/mirror-waiting-room-v3-director-smoke"
+}

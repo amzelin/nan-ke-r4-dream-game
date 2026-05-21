@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "slug": "giant-umbrella-stairwell-v3",
+  "id": "giant-umbrella-stairwell-v3-lab",
+  "label": "V3 Giant Umbrella Stairwell",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/giant-umbrella-stairwell-v3",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "stairwell_vertical_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "stairwell_vertical_system"
+      ],
+      "specEffects": [
+        "frozen_droplet_glint",
+        "rain_sheet_outside",
+        "shadow_step_edge",
+        "umbrella_fold_and_bird",
+        "wall_damp_climb"
+      ],
+      "extensionEffects": [
+        "frozen_droplet_glint",
+        "rain_sheet_outside",
+        "shadow_step_edge",
+        "umbrella_fold_and_bird",
+        "wall_damp_climb"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 10,
+        "walkableZones": 11,
+        "occludingFrames": 4,
+        "emptyHotspots": 3,
+        "anchoredRecords": 25,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 51,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 37
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/giant-umbrella-stairwell-v3"
+}

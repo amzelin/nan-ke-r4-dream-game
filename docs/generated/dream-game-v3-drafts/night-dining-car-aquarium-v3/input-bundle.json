@@ -1,0 +1,28 @@
+{
+  "slug": "night-dining-car-aquarium-v3",
+  "id": "night-dining-car-aquarium-v3-lab",
+  "label": "V3 Night Dining Car Aquarium",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "night-dining-car-aquarium-v3"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "notes": {
+    "promptVersion": "2026-05-21-v3-expression-closure-contract",
+    "directorSource": "docs/generated/dream-game-v3-drafts/night-dining-car-aquarium-v3/director.json",
+    "directorVersion": "2026-05-21-v3-director-v2-discipline",
+    "v3ContractVersion": "v3-base-engineering-contract-2026-05-21j",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.4-medium",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/night-dining-car-aquarium-v3",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  }
+}

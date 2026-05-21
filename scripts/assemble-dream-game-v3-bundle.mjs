@@ -1,0 +1,1049 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(scriptDir, "..");
+const draftsRoot = path.join(repoRoot, "docs", "generated", "dream-game-v3-drafts");
+const generatedRoot = path.join(repoRoot, "apps", "mobile", "src", "game", "generated-v3");
+
+const forbiddenSourcePatterns = [
+  { pattern: /pixel-dream-renderer-v2/i, message: "v3 bundle source must not import PixelDreamRendererV2" },
+  { pattern: /apps\/api|apps\\api/i, message: "v3 bundle source must not touch API/video pipeline files" },
+  { pattern: /app\/pixel-dream|app\\pixel-dream/i, message: "v3 bundle source must not edit the pixel-dream page shell" },
+  { pattern: /child_process|execSync|spawnSync/i, message: "v3 bundle source must not execute local commands" },
+  { pattern: /\bfs\b|node:fs/i, message: "v3 bundle source must not access the filesystem" },
+];
+
+function main() {
+  const inputArg = process.argv[2];
+  if (!inputArg || inputArg === "-h" || inputArg === "--help") {
+    printUsage();
+    process.exit(inputArg ? 0 : 1);
+  }
+
+  const inputPath = path.resolve(process.cwd(), inputArg);
+  ensureInside(inputPath, repoRoot, "input bundle");
+  const bundle = readJson(inputPath);
+  const result = assembleDreamGameV3Bundle(bundle, path.dirname(inputPath));
+
+  console.log(`assembled v3 ${result.slug}`);
+  console.log(`draft: ${path.relative(repoRoot, result.draftDir)}`);
+  console.log(`module: ${path.relative(repoRoot, result.moduleDir)}`);
+  console.log(`preview: /pixel-dream?dream=${result.previewDreamParam}`);
+}
+
+function printUsage() {
+  console.log("Usage: node scripts/assemble-dream-game-v3-bundle.mjs <bundle.json>");
+  console.log("");
+  console.log("The bundle may contain inline gameSpecSource/extensionSource strings,");
+  console.log("or sourceFiles.gameSpec/sourceFiles.extension paths relative to the bundle file.");
+  console.log("This script writes only docs/generated/dream-game-v3-drafts and apps/mobile/src/game/generated-v3.");
+}
+
+function assembleDreamGameV3Bundle(bundle, bundleDir) {
+  const fatal = [];
+  const warnings = [];
+  const slug = String(bundle.slug ?? "").trim();
+  const id = String(bundle.id ?? "").trim();
+  const label = String(bundle.label ?? "").trim();
+  const status = bundle.status ?? "candidate";
+  const aliases = Array.isArray(bundle.aliases) ? bundle.aliases.map((item) => String(item).trim()).filter(Boolean) : [];
+
+  if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(slug)) {
+    fatal.push("slug must use lowercase kebab-case and start with a letter");
+  }
+  if (!id) {
+    fatal.push("id is required");
+  }
+  if (!label) {
+    fatal.push("label is required");
+  }
+  if (status !== "candidate" && status !== "accepted") {
+    fatal.push("status must be candidate or accepted");
+  }
+
+  const gameSpecSource = readSource(bundle, bundleDir, "gameSpecSource", "gameSpec", fatal);
+  const extensionSource = readSource(bundle, bundleDir, "extensionSource", "extension", fatal);
+  validateV3Source(gameSpecSource, extensionSource, { fatal, id });
+  const contractReport = analyzeGeneratedV3Contract(gameSpecSource, extensionSource);
+  fatal.push(...contractReport.fatal.map((message) => `v3 contract: ${message}`));
+  warnings.push(...contractReport.warnings.map((message) => `v3 contract: ${message}`));
+  validateSourceScope(gameSpecSource, "gameSpecSource", fatal);
+  validateSourceScope(extensionSource, "extensionSource", fatal);
+
+  if (fatal.length > 0) {
+    writeValidationReport(slug || "invalid-v3-bundle", fatal, warnings, false);
+    throw new Error(`DreamGameV3Bundle failed validation:\n- ${fatal.join("\n- ")}`);
+  }
+
+  const draftDir = path.join(draftsRoot, slug);
+  const moduleDir = path.join(generatedRoot, slug);
+  ensureInside(draftDir, draftsRoot, "draft directory");
+  ensureInside(moduleDir, generatedRoot, "generated-v3 module directory");
+  fs.mkdirSync(draftDir, { recursive: true });
+  fs.mkdirSync(moduleDir, { recursive: true });
+
+  const manifestExportName = `${toLowerCamel(slug)}V3Manifest`;
+  fs.writeFileSync(path.join(moduleDir, "game-spec.ts"), ensureTrailingNewline(gameSpecSource), "utf8");
+  fs.writeFileSync(path.join(moduleDir, "dream-renderer-extension.tsx"), ensureTrailingNewline(extensionSource), "utf8");
+  fs.writeFileSync(
+    path.join(moduleDir, "manifest.ts"),
+    createManifestSource({
+      aliases,
+      exportName: manifestExportName,
+      label,
+      slug,
+      status,
+    }),
+    "utf8",
+  );
+
+  const normalizedBundle = {
+    slug,
+    id,
+    label,
+    renderer: "v3",
+    status,
+    aliases,
+    notes: bundle.notes ?? {},
+    sourceFiles: {
+      generatedGameSpec: "apps/mobile/src/game/generated-v3/" + slug + "/game-spec.ts",
+      generatedExtension: "apps/mobile/src/game/generated-v3/" + slug + "/dream-renderer-extension.tsx",
+      generatedManifest: "apps/mobile/src/game/generated-v3/" + slug + "/manifest.ts",
+    },
+  };
+  writeJson(path.join(draftDir, "dream-game-v3-bundle.json"), normalizedBundle);
+  writeJson(path.join(draftDir, "validate-report.json"), {
+    ok: true,
+    fatal,
+    warnings,
+    v3ContractReport: contractReport,
+    checks: [
+      "slug/path scope",
+      "v3 required exports",
+      "forbidden core/API/video imports",
+      "v3 sprite/effect contract",
+      "generated-v3 module scaffold",
+      "generated-v3 manifest registry refresh",
+    ],
+  });
+  fs.writeFileSync(path.join(draftDir, "README.md"), createDraftReadme({ aliases, id, label, slug, status, warnings }), "utf8");
+
+  refreshGeneratedV3ManifestFiles();
+
+  return {
+    draftDir,
+    moduleDir,
+    previewDreamParam: aliases[0] ?? slug,
+    slug,
+  };
+}
+
+function validateV3Source(gameSpecSource, extensionSource, { fatal, id }) {
+  if (gameSpecSource && !/pixel-dream-v3-runtime-types/.test(gameSpecSource)) {
+    fatal.push("gameSpecSource must import PixelDreamV3GameSpec from pixel-dream-v3-runtime-types");
+  }
+  if (gameSpecSource && !/\bexport\s+const\s+gameSpec\s*:\s*PixelDreamV3GameSpec\b/.test(gameSpecSource)) {
+    fatal.push("gameSpecSource must export const gameSpec: PixelDreamV3GameSpec");
+  }
+  if (gameSpecSource && !/\brendererVersion\s*:\s*["']v3["']/.test(gameSpecSource)) {
+    fatal.push("gameSpecSource must set rendererVersion: \"v3\"");
+  }
+  if (gameSpecSource && !new RegExp(`\\bid\\s*:\\s*["']${escapeRegExp(id)}["']`).test(gameSpecSource)) {
+    fatal.push(`gameSpecSource must declare id: ${id}`);
+  }
+  if (extensionSource && !/\bexport\s+const\s+dreamRendererExtension\s*:\s*DreamRendererExtension\b/.test(extensionSource)) {
+    fatal.push("extensionSource must export const dreamRendererExtension: DreamRendererExtension");
+  }
+  if (extensionSource && !new RegExp(`\\bgameId\\s*:\\s*["']${escapeRegExp(id)}["']`).test(extensionSource)) {
+    fatal.push(`extensionSource gameId must be ${id}`);
+  }
+  if (extensionSource && hasHelperRectWithoutAbsolutePosition(extensionSource)) {
+    fatal.push("extensionSource uses context.helpers.rect(...) on a wrapper without nearby position: \"absolute\"; helper rect does not set positioning");
+  }
+}
+
+function hasHelperRectWithoutAbsolutePosition(source) {
+  const text = String(source);
+  for (const match of text.matchAll(/\b(?:(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*)?(?:context\.)?helpers\.rect\s*\(/g)) {
+    const variableName = match[1];
+    if (!helperRectCallHasNearbyAbsolutePosition(text, match.index, variableName)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function helperRectCallHasNearbyAbsolutePosition(text, matchIndex, variableName) {
+  if (!variableName) {
+    const nearby = text.slice(Math.max(0, matchIndex - 180), matchIndex + 520);
+    return /position\s*:\s*["']absolute["']/.test(nearby);
+  }
+
+  const statementEnd = text.indexOf(";", matchIndex);
+  const tailStart = statementEnd >= 0 ? statementEnd + 1 : matchIndex;
+  const tail = text.slice(tailStart, tailStart + 2200);
+  const variableUse = tail.search(new RegExp(`\\b${escapeRegExp(variableName)}\\b`));
+  const absoluteUse = tail.search(/position\s*:\s*["']absolute["']/);
+  return variableUse >= 0 && absoluteUse >= 0 && Math.abs(absoluteUse - variableUse) < 1200;
+}
+
+function analyzeGeneratedV3Contract(gameSpecSource, extensionSource) {
+  const specSprites = extractQuotedValues(gameSpecSource, /\bsprite\s*:\s*"([^"]+)"/g);
+  const specEffects = extractQuotedValues(gameSpecSource, /\btype\s*:\s*"([^"]+)"/g);
+  const extensionSprites = extractObjectLiteralKeys(extensionSource, "objectSprites");
+  const extensionEffects = extractObjectLiteralKeys(extensionSource, "effectTypes");
+  const baseSprites = extractBaseRendererSpriteIds();
+  const baseEffects = extractBaseRendererEffectTypes();
+  const allowedInvisibleSprites = new Set(["v3_empty_hotspot"]);
+  const fatal = [];
+  const warnings = [];
+
+  const unusedObjectHandlers = extensionSprites.filter((sprite) => !specSprites.includes(sprite));
+  const missingSpriteHandlers = specSprites.filter((sprite) => !extensionSprites.includes(sprite) && !baseSprites.has(sprite) && !allowedInvisibleSprites.has(sprite));
+  const missingEffectHandlers = specEffects.filter((effect) => !extensionEffects.includes(effect) && !baseEffects.has(effect));
+
+  if (unusedObjectHandlers.length > 0) {
+    fatal.push(`objectSprites contains keys not used by GameSpec objects[].sprite: ${unusedObjectHandlers.join(", ")}`);
+  }
+  if (missingSpriteHandlers.length > 0) {
+    fatal.push(`GameSpec uses dream-specific sprites that neither V3 base renderer nor extension renders: ${missingSpriteHandlers.join(", ")}`);
+  }
+  if (missingEffectHandlers.length > 0) {
+    fatal.push(`GameSpec effects[].type lacks extension/base effect handler: ${missingEffectHandlers.join(", ")}`);
+  }
+
+  const smallLevels = extractLevelWidths(gameSpecSource).filter((level) => level.width < 800);
+  if (smallLevels.length > 0) {
+    warnings.push(`level.width below 800 on a 960x540 renderer canvas: ${smallLevels.map((level) => `${level.id}:${level.width}`).join(", ")}`);
+  }
+
+  const geometryReport = analyzeGeometryAnchors(gameSpecSource);
+  fatal.push(...geometryReport.fatal);
+  warnings.push(...geometryReport.warnings);
+  const readabilityReport = analyzeReadabilityColors(gameSpecSource, extensionSource);
+  warnings.push(...readabilityReport.warnings);
+  const qualityGateReport = analyzeV3QualityGate(gameSpecSource, extensionSource);
+  warnings.push(...qualityGateReport.warnings);
+
+  return {
+    ok: fatal.length === 0,
+    fatal,
+    warnings,
+    stats: {
+      specSprites,
+      extensionSprites,
+      specEffects,
+      extensionEffects,
+      smallLevels,
+      geometryAnchors: geometryReport.stats,
+      readability: readabilityReport.stats,
+      qualityGate: qualityGateReport.stats,
+    },
+  };
+}
+
+function extractQuotedValues(source, pattern) {
+  return Array.from(new Set([...String(source).matchAll(pattern)].map((match) => match[1]))).sort();
+}
+
+function extractObjectLiteralKeys(source, propertyName) {
+  const block = extractObjectLiteralBlock(source, propertyName);
+  if (!block) {
+    return [];
+  }
+  const keys = [];
+  let index = 0;
+  while (index < block.length) {
+    index = skipWhitespaceAndCommas(block, index);
+    if (index >= block.length) {
+      break;
+    }
+
+    const parsed = readObjectKey(block, index);
+    if (!parsed) {
+      index += 1;
+      continue;
+    }
+    let cursor = skipWhitespaceAndCommas(block, parsed.nextIndex);
+    if (block[cursor] !== ":") {
+      index = parsed.nextIndex;
+      continue;
+    }
+    keys.push(parsed.key);
+    index = skipObjectValue(block, cursor + 1);
+  }
+  return Array.from(new Set(keys)).sort();
+}
+
+function extractObjectLiteralBlock(source, propertyName) {
+  const propertyIndex = String(source).indexOf(`${propertyName}:`);
+  if (propertyIndex < 0) {
+    return "";
+  }
+  const openIndex = source.indexOf("{", propertyIndex);
+  if (openIndex < 0) {
+    return "";
+  }
+  let depth = 0;
+  for (let index = openIndex; index < source.length; index += 1) {
+    const char = source[index];
+    if (char === "{") {
+      depth += 1;
+    }
+    if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return source.slice(openIndex + 1, index);
+      }
+    }
+  }
+  return "";
+}
+
+function skipWhitespaceAndCommas(value, startIndex) {
+  let index = startIndex;
+  while (index < value.length && /[\s,]/.test(value[index])) {
+    index += 1;
+  }
+  return index;
+}
+
+function readObjectKey(value, startIndex) {
+  const quote = value[startIndex];
+  if (quote === "\"" || quote === "'") {
+    let index = startIndex + 1;
+    while (index < value.length) {
+      if (value[index] === "\\" && index + 1 < value.length) {
+        index += 2;
+        continue;
+      }
+      if (value[index] === quote) {
+        return { key: value.slice(startIndex + 1, index), nextIndex: index + 1 };
+      }
+      index += 1;
+    }
+    return undefined;
+  }
+
+  const match = value.slice(startIndex).match(/^([A-Za-z_$][A-Za-z0-9_$]*)/);
+  if (!match) {
+    return undefined;
+  }
+  return { key: match[1], nextIndex: startIndex + match[1].length };
+}
+
+function skipObjectValue(value, startIndex) {
+  let depth = 0;
+  let quote = "";
+  for (let index = startIndex; index < value.length; index += 1) {
+    const char = value[index];
+    if (quote) {
+      if (char === "\\" && index + 1 < value.length) {
+        index += 1;
+        continue;
+      }
+      if (char === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === "{" || char === "(" || char === "[") {
+      depth += 1;
+      continue;
+    }
+    if (char === "}" || char === ")" || char === "]") {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    if (char === "," && depth === 0) {
+      return index + 1;
+    }
+  }
+  return value.length;
+}
+
+function extractBaseRendererSpriteIds() {
+  const rendererPath = path.join(repoRoot, "apps", "mobile", "src", "components", "pixel-dream-renderer-v3.tsx");
+  if (!fs.existsSync(rendererPath)) {
+    return new Set();
+  }
+  const source = fs.readFileSync(rendererPath, "utf8");
+  return new Set(extractQuotedValues(source, /\bobject\.sprite\s*===\s*"([^"]+)"/g));
+}
+
+function extractBaseRendererEffectTypes() {
+  const rendererPath = path.join(repoRoot, "apps", "mobile", "src", "components", "pixel-dream-renderer-v3.tsx");
+  if (!fs.existsSync(rendererPath)) {
+    return new Set();
+  }
+  const source = fs.readFileSync(rendererPath, "utf8");
+  return new Set(extractQuotedValues(source, /\beffect\.type\s*===\s*"([^"]+)"/g));
+}
+
+function extractLevelWidths(source) {
+  const levels = [];
+  for (const match of String(source).matchAll(/\{\s*id\s*:\s*"([^"]+)"\s*,\s*name\s*:\s*"[^"]+"\s*,\s*objective\s*:\s*"[^"]+"\s*,\s*width\s*:\s*(\d+)/g)) {
+    levels.push({ id: match[1], width: Number(match[2]) });
+  }
+  return levels;
+}
+
+function analyzeGeometryAnchors(source) {
+  const anchors = extractArrayRecords(source, "geometryAnchors");
+  const walkableZones = extractArrayRecords(source, "walkableZones");
+  const frames = extractArrayRecords(source, "occludingFrames");
+  const objects = extractArrayRecords(source, "objects");
+  const effects = extractArrayRecords(source, "effects");
+  const exits = extractPropertyObjectRecords(source, "exit");
+  const fatal = [];
+  const warnings = [];
+  const anchorCounts = new Map();
+  const anchorMap = new Map();
+
+  for (const anchor of anchors) {
+    if (!anchor.id) {
+      warnings.push("geometryAnchors contains an anchor without id");
+      continue;
+    }
+    anchorCounts.set(anchor.id, (anchorCounts.get(anchor.id) ?? 0) + 1);
+    if (!anchorMap.has(anchor.id)) {
+      anchorMap.set(anchor.id, anchor);
+    }
+  }
+
+  const duplicateAnchors = [...anchorCounts.entries()].filter(([, count]) => count > 1).map(([id]) => id);
+  if (duplicateAnchors.length > 0) {
+    warnings.push(`geometryAnchors id should be unique across the generated spec to avoid cross-level ambiguity: ${duplicateAnchors.join(", ")}`);
+  }
+  if (anchors.length === 0 && (walkableZones.length > 0 || frames.length > 0 || objects.some((object) => object.sprite === "v3_empty_hotspot"))) {
+    warnings.push("V3 spatial records exist without geometryAnchors; debug can show collisions, but cannot prove visible/interactive/physical alignment");
+  }
+
+  for (const item of [
+    ...walkableZones.map((record) => ({ kind: "walkableZone", record })),
+    ...frames.map((record) => ({ kind: "occludingFrame", record })),
+    ...objects.map((record) => ({ kind: record.sprite === "v3_empty_hotspot" ? "emptyHotspot" : "object", record })),
+    ...effects.map((record) => ({ kind: "effect", record })),
+    ...exits.map((record) => ({ kind: "exit", record })),
+  ]) {
+    if (!item.record.anchorId) {
+      continue;
+    }
+    if (!anchorMap.has(item.record.anchorId)) {
+      fatal.push(`${item.kind} ${item.record.id ?? item.record.label ?? item.record.triggerFlag ?? "unknown"} references missing geometryAnchor ${item.record.anchorId}`);
+    }
+  }
+
+  for (const zone of walkableZones) {
+    if (!zone.anchorId) {
+      warnings.push(`walkableZone ${zone.id ?? "unknown"} has no anchorId; visible surface and collision may drift apart`);
+    }
+    if (zone.endY !== undefined && !zone.anchorId) {
+      warnings.push(`sloped walkableZone ${zone.id ?? "unknown"} has endY but no anchorId; slope direction cannot be checked`);
+    }
+    const anchor = zone.anchorId ? anchorMap.get(zone.anchorId) : undefined;
+    if (zone.endY !== undefined && anchor && anchor.endY === undefined) {
+      warnings.push(`sloped walkableZone ${zone.id ?? "unknown"} references anchor ${zone.anchorId}, but the anchor has no endY direction`);
+    }
+    if (zone.endY !== undefined && anchor?.endY !== undefined && Math.sign(zone.endY - zone.y) !== Math.sign(anchor.endY - anchor.y)) {
+      warnings.push(`sloped walkableZone ${zone.id ?? "unknown"} direction disagrees with anchor ${zone.anchorId}`);
+    }
+  }
+
+  for (const frame of frames) {
+    if (!frame.anchorId) {
+      warnings.push(`occludingFrame ${frame.id ?? "unknown"} has no anchorId; clipped motion may not align with its visible frame`);
+    }
+  }
+
+  for (const object of objects) {
+    if (object.sprite === "v3_empty_hotspot" && !object.anchorId) {
+      warnings.push(`v3_empty_hotspot ${object.id ?? "unknown"} has no anchorId; trigger area may not match the visible subject`);
+    }
+  }
+
+  for (const exit of exits) {
+    if (!exit.disabled && (exit.requiresFlag || exit.nextLevelId) && !exit.anchorId) {
+      warnings.push(`exit ${exit.label ?? exit.nextLevelId ?? "unknown"} has no anchorId; transition trigger may drift away from the visible route/frame`);
+    }
+  }
+
+  for (const item of [
+    ...walkableZones.map((record) => ({ kind: "walkableZone", record })),
+    ...frames.map((record) => ({ kind: "occludingFrame", record })),
+    ...objects.map((record) => ({ kind: record.sprite === "v3_empty_hotspot" ? "emptyHotspot" : "object", record })),
+    ...effects.map((record) => ({ kind: "effect", record })),
+  ]) {
+    if (!item.record.anchorId || duplicateAnchors.includes(item.record.anchorId)) {
+      continue;
+    }
+    const anchor = anchorMap.get(item.record.anchorId);
+    const anchorBounds = anchor ? boundsFromRecord(anchor) : undefined;
+    const recordBounds = boundsFromRecord(item.record);
+    if (anchorBounds && recordBounds && !boundsAreNear(anchorBounds, recordBounds)) {
+      warnings.push(`${item.kind} ${item.record.id ?? "unknown"} is far from geometryAnchor ${item.record.anchorId}; visible, interaction, effect, or collision geometry may be detached`);
+    }
+  }
+
+  for (const exit of exits) {
+    if (!exit.anchorId || duplicateAnchors.includes(exit.anchorId)) {
+      continue;
+    }
+    const anchor = anchorMap.get(exit.anchorId);
+    if (anchor && exit.x !== undefined && !numberInRange(exit.x, anchor.x - (exit.range ?? 48), anchor.x + anchor.width + (exit.range ?? 48))) {
+      warnings.push(`exit ${exit.label ?? exit.anchorId} x is outside geometryAnchor ${exit.anchorId}; transition trigger may be offset from the visible frame/path`);
+    }
+  }
+
+  return {
+    fatal,
+    warnings,
+    stats: {
+      anchors: anchors.length,
+      walkableZones: walkableZones.length,
+      occludingFrames: frames.length,
+      emptyHotspots: objects.filter((object) => object.sprite === "v3_empty_hotspot").length,
+      anchoredRecords: [...walkableZones, ...frames, ...objects, ...effects, ...exits].filter((record) => Boolean(record.anchorId)).length,
+      duplicateAnchors,
+    },
+  };
+}
+
+function analyzeReadabilityColors(gameSpecSource, extensionSource) {
+  const colors = extractHexColors(`${gameSpecSource}\n${extensionSource}`);
+  const luminances = colors.map((color) => ({ color, luminance: relativeLuminance(color) })).filter((item) => Number.isFinite(item.luminance));
+  const high = luminances.filter((item) => item.luminance >= 0.86);
+  const low = luminances.filter((item) => item.luminance <= 0.24);
+  const warnings = [];
+  if (luminances.length >= 12 && high.length / luminances.length > 0.55 && low.length / luminances.length < 0.2) {
+    warnings.push("many generated colors are very high-luminance with few dark anchors; verify the scene is not pale-on-pale or whiteout unreadable");
+  }
+  return {
+    warnings,
+    stats: {
+      colorCount: luminances.length,
+      highLuminanceCount: high.length,
+      lowLuminanceCount: low.length,
+    },
+  };
+}
+
+function analyzeV3QualityGate(gameSpecSource, extensionSource) {
+  const anchors = extractArrayRecords(gameSpecSource, "geometryAnchors");
+  const walkableZones = extractArrayRecords(gameSpecSource, "walkableZones");
+  const frames = extractArrayRecords(gameSpecSource, "occludingFrames");
+  const objects = extractArrayRecords(gameSpecSource, "objects");
+  const effects = extractArrayRecords(gameSpecSource, "effects");
+  const levels = extractArrayRecords(gameSpecSource, "levels");
+  const triggerFlags = extractQuotedValues(gameSpecSource, /\btriggerFlag\s*:\s*"([^"]+)"/g);
+  const nextLevelIds = extractQuotedValues(gameSpecSource, /\bnextLevelId\s*:\s*"([^"]+)"/g);
+  const colors = extractHexColors(`${gameSpecSource}\n${extensionSource}`);
+  const warnings = [];
+
+  const compositorAnchors = anchors.filter((anchor) => anchor.role === "compositor");
+  const nonGroundWalkableZones = walkableZones.filter((zone) => !isGroundLikeWalkableZone(zone));
+  const extensionMentionsWalkables = /\bwalkableZones\b/.test(extensionSource);
+  const extensionUsesMotionClock = /\bactiveFlags\b/.test(extensionSource) && /\bv3(?:Progress|Phase|Loop|Yoyo|EaseInOut)\b/.test(extensionSource);
+  const extensionNeedsClock = /\bneedsContinuousClock\s*:\s*true\b/.test(extensionSource);
+  const extensionViewCount = countPattern(extensionSource, /<View\b/g);
+  const helperRectCount = countPattern(extensionSource, /\bhelpers\.rect\s*\(/g);
+  const lineCount = String(extensionSource).split(/\r?\n/u).length;
+  const hasMotionBeats = triggerFlags.length > 0 || effects.some((effect) => effect.triggerFlag || /durationMs\s*:/.test(effect.raw ?? ""));
+
+  if (levels.length > 0 && compositorAnchors.length === 0 && objects.length + effects.length >= 6) {
+    warnings.push("quality gate: no geometryAnchor role \"compositor\" found; V3 scenes may fragment into loose sprites instead of one readable spatial system");
+  }
+
+  if (nonGroundWalkableZones.length > 0 && !extensionMentionsWalkables) {
+    warnings.push("quality gate: non-ground walkableZones exist but extension never reads walkableZones; visible surfaces may not match collision surfaces");
+  }
+
+  const broadFloatingZones = nonGroundWalkableZones.filter((zone) => (zone.width ?? 0) > 260 || (zone.height ?? 0) > 72);
+  if (broadFloatingZones.length > 0) {
+    warnings.push(`quality gate: broad non-ground walkableZones need explicit visible top edges, otherwise players may stand in air: ${broadFloatingZones.map((zone) => zone.id ?? "unknown").join(", ")}`);
+  }
+  const stepReachWarnings = findPotentialStepReachWarnings(nonGroundWalkableZones);
+  warnings.push(...stepReachWarnings);
+
+  const unsignaledZones = nonGroundWalkableZones.filter((zone) => zone.id && !sourceMentionsId(extensionSource, zone.id) && !extensionMentionsWalkables);
+  if (unsignaledZones.length > 0) {
+    warnings.push(`quality gate: non-ground walkableZones are not referenced by id or by walkableZones in extension; verify they are visibly drawn: ${unsignaledZones.map((zone) => zone.id).join(", ")}`);
+  }
+
+  const unsyncedFlaggedZones = nonGroundWalkableZones.filter((zone) => zone.visibleWhenFlag && !sourceMentionsId(extensionSource, zone.visibleWhenFlag));
+  if (unsyncedFlaggedZones.length > 0) {
+    warnings.push(`quality gate: flagged walkableZones use visibleWhenFlag values that extension does not mention; animation and collision timing may drift: ${unsyncedFlaggedZones.map((zone) => `${zone.id ?? "unknown"}:${zone.visibleWhenFlag}`).join(", ")}`);
+  }
+
+  const extensionHasFrameClipping = /overflow\s*:\s*["']hidden["']/.test(extensionSource);
+  if (frames.length > 0 && !extensionHasFrameClipping && !/\boccludingFrames\b/.test(extensionSource) && frames.filter((frame) => frame.id && sourceMentionsId(extensionSource, frame.id)).length === 0) {
+    warnings.push("quality gate: occludingFrames exist but extension does not read occludingFrames or mention frame ids; verify frame-bounded motion is actually clipped");
+  }
+
+  if (hasMotionBeats && !extensionUsesMotionClock) {
+    warnings.push("quality gate: triggers/effects exist but extension does not use activeFlags with V3 motion helpers; interaction may collapse into static visibility changes");
+  }
+
+  if (hasMotionBeats && !extensionNeedsClock) {
+    warnings.push("quality gate: triggers/effects exist but extension does not set needsContinuousClock: true; sustained animation may not advance smoothly");
+  }
+
+  if (levels.length <= 1 && triggerFlags.length <= 1 && nextLevelIds.length === 0 && objects.length < 6 && effects.length < 3) {
+    warnings.push("quality gate: candidate appears thin for a playable dream; check whether it has enough setup, main change, and aftermath/exploration density");
+  }
+  if (levels.length === 1 && triggerFlags.length <= 2 && nextLevelIds.length === 0 && objects.length <= 5 && effects.length <= 3) {
+    warnings.push("quality gate: single-space candidate is compact; this can be valid, but verify it does not feel like one interaction plus a short effect");
+  }
+
+  if (lineCount < 360 || extensionViewCount < 28 || colors.length < 10) {
+    warnings.push(`quality gate: extension looks visually sparse (lines:${lineCount}, views:${extensionViewCount}, colors:${colors.length}); verify readability and detail before scoring`);
+  }
+
+  if (helperRectCount > 0 && compositorAnchors.length === 0) {
+    warnings.push("quality gate: extension uses positioned helper rects without a compositor anchor; layout may be technically valid but hard to read as a unified place");
+  }
+
+  return {
+    warnings,
+    stats: {
+      broadFloatingWalkableZones: broadFloatingZones.length,
+      colorCount: colors.length,
+      compositorAnchors: compositorAnchors.length,
+      extensionLineCount: lineCount,
+      extensionViewCount,
+      frameCount: frames.length,
+      levelCount: levels.length,
+      motionBeatCount: triggerFlags.length + effects.filter((effect) => effect.triggerFlag).length,
+      nonGroundWalkableZones: nonGroundWalkableZones.length,
+      objectCount: objects.length,
+      stepReachWarningCount: stepReachWarnings.length,
+      effectCount: effects.length,
+    },
+  };
+}
+
+function findPotentialStepReachWarnings(zones) {
+  const warnings = [];
+  const groups = new Map();
+  for (const zone of zones) {
+    if (zone.x === undefined || zone.y === undefined || zone.width === undefined) {
+      continue;
+    }
+    const key = zone.anchorId ?? "unanchored";
+    if (!groups.has(key)) {
+      groups.set(key, []);
+    }
+    groups.get(key).push(zone);
+  }
+
+  for (const [anchorId, group] of groups.entries()) {
+    const stepLike = group
+      .filter((zone) => (zone.width ?? 0) <= 180 && (zone.height ?? 10) <= 32)
+      .sort((first, second) => second.y - first.y);
+    if (stepLike.length < 2) {
+      continue;
+    }
+    for (let index = 1; index < stepLike.length; index += 1) {
+      const lower = stepLike[index - 1];
+      const upper = stepLike[index];
+      const verticalRise = lower.y - upper.y;
+      const horizontalGap = intervalGap(lower.x, lower.x + lower.width, upper.x, upper.x + upper.width);
+      if (verticalRise > 38 || horizontalGap > 64) {
+        warnings.push(`quality gate: possible unreachable or floaty step gap on anchor ${anchorId}: ${lower.id ?? "lower"} -> ${upper.id ?? "upper"} has rise ${verticalRise}px and horizontal gap ${horizontalGap}px`);
+        break;
+      }
+    }
+  }
+  return warnings;
+}
+
+function intervalGap(firstStart, firstEnd, secondStart, secondEnd) {
+  if (firstEnd >= secondStart && secondEnd >= firstStart) {
+    return 0;
+  }
+  return Math.min(Math.abs(secondStart - firstEnd), Math.abs(firstStart - secondEnd));
+}
+
+function isGroundLikeWalkableZone(zone) {
+  const text = [zone.id, zone.label, zone.role, zone.debugLabel].filter(Boolean).join(" ").toLowerCase();
+  return /(^|[-_\s])(floor|ground|road|street|aisle|base|floorzone|groundzone)([-_\s]|$)/.test(text);
+}
+
+function sourceMentionsId(source, id) {
+  return new RegExp(`["'\`]${escapeRegExp(id)}["'\`]`).test(String(source));
+}
+
+function countPattern(source, pattern) {
+  return [...String(source).matchAll(pattern)].length;
+}
+
+function extractArrayRecords(source, propertyName) {
+  return extractArrayBlocks(source, propertyName).flatMap((block) => extractTopLevelObjectBlocks(block).map(parseRecordBlock));
+}
+
+function extractPropertyObjectRecords(source, propertyName) {
+  const records = [];
+  const text = String(source);
+  const pattern = new RegExp(`\\b${escapeRegExp(propertyName)}\\s*:\\s*\\{`, "g");
+  let match;
+  while ((match = pattern.exec(text))) {
+    const openIndex = text.indexOf("{", match.index);
+    const closeIndex = findMatchingDelimiter(text, openIndex, "{", "}");
+    if (closeIndex > openIndex) {
+      records.push(parseRecordBlock(text.slice(openIndex, closeIndex + 1)));
+      pattern.lastIndex = closeIndex + 1;
+    }
+  }
+  return records;
+}
+
+function extractArrayBlocks(source, propertyName) {
+  const blocks = [];
+  const text = String(source);
+  const pattern = new RegExp(`\\b${escapeRegExp(propertyName)}\\s*:\\s*\\[`, "g");
+  let match;
+  while ((match = pattern.exec(text))) {
+    const openIndex = text.indexOf("[", match.index);
+    const closeIndex = findMatchingDelimiter(text, openIndex, "[", "]");
+    if (closeIndex > openIndex) {
+      blocks.push(text.slice(openIndex + 1, closeIndex));
+      pattern.lastIndex = closeIndex + 1;
+    }
+  }
+  return blocks;
+}
+
+function extractTopLevelObjectBlocks(source) {
+  const blocks = [];
+  let startIndex = -1;
+  let depth = 0;
+  let quote = "";
+  const text = String(source);
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (quote) {
+      if (char === "\\" && index + 1 < text.length) {
+        index += 1;
+        continue;
+      }
+      if (char === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === "{") {
+      if (depth === 0) {
+        startIndex = index;
+      }
+      depth += 1;
+      continue;
+    }
+    if (char === "}") {
+      depth -= 1;
+      if (depth === 0 && startIndex >= 0) {
+        blocks.push(text.slice(startIndex, index + 1));
+        startIndex = -1;
+      }
+    }
+  }
+  return blocks;
+}
+
+function parseRecordBlock(block) {
+  return {
+    raw: block,
+    anchorId: readStringProperty(block, "anchorId"),
+    disabled: /\bdisabled\s*:\s*true\b/.test(block),
+    endY: readNumberProperty(block, "endY"),
+    debugLabel: readStringProperty(block, "debugLabel"),
+    enableDelayMs: readNumberProperty(block, "enableDelayMs"),
+    height: readNumberProperty(block, "height"),
+    hiddenWhenFlag: readStringProperty(block, "hiddenWhenFlag"),
+    id: readStringProperty(block, "id"),
+    label: readStringProperty(block, "label"),
+    nextLevelId: readStringProperty(block, "nextLevelId"),
+    range: readNumberProperty(block, "range"),
+    requiresFlag: readStringProperty(block, "requiresFlag"),
+    role: readStringProperty(block, "role"),
+    sprite: readStringProperty(block, "sprite"),
+    triggerFlag: readStringProperty(block, "triggerFlag"),
+    type: readStringProperty(block, "type"),
+    visibleWhenFlag: readStringProperty(block, "visibleWhenFlag"),
+    width: readNumberProperty(block, "width"),
+    x: readNumberProperty(block, "x"),
+    y: readNumberProperty(block, "y"),
+  };
+}
+
+function readStringProperty(block, propertyName) {
+  const match = String(block).match(new RegExp(`\\b${escapeRegExp(propertyName)}\\s*:\\s*["']([^"']+)["']`));
+  return match ? match[1] : undefined;
+}
+
+function readNumberProperty(block, propertyName) {
+  const match = String(block).match(new RegExp(`\\b${escapeRegExp(propertyName)}\\s*:\\s*(-?\\d+(?:\\.\\d+)?)`));
+  return match ? Number(match[1]) : undefined;
+}
+
+function findMatchingDelimiter(source, openIndex, openChar, closeChar) {
+  let depth = 0;
+  let quote = "";
+  for (let index = openIndex; index < source.length; index += 1) {
+    const char = source[index];
+    if (quote) {
+      if (char === "\\" && index + 1 < source.length) {
+        index += 1;
+        continue;
+      }
+      if (char === quote) {
+        quote = "";
+      }
+      continue;
+    }
+    if (char === "\"" || char === "'" || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === openChar) {
+      depth += 1;
+    }
+    if (char === closeChar) {
+      depth -= 1;
+      if (depth === 0) {
+        return index;
+      }
+    }
+  }
+  return -1;
+}
+
+function boundsFromRecord(record) {
+  if (record.x === undefined || record.y === undefined || record.width === undefined) {
+    return undefined;
+  }
+  const endY = record.endY ?? record.y;
+  const top = Math.min(record.y, endY);
+  const height = Math.max(Math.abs(endY - record.y), record.height ?? 10, 10);
+  return {
+    centerX: record.x + record.width / 2,
+    centerY: top + height / 2,
+    height,
+    width: record.width,
+    x: record.x,
+    y: top,
+  };
+}
+
+function boundsAreNear(first, second) {
+  if (rectsOverlap(first, second)) {
+    return true;
+  }
+  const dx = first.centerX - second.centerX;
+  const dy = first.centerY - second.centerY;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+  const tolerance = Math.max(120, first.width * 0.65, first.height * 0.65, second.width * 0.65, second.height * 0.65);
+  return distance <= tolerance;
+}
+
+function rectsOverlap(first, second) {
+  return first.x < second.x + second.width && first.x + first.width > second.x && first.y < second.y + second.height && first.y + first.height > second.y;
+}
+
+function numberInRange(value, min, max) {
+  return value >= min && value <= max;
+}
+
+function extractHexColors(source) {
+  return Array.from(new Set([...String(source).matchAll(/#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b/g)].map((match) => match[0].toLowerCase())));
+}
+
+function relativeLuminance(hexColor) {
+  const rgb = hexToRgb(hexColor);
+  if (!rgb) {
+    return Number.NaN;
+  }
+  const [r, g, b] = rgb.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function hexToRgb(hexColor) {
+  const raw = hexColor.slice(1);
+  if (raw.length === 3) {
+    return raw.split("").map((char) => Number.parseInt(char + char, 16));
+  }
+  if (raw.length === 6) {
+    return [raw.slice(0, 2), raw.slice(2, 4), raw.slice(4, 6)].map((part) => Number.parseInt(part, 16));
+  }
+  return undefined;
+}
+
+function readSource(bundle, bundleDir, inlineKey, sourceFileKey, fatal) {
+  const inlineSource = bundle[inlineKey];
+  if (typeof inlineSource === "string" && inlineSource.trim()) {
+    return inlineSource;
+  }
+
+  const sourceFile = bundle.sourceFiles?.[sourceFileKey];
+  if (typeof sourceFile === "string" && sourceFile.trim()) {
+    const sourcePath = path.resolve(bundleDir, sourceFile);
+    ensureInside(sourcePath, bundleDir, sourceFileKey + " source file");
+    if (!fs.existsSync(sourcePath)) {
+      fatal.push(`${sourceFileKey} source file does not exist: ${sourceFile}`);
+      return "";
+    }
+    return fs.readFileSync(sourcePath, "utf8");
+  }
+
+  fatal.push(`${inlineKey} or sourceFiles.${sourceFileKey} is required`);
+  return "";
+}
+
+function validateSourceScope(source, label, fatal) {
+  if (!source) {
+    return;
+  }
+  for (const rule of forbiddenSourcePatterns) {
+    if (rule.pattern.test(source)) {
+      fatal.push(`${label}: ${rule.message}`);
+    }
+  }
+}
+
+function createManifestSource({ aliases, exportName, label, slug, status }) {
+  const aliasLine = aliases.length > 0 ? `\n  aliases: ${JSON.stringify(aliases)},` : "";
+  return `import type { DreamGameV3Manifest } from "../../dream-game-manifest";
+import { dreamRendererExtension } from "./dream-renderer-extension";
+import { gameSpec } from "./game-spec";
+
+export const ${exportName}: DreamGameV3Manifest = {
+  id: gameSpec.id,
+  slug: ${JSON.stringify(slug)},
+  label: ${JSON.stringify(label)},
+  renderer: "v3",
+  status: ${JSON.stringify(status)},
+  spec: gameSpec,
+  extension: dreamRendererExtension,${aliasLine}
+};
+`;
+}
+
+function createDraftReadme({ aliases, id, label, slug, status, warnings }) {
+  const warningBlock = warnings.length ? `\n## Warnings\n\n${warnings.map((item) => `- ${item}`).join("\n")}\n` : "";
+  return `# ${label}
+
+Status: ${status}
+Renderer: \`v3\`
+Dream id: \`${id}\`
+Slug: \`${slug}\`
+Preview: \`/pixel-dream?dream=${aliases[0] ?? slug}\`
+
+This draft was assembled by \`scripts/assemble-dream-game-v3-bundle.mjs\`.
+It is a V3 generated-path smoke artifact, not an accepted visual-quality lesson by itself.
+
+Generated app module:
+
+\`\`\`text
+apps/mobile/src/game/generated-v3/${slug}/
+  manifest.ts
+  game-spec.ts
+  dream-renderer-extension.tsx
+\`\`\`
+${warningBlock}`;
+}
+
+function refreshGeneratedV3ManifestFiles() {
+  const entries = fs
+    .readdirSync(generatedRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => {
+      const slug = entry.name;
+      const manifestPath = path.join(generatedRoot, slug, "manifest.ts");
+      if (!fs.existsSync(manifestPath)) {
+        return undefined;
+      }
+      const manifestSource = fs.readFileSync(manifestPath, "utf8");
+      const match = manifestSource.match(/\bexport\s+const\s+([A-Za-z][A-Za-z0-9_]*)\s*:/);
+      if (!match) {
+        throw new Error(`Could not find manifest export in ${path.relative(repoRoot, manifestPath)}`);
+      }
+      return { exportName: match[1], slug };
+    })
+    .filter(Boolean)
+    .sort((first, second) => first.slug.localeCompare(second.slug));
+
+  const indexSource =
+    entries.map((entry) => `export { ${entry.exportName} } from "./${entry.slug}/manifest";`).join("\n") +
+    "\nexport { generatedV3Manifests } from \"./validate-generated-v3-manifests\";\n";
+  fs.writeFileSync(path.join(generatedRoot, "index.ts"), indexSource, "utf8");
+
+  const validateSource = `import { validateDreamGameManifest } from "../dream-game-manifest";
+${entries.map((entry) => `import { ${entry.exportName} } from "./${entry.slug}/manifest";`).join("\n")}
+
+const generatedV3Manifests = [${entries.map((entry) => entry.exportName).join(", ")}];
+
+for (const manifest of generatedV3Manifests) {
+  const report = validateDreamGameManifest(manifest);
+  if (!report.ok) {
+    throw new Error(\`\${manifest.id} failed validation: \${report.fatal.join("; ")}\`);
+  }
+}
+
+export { generatedV3Manifests };
+`;
+  fs.writeFileSync(path.join(generatedRoot, "validate-generated-v3-manifests.ts"), validateSource, "utf8");
+}
+
+function writeValidationReport(slug, fatal, warnings, ok) {
+  if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(slug)) {
+    return;
+  }
+  const draftDir = path.join(draftsRoot, slug);
+  ensureInside(draftDir, draftsRoot, "validation report directory");
+  fs.mkdirSync(draftDir, { recursive: true });
+  writeJson(path.join(draftDir, "validate-report.json"), { ok, fatal, warnings });
+}
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+}
+
+function writeJson(filePath, value) {
+  fs.writeFileSync(filePath, JSON.stringify(value, null, 2) + "\n", "utf8");
+}
+
+function ensureInside(targetPath, parentPath, label) {
+  const target = path.resolve(targetPath).toLowerCase();
+  const parent = path.resolve(parentPath).toLowerCase();
+  if (target !== parent && !target.startsWith(parent + path.sep.toLowerCase())) {
+    throw new Error(`${label} must stay inside ${parentPath}`);
+  }
+}
+
+function toLowerCamel(slug) {
+  return slug.replace(/-([a-z0-9])/g, (_, char) => char.toUpperCase());
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function ensureTrailingNewline(value) {
+  return value.endsWith("\n") ? value : value + "\n";
+}
+
+main();

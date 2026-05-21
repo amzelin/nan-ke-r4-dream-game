@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "skybrush_brush_shadow_contact",
+        "skybrush_closed_wet_painting_three",
+        "skybrush_closed_wet_painting_two",
+        "skybrush_dark_art_classroom_compositor",
+        "skybrush_distant_door_with_tiny_painting",
+        "skybrush_first_wet_corridor_painting",
+        "skybrush_giant_paintbrush",
+        "skybrush_low_hanging_paint_drop",
+        "skybrush_open_tiny_door_playground_glimpse",
+        "skybrush_pulled_paint_route",
+        "skybrush_receding_classroom_light_crack",
+        "skybrush_sky_stroke",
+        "skybrush_tiny_corridor_door",
+        "skybrush_washed_paper_playground_compositor",
+        "skybrush_wet_footprint_floor",
+        "skybrush_wet_paint_corridor_compositor",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "skybrush_brush_shadow_contact",
+        "skybrush_closed_wet_painting_three",
+        "skybrush_closed_wet_painting_two",
+        "skybrush_dark_art_classroom_compositor",
+        "skybrush_distant_door_with_tiny_painting",
+        "skybrush_first_wet_corridor_painting",
+        "skybrush_giant_paintbrush",
+        "skybrush_low_hanging_paint_drop",
+        "skybrush_open_tiny_door_playground_glimpse",
+        "skybrush_pulled_paint_route",
+        "skybrush_receding_classroom_light_crack",
+        "skybrush_sky_stroke",
+        "skybrush_tiny_corridor_door",
+        "skybrush_washed_paper_playground_compositor",
+        "skybrush_wet_footprint_floor",
+        "skybrush_wet_paint_corridor_compositor",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "framed_picture_tremble",
+        "paint_drips",
+        "paint_path_extension",
+        "receding_light_in_crack",
+        "sky_brush_stroke",
+        "wet_footprints"
+      ],
+      "extensionEffects": [
+        "framed_picture_tremble",
+        "paint_drips",
+        "paint_path_extension",
+        "receding_light_in_crack",
+        "sky_brush_stroke",
+        "wet_footprints"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 25,
+        "walkableZones": 8,
+        "occludingFrames": 5,
+        "emptyHotspots": 5,
+        "anchoredRecords": 44,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 109,
+        "highLuminanceCount": 6,
+        "lowLuminanceCount": 72
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

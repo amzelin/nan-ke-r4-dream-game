@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "slug": "paint-corridor-playground-v3",
+  "id": "paint-corridor-playground-v3-lab",
+  "label": "V3 三空间测试：颜料走廊操场",
+  "model": "mixed",
+  "modelStages": {
+    "gameSpec": "gpt-5.4-medium",
+    "extension": "gpt-5.4-mini"
+  },
+  "postGenerationRepair": {
+    "type": "mechanical-build-fix",
+    "reason": "LLM extension used V3OccludingFrame props incorrectly, omitted LightBeam colors, and one effect layer used an invalid v2 layer value.",
+    "changedCreativeDesign": false
+  },
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/paint-corridor-playground-v3",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "tmp": ".tmp/dream-game-v3-generation/paint-corridor-playground-v3"
+}

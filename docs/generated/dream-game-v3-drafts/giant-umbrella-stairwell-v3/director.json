@@ -1,0 +1,345 @@
+{
+  "slug": "giant-umbrella-stairwell-v3",
+  "id": "giant-umbrella-stairwell-v3-lab",
+  "label": "V3 Giant Umbrella Stairwell",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "I am in an old apartment stairwell during heavy rain. Every landing has a square window. Outside the windows, a giant umbrella passes extremely close to the building, so its ribs slide across the window glass like dark beams. When I touch the rusty handrail, water inside the wall begins climbing upward instead of dripping down. The stairwell shadows stretch from the rail and become narrow dark steps that I can climb. At the top window, the giant umbrella folds into the shape of a black bird, and the rain stops with droplets hanging still in each window frame.",
+  "dreamCore": "An old stairwell rewrites itself into climbable shadow steps as a giant umbrella scrapes past each window.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "Old apartment stairwell in heavy rain.",
+      "Each landing has a square window.",
+      "A giant umbrella passes very close outside.",
+      "Umbrella ribs slide across window glass as dark beams.",
+      "Touching the rusty handrail reverses water to climb upward in the wall.",
+      "Shadows from the rail become narrow dark steps to climb.",
+      "At the top window the umbrella folds into a black bird.",
+      "Rain stops and droplets hang still in each window frame."
+    ],
+    "allowedReadabilityExpansion": [
+      "Show several stacked landings in one vertical stairwell cut.",
+      "Make wall water visible through cracks or damp seams near the rail.",
+      "Use window frames and stair flights as scale references."
+    ],
+    "rejectedExpansions": [
+      "No people outside.",
+      "No new rooms beyond the stairwell landings.",
+      "No symbolic bird sequence beyond the umbrella fold."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must clearly place the player on a lower landing inside one tall stairwell.",
+    "mainSpatialRead": "The player reads a vertical shaft of stairs with repeating square windows and a rail that can generate a route.",
+    "mustRecognize": [
+      "Rusty handrail.",
+      "Square windows.",
+      "Giant umbrella outside."
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "Window frames against umbrella ribs.",
+      "Stair flights against the umbrella canopy edge.",
+      "Handrail height against the player."
+    ],
+    "visualReadingOrder": [
+      "Stairwell shaft and stacked landings.",
+      "Umbrella ribs scraping past windows.",
+      "Rusty rail as the trigger for climbable shadow steps."
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "One old apartment stairwell seen as a continuous vertical interior.",
+    "phaseVsSceneReason": "The umbrella pass, water reversal, shadow stair growth, and top bird fold are state phases inside one shaft, with a higher landing closure view.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Progress comes only from touching the rail and climbing the changed shadow route."
+  },
+  "scenePlan": [
+    {
+      "id": "stairwell-core",
+      "role": "core",
+      "place": "Lower and middle landings of the same stairwell shaft.",
+      "coreSpaceRead": "A tall cutaway stairwell stacks windows, rail runs, and flights in one readable column.",
+      "largestShape": "The stairwell shaft with repeated square windows.",
+      "scaleIntent": "The outside umbrella should feel too large for the windows.",
+      "scaleReference": [
+        "Window grids.",
+        "Flight widths.",
+        "Player beside the rail."
+      ],
+      "layers": {
+        "background": "Rain gray outside the windows.",
+        "midground": "Umbrella ribs sliding across the glass.",
+        "ground": "Landings and stair flights.",
+        "world": "Walls, damp seams, and rusty rail.",
+        "foreground": "Near rail posts and shadow edges."
+      },
+      "mainInteraction": {
+        "focus": "The rusty handrail on the starting landing.",
+        "playerGesture": "The player reaches and touches the rail.",
+        "preRead": "Rain falls outside while wall water still drips downward and shadows lie flat.",
+        "worldResponse": "Water in the wall climbs upward and the rail shadow stretches into narrow climbable steps.",
+        "responseFrames": [
+          "Hand touches rusted rail.",
+          "Wall water reverses and shadow lengthens from each rail segment.",
+          "A usable dark stair path rises along the wall."
+        ],
+        "playableConsequence": "A new climb route appears toward the top landing."
+      },
+      "visualRisk": "The shadow route may read as decoration unless its origin from the rail and wall is exact.",
+      "mustShow": [
+        "Heavy rain.",
+        "Square windows on landings.",
+        "Umbrella ribs as dark beams.",
+        "Water climbing upward.",
+        "Shadow steps from the rail."
+      ]
+    },
+    {
+      "id": "top-window-closure",
+      "role": "closure",
+      "place": "Top landing at the highest visible window in the same stairwell.",
+      "coreSpaceRead": "The player reaches the upper landing and faces the top square window at close range.",
+      "largestShape": "The top window frame with the umbrella filling it.",
+      "scaleIntent": "The umbrella should still dominate but compress into a single clear bird form.",
+      "scaleReference": [
+        "Window frame corners.",
+        "Landing depth.",
+        "Player silhouette near the sill."
+      ],
+      "layers": {
+        "background": "Pale rain sky now about to still.",
+        "midground": "Umbrella folding into a bird outside the frame.",
+        "ground": "Top landing and last dark step.",
+        "world": "Window frame, wall, and rail end.",
+        "foreground": "Hanging droplets caught in the frame edges."
+      },
+      "mainInteraction": {
+        "focus": "The top window reached by the shadow stair.",
+        "playerGesture": "The player steps onto the top landing and approaches the window.",
+        "preRead": "The umbrella still scrapes close across the upper glass.",
+        "worldResponse": "The umbrella folds into a black bird and the rain halts with droplets suspended in each frame.",
+        "responseFrames": [
+          "Umbrella ribs cross the top pane.",
+          "Canopy folds inward into a bird silhouette.",
+          "Rain freezes and droplets hang still around the frame."
+        ],
+        "playableConsequence": "The climb resolves into a still final state."
+      },
+      "visualRisk": "The fold may become unreadable if the umbrella and bird silhouettes are not staged in one clear contour.",
+      "mustShow": [
+        "Top window.",
+        "Umbrella folding into a black bird.",
+        "Rain stopped.",
+        "Droplets hanging still in the frame."
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "stairwell_vertical_system",
+    "dominantFrame": "A full cutaway of the stairwell shaft with stacked landings, windows, rail, wall seams, and outside weather bands.",
+    "ownsInternalSubjects": [
+      "Windows and frames.",
+      "Rail and wall cracks.",
+      "Shadow stair growth.",
+      "Umbrella pass bands at each window.",
+      "Top bird fold state."
+    ],
+    "stateFlags": [
+      "rail_touched",
+      "shadow_route_grown",
+      "top_window_reached",
+      "rain_stilled"
+    ],
+    "hotspotsOnlyObjects": [
+      "Starting rail touch zone.",
+      "Top window approach zone."
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "Separate floating windows.",
+      "Separate detached shadow steps.",
+      "A duplicate umbrella sprite outside the compositor frame."
+    ],
+    "whyOneCompositor": "One painted shaft keeps the rail, windows, exterior pass, occlusion, and climb route aligned."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "window",
+      "corridor"
+    ],
+    "frame": "The stairwell shell is a tall interior cutaway with square window openings on each landing.",
+    "inside": "Landings, flights, rail, and damp wall are always readable as the player side.",
+    "outside": "Only the umbrella body, ribs, rain, and final bird silhouette appear beyond the windows.",
+    "occlusion": "Window frames clip the umbrella pass and droplets, while wall and rail clip the shadow stair growth behind posts.",
+    "movingParts": [
+      "Umbrella ribs sliding across each window.",
+      "Water line climbing inside the wall.",
+      "Shadow stair extrusion from the rail.",
+      "Umbrella fold into bird."
+    ],
+    "scaleReferences": [
+      "Window size.",
+      "Rail spacing.",
+      "Stair rise and run."
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The rail shadow becomes the only route upward and must be a visible transformed surface.",
+    "beforeCarrier": "A normal handrail casting narrow shadows on the wall.",
+    "originSurface": "The shadow edge cast from the rail and its posts onto the wall beside the stair flights.",
+    "continuousGrowthFrames": [
+      "Flat shadow under the rail.",
+      "Shadow thickens into offset treads as water climbs past it.",
+      "A narrow dark stair hugs the wall up to the top landing."
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "rail_touched",
+    "playerRoute": "The player climbs the new shadow stair from the lower landing to the top window.",
+    "visualCollisionMapping": "Each visible shadow tread matches a walkable zone anchored to the wall and rail coordinates.",
+    "nextInteractionPosition": "The next interaction opens at the top landing in front of the highest window."
+  },
+  "motionPlan": [
+    {
+      "id": "umbrella-window-pass",
+      "trigger": "scene_start",
+      "movingSubject": "The giant umbrella outside the windows.",
+      "pathOrChange": "Its ribs glide laterally across each square window very close to the glass.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "Canopy edge enters a window.",
+        "Dark rib beams slide across the pane.",
+        "Ribs clear the pane but the canopy mass remains near."
+      ],
+      "resultingState": "The windows keep a repeating scrape rhythm that establishes giant exterior scale.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "wall-water-reversal",
+      "trigger": "rail_touched",
+      "movingSubject": "Water inside the wall seam near the rail.",
+      "pathOrChange": "The drip direction flips and climbs upward along cracks toward higher landings.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "Water beads hang and start to resist gravity.",
+        "A visible wet line climbs past rail posts.",
+        "The upper wall darkens with reached moisture."
+      ],
+      "resultingState": "Upward-moving damp seams remain visible as the cause track for the route change.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "shadow-stair-growth",
+      "trigger": "rail_touched",
+      "movingSubject": "Rail shadows on the wall.",
+      "pathOrChange": "The shadows stretch outward and segment into narrow treads that form a climbable stair.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "Thin shadow lies flat under the rail.",
+        "Shadow extends into stepped blocks between posts.",
+        "A continuous dark stair reaches the next landings."
+      ],
+      "resultingState": "A stable shadow route remains until the top is reached.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "umbrella-fold-and-rain-still",
+      "trigger": "top_window_reached",
+      "movingSubject": "The umbrella and the rain at the top window.",
+      "pathOrChange": "The umbrella collapses inward into a black bird silhouette and the falling rain stops into suspended droplets.",
+      "timing": "other",
+      "readableFrames": [
+        "Ribs cross the top pane.",
+        "Canopy folds into wing and body masses.",
+        "Bird form holds while droplets hang motionless in the frame."
+      ],
+      "resultingState": "The final window becomes a still tableau.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Touch the rusty handrail.",
+      "visibleChange": "Wall water reverses upward and shadow steps grow from the rail shadow.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "rail_touched",
+      "persistent": true
+    },
+    {
+      "action": "Climb the shadow stair to the highest landing.",
+      "visibleChange": "The top umbrella folds into a black bird and rain freezes into hanging droplets.",
+      "responseMode": "stillness",
+      "stateFlag": "rain_stilled",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "stairwell_vertical_system",
+      "purpose": "Draw the full stairwell shell, windows, rail, wall seams, and shadow route states.",
+      "state": "always"
+    },
+    {
+      "id": "player",
+      "purpose": "Provide scale and perform the rail touch and climb.",
+      "state": "always"
+    },
+    {
+      "id": "umbrella_pass_band",
+      "purpose": "Carry the close umbrella canopy, rib motion, and final bird fold outside window cutouts.",
+      "state": "always"
+    },
+    {
+      "id": "window_droplet_hold",
+      "purpose": "Render the final suspended droplets on each visible frame.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "rain_sheet_outside",
+      "trigger": "scene_start",
+      "visualJob": "Attach heavy rain to the exterior side of the window system until the final still state."
+    },
+    {
+      "id": "wall_damp_climb",
+      "trigger": "rail_touched",
+      "visualJob": "Attach an upward wet sheen and bead motion to wall seams by the rail."
+    },
+    {
+      "id": "shadow_step_edge",
+      "trigger": "rail_touched",
+      "visualJob": "Attach hard dark growth edges to each new shadow tread for route readability."
+    },
+    {
+      "id": "frozen_droplet_glint",
+      "trigger": "rain_stilled",
+      "visualJob": "Attach tiny static highlights to suspended droplets in the window frames."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor for the vertical stairwell, timeline motion for the exterior umbrella and interior reversal, and aligned walkable zones that grow directly from the rail shadow.",
+    "avoid": [
+      "Do not split each landing into separate levels.",
+      "Do not turn the shadow route into generic floating platforms.",
+      "Do not show the umbrella as far away or fully outside the window scale cue.",
+      "Do not replace the final still rain with particle fadeout."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "oneWayPlatform",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the rusty rail visibly reverses wall water and grows a climbable stair from its shadow.",
+    "weakPoint": "The shadow stair must read as rail-born geometry instead of decorative darkness.",
+    "doNotOvergeneralize": "This is a single vertical interior with exterior scrape motion, not a reusable platform stair tower."
+  }
+}

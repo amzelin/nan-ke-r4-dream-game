@@ -1,0 +1,19 @@
+{
+  "slug": "v3-assembled-smoke",
+  "id": "v3-assembled-smoke-lab",
+  "label": "V3 装配烟测",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "v3-assembled-smoke"
+  ],
+  "notes": {
+    "purpose": "Phase 6.2 smoke sample for isolated generated-v3 assemble path.",
+    "notQualitySample": true
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/v3-assembled-smoke/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/v3-assembled-smoke/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/v3-assembled-smoke/manifest.ts"
+  }
+}

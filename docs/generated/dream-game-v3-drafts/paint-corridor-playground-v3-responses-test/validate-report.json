@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "v3_empty_hotspot",
+        "v3_giant_brush",
+        "v3_scene_art_classroom",
+        "v3_scene_paint_corridor",
+        "v3_scene_playground_wash"
+      ],
+      "extensionSprites": [
+        "v3_giant_brush",
+        "v3_scene_art_classroom",
+        "v3_scene_paint_corridor",
+        "v3_scene_playground_wash"
+      ],
+      "specEffects": [
+        "classroom-light-recedes",
+        "corridor-extends-from-painting",
+        "frame-tremble",
+        "paint-drips",
+        "washed-sky",
+        "wet-footprints"
+      ],
+      "extensionEffects": [
+        "classroom-light-recedes",
+        "corridor-extends-from-painting",
+        "frame-tremble",
+        "paint-drips",
+        "washed-sky",
+        "wet-footprints"
+      ],
+      "smallLevels": []
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

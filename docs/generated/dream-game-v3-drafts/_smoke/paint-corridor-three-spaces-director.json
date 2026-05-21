@@ -1,0 +1,115 @@
+{
+  "slug": "paint-corridor-playground-v3",
+  "id": "paint-corridor-playground-v3-lab",
+  "label": "V3 三空间测试：颜料走廊操场",
+  "directorVersion": "three-space-director-2026-05-21",
+  "sourceDreamText": "我在一间关灯后的美术教室里，墙上挂着三幅还没干的画。第一幅画里有一条湿湿的走廊，颜料一直往地面滴。我触碰画框后，画里的走廊从画布里延伸出来，变成能走进去的窄路。我沿着颜料走廊往前走，左右两边的墙像还没干的画纸，脚下的颜色会被踩出脚印。走廊尽头有一扇很小的门，门缝里可以看见原来教室里的灯光，但灯光越来越远。我推开小门后到了一个空操场，操场中央竖着一只巨大的画笔，天空像一张被水洗过的纸。回头看，刚才的美术教室只剩一幅小画挂在远处的门上。",
+  "dreamCore": "画中通路从教室里伸出来，穿过湿颜料走廊，最后把起点缩成远处门上的一幅小画。",
+  "continuityStrategy": {
+    "type": "three-real-spaces",
+    "reason": "美术教室、颜料走廊、空操场是三个真实空间，不应压成一个场景内的状态变化。",
+    "levelsExpected": 3
+  },
+  "scenePlan": [
+    {
+      "id": "dark-art-classroom",
+      "role": "origin",
+      "place": "关灯后的美术教室",
+      "readableObjects": ["课桌", "墙上三幅湿画", "第一幅画的画框", "画中湿走廊", "滴落颜料"],
+      "initialRead": "玩家站在美术教室左侧，右侧墙上挂着三幅湿画，第一幅画框里有一条纵深走廊。",
+      "mainInteraction": "触碰第一幅湿画的画框",
+      "spaceChange": "画中走廊从画布里延伸出来，成为通向第二空间的可走窄路。"
+    },
+    {
+      "id": "wet-paint-corridor",
+      "role": "threshold",
+      "place": "画纸一样的颜料走廊",
+      "readableObjects": ["湿颜料地面", "左右未干的画纸墙", "脚印", "远处小门", "门缝里的教室灯"],
+      "initialRead": "玩家已经进入画中的走廊，左右墙像画纸，地面会留下脚印。",
+      "mainInteraction": "靠近走廊尽头的小门",
+      "spaceChange": "门缝里的教室灯向远处退去，小门打开到空操场。"
+    },
+    {
+      "id": "washed-paper-playground",
+      "role": "arrival",
+      "place": "被水洗过天空的空操场",
+      "readableObjects": ["空操场", "巨大画笔", "被水洗过的纸天空", "远处门上的小画", "回望的教室"],
+      "initialRead": "玩家出现在操场左侧，操场中央有一只远大于人的画笔，天空像湿纸。",
+      "mainInteraction": "回头看门上的小画",
+      "spaceChange": "起点教室被压缩成门上的一幅小画，巨大画笔缓慢滴下一滴颜色。"
+    }
+  ],
+  "playableSpacePlan": {
+    "needed": true,
+    "meaning": "第一空间的画中走廊延伸为可走窄路；第二空间的湿颜料地面是主要行走区域。",
+    "surfaceSource": "painted corridor extending from the canvas",
+    "mustAlignVisibleSurface": true,
+    "dropThroughAllowed": false
+  },
+  "spatialSystemRecipe": {
+    "type": "framed-thresholds",
+    "frames": [
+      {
+        "frameObject": "wet painting frame",
+        "insideSpace": "corridor inside the painting",
+        "outsideSpace": "dark art classroom",
+        "occlusionRequirement": "dripping paint and corridor depth should stay inside the painting before it extends"
+      },
+      {
+        "frameObject": "tiny door crack",
+        "insideSpace": "receding classroom light",
+        "outsideSpace": "wet paint corridor",
+        "occlusionRequirement": "light must stay inside the door crack until the door opens"
+      }
+    ]
+  },
+  "motionPlan": [
+    {
+      "id": "corridor-extends-from-painting",
+      "trigger": "touch wet painting frame",
+      "start": "paint drips inside the frame",
+      "middle": "a strip of corridor pulls out of the canvas and lowers into the room",
+      "result": "a narrow walkable paint path leads into the painting"
+    },
+    {
+      "id": "classroom-light-recedes",
+      "trigger": "approach the tiny door",
+      "start": "door crack contains warm classroom light",
+      "middle": "the light shrinks and moves backward like the origin is receding",
+      "result": "the tiny door opens to the empty playground"
+    },
+    {
+      "id": "giant-brush-drip",
+      "trigger": "look back at the small painting on the door",
+      "start": "giant brush stands still in the playground",
+      "middle": "one large drop gathers at the brush tip",
+      "result": "the drop falls and the distant classroom painting trembles"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "paint-drips",
+      "meaning": "wet paint dripping from the first painting and later from the giant brush",
+      "motion": "slow downward drip bound to frame or brush"
+    },
+    {
+      "id": "wet-footprints",
+      "meaning": "the corridor remembers the player's steps as color marks",
+      "motion": "short-lived marks along the walking path"
+    },
+    {
+      "id": "washed-sky",
+      "meaning": "the playground sky behaves like paper washed with water",
+      "motion": "subtle horizontal watery bands"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "three real spaces connected by scene objects: painting frame, paint corridor, tiny door, and distant painting",
+    "avoid": [
+      "do not collapse the three spaces into one background swap",
+      "do not use a visible generic portal",
+      "do not make every effect the same particle style",
+      "do not make the giant brush normal-sized"
+    ]
+  }
+}
