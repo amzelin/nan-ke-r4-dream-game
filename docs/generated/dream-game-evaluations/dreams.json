@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-05-20",
+  "updatedAt": "2026-05-22",
   "items": [
     {
       "slug": "midnight-photo-studio",
@@ -1359,6 +1359,312 @@
       "ratedBy": null,
       "ratedAt": null,
       "notes": "Pure LLM diagnostic after removing the over-specific keybed rule. Built successfully but still did not fully achieve source-carrier continuous playable transformation."
+    },
+    {
+      "slug": "v3-key-stair-lab",
+      "label": "V3 琴键表面实验",
+      "userInput": "【研发测试，不是用户梦境】钢琴白键本体伸成可走表面，用于验证 V3 one-way platform、按下落下、碰撞延迟启用和 debug overlay。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-key-stair-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-walkable-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "V3 可走表面能力诊断样本。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-paper-bridge-lab",
+      "label": "V3 纸桥表面实验",
+      "userInput": "【研发测试，不是用户梦境】折纸展开成可走表面，用于验证 walkable surface 不是琴键模板。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-paper-bridge-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-walkable-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "验证同一能力可用于非琴键载体。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-elevator-frame-lab",
+      "label": "V3 电梯遮挡实验",
+      "userInput": "【研发测试，不是用户梦境】电梯门框裁剪门外人物、光线和门板动画，用于验证 occluding frame。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-elevator-frame-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-occluding-frame-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "验证门框内外遮挡关系。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-bus-window-frame-lab",
+      "label": "V3 夜车窗框实验",
+      "userInput": "【研发测试，不是用户梦境】窗外海面、雨线、月亮只在车窗内运动，用于验证 bounded dynamic background。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-bus-window-frame-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-occluding-frame-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "验证车窗内动态背景不会穿帮。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-leaf-birds-timeline-lab",
+      "label": "V3 树叶飞鸟时间线",
+      "userInput": "【研发测试，不是用户梦境】树叶从树冠连续离开并逐渐变成鸟，用于验证 continuous motion timeline 和主体绑定粒子。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-leaf-birds-timeline-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-motion-effects-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "验证触发后的连续动作过程。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-flower-unfold-effects-lab",
+      "label": "V3 花瓣展开特效",
+      "userInput": "【研发测试，不是用户梦境】花瓣逐层展开，光晕和粒子绑定花床而不是全局滤镜。",
+      "promptVersion": "manual-v3-capability-test",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "manual-runtime-test",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-flower-unfold-effects-lab",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/pixel-dream-v3-motion-effects-test.tsx",
+        "draftPath": null
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "验证特效绑定主体而不是套全屏滤镜。"
+      ],
+      "issues": [
+        "研发样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 能力；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "v3-assembled-smoke",
+      "label": "V3 装配烟测",
+      "userInput": "【研发测试，不是用户梦境】验证 generated-v3 manifest / assemble 独立路径。",
+      "promptVersion": "manual-v3-assemble-smoke",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "assemble-dream-game-v3-bundle",
+      "transport": "manual",
+      "previewUrl": "/pixel-dream?dream=v3-assembled-smoke",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/v3-assembled-smoke/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/v3-assembled-smoke/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "证明 V3 generated-v3 路径可装配。"
+      ],
+      "issues": [
+        "烟测样本，不作为用户梦境质量样本。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 装配链路；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "glass-library-v3-llm-smoke",
+      "label": "V3 LLM 烟测：玻璃图书馆",
+      "userInput": "【研发测试，不是用户梦境】玻璃图书馆走廊中书页展开成桥，通向窄窗和黑色水道，用于测试 V3 LLM 生成能力。",
+      "promptVersion": "v3-short-engineering-contract-smoke",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=glass-library-v3-llm-smoke",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/glass-library-v3-llm-smoke/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/glass-library-v3-llm-smoke/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "测试 LLM 是否能使用 V3 可走表面和 frame 能力。"
+      ],
+      "issues": [
+        "烟测样本，不作为稳定质量基线。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 LLM 链路；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "paint-corridor-playground-v3-skybrush",
+      "label": "V3 skybrush paint corridor",
+      "userInput": "【研发测试，不是用户梦境】走廊、画框、操场和巨型画笔的 V3 表达诊断，用于观察多空间、anchor 和画笔动作能力。",
+      "promptVersion": "v3-short-engineering-contract-smoke",
+      "promptRunId": null,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle-plus-manual-repair",
+      "transport": "stable-non-stream",
+      "previewUrl": "/pixel-dream?dream=paint-corridor-playground-v3-skybrush",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/paint-corridor-playground-v3-skybrush/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/paint-corridor-playground-v3-skybrush/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "用于观察 V3 多空间和 anchor 能力。"
+      ],
+      "issues": [
+        "诊断样本，不作为稳定质量基线。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "页面可见是为了调试 V3 表达链路；不代表进入优秀样本或 prompt baseline。"
     }
   ]
 }

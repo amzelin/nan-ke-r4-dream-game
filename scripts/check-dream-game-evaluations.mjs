@@ -9,6 +9,7 @@ const DREAMS_PATH = "docs/generated/dream-game-evaluations/dreams.json";
 const PROMPT_RUNS_PATH = "docs/generated/dream-game-evaluations/prompt-runs.json";
 const REGISTRY_PATH = "apps/mobile/src/game/dream-game-registry.ts";
 const GENERATED_DIR = "apps/mobile/src/game/generated";
+const GENERATED_V3_DIR = "apps/mobile/src/game/generated-v3";
 
 const scoreKeys = ["readability", "dreamCore", "interactionResponse", "motionProcess", "sceneComposition", "visualDetail"];
 const classifications = new Set(["excellent", "keep", "candidate", "regression", "broken", "unrated"]);
@@ -83,6 +84,15 @@ function extractExportedSpecIds(relativePath) {
   return results;
 }
 
+function addExportedSpecIds(results, relativePath) {
+  if (!existsRelative(relativePath)) {
+    return;
+  }
+  for (const [key, value] of extractExportedSpecIds(relativePath)) {
+    results.set(key, value);
+  }
+}
+
 function getDreamParam(previewUrl) {
   if (!previewUrl || typeof previewUrl !== "string") {
     return null;
@@ -91,23 +101,20 @@ function getDreamParam(previewUrl) {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-function parseRegistryEntries() {
-  const registrySource = readText(REGISTRY_PATH);
-  const specIds = new Map([
-    ...extractExportedSpecIds("apps/mobile/src/game/pixel-dream-v2-spec.ts"),
-    ...extractExportedSpecIds("apps/mobile/src/game/pixel-dream-game-spec.ts"),
-  ]);
-
+function collectGeneratedEntries(relativeRoot, sourceKind) {
   const entries = [];
-  const generatedRoot = fromRoot(GENERATED_DIR);
+  const generatedRoot = fromRoot(relativeRoot);
+  if (!fs.existsSync(generatedRoot)) {
+    return entries;
+  }
   for (const dirent of fs.readdirSync(generatedRoot, { withFileTypes: true })) {
     if (!dirent.isDirectory()) {
       continue;
     }
 
     const slug = dirent.name;
-    const manifestPath = path.join(GENERATED_DIR, slug, "manifest.ts");
-    const specPath = path.join(GENERATED_DIR, slug, "game-spec.ts");
+    const manifestPath = path.join(relativeRoot, slug, "manifest.ts");
+    const specPath = path.join(relativeRoot, slug, "game-spec.ts");
     if (!existsRelative(manifestPath) || !existsRelative(specPath)) {
       continue;
     }
@@ -130,9 +137,25 @@ function parseRegistryEntries() {
       label,
       aliases,
       source: manifestPath,
-      sourceKind: "generated",
+      sourceKind,
     });
   }
+  return entries;
+}
+
+function parseRegistryEntries() {
+  const registrySource = readText(REGISTRY_PATH);
+  const specIds = new Map();
+  addExportedSpecIds(specIds, "apps/mobile/src/game/pixel-dream-v2-spec.ts");
+  addExportedSpecIds(specIds, "apps/mobile/src/game/pixel-dream-game-spec.ts");
+  addExportedSpecIds(specIds, "apps/mobile/src/game/pixel-dream-v3-walkable-test.tsx");
+  addExportedSpecIds(specIds, "apps/mobile/src/game/pixel-dream-v3-occluding-frame-test.tsx");
+  addExportedSpecIds(specIds, "apps/mobile/src/game/pixel-dream-v3-motion-effects-test.tsx");
+
+  const entries = [
+    ...collectGeneratedEntries(GENERATED_DIR, "generated"),
+    ...collectGeneratedEntries(GENERATED_V3_DIR, "generated-v3"),
+  ];
 
   const manualEntryRegex = /id:\s*(\w+)\.id,[\s\S]*?label:\s*"([^"]+)"[\s\S]*?aliases:\s*\[([^\]]*)\]/g;
   let match = manualEntryRegex.exec(registrySource);
