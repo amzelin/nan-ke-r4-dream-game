@@ -1,0 +1,382 @@
+{
+  "slug": "moon-drip-ward-elevator-v3-narrative",
+  "id": "moon-drip-ward-elevator-v3-narrative-lab",
+  "label": "V3 月亮吊瓶病房电梯",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己躺在一间夜里的病房里，病房很窄，只有一张床、一根输液架和一扇特别高的窗。窗外没有城市，只有一只巨大的月亮形吊瓶挂在楼外，吊瓶比整栋楼还高，管子从月亮底部垂下来，穿过窗缝接到我床边的输液架上。每滴药水落下时，病房地板都会像水面一样轻轻起伏，但床和墙都没有移动。走廊外偶尔有护士的影子经过，可是门缝里看不见她的脸。\n\n我摸到床边的金属护栏后，窗外那只月亮吊瓶开始慢慢下降，管子绷紧，窗框被拉得向内弯。月光不是铺成路，而是一格一格照亮病房里的东西：先是床脚，接着是门缝，再接着是输液架下面的轮子。门没有马上打开，只是门缝变成一条很窄的电梯门缝，外面完全黑，只能看见护士影子推着一辆空轮椅经过。\n\n我走到门缝前时，病房的墙像电梯轿厢一样合拢，窗户缩成电梯里的小方窗。窗外还能看见巨大的月亮吊瓶，但它已经远了一点，像挂在另一栋楼上。电梯没有楼层按钮，只有输液架上的滴速调节轮。我转动调节轮，吊瓶里的月光开始倒流，电梯门打开，门外不是医院走廊，而是一个安静的屋顶。屋顶上有很多空病床排成晾衣架一样的形状，月亮吊瓶挂在远处天线之间，滴下来的光落在床单上，像很慢的雪。",
+  "dreamCore": "A narrow ward shell turns into an elevator while a giant moon IV outside controls the room.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A narrow night ward has one bed, one IV stand, and one very tall window.",
+      "A giant moon-shaped IV bag hangs outside with a tube entering through the window to the bedside stand.",
+      "Each drip makes only the floor swell like water while bed and walls stay fixed.",
+      "A faceless nurse shadow passes the door slit and later pushes an empty wheelchair past a black elevator slit.",
+      "Touching the metal bed rail makes the moon IV descend and bend the window frame inward.",
+      "Moonlight lights objects in steps: bed foot, door slit, then IV stand wheels.",
+      "The walls close like an elevator cabin and the window shrinks to a small square.",
+      "Turning the drip-rate wheel rewinds the moonlight and opens to a quiet rooftop with bed rows and slow falling light."
+    ],
+    "allowedReadabilityExpansion": [
+      "Show the room in side view so window, bed, stand, and door read at once.",
+      "Use visible shell seams and anchor points so the ward-to-elevator squeeze stays readable.",
+      "Use a short rooftop deck with antenna silhouettes and bed-sheet rails as the landing zone."
+    ],
+    "rejectedExpansions": [
+      "No hospital maze or extra rooms.",
+      "No visible nurse face or dialogue.",
+      "No symbolic explanation of illness, moon, or death."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must clearly place the player beside a bed inside a cramped ward.",
+    "mainSpatialRead": "The room shell, tall window, door slit, and outside moon IV must read as one connected system.",
+    "mustRecognize": [
+      "bed rail",
+      "giant moon IV",
+      "IV stand wheel and drip-rate wheel"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "The window frame and whole building edge show the moon IV is larger than the tower.",
+      "The single bed and IV stand keep the room intimate and cramped.",
+      "The distant rooftop beds and antennas reset exterior scale after the door opens."
+    ],
+    "visualReadingOrder": [
+      "bed and narrow room",
+      "tall window with giant moon IV and tube connection",
+      "door slit and later drip-rate wheel as the control"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "multi_space_sequence",
+    "coreSpace": "The ward shell that compresses into an elevator cabin.",
+    "phaseVsSceneReason": "Ward state and elevator state are phases of one shell, while the rooftop is a true destination place.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Every transition comes from touching the rail, approaching the slit, or turning the drip wheel."
+  },
+  "scenePlan": [
+    {
+      "id": "ward-shell",
+      "role": "core",
+      "place": "A narrow ward that compresses into an elevator cabin.",
+      "coreSpaceRead": "A side-on room shell shows bed, stand, door slit, and tall window in one frame.",
+      "largestShape": "The giant moon IV outside the window.",
+      "scaleIntent": "The room feels cramped while the exterior bottle feels building-sized.",
+      "scaleReference": [
+        "bed length",
+        "window height",
+        "building edge beyond glass"
+      ],
+      "layers": {
+        "background": "Night void and the distant building face outside the window.",
+        "midground": "Moon IV, tube, and the room shell with bed and stand.",
+        "ground": "A floor strip that ripples in place under the player.",
+        "world": "Door slit, window frame, and wall seams define the shell.",
+        "foreground": "Door frame and window frame provide clipping edges."
+      },
+      "mainInteraction": {
+        "focus": "The metal bed rail, then the drip-rate wheel on the IV stand.",
+        "playerGesture": "Touch the rail, walk to the slit, then turn the wheel.",
+        "preRead": "The moon IV hangs high, the floor pulses on drips, and nurse shadows pass the slit.",
+        "worldResponse": "The bottle descends, the tube tightens, the window bows, moonlight steps across the room, walls close, and the slit becomes an elevator door.",
+        "responseFrames": [
+          "rail contact",
+          "descending bottle and narrowing slit",
+          "closed cabin with small square window"
+        ],
+        "playableConsequence": "The room state becomes an elevator and the wheel becomes the only control."
+      },
+      "visualRisk": "If the shell, slit, and window do not stay aligned, the room-to-elevator change will read like a cut.",
+      "mustShow": [
+        "tall window",
+        "tube entering through the window",
+        "floor rippling without moving bed or walls",
+        "faceless nurse shadow",
+        "bending window frame",
+        "small square elevator window"
+      ]
+    },
+    {
+      "id": "rooftop-landing",
+      "role": "closure",
+      "place": "A quiet rooftop reached through the elevator opening.",
+      "coreSpaceRead": "The opened door frames a short rooftop deck with bed rows hanging like laundry racks.",
+      "largestShape": "Rows of empty beds and white sheets under the distant moon IV.",
+      "scaleIntent": "The player feels small against repeated bed rows and the distant suspended bottle.",
+      "scaleReference": [
+        "door opening behind the player",
+        "antennas",
+        "bed frames and sheets"
+      ],
+      "layers": {
+        "background": "Night sky and the distant moon IV between antennas.",
+        "midground": "Bed rows with hanging sheet spans.",
+        "ground": "Flat rooftop deck reached from the elevator threshold.",
+        "world": "Open elevator doorway remains visible as the source frame.",
+        "foreground": "Nearest bed rails and sheet edges softly occlude the player."
+      },
+      "mainInteraction": {
+        "focus": "Step out and look across the bed rows under the falling light.",
+        "playerGesture": "Exit the doorway onto the rooftop strip.",
+        "preRead": "The elevator door opens from darkness to still rooftop air.",
+        "worldResponse": "Slow light drops from the moon IV onto sheets like snow while the door stays behind as a frame.",
+        "responseFrames": [
+          "door opening",
+          "first step onto roof",
+          "still rooftop with falling light"
+        ],
+        "playableConsequence": "The destination is confirmed and the afterimage holds on the rooftop arrangement."
+      },
+      "visualRisk": "If the rooftop is too large or too busy, the bed-row pattern and distant bottle will lose their dream link.",
+      "mustShow": [
+        "quiet rooftop",
+        "many empty beds arranged like drying racks",
+        "moon IV hanging between antennas",
+        "light falling onto sheets like slow snow"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "ward_elevator_shell",
+    "dominantFrame": "One stateful room shell owns the ward, the door slit, the tall window, and the compressed elevator form.",
+    "ownsInternalSubjects": [
+      "bed",
+      "IV stand",
+      "door slit",
+      "window frame",
+      "tube connection",
+      "floor ripple strip"
+    ],
+    "stateFlags": [
+      "rail_touched",
+      "moonlight_steps_started",
+      "cabin_closed",
+      "wheel_rewound"
+    ],
+    "hotspotsOnlyObjects": [
+      "bed rail",
+      "drip-rate wheel"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate bed",
+      "duplicate door slit",
+      "duplicate window",
+      "duplicate IV stand"
+    ],
+    "whyOneCompositor": "The dream depends on one shell changing state without spatial drift."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window",
+      "door",
+      "elevator"
+    ],
+    "frame": "A rigid room shell with a tall window on one side and a narrow slit door on the other must stay visible through all phases.",
+    "inside": "The player side is a short floor strip between bed, stand, and door.",
+    "outside": "The window shows the moon IV first near and later farther away, while the door side shows only black slit space until the rooftop reveal.",
+    "occlusion": "Door frame clips nurse shadow and wheelchair, window frame clips tube entry and bottle edge, and foreground bed rails clip small player overlap.",
+    "movingParts": [
+      "moon IV descent",
+      "tube tightening",
+      "window bowing",
+      "wall squeeze",
+      "door opening"
+    ],
+    "scaleReferences": [
+      "single bed",
+      "IV stand wheels",
+      "building edge",
+      "antennas"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "The dream uses stateful room compression and a doorway reveal, not a new grown route.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The player only walks on the room floor and later the rooftop landing strip.",
+    "visualCollisionMapping": "Collision follows the visible floor strip in scene one and the visible rooftop deck in scene two.",
+    "nextInteractionPosition": "The drip-rate wheel becomes reachable beside the stand after the shell closes."
+  },
+  "motionPlan": [
+    {
+      "id": "drip-floor-pulse",
+      "trigger": "scene start",
+      "movingSubject": "The ward floor strip.",
+      "pathOrChange": "The floor surface swells downward and upward in gentle pulses synced to drips while bed and walls stay locked.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "flat floor",
+        "soft swell",
+        "flat again"
+      ],
+      "resultingState": "The room feels liquid but structurally fixed.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "moon-bottle-descent",
+      "trigger": "rail_touched",
+      "movingSubject": "The moon IV, tube, and window frame.",
+      "pathOrChange": "The bottle lowers outside the window, the tube tightens, and the top of the frame bends inward.",
+      "timing": "other",
+      "readableFrames": [
+        "high hanging bottle",
+        "lower bottle with taut tube",
+        "bent frame with bottle nearer the window line"
+      ],
+      "resultingState": "The room is under visible pull from the exterior IV.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "moonlight-step-scan",
+      "trigger": "rail_touched",
+      "movingSubject": "Moonlight patches inside the room.",
+      "pathOrChange": "Light advances in discrete hits from bed foot to door slit to IV stand wheels.",
+      "timing": "light_push",
+      "readableFrames": [
+        "bed foot lit",
+        "door slit lit",
+        "stand wheels lit"
+      ],
+      "resultingState": "The player's next attention points are guided by the source sequence.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "ward-to-cabin-close",
+      "trigger": "player_at_door_slit",
+      "movingSubject": "The room walls, door slit, and window.",
+      "pathOrChange": "Side walls slide inward, the slit becomes elevator doors, and the tall window compresses into a small square window.",
+      "timing": "collapse_rewind",
+      "readableFrames": [
+        "narrow ward",
+        "walls converging",
+        "closed cabin"
+      ],
+      "resultingState": "The shell is now an elevator with the same internal objects preserved.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "wheel-rewind-open",
+      "trigger": "wheel_rewound",
+      "movingSubject": "Moonlight in the IV system and the elevator doors.",
+      "pathOrChange": "The light reverses inside the bottle and tube, then the doors part to reveal the rooftop.",
+      "timing": "door_open",
+      "readableFrames": [
+        "wheel turn and reversed light",
+        "parting doors",
+        "open rooftop landing"
+      ],
+      "resultingState": "The destination replaces the black slit void.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Touch the metal bed rail.",
+      "visibleChange": "The moon IV descends, the tube tightens, the frame bends, and the light-step scan begins.",
+      "responseMode": "motion",
+      "stateFlag": "rail_touched",
+      "persistent": true
+    },
+    {
+      "action": "Walk to the lit door slit.",
+      "visibleChange": "The ward shell closes into an elevator cabin with a small square window.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "cabin_closed",
+      "persistent": true
+    },
+    {
+      "action": "Turn the drip-rate wheel.",
+      "visibleChange": "Moonlight rewinds through the IV and the elevator doors open to the rooftop.",
+      "responseMode": "control_state",
+      "stateFlag": "wheel_rewound",
+      "persistent": true
+    },
+    {
+      "action": "Step out onto the rooftop.",
+      "visibleChange": "The bed rows and falling light settle into a quiet afterimage state.",
+      "responseMode": "stillness",
+      "stateFlag": "roof_reached",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "ward_elevator_shell",
+      "purpose": "Draw the full ward shell and its elevator-state rewrite.",
+      "state": "always"
+    },
+    {
+      "id": "moon_iv_bag",
+      "purpose": "Draw the giant exterior moon IV and its light state.",
+      "state": "always"
+    },
+    {
+      "id": "player_patient",
+      "purpose": "Draw the player body moving from bed area to slit and rooftop.",
+      "state": "always"
+    },
+    {
+      "id": "nurse_shadow_wheelchair",
+      "purpose": "Draw the faceless corridor silhouette and empty wheelchair pass.",
+      "state": "before"
+    },
+    {
+      "id": "rooftop_bed_rows",
+      "purpose": "Draw the landing scene bed racks, sheets, and antennas.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "floor_drip_ripple",
+      "trigger": "scene_start",
+      "visualJob": "Attach a gentle waterlike pulse to the visible floor strip under each drip."
+    },
+    {
+      "id": "moonlight_step_marks",
+      "trigger": "rail_touched",
+      "visualJob": "Attach discrete light blocks to bed foot, door slit, and stand wheels in order."
+    },
+    {
+      "id": "tube_tension_glow",
+      "trigger": "rail_touched",
+      "visualJob": "Attach taut highlight and inward pull to the tube and window contact."
+    },
+    {
+      "id": "sheet_light_snow",
+      "trigger": "roof_reached",
+      "visualJob": "Attach slow falling light to rooftop bed sheets from the distant moon IV."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful room compositor for the ward-elevator shell, then switch to a compact rooftop destination after the drip wheel rewinds the IV light.",
+    "avoid": [
+      "Do not turn the ward into a generic platforming hospital.",
+      "Do not cut away from the room during shell compression.",
+      "Do not replace the slit, window, or tube with abstract magic effects."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the bed rail makes the giant moon IV pull the room and start the light-step sequence.",
+    "weakPoint": "The room-to-elevator rewrite can fail if frame anchors and occlusion do not hold exact continuity.",
+    "doNotOvergeneralize": "This is a shell-compression dream bound to one ward system, not a reusable spooky elevator template."
+  }
+}

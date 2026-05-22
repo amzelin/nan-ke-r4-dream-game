@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "..");
 const defaultOutRoot = path.join(repoRoot, ".tmp", "dream-game-v3-prompt-smoke");
-const promptVersion = "P3-motion-law-2026-05-22";
-const v3ContractVersion = "C3-motion-law-2026-05-22a";
+const promptVersion = "P3-r3-convergence-2026-05-22a";
+const v3ContractVersion = "C3-r3-convergence-2026-05-22a";
 
 const forbiddenPromptRefs = [
   { pattern: /apps\/mobile\/src\/game\/generated\//i, message: "old v2 generated path" },
@@ -130,6 +130,7 @@ function createBaseV3Contract() {
       "If a visible object becomes walkable, enterable, blocking, or newly interactive, the new geometry must be visibly transformed from that source object. Do not draw an unrelated bridge, platform, corridor, or generic replacement beside it.",
       "If a visible object becomes walkable, the drawn surface and walkableZones must align in position, slope, timing, and flag gating. The extension should usually draw the final walkable pieces from the walkableZones or geometryAnchors so collision and picture share coordinates.",
       "When walkableZones describe multiple transformed source pieces, render those pieces at the same final rectangles. A single decorative slab behind the collision zones is not enough for readable platforming.",
+      "Playable surfaces are narrative consequences, not default rewards for motion. A stair, bridge, ring path, shadow tread, key road, cracked floor lip, or light beam is strong when it lets the player reach, enter, observe, escape, or trigger the next dream subject; it is weak when it appears only because the engine can make platforms.",
       "Air-standing is a failure. Any enabled walkableZone must have a visible top edge at the same coordinates by the time the player can land on it. Avoid broad or hidden collision zones unless they are ordinary floor/ground, and use enableDelayMs only when the visible surface appears on the same timing.",
       "If motion happens inside a door, window, cabin, elevator, mirror, screen, or photo boundary, the extension must keep it clipped inside that boundary.",
       "Main interaction changes should have a visible process unless the dream itself is a sudden jump cut. The process should show what changes, where it comes from, and what new action or route it creates.",
@@ -142,12 +143,14 @@ function createBaseV3Contract() {
       "For room, vehicle, elevator, door/window/frame, mirror, photo, corridor, cabin, and other spatial-system dreams, prefer one dominant full-scene heroCompositor object per level or per spatial system, plus a small number of invisible/subtle hotspots. Do not fragment the main visual into many separate visible sprites.",
       "If using a heroCompositor, it owns internal subjects, motion, frame edges, occlusion, and state changes. Objects outside it should normally be hotspots, exits, collectibles, or genuinely separate foreground props.",
       "Effects must attach to the subject or spatial boundary that causes them; direction and rhythm come from the dream meaning.",
+      "Particle-like effects are subject traces, not generic decoration. Leaves, petals, dust, snow, ash, sparks, smoke, rain, paper scraps, and light motes need a visible source, a meaningful direction, and a local region. Use rising particles only when the dream meaning rises, burns, glows, smokes, or feels magically lifted; use falling or drifting motion for leaves, petals, snow, dust, ash, paper, rain, and similar material traces.",
       "Scale is narrative. Important bodies, giant objects, tiny objects, and distance must have readable reference objects.",
       "Scale anchors are not a template. When the dream depends on a giant, planet, moon, eye, distant object, tiny figure, or compressed room, the scene must make the size relationship readable through silhouettes, partial cropping, horizon contact, nearby buildings/doors/windows/people, shadows, or foreground objects. Do not leave a scale-critical subject as an isolated medium-sized icon.",
       "Every level needs enough visual structure to be understandable without reading dialogue: background depth, midground architecture or carrier object, main subject silhouette, and foreground contact/shadow cues. These are drawing responsibilities, not fixed scene templates.",
       "Do not leave the dream core as a blank rectangle, empty wall, or flat color block. Doors, windows, paintings, cabins, elevators, corridors, giant bodies, machines, trees, and rooms need inner structure, edge thickness, shadow, contact points, and one or two meaning-specific details.",
       "The first viewport after spawning should show or strongly hint at the main dream subject, its scale, and the likely interaction target. If the dream intentionally hides the subject, use framing, shadows, sound/trace objects, or route geometry to make the concealment legible.",
       "Interactions must be physically reachable in a side-view platformer. If the meaningful object is high on a wall, the visible scene should provide a reachable contact such as a hanging drip, low frame edge, handle, shadow, beam, cord, or floor-level threshold tied to that object.",
+      "If the dream needs the player to reach a high or distant subject, a transformed playable route is allowed and often desirable. The route should come from the dream image itself, such as lantern shadow steps to reach a large lantern, piano keys becoming a climbable road, paper folds becoming a bridge, or a crack lip exposing a lower room; do not add unrelated stairs beside the image.",
       "Use level transitions only for real place changes. Use flags for phases inside the same core space.",
       "Do not assume the base renderer can draw dream-specific sprite names you invent. Every visible invented sprite must either be rendered by the extension with the exact same sprite key, or be replaced by a full-scene compositor plus intentional invisible hotspots.",
       "Avoid pale-on-pale or full-white scene compositions. The main subject, route, door/window frame, player path, and interactive object must have readable contrast.",
@@ -155,6 +158,7 @@ function createBaseV3Contract() {
     nonGoals: [
       "Do not choose a plot or mechanic from previous samples.",
       "Do not force platforms, windows, particles, glow, loops, or three scenes into every dream.",
+      "Do not ban meaningful stairs, bridges, or platforms when the dream's narrative needs a reachable route.",
       "Do not add capability-card examples to the LLM prompt by default.",
     ],
   };
@@ -250,6 +254,7 @@ interface PixelDreamV3LevelSpec {
 - Treat coordinates as a 960x540 stage. Do not set normal level widths like 360/520 unless the dream explicitly needs a tiny world; small rooms should still sit inside the 960-wide frame.
 - A "scene" is a real spatial place. A "phase" is a state inside the same place. Use flags and timeline-ready objects for phases inside one core space.
 - If a visible object becomes walkable, enterable, blocked, framed, or animated, the spec must expose stable geometry for that meaning and name it as a transformation of the source object, not as a separate generic platform.
+- If a new route appears, state its narrative job through ids/objectives/labels: what source object created it, what it lets the player reach or enter, and why this route belongs in this dream. Do not add a low stair or generic platform just to make the level feel more like a platformer.
 - Scale is narrative. Use object size and references to make important bodies readable instead of averaging every object.
 - Interactions should produce world response: object motion, spatial change, frame-contained reveal, continuous process, or a changed route. Text alone is not enough, and a background color change alone is usually not enough.
 - Readability comes before cleverness. If a scene is pale, snowy, foggy, clinical, or white by meaning, use dark frame edges, silhouettes, shadows, colored focal light, or reference objects so the subject and route remain understandable.
@@ -259,12 +264,13 @@ interface PixelDreamV3LevelSpec {
 
 - Use \`PixelDreamV3GameSpec\`.
 - Use \`geometryAnchors\` for core spatial entities: the main compositor/world space, meaningful doors/windows/frames, transformed paths/surfaces, important subjects, and exits. Bind related records with \`anchorId\`.
-- Use \`walkableZones\` with V3 fields when the director needs transformed or special playable surfaces.
+- Use \`walkableZones\` with V3 fields when the director needs transformed or special playable surfaces. A walkable surface should answer a narrative need: reach a high subject, cross a transformed gap, enter a revealed space, stand at an observation point, or make the dream change physically playable.
 - Use \`occludingFrames\` when the director needs a door/window/cabin/elevator/mirror/screen boundary.
 - If an object uses \`v3_empty_hotspot\`, it should normally have \`anchorId\` and overlap the visible subject or frame it represents. Do not place a hotspot beside the visible object unless the dream explicitly says the trigger is offset.
 - Wall-mounted or high objects still need a reachable interaction contact. Use a narrow hotspot whose horizontal position matches the object and whose visible drawing provides a clear contact from player height, such as a low drip, handle, cord, light beam, threshold, or object edge.
 - If a route is sloped or stepped, the \`geometryAnchor\`, \`walkableZones\`, and extension drawing must agree on direction. Do not make the visible stair rise while collision descends.
 - For transformed walkable surfaces, prefer several small \`walkableZones\` that correspond to visible steps, planks, keys, folds, branches, brush strokes, or other source-shaped pieces. This is not a required mechanic; it is the way to keep transformed surfaces readable when the dream calls for them.
+- Do not avoid stairs mechanically. If a stair/path is the dream's causal bridge to the next subject, make it precise and playable. If it has no causal job, remove it.
 - Treat air-standing as invalid. Every enabled non-ground \`walkableZone\` needs a drawn top edge with the same x/y/width, visible at the same time; do not rely on a broad invisible rectangle hidden inside decorative art.
 - If you use multiple transformed walkable zones, name them clearly and make the extension draw visible pieces in those same rectangles. The player should be able to tell what they are standing on without using debug overlay.
 - Use clear object ids and flag names that the extension can animate with \`activeFlags\` / \`flagAge\`.
@@ -378,8 +384,10 @@ ${v3ContractPromptBlock}
 - For heroCompositor/spatial-system dreams, the compositor should read \`activeFlags\` and animate the scene internally through start/middle/result states. Hotspots should not redraw the main subject.
 - Frame-contained things must render inside \`V3OccludingFrame\` or an equivalent overflow-hidden structure so they do not drift outside their boundary.
 - Effects must bind to the subject or space that causes them. Choose motion direction by meaning: rise, fall, drift, ripple, beam, smoke, snow, rain, or stillness are not interchangeable.
+- Particle-like effects should not be full-screen texture unless the dream is about an enveloping storm/fog/whiteout. Bind particles to the source subject, frame, route, or contact point with \`anchorId\` in GameSpec when they are declared as effects. If drawing particles inside a compositor, keep them local to the source object or clipped frame.
 - If the spec exposes visible walkable transformation, draw the transformed source object itself so it matches the \`walkableZones\` geometry. Do not create a separate invisible platform that visually disagrees. A strong pattern is to read normalized walkable zones with \`context.level.walkableZones ?? []\` or use shared \`anchorId\`, then animate source-shaped pieces from their original object pose into those exact final rectangles.
 - If several walkable zones form the path, draw several visible source-shaped pieces at those same final coordinates. Do not hide the playable route inside one broad color patch unless the dream's transformed object is truly one continuous surface.
+- When drawing a transformed route, preserve the causal visual source. A shadow stair should still look like shadow cast by its lantern; a key road should still read as keys; a paper bridge should still read as folded paper. The player should understand both what they stand on and why it exists.
 - If a spec item has \`anchorId\`, use that anchor as the shared source of truth. A frame, hotspot, exit, walkable zone, effect, and visible drawing that refer to the same dream object should occupy the same visual area or intentionally connected edges.
 - Keep the picture readable first. Fine detail should support the dream core, not hide the core object.
 - If the dream says a subject performs an action, render the action as an attached timeline. The acting subject can be directly interactive or triggered through a reachable attached trace, but the viewer should understand that the subject is the source of the action.

@@ -1812,6 +1812,114 @@
       "ratedBy": "user",
       "ratedAt": "2026-05-22",
       "notes": "用户评价：可以留在页面中；平淡和精细度不足是主要问题，反转教室可作为后续可进入空间的设计参考。"
+    },
+    {
+      "slug": "lantern-ticket-shadow-stairs-v3-narrative",
+      "label": "V3 ????????",
+      "userInput": "我梦见自己夜里走到一座废弃的高架站，站台没有铁轨，下面是一条像墨水一样黑的河。顶棚下挂着很多旧纸灯笼，但灯笼都很大，离地很高，像一排被吊起来的小房间。最靠近我的灯笼里面有一张旧车票在发光，我够不到它，只能看见灯笼底部的影子一下一下扫过站台。站台尽头有检票口，但闸机没有门，只有一块写着“请从影子上车”的牌子。\n\n我碰到牌子以后，最近的灯笼先晃到最高点，灯笼里面那张车票的影子落下来，影子不是一整块，而是一阶一阶铺在地上，像黑色的薄台阶。每一级台阶都还是灯笼影子的形状，边缘会跟着灯笼轻轻颤。我沿着这些影子台阶爬到半空，终于能碰到大灯笼底部的纸门。纸门打开以后，里面不是灯，而是一间很窄的候车室，墙上有很多车票夹，椅子都吊在天花板上。\n\n我进到灯笼候车室里以后，窗外的站台变得很远，黑河像从窗户下面流过。候车室中间有一台很小的打孔机，我把发光车票塞进去，所有灯笼的绳子同时绷直，候车室开始像车厢一样慢慢向前滑。最后窗外不是站台，而是一排倒挂的路灯，它们像河里的浮标一样从上方经过，车票孔里透出的光变成一条小路通向下一盏灯笼。",
+      "promptVersion": "P3-motion-law-narrative-2026-05-22",
+      "promptRunId": "p3-motion-law-narrative-rich-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=lantern-ticket-shadow-stairs-v3-narrative",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/lantern-ticket-shadow-stairs-v3-narrative/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/lantern-ticket-shadow-stairs-v3-narrative/"
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3.5,
+        "dreamCore": 3.5,
+        "interactionResponse": 4,
+        "motionProcess": 3.5,
+        "sceneComposition": 4,
+        "visualDetail": 3.5
+      },
+      "strengths": [
+        "???????????????????????????",
+        "??????????????????????????????"
+      ],
+      "issues": [
+        "???????????",
+        "??????????"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "????????????????????????????????????????????"
+    },
+    {
+      "slug": "clock-theater-rotating-seats-v3-narrative",
+      "label": "V3 ????????",
+      "userInput": "我梦见自己在一座很旧的小剧场里，观众席很低，银幕却非常高，像一面白色的墙。剧场里没有电影，只有银幕中央挂着一只巨大的圆钟，钟面被放映机的光照着，秒针像黑色的刀片一样慢慢扫过座椅。每扫过一排座位，那一排座位就会同时转向舞台，好像有人坐在里面回头看我。放映室的小窗在观众席后方，我能看见里面有一只手影在转动胶片盘。\n\n我走到第一排时，地面没有出现楼梯，也没有新的路，只有钟针的影子从银幕上拉长，扫到我的脚边。碰到影子以后，银幕上的钟不再走正常时间：秒针快速正转，分针慢慢倒退，放映机的光束里出现很多倒放的灰尘。观众席没有变成平台，只是整排座椅按照钟针方向一排排转过去，露出中间原本被挡住的走道。\n\n沿着露出的走道走到银幕下面，我发现银幕边框像门一样有厚度。门把手不是普通把手，而是一根短指针，必须绕中心转满一圈才会打开。门打开后，我不是走进钟里，而是进入银幕后面的放映室。里面的胶片盘非常大，转得很慢，胶片上每一格都是刚才的观众席。最后我按下放映机旁边的停止键，银幕外的剧场突然安静下来，但胶片上的我还在继续走动。",
+      "promptVersion": "P3-motion-law-narrative-2026-05-22",
+      "promptRunId": "p3-motion-law-narrative-rich-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=clock-theater-rotating-seats-v3-narrative",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/clock-theater-rotating-seats-v3-narrative/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/clock-theater-rotating-seats-v3-narrative/"
+      },
+      "visibility": "visible",
+      "classification": "excellent",
+      "scores": {
+        "readability": 3.5,
+        "dreamCore": 3.5,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 4,
+        "visualDetail": 3.5
+      },
+      "strengths": [
+        "????????????????? motion-law ???????????",
+        "????????????????????????"
+      ],
+      "issues": [
+        "??????????????",
+        "??????????????????????????????/??????"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "????????????? P3-motion-law-narrative ?????????????????????"
+    },
+    {
+      "slug": "moon-drip-ward-elevator-v3-narrative",
+      "label": "V3 ????????",
+      "userInput": "我梦见自己躺在一间夜里的病房里，病房很窄，只有一张床、一根输液架和一扇特别高的窗。窗外没有城市，只有一只巨大的月亮形吊瓶挂在楼外，吊瓶比整栋楼还高，管子从月亮底部垂下来，穿过窗缝接到我床边的输液架上。每滴药水落下时，病房地板都会像水面一样轻轻起伏，但床和墙都没有移动。走廊外偶尔有护士的影子经过，可是门缝里看不见她的脸。\n\n我摸到床边的金属护栏后，窗外那只月亮吊瓶开始慢慢下降，管子绷紧，窗框被拉得向内弯。月光不是铺成路，而是一格一格照亮病房里的东西：先是床脚，接着是门缝，再接着是输液架下面的轮子。门没有马上打开，只是门缝变成一条很窄的电梯门缝，外面完全黑，只能看见护士影子推着一辆空轮椅经过。\n\n我走到门缝前时，病房的墙像电梯轿厢一样合拢，窗户缩成电梯里的小方窗。窗外还能看见巨大的月亮吊瓶，但它已经远了一点，像挂在另一栋楼上。电梯没有楼层按钮，只有输液架上的滴速调节轮。我转动调节轮，吊瓶里的月光开始倒流，电梯门打开，门外不是医院走廊，而是一个安静的屋顶。屋顶上有很多空病床排成晾衣架一样的形状，月亮吊瓶挂在远处天线之间，滴下来的光落在床单上，像很慢的雪。",
+      "promptVersion": "P3-motion-law-narrative-2026-05-22",
+      "promptRunId": "p3-motion-law-narrative-rich-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=moon-drip-ward-elevator-v3-narrative",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/moon-drip-ward-elevator-v3-narrative/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/moon-drip-ward-elevator-v3-narrative/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": 2,
+        "dreamCore": 3,
+        "interactionResponse": 3,
+        "motionProcess": 3.5,
+        "sceneComposition": 3.5,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "????????????????????"
+      ],
+      "issues": [
+        "??????",
+        "??????????",
+        "??????????????"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "???????????????????????? 2??????????????????"
     }
   ]
 }

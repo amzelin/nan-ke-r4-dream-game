@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "slug": "moon-drip-ward-elevator-v3-narrative",
+  "id": "moon-drip-ward-elevator-v3-narrative-lab",
+  "label": "V3 月亮吊瓶病房电梯",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/moon-drip-ward-elevator-v3-narrative",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler",
+      "quality gate: non-ground walkableZones in a motion-law scene do not clearly name their source or narrative job: roof_walk",
+      "quality gate: broad non-ground walkableZones need explicit visible top edges, otherwise players may stand in air: roof_walk"
+    ],
+    "stats": {
+      "specSprites": [
+        "moon_iv_bag",
+        "nurse_shadow_wheelchair",
+        "rooftop_bed_rows",
+        "v3_empty_hotspot",
+        "ward_elevator_shell"
+      ],
+      "extensionSprites": [
+        "moon_iv_bag",
+        "nurse_shadow_wheelchair",
+        "rooftop_bed_rows",
+        "ward_elevator_shell"
+      ],
+      "specEffects": [
+        "floor_drip_ripple",
+        "moonlight_step_marks",
+        "sheet_light_snow",
+        "tube_tension_glow",
+        "ward_to_cabin_close",
+        "wheel_rewind_open"
+      ],
+      "extensionEffects": [
+        "floor_drip_ripple",
+        "moonlight_step_marks",
+        "sheet_light_snow",
+        "tube_tension_glow",
+        "ward_to_cabin_close",
+        "wheel_rewind_open"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 12,
+        "walkableZones": 2,
+        "occludingFrames": 4,
+        "emptyHotspots": 4,
+        "anchoredRecords": 23,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 39,
+        "highLuminanceCount": 6,
+        "lowLuminanceCount": 20
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 1,
+        "colorCount": 39,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1330,
+        "extensionViewCount": 98,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 11,
+        "nonGroundWalkableZones": 1,
+        "objectCount": 9,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 5,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 2,
+        "effectCount": 6
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/moon-drip-ward-elevator-v3-narrative"
+}

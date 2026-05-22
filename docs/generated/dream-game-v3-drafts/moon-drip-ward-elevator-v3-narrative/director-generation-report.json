@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "moon-drip-ward-elevator-v3-narrative",
+  "id": "moon-drip-ward-elevator-v3-narrative-lab",
+  "label": "V3 月亮吊瓶病房电梯",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/moon-drip-ward-elevator-v3-narrative/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/moon-drip-ward-elevator-v3-narrative"
+}

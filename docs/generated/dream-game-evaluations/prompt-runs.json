@@ -502,6 +502,47 @@
         "Detached bell is kept on the page: interaction and motion process are decent, the inverted classroom reveal works, but the dream feels flat and the revealed classroom cannot be entered.",
         "Average scores include all three rated samples. Result is diagnostic, not a new baseline."
       ]
+    },
+    {
+      "runId": "p3-motion-law-narrative-rich-validation-2026-05-22",
+      "promptVersion": "P3-motion-law-narrative-2026-05-22",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "diagnostic-rich",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "lantern-ticket-shadow-stairs-v3-narrative",
+        "clock-theater-rotating-seats-v3-narrative",
+        "moon-drip-ward-elevator-v3-narrative"
+      ],
+      "averageScores": {
+        "readability": 3,
+        "dreamCore": 3.33,
+        "interactionResponse": 3.67,
+        "motionProcess": 3.67,
+        "sceneComposition": 3.83,
+        "visualDetail": 3.33,
+        "overall": 3.47
+      },
+      "bestDreams": [
+        "lantern-ticket-shadow-stairs-v3-narrative",
+        "clock-theater-rotating-seats-v3-narrative"
+      ],
+      "regressions": [
+        "moon-drip-ward-elevator-v3-narrative"
+      ],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Rich three-dream validation for P3-motion-law-narrative after clarifying that stairs/platforms are valid only when driven by dream narrative causality.",
+        "Lantern ticket sample is marked excellent: shadow stairs are narratively justified, scene composition is good, and the ticket/ticket-punch chain adds light puzzle value; remaining issues are hotspot offset and split lantern swing.",
+        "Clock theater sample is marked excellent: rotation and revealed aisle progression worked without default stair/platform filler; story clarity and projection-room light expression still need improvement.",
+        "Moon drip ward sample is marked regression and hidden: multi-space structure exists, but the image is hard to understand and the animation/transform meaning is unclear.",
+        "Average scores include the user-provided scores; moon readability was inferred as 2 from ????? because that field was omitted."
+      ]
     }
   ]
 }

@@ -559,6 +559,15 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   const hasMotionBeats = triggerFlags.length > 0 || effects.some((effect) => effect.triggerFlag || /durationMs\s*:/.test(effect.raw ?? ""));
   const scaleReport = analyzeScaleAnchors(anchors, objects, extensionSource);
   warnings.push(...scaleReport.warnings);
+  const motionLawReport = analyzeMotionLawNarrativeRoutes({
+    anchors,
+    extensionSource,
+    gameSpecSource,
+    walkableZones: nonGroundWalkableZones,
+  });
+  warnings.push(...motionLawReport.warnings);
+  const particleReport = analyzeParticleSemantics({ effects, extensionSource, gameSpecSource });
+  warnings.push(...particleReport.warnings);
 
   if (levels.length > 0 && compositorAnchors.length === 0 && objects.length + effects.length >= 6) {
     warnings.push("quality gate: no geometryAnchor role \"compositor\" found; V3 scenes may fragment into loose sprites instead of one readable spatial system");
@@ -630,9 +639,92 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
       scaleKeywordRecords: scaleReport.stats.scaleKeywordRecords,
       largeSubjectAnchors: scaleReport.stats.largeSubjectAnchors,
       stepReachWarningCount: stepReachWarnings.length,
+      motionLawRouteReviewWarnings: motionLawReport.warnings.length,
+      particleSemanticWarnings: particleReport.warnings.length,
+      particleLikeEffects: particleReport.stats.particleLikeEffects,
+      particlePrimitiveUsages: particleReport.stats.particlePrimitiveUsages,
       effectCount: effects.length,
     },
   };
+}
+
+function analyzeParticleSemantics({ effects, extensionSource, gameSpecSource }) {
+  const warnings = [];
+  const particleEffects = effects.filter(isParticleLikeRecord);
+  const primitiveUsages = countPattern(extensionSource, /\bV3(?:RisingMotes|DriftingMotes|ParticleField)\b/g);
+  const combinedSource = `${gameSpecSource}\n${extensionSource}`;
+  if (particleEffects.length === 0 && primitiveUsages === 0) {
+    return {
+      warnings,
+      stats: {
+        particleLikeEffects: 0,
+        particlePrimitiveUsages: primitiveUsages,
+      },
+    };
+  }
+
+  const unanchored = particleEffects.filter((effect) => !effect.anchorId);
+  if (unanchored.length > 0) {
+    warnings.push(
+      `quality gate: particle-like effects should use anchorId so motes/dust/snow/ashes stay attached to their source: ${unanchored.map((effect) => effect.id ?? effect.type ?? "unknown").join(", ")}`,
+    );
+  }
+
+  const broad = particleEffects.filter((effect) => (effect.width ?? 0) > 540 || (effect.height ?? 0) > 340);
+  if (broad.length > 0) {
+    warnings.push(
+      `quality gate: broad particle-like effects can become generic full-screen texture; verify source, frame, and direction are readable: ${broad.map((effect) => effect.id ?? effect.type ?? "unknown").join(", ")}`,
+    );
+  }
+
+  const weakSourceNames = particleEffects.filter((effect) => !hasParticleSourceSignal(recordText(effect)));
+  if (weakSourceNames.length > 0) {
+    warnings.push(
+      `quality gate: particle-like effect names should identify their source material or subject, not only "motes/glow/effect": ${weakSourceNames.map((effect) => effect.id ?? effect.type ?? "unknown").join(", ")}`,
+    );
+  }
+
+  if (primitiveUsages > 0 && !hasParticleDirectionSignal(combinedSource)) {
+    warnings.push("quality gate: V3 particle primitives are used without clear rise/fall/drift/rain/snow/smoke direction language; verify particles are dream-specific traces, not generic decoration");
+  }
+
+  return {
+    warnings,
+    stats: {
+      particleLikeEffects: particleEffects.length,
+      particlePrimitiveUsages: primitiveUsages,
+    },
+  };
+}
+
+function analyzeMotionLawNarrativeRoutes({ anchors, extensionSource, gameSpecSource, walkableZones }) {
+  const warnings = [];
+  if (walkableZones.length === 0) {
+    return { warnings };
+  }
+
+  const combinedSource = `${gameSpecSource}\n${extensionSource}`;
+  const hasMotionLawSignal =
+    /\bv3(?:PendulumAngle|RotationAngle|PointOnRotatedSegment|OrbitPoint)\b/.test(extensionSource) ||
+    /pendulum|pivot|rotate|rotation|swing|hanging|rope|clock|dial|hand|lantern|wheel|orbit|hinge|brush|paint|钟|表|指针|旋转|摆|绳|灯笼|悬挂|钟摆|门轴|画笔/.test(combinedSource.toLowerCase());
+
+  if (!hasMotionLawSignal) {
+    return { warnings };
+  }
+
+  warnings.push(
+    "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler",
+  );
+
+  const anchorById = new Map(anchors.filter((anchor) => anchor.id).map((anchor) => [anchor.id, anchor]));
+  const routeText = walkableZones.map((zone) => `${recordText(zone)} ${recordText(anchorById.get(zone.anchorId) ?? {})}`).join(" ");
+  if (!hasNarrativeRouteSignal(routeText)) {
+    warnings.push(
+      `quality gate: non-ground walkableZones in a motion-law scene do not clearly name their source or narrative job: ${walkableZones.map((zone) => zone.id ?? "unknown").join(", ")}`,
+    );
+  }
+
+  return { warnings };
 }
 
 function analyzeScaleAnchors(anchors, objects, extensionSource) {
@@ -715,6 +807,12 @@ function isGroundLikeWalkableZone(zone) {
   return /(^|[-_\s])(floor|ground|road|street|aisle|base|floorzone|groundzone)([-_\s]|$)/.test(text);
 }
 
+function hasNarrativeRouteSignal(text) {
+  return /reach|enter|observe|escape|trigger|toward|under|beneath|door|exit|threshold|approach|cross|bridge|path|route|shadow|light|beam|key|fold|branch|ring|crack|lip|lantern|clock|paper|paint|brush|piano|moon|rope|够|到达|进入|观察|逃离|触发|靠近|门|出口|门槛|跨|桥|路|路径|影|光|琴键|纸|裂缝|边缘|灯笼|钟|表|画笔|月/.test(
+    String(text).toLowerCase(),
+  );
+}
+
 function hasScaleKeyword(record) {
   return /巨|巨大|巨型|巨人|巨眼|大眼|土星|星球|行星|月亮|地平线|giant|huge|massive|enormous|tall|planet|saturn|moon|horizon|eye/.test(recordText(record));
 }
@@ -733,6 +831,22 @@ function isLargeScaleRecord(record) {
 
 function isScaleReferenceRecord(record) {
   return /player|person|human|child|crowd|building|classroom|floor|ground|door|window|bus|car|elevator|chair|tree|sign|stair|road|rail|hand|umbrella|我|人|小人|孩子|人群|楼|教学楼|地面|门|窗|公交|车|电梯|椅|树|站牌|道路|楼梯|手|伞/.test(recordText(record));
+}
+
+function isParticleLikeRecord(record) {
+  return /particle|mote|dust|snow|rain|ash|spark|sparkle|petal|leaf|leaves|paper|chalk|smoke|mist|fog|droplet|splash|flake|ember|粒子|光点|尘|灰|雪|雨|烟|雾|花瓣|树叶|叶|纸屑|粉笔|水滴|飞溅|火星/.test(recordText(record));
+}
+
+function hasParticleSourceSignal(text) {
+  return /tree|leaf|petal|flower|paper|chalk|tile|crack|brush|paint|water|sea|rain|snow|smoke|ash|ember|fire|lamp|lantern|ticket|clock|projector|beam|door|window|tube|sheet|moon|bell|rope|key|piano|hair|floor|wall|shadow|light|树|叶|花|纸|粉笔|瓷砖|裂缝|画笔|颜料|水|海|雨|雪|烟|灰|火|灯|灯笼|车票|钟|表|放映|光束|门|窗|管|床单|月|铃|绳|钥匙|琴|头发|地板|墙|影|光/.test(
+    String(text).toLowerCase(),
+  );
+}
+
+function hasParticleDirectionSignal(text) {
+  return /rise|rising|upward|lift|fall|falling|downward|drop|drift|drifting|float|scatter|burst|rain|snow|smoke|splash|beam|travelX|travelY|上升|向上|升起|下落|落下|滴落|飘|漂|散开|卷入|雨|雪|烟|飞溅|光束/.test(
+    String(text).toLowerCase(),
+  );
 }
 
 function recordText(record) {

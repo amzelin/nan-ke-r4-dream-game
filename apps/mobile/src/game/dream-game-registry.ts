@@ -94,6 +94,8 @@ const visiblePixelDreamEntryIds = new Set([
   "school-moon-swing-v3-scale-lab",
   "suspended-lantern-platform-v3-motion-law-lab",
   "detached-bell-corridor-v3-motion-law-lab",
+  "lantern-ticket-shadow-stairs-v3-narrative-lab",
+  "clock-theater-rotating-seats-v3-narrative-lab",
   "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
   "saturn-highway-side-scroller-legacy",
@@ -105,6 +107,8 @@ const excellentPixelDreamEntryIds = new Set([
   "death-elevator-return-cabin-readable-v1",
   "night-bus-sea-window-runtime-v6-v2",
   "music-classroom-stair-keys-v61-v2",
+  "lantern-ticket-shadow-stairs-v3-narrative-lab",
+  "clock-theater-rotating-seats-v3-narrative-lab",
   "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
 ]);

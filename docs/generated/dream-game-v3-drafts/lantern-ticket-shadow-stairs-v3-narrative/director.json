@@ -1,0 +1,338 @@
+{
+  "slug": "lantern-ticket-shadow-stairs-v3-narrative",
+  "id": "lantern-ticket-shadow-stairs-v3-narrative-lab",
+  "label": "V3 灯笼车票影阶叙事",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己夜里走到一座废弃的高架站，站台没有铁轨，下面是一条像墨水一样黑的河。顶棚下挂着很多旧纸灯笼，但灯笼都很大，离地很高，像一排被吊起来的小房间。最靠近我的灯笼里面有一张旧车票在发光，我够不到它，只能看见灯笼底部的影子一下一下扫过站台。站台尽头有检票口，但闸机没有门，只有一块写着“请从影子上车”的牌子。\n\n我碰到牌子以后，最近的灯笼先晃到最高点，灯笼里面那张车票的影子落下来，影子不是一整块，而是一阶一阶铺在地上，像黑色的薄台阶。每一级台阶都还是灯笼影子的形状，边缘会跟着灯笼轻轻颤。我沿着这些影子台阶爬到半空，终于能碰到大灯笼底部的纸门。纸门打开以后，里面不是灯，而是一间很窄的候车室，墙上有很多车票夹，椅子都吊在天花板上。\n\n我进到灯笼候车室里以后，窗外的站台变得很远，黑河像从窗户下面流过。候车室中间有一台很小的打孔机，我把发光车票塞进去，所有灯笼的绳子同时绷直，候车室开始像车厢一样慢慢向前滑。最后窗外不是站台，而是一排倒挂的路灯，它们像河里的浮标一样从上方经过，车票孔里透出的光变成一条小路通向下一盏灯笼。",
+  "dreamCore": "A glowing ticket drops a trembling shadow stair from a giant lantern room above a rail-less station.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "An abandoned elevated station has no tracks over a black river.",
+      "Huge old paper lanterns hang high like small rooms.",
+      "A glowing old ticket sits inside the nearest lantern.",
+      "A sign at a gate says to board from the shadow.",
+      "The ticket shadow falls as thin stair steps.",
+      "A paper door under the lantern opens to a narrow waiting room.",
+      "Ticket clips line the wall and chairs hang from the ceiling.",
+      "A tiny punch machine starts the lantern room sliding toward the next lantern."
+    ],
+    "allowedReadabilityExpansion": [
+      "Show the gate sign as the first reachable trigger.",
+      "Keep each shadow tread visibly shaped by the lantern shadow edge.",
+      "Use the window and rope tension to show the room has become a carriage."
+    ],
+    "rejectedExpansions": [
+      "No train, rails, conductor, or city below.",
+      "No extra puzzle devices beyond sign, door, ticket, and puncher.",
+      "No symbolic explanation of the shadow or river."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The player starts on a high platform under giant lanterns above a black river.",
+    "mainSpatialRead": "A distant lantern holds the ticket, and the only route will grow from its moving shadow.",
+    "mustRecognize": [
+      "the gate sign",
+      "the glowing ticket",
+      "the shadow stair"
+    ],
+    "scaleStrategy": "player_small",
+    "scaleReference": [
+      "gate posts",
+      "platform edge",
+      "chairs inside the lantern room"
+    ],
+    "visualReadingOrder": [
+      "read the empty trackless platform over the river",
+      "read the huge lantern with the glowing ticket above",
+      "read the gate sign and later the shadow stair route"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "The station platform remains the carrier until the lantern paper door becomes an interior viewpoint.",
+    "phaseVsSceneReason": "The swinging lantern and shadow stair are state changes in the same platform space, but entering the lantern room is a real interior viewpoint shift.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Every transition comes from touching the sign, climbing the shadow, opening the paper door, or punching the ticket."
+  },
+  "scenePlan": [
+    {
+      "id": "shadow-platform",
+      "role": "core",
+      "place": "The abandoned elevated platform under hanging lanterns.",
+      "coreSpaceRead": "A flat platform ends at a sign while one high lantern hangs just out of reach over the void.",
+      "largestShape": "The nearest giant lantern over the platform.",
+      "scaleIntent": "The lantern should feel room-sized and unreachable before the shadow route appears.",
+      "scaleReference": [
+        "gate sign height",
+        "platform tiles",
+        "player body against the lantern shadow"
+      ],
+      "layers": {
+        "background": "Dark sky and the black river below the platform gap.",
+        "midground": "More hanging lanterns recede along the roof line.",
+        "ground": "Platform floor and the future shadow stair origin area.",
+        "world": "Gate sign, nearest lantern, glowing ticket, and paper door underside.",
+        "foreground": "Occasional lantern shadow sweep across the player path."
+      },
+      "mainInteraction": {
+        "focus": "The gate sign near the empty turnstile frame.",
+        "playerGesture": "Walk to the sign, then climb the grown shadow treads to the paper door.",
+        "preRead": "The ticket glows above while the lantern shadow sweeps the floor in a loop.",
+        "worldResponse": "The lantern swings up, the ticket shadow drops as stepped treads, and the paper door becomes reachable.",
+        "responseFrames": [
+          "sign is touched under the gate frame",
+          "shadow pieces unfold into aligned treads",
+          "player reaches the lantern door threshold"
+        ],
+        "playableConsequence": "A visible vertical route opens from floor to lantern underside."
+      },
+      "visualRisk": "Thin dark treads may read as pure effect instead of standable pieces.",
+      "mustShow": [
+        "rail-less platform",
+        "black river below",
+        "giant lantern with glowing ticket",
+        "sign about boarding from the shadow"
+      ]
+    },
+    {
+      "id": "lantern-waiting-room",
+      "role": "threshold",
+      "place": "Inside the narrow lantern waiting room.",
+      "coreSpaceRead": "A cramped room hangs in space with a window, wall ticket clips, hanging chairs, and a tiny punch machine at center.",
+      "largestShape": "The lantern room shell with its window and paper frame.",
+      "scaleIntent": "The room should feel narrow but still large enough to read the player inside it.",
+      "scaleReference": [
+        "tiny punch machine on the floor",
+        "chairs hanging from the ceiling",
+        "window showing the distant platform"
+      ],
+      "layers": {
+        "background": "Outside view shifts from distant platform and river to inverted streetlamps above.",
+        "midground": "Window frame and rope lines beyond it.",
+        "ground": "Room floor and punch machine base.",
+        "world": "Ticket clips, hanging chairs, paper walls, and puncher.",
+        "foreground": "Door frame and window frame clip the player and outside motion."
+      },
+      "mainInteraction": {
+        "focus": "The small punch machine with the glowing ticket.",
+        "playerGesture": "Insert the glowing ticket into the puncher.",
+        "preRead": "The room is still, the platform is far outside, and the ticket can be carried to the machine.",
+        "worldResponse": "The ticket is punched, all lantern ropes pull taut, the room begins a slow carriage glide, and the punched light becomes a path toward the next lantern.",
+        "responseFrames": [
+          "ticket meets punch slot",
+          "ropes straighten and outside scroll begins",
+          "punched light stretches into a route ahead"
+        ],
+        "playableConsequence": "The scene resolves in forward motion with the next lantern visibly implied."
+      },
+      "visualRisk": "If the window view and room motion are weak, the carriage conversion will not read.",
+      "mustShow": [
+        "paper door entry",
+        "ticket clips on the wall",
+        "chairs hanging from the ceiling",
+        "tiny punch machine",
+        "inverted streetlamps passing above"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "lantern_waiting_room_system",
+    "dominantFrame": "The full lantern room interior with paper shell, window, door frame, rope lines, and outside view.",
+    "ownsInternalSubjects": [
+      "window view",
+      "ticket clips",
+      "hanging chairs"
+    ],
+    "stateFlags": [
+      "inside_lantern_room",
+      "ticket_punched"
+    ],
+    "hotspotsOnlyObjects": [
+      "punch machine",
+      "ticket slot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate chairs",
+      "duplicate window scene",
+      "duplicate wall ticket clips"
+    ],
+    "whyOneCompositor": "The room, its framing, and the moving outside view must stay locked as one readable carriage-like shell."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window",
+      "vehicle"
+    ],
+    "frame": "Use the paper lantern shell and window frame as a clear room boundary.",
+    "inside": "Keep floor, puncher, and wall clips aligned in one cramped interior plane.",
+    "outside": "Show distance through the window first, then replace the platform with passing inverted streetlamps.",
+    "occlusion": "Door and window frames must clip the player and any attached light path at the boundary.",
+    "movingParts": [
+      "outside scroll",
+      "rope tension shift",
+      "door flap"
+    ],
+    "scaleReferences": [
+      "hanging chairs",
+      "punch machine",
+      "window height"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The lantern shadow must become a physically traversable route shaped by the source shadow itself.",
+    "beforeCarrier": "A sweeping lantern-bottom shadow crosses the platform floor.",
+    "originSurface": "The first tread grows from the dark shadow edge nearest the gate sign on the platform.",
+    "continuousGrowthFrames": [
+      "flat moving shadow on the floor",
+      "shadow edge lifts into separate thin treads",
+      "a full stair arc reaches the lantern door"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "sign_touched",
+    "playerRoute": "The player climbs from platform floor to the paper door under the lantern.",
+    "visualCollisionMapping": "Each visible shadow tread owns the exact walkable zone, with no invisible air platform between steps.",
+    "nextInteractionPosition": "The next interaction becomes available at the lantern paper door threshold."
+  },
+  "motionPlan": [
+    {
+      "id": "lantern-shadow-sweep",
+      "trigger": "scene_start",
+      "movingSubject": "The nearest lantern and its floor shadow.",
+      "pathOrChange": "The lantern gently swings overhead while its bottom shadow sweeps across the platform.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "lantern hangs off center",
+        "shadow crosses the sign area",
+        "lantern returns through center"
+      ],
+      "resultingState": "The player learns the shadow is linked to the lantern above.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "shadow-stair-growth",
+      "trigger": "sign_touched",
+      "movingSubject": "The glowing ticket shadow under the nearest lantern.",
+      "pathOrChange": "The shadow drops downward and resolves into stepped treads from floor to door.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "lantern reaches its highest swing",
+        "dark pieces separate into thin steps",
+        "a stable climbable stair arc is complete"
+      ],
+      "resultingState": "A trembling but readable route remains in place.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "lantern-room-carriage-glide",
+      "trigger": "ticket_punched",
+      "movingSubject": "The lantern room and all visible lantern ropes.",
+      "pathOrChange": "Ropes pull taut and the room begins a slow forward glide while the outside view scrolls from platform to inverted streetlamps.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "ticket is punched in still room",
+        "ropes tighten and platform drifts away",
+        "streetlamps pass above and light path points ahead"
+      ],
+      "resultingState": "The lantern room reads as a moving carriage heading to the next lantern.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Touch the gate sign.",
+      "visibleChange": "The nearest lantern swings high and its shadow unfolds into stairs.",
+      "responseMode": "transformation",
+      "stateFlag": "sign_touched",
+      "persistent": true
+    },
+    {
+      "action": "Climb the shadow stair and enter the paper door.",
+      "visibleChange": "The viewpoint shifts from platform exterior to lantern room interior.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "inside_lantern_room",
+      "persistent": true
+    },
+    {
+      "action": "Insert the glowing ticket into the punch machine.",
+      "visibleChange": "The room starts gliding and the punched light becomes a path toward the next lantern.",
+      "responseMode": "background_dynamic",
+      "stateFlag": "ticket_punched",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "station_platform_shell",
+      "purpose": "Draw the platform, roof, gate frame, sign, and river gap.",
+      "state": "always"
+    },
+    {
+      "id": "nearest_giant_lantern",
+      "purpose": "Draw the large hanging lantern, glowing ticket, underside shadow source, and paper door.",
+      "state": "always"
+    },
+    {
+      "id": "shadow_stair_surface",
+      "purpose": "Draw the transformed shadow treads as visible climbable pieces.",
+      "state": "after"
+    },
+    {
+      "id": "lantern_waiting_room_system",
+      "purpose": "Draw the full interior shell, window, clips, chairs, and outside carriage view.",
+      "state": "after"
+    },
+    {
+      "id": "punch_machine",
+      "purpose": "Provide the interior interaction target for the glowing ticket.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "lantern_shadow_quiver",
+      "trigger": "scene_start",
+      "visualJob": "Attach slight edge tremble to the floor shadow and later each stair tread."
+    },
+    {
+      "id": "ticket_glow",
+      "trigger": "scene_start",
+      "visualJob": "Attach readable light to the old ticket before pickup and at the punch slot."
+    },
+    {
+      "id": "rope_tension_snap",
+      "trigger": "ticket_punched",
+      "visualJob": "Attach a brief tightening response along all lantern ropes when motion begins."
+    },
+    {
+      "id": "punched_light_path",
+      "trigger": "ticket_punched",
+      "visualJob": "Attach a thin guiding light line to the ticket hole as it points to the next lantern."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Build one platform scene with a transformed shadow stair route and one lantern-room compositor scene whose window motion resolves the final state.",
+    "avoid": [
+      "Do not replace the shadow stair with generic floating platforms.",
+      "Do not split the lantern room into multiple mini-levels.",
+      "Do not show the next lantern as a full new destination scene."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "oneWayPlatform",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the sign makes the swinging lantern cast a climbable stair from its own shadow.",
+    "weakPoint": "The shadow treads and the carriage conversion both depend on very clear motion framing.",
+    "doNotOvergeneralize": "This should stay a source-shaped shadow-route dream, not a reusable vertical platformer template."
+  }
+}

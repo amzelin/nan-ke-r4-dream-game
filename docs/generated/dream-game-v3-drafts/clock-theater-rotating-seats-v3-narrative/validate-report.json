@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: walkableZone rear_floor has no anchorId; visible surface and collision may drift apart",
+    "v3 contract: walkableZone front_floor_left has no anchorId; visible surface and collision may drift apart",
+    "v3 contract: walkableZone front_floor_right has no anchorId; visible surface and collision may drift apart",
+    "v3 contract: walkableZone booth_floor_full has no anchorId; visible surface and collision may drift apart",
+    "v3 contract: occludingFrame near_seat_occluder has no anchorId; clipped motion may not align with its visible frame",
+    "v3 contract: quality gate: scale-critical records look small or average-sized; verify the dream's size relationship is readable: clock_face"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone rear_floor has no anchorId; visible surface and collision may drift apart",
+      "walkableZone front_floor_left has no anchorId; visible surface and collision may drift apart",
+      "walkableZone front_floor_right has no anchorId; visible surface and collision may drift apart",
+      "walkableZone booth_floor_full has no anchorId; visible surface and collision may drift apart",
+      "occludingFrame near_seat_occluder has no anchorId; clipped motion may not align with its visible frame",
+      "quality gate: scale-critical records look small or average-sized; verify the dream's size relationship is readable: clock_face"
+    ],
+    "stats": {
+      "specSprites": [
+        "film_self_strip",
+        "projection_room_system",
+        "short_hand_handle",
+        "theater_clock_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "film_self_strip",
+        "projection_room_system",
+        "short_hand_handle",
+        "theater_clock_system"
+      ],
+      "specEffects": [
+        "door_gap_glow",
+        "film_self_continue",
+        "reverse_dust_beam",
+        "seat_row_pivot_bands",
+        "stillness_cut"
+      ],
+      "extensionEffects": [
+        "door_gap_glow",
+        "film_self_continue",
+        "reverse_dust_beam",
+        "seat_row_pivot_bands",
+        "stillness_cut"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 16,
+        "walkableZones": 8,
+        "occludingFrames": 5,
+        "emptyHotspots": 7,
+        "anchoredRecords": 26,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 111,
+        "highLuminanceCount": 4,
+        "lowLuminanceCount": 83
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 111,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1141,
+        "extensionViewCount": 87,
+        "frameCount": 5,
+        "levelCount": 2,
+        "motionBeatCount": 9,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 11,
+        "scaleAnchorWarnings": 1,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "effectCount": 5
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

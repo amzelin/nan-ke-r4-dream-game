@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: effect lantern_shadow_quiver_floor is far from geometryAnchor lantern_anchor; visible, interaction, effect, or collision geometry may be detached",
+    "v3 contract: quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler",
+    "v3 contract: quality gate: occludingFrames exist but extension does not read occludingFrames or mention frame ids; verify frame-bounded motion is actually clipped",
+    "v3 contract: quality gate: extension looks visually sparse (lines:1157, views:12, colors:123); verify readability and detail before scoring"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "effect lantern_shadow_quiver_floor is far from geometryAnchor lantern_anchor; visible, interaction, effect, or collision geometry may be detached",
+      "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler",
+      "quality gate: occludingFrames exist but extension does not read occludingFrames or mention frame ids; verify frame-bounded motion is actually clipped",
+      "quality gate: extension looks visually sparse (lines:1157, views:12, colors:123); verify readability and detail before scoring"
+    ],
+    "stats": {
+      "specSprites": [
+        "lantern_waiting_room_system",
+        "nearest_giant_lantern",
+        "punch_machine",
+        "shadow_stair_surface",
+        "station_platform_shell",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "lantern_waiting_room_system",
+        "nearest_giant_lantern",
+        "punch_machine",
+        "shadow_stair_surface",
+        "station_platform_shell"
+      ],
+      "specEffects": [
+        "lantern_shadow_quiver",
+        "punched_light_path",
+        "rope_tension_snap",
+        "ticket_glow"
+      ],
+      "extensionEffects": [
+        "lantern_shadow_quiver",
+        "punched_light_path",
+        "rope_tension_snap",
+        "ticket_glow"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 19,
+        "walkableZones": 7,
+        "occludingFrames": 4,
+        "emptyHotspots": 5,
+        "anchoredRecords": 34,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 123,
+        "highLuminanceCount": 9,
+        "lowLuminanceCount": 87
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 123,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1157,
+        "extensionViewCount": 12,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 11,
+        "nonGroundWalkableZones": 6,
+        "objectCount": 15,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 1,
+        "effectCount": 6
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

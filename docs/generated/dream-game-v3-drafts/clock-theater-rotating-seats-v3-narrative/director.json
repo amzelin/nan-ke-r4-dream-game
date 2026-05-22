@@ -1,0 +1,365 @@
+{
+  "slug": "clock-theater-rotating-seats-v3-narrative",
+  "id": "clock-theater-rotating-seats-v3-narrative-lab",
+  "label": "V3 钟表剧场旋转座椅",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己在一座很旧的小剧场里，观众席很低，银幕却非常高，像一面白色的墙。剧场里没有电影，只有银幕中央挂着一只巨大的圆钟，钟面被放映机的光照着，秒针像黑色的刀片一样慢慢扫过座椅。每扫过一排座位，那一排座位就会同时转向舞台，好像有人坐在里面回头看我。放映室的小窗在观众席后方，我能看见里面有一只手影在转动胶片盘。\n\n我走到第一排时，地面没有出现楼梯，也没有新的路，只有钟针的影子从银幕上拉长，扫到我的脚边。碰到影子以后，银幕上的钟不再走正常时间：秒针快速正转，分针慢慢倒退，放映机的光束里出现很多倒放的灰尘。观众席没有变成平台，只是整排座椅按照钟针方向一排排转过去，露出中间原本被挡住的走道。\n\n沿着露出的走道走到银幕下面，我发现银幕边框像门一样有厚度。门把手不是普通把手，而是一根短指针，必须绕中心转满一圈才会打开。门打开后，我不是走进钟里，而是进入银幕后面的放映室。里面的胶片盘非常大，转得很慢，胶片上每一格都是刚才的观众席。最后我按下放映机旁边的停止键，银幕外的剧场突然安静下来，但胶片上的我还在继续走动。",
+  "dreamCore": "A low old theater is ruled by a giant clock whose sweeping shadow rotates seat rows to reveal a hidden aisle into the projection room.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A low audience floor faces a very high white screen.",
+      "A giant round clock hangs at the screen center.",
+      "The second hand sweeps seat rows like a black blade.",
+      "Rows rotate toward the stage as the sweep passes.",
+      "A small rear projection window shows a hand shadow turning a reel.",
+      "The clock shadow reaches the player's feet at the first row.",
+      "The screen frame is a thick door with a short-hand handle.",
+      "Behind the screen is a projection room with huge slow film reels and a stop button."
+    ],
+    "allowedReadabilityExpansion": [
+      "Use a centered aisle blocked by seat backs until row rotation reveals it.",
+      "Give the screen frame depth so the door read is immediate.",
+      "Use visible beam dust reversal and row-by-row timing to show time distortion."
+    ],
+    "rejectedExpansions": [
+      "No actual film starts on the screen.",
+      "No new backstage maze or clock interior world.",
+      "No ghost audience bodies or named operator character."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first view must place the player in the low audience area looking toward the towering screen.",
+    "mainSpatialRead": "The theater is one long forward route with a blocked center aisle, rear booth window, and screen-door at the far end.",
+    "mustRecognize": [
+      "giant clock on screen",
+      "rotating seat rows",
+      "rear booth window hand shadow"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "seat rows against the clock face",
+      "player at the first row under the screen",
+      "door handle shorter than a person but larger than a normal handle"
+    ],
+    "visualReadingOrder": [
+      "high white screen with giant clock",
+      "low seats and rear booth window",
+      "shadow sweep and revealed center aisle"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "multi_space_sequence",
+    "coreSpace": "the old theater audience chamber",
+    "phaseVsSceneReason": "Clock sweep, time distortion, and aisle reveal are phases of the same theater. Passing through the screen-door into the projection room is the only real place change.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "State changes come from clock shadow contact and the screen-door handle rotation."
+  },
+  "scenePlan": [
+    {
+      "id": "clock-theater",
+      "role": "core",
+      "place": "old theater audience chamber",
+      "coreSpaceRead": "A shallow audience floor faces an oversized screen-wall with a clock above blocked seat rows.",
+      "largestShape": "the tall white screen with centered clock",
+      "scaleIntent": "The clock should dominate the room and make the player feel small but still grounded by chairs.",
+      "scaleReference": [
+        "seat backs",
+        "projection booth window",
+        "screen frame thickness"
+      ],
+      "layers": {
+        "background": "high white screen wall and clock face",
+        "midground": "seat rows and center aisle line",
+        "ground": "low floor leading to first row",
+        "world": "projector beam cutting from rear window toward screen",
+        "foreground": "near chair backs can occlude the lower body"
+      },
+      "mainInteraction": {
+        "focus": "the clock shadow reaching the first row and the newly exposed aisle",
+        "playerGesture": "walk to the first row and touch the sweeping shadow, then follow the revealed center aisle",
+        "preRead": "Rows face wrong directions and block a clean path under the screen.",
+        "worldResponse": "The second hand accelerates, the minute hand reverses, dust reverses in the beam, and rows rotate in sequence to uncover the center aisle.",
+        "responseFrames": [
+          "shadow arrives at the player's feet",
+          "rows turn one band at a time with reversed dust",
+          "clear aisle leads to the screen-door"
+        ],
+        "playableConsequence": "A visible route opens to the thick screen frame and its short-hand handle."
+      },
+      "visualRisk": "If row rotation and aisle exposure are not aligned, the player may seem to walk through chairs or stand on empty space.",
+      "mustShow": [
+        "low audience floor versus high screen",
+        "giant round clock",
+        "seat rows rotating by sweep",
+        "rear booth hand shadow",
+        "time distortion after shadow contact"
+      ]
+    },
+    {
+      "id": "projection-room-behind-screen",
+      "role": "closure",
+      "place": "projection room behind the screen",
+      "coreSpaceRead": "A cramped booth sits directly behind the screen-door with huge slow reels and one stop button.",
+      "largestShape": "the giant film reel pair",
+      "scaleIntent": "The room should feel tighter than the theater but the reels remain oversized.",
+      "scaleReference": [
+        "projector housing",
+        "reel hubs",
+        "door thickness"
+      ],
+      "layers": {
+        "background": "back wall and reel supports",
+        "midground": "slow film loop with audience-seat frames",
+        "ground": "narrow operator floor",
+        "world": "projector body and stop button near the player path",
+        "foreground": "screen-door frame can clip entry"
+      },
+      "mainInteraction": {
+        "focus": "the short-hand door handle first, then the stop button beside the projector",
+        "playerGesture": "rotate the handle through one full turn to enter, then press stop",
+        "preRead": "The thick screen edge reads as a door and the film frames visibly repeat the theater seats.",
+        "worldResponse": "The door opens inward to the booth, and pressing stop makes the theater outside go still while the film image of the player continues moving.",
+        "responseFrames": [
+          "short hand begins its circular turn",
+          "door opens to reveal huge slow reel frames",
+          "outside stillness contrasts with film-self motion"
+        ],
+        "playableConsequence": "The dream ends on a split state between frozen theater and moving film image."
+      },
+      "visualRisk": "If the film strip content is too small or too decorative, the afterimage of the moving self will be lost.",
+      "mustShow": [
+        "screen frame as a door",
+        "short-hand handle rotated full circle",
+        "huge slow reel",
+        "film frames of the audience chamber",
+        "stop button causing outside stillness"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "theater_clock_system",
+    "dominantFrame": "the full theater chamber from rear seats to screen-wall",
+    "ownsInternalSubjects": [
+      "giant clock",
+      "seat rows",
+      "rear booth window",
+      "projector beam",
+      "screen frame"
+    ],
+    "stateFlags": [
+      "shadow_contacted",
+      "aisle_revealed",
+      "screen_door_open"
+    ],
+    "hotspotsOnlyObjects": [
+      "short_hand_handle",
+      "stop_button"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate seat rows",
+      "duplicate clock hands",
+      "duplicate booth window"
+    ],
+    "whyOneCompositor": "The room logic depends on one aligned system where hand sweep, seat rotation, aisle reveal, beam, and occlusion stay in shared coordinates."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "door",
+      "window"
+    ],
+    "frame": "The theater shell is read by the screen-wall, seat banks, and rear booth opening. The screen frame must visibly thicken into a door jamb.",
+    "inside": "The player's side is the low audience floor with chairs forming a central blockage that later clears.",
+    "outside": "The other side of the screen is the projection room, first hidden except for the rear hand shadow window and later entered through the frame-door.",
+    "occlusion": "Chair backs occlude legs, the screen frame clips the door swing, and the booth window frame crops the hand shadow.",
+    "movingParts": [
+      "clock hands",
+      "seat row pivots",
+      "short-hand handle",
+      "film reels"
+    ],
+    "scaleReferences": [
+      "chair rows",
+      "screen height",
+      "door thickness",
+      "projector machine"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The hidden center aisle becomes the only forward route after the seat system changes state.",
+    "beforeCarrier": "the audience seating block with the aisle visually obstructed by row orientation",
+    "originSurface": "the visible floor seam running between the two seat banks",
+    "continuousGrowthFrames": [
+      "aisle seam is mostly blocked by angled seat backs",
+      "successive row pivots expose floor strips in order",
+      "the full center aisle is readable as one continuous walkable path"
+    ],
+    "afterAffordance": "path",
+    "unlockFlag": "shadow_contacted",
+    "playerRoute": "Walk from first row through the revealed center aisle to the screen-door threshold and then into the booth.",
+    "visualCollisionMapping": "Walkable zones must sit exactly on the revealed floor seam and booth floor. Rotated chair bodies remain solid blockers until their pivot clears the seam.",
+    "nextInteractionPosition": "At the base of the screen frame where the short-hand handle is mounted."
+  },
+  "motionPlan": [
+    {
+      "id": "second-hand-sweep",
+      "trigger": "scene_start",
+      "movingSubject": "clock second hand and its cast shadow",
+      "pathOrChange": "The hand sweeps across the face while the shadow slides down the screen and over seat rows toward the player.",
+      "timing": "other",
+      "readableFrames": [
+        "shadow near upper rows",
+        "shadow crosses mid rows",
+        "shadow reaches first row feet area"
+      ],
+      "resultingState": "The room feels timed and the player can anticipate the contact zone.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "time-break-row-rotation",
+      "trigger": "shadow_contacted",
+      "movingSubject": "clock hands, beam dust, and all seat rows",
+      "pathOrChange": "The second hand accelerates forward, the minute hand drifts backward, dust reverses in the beam, and rows pivot toward the stage one band at a time.",
+      "timing": "collapse_rewind",
+      "readableFrames": [
+        "normal sweep changes speed at contact",
+        "alternating row pivots expose the seam",
+        "clear aisle remains open under distorted time"
+      ],
+      "resultingState": "The center route is unlocked and the room stays in broken time.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "screen-door-handle-turn",
+      "trigger": "aisle_revealed",
+      "movingSubject": "short-hand handle and screen-door",
+      "pathOrChange": "The handle rotates a full circle around its center and then the thick frame opens into the projection room.",
+      "timing": "door_open",
+      "readableFrames": [
+        "handle at rest like a clock hand",
+        "full circular turn",
+        "door gap reveals booth interior"
+      ],
+      "resultingState": "A true location change becomes available.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "stop-button-split-state",
+      "trigger": "stop_pressed",
+      "movingSubject": "theater ambience outside and film image inside",
+      "pathOrChange": "The outer theater motion halts while the film strip still advances with the player's recorded movement.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "reel turning with active outside room",
+        "button press and abrupt outer stillness",
+        "film-self continues moving in the strip"
+      ],
+      "resultingState": "The ending holds a frozen room against ongoing film motion.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Walk to the first row and let the clock shadow touch the player.",
+      "visibleChange": "Broken time starts and seat rows rotate to reveal the center aisle.",
+      "responseMode": "group_behavior",
+      "stateFlag": "shadow_contacted",
+      "persistent": true
+    },
+    {
+      "action": "Follow the newly visible aisle to the screen frame.",
+      "visibleChange": "The short-hand handle becomes the clear next hotspot.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "aisle_revealed",
+      "persistent": true
+    },
+    {
+      "action": "Rotate the short-hand handle through one full turn.",
+      "visibleChange": "The thick screen frame opens into the projection room.",
+      "responseMode": "motion",
+      "stateFlag": "screen_door_open",
+      "persistent": true
+    },
+    {
+      "action": "Press the stop button beside the projector.",
+      "visibleChange": "The outer theater falls silent and still while the film-self keeps moving.",
+      "responseMode": "control_state",
+      "stateFlag": "stop_pressed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "theater_clock_system",
+      "purpose": "Draw the theater shell, giant clock, seat banks, rear booth window, beam, and screen frame in one aligned system.",
+      "state": "always"
+    },
+    {
+      "id": "player_actor",
+      "purpose": "Draw the player moving through aisle, threshold, and booth.",
+      "state": "always"
+    },
+    {
+      "id": "short_hand_handle",
+      "purpose": "Draw the door handle hotspot with full-turn motion.",
+      "state": "before"
+    },
+    {
+      "id": "projection_room_system",
+      "purpose": "Draw the booth interior, giant reels, film strip, and stop button.",
+      "state": "after"
+    },
+    {
+      "id": "film_self_strip",
+      "purpose": "Draw the continuing player image inside the moving film frames after stop.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "projector_beam_reverse_dust",
+      "trigger": "shadow_contacted",
+      "visualJob": "Attach reversed dust motion to the projector beam so time distortion is legible."
+    },
+    {
+      "id": "clock_shadow_sweep",
+      "trigger": "scene_start",
+      "visualJob": "Attach the moving blade-like shadow to the clock hand and seat rows."
+    },
+    {
+      "id": "row_pivot_emphasis",
+      "trigger": "shadow_contacted",
+      "visualJob": "Attach subtle pivot accent to each seat row as it turns and clears the aisle seam."
+    },
+    {
+      "id": "outer_room_stillness_cut",
+      "trigger": "stop_pressed",
+      "visualJob": "Freeze ambient motion outside the booth while leaving the film strip active."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful theater compositor with geometry anchors for clock sweep, row pivots, aisle walkable zones, and the screen-door threshold, then switch to a compact booth state where the stop action creates the final split motion.",
+    "avoid": [
+      "Do not turn seat rows into floating platforms.",
+      "Do not send the player inside the clock face.",
+      "Do not scatter theater internals into many unsynced sprites.",
+      "Do not fake the aisle with invisible collision."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "The clock shadow touch breaks time and rotates seat rows into a readable aisle.",
+    "weakPoint": "The aisle reveal can fail if seat pivot geometry and walkable zones are not perfectly aligned.",
+    "doNotOvergeneralize": "This is a clock-governed theater room with one revealed route, not a generic puzzle platformer about moving seats."
+  }
+}

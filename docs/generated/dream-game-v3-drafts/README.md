@@ -32,6 +32,9 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 | `suspended-lantern-platform-v3-motion-law` | Motion-law validation | Yes | User scored 4/3/4/3/3/4; keep, but lantern rope swing direction is wrong and content is short. |
 | `clock-hall-rotating-hands-v3-motion-law` | Motion-law validation | No | Regression; clock-hand rotation failed and an unnecessary stair/path appeared as a template-like artifact. |
 | `detached-bell-corridor-v3-motion-law` | Motion-law validation | Yes | User scored 3/3/4/4/3/3; keep, inverted classroom reveal works but the scene is flat and cannot be entered. |
+| `lantern-ticket-shadow-stairs-v3-narrative` | P3-motion-law narrative validation | Yes | Excellent; user scored 3.5/3.5/4/3.5/4/3.5. Strong light puzzle chain, but hotspot offset and split lantern swing remain. |
+| `clock-theater-rotating-seats-v3-narrative` | P3-motion-law narrative validation | Yes | Excellent; user scored 3.5/3.5/4/4/4/3.5. Good rotation/no-template-stair result, but story clarity and projection light can improve. |
+| `moon-drip-ward-elevator-v3-narrative` | P3-motion-law narrative validation | No | Regression; user judged it hard to understand, with unclear animation/transform meaning. |
 
 ## Current V3 Stage
 

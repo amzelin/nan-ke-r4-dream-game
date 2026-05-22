@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "clock-theater-rotating-seats-v3-narrative",
+  "id": "clock-theater-rotating-seats-v3-narrative-lab",
+  "label": "V3 钟表剧场旋转座椅",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/clock-theater-rotating-seats-v3-narrative/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/clock-theater-rotating-seats-v3-narrative"
+}

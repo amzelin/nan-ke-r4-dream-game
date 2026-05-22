@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "lantern-ticket-shadow-stairs-v3-narrative",
+  "id": "lantern-ticket-shadow-stairs-v3-narrative-lab",
+  "label": "V3 灯笼车票影阶叙事",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/lantern-ticket-shadow-stairs-v3-narrative/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/lantern-ticket-shadow-stairs-v3-narrative"
+}

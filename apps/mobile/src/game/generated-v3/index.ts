@@ -1,9 +1,12 @@
 export { clockHallRotatingHandsV3MotionLawV3Manifest } from "./clock-hall-rotating-hands-v3-motion-law/manifest";
+export { clockTheaterRotatingSeatsV3NarrativeV3Manifest } from "./clock-theater-rotating-seats-v3-narrative/manifest";
 export { detachedBellCorridorV3MotionLawV3Manifest } from "./detached-bell-corridor-v3-motion-law/manifest";
 export { fishClockMarketV3QualityGateV3Manifest } from "./fish-clock-market-v3-quality-gate/manifest";
 export { giantUmbrellaStairwellV3V3Manifest } from "./giant-umbrella-stairwell-v3/manifest";
 export { glassLibraryV3LlmSmokeV3Manifest } from "./glass-library-v3-llm-smoke/manifest";
+export { lanternTicketShadowStairsV3NarrativeV3Manifest } from "./lantern-ticket-shadow-stairs-v3-narrative/manifest";
 export { mirrorWaitingRoomV3DirectorSmokeV3Manifest } from "./mirror-waiting-room-v3-director-smoke/manifest";
+export { moonDripWardElevatorV3NarrativeV3Manifest } from "./moon-drip-ward-elevator-v3-narrative/manifest";
 export { nightDiningCarAquariumV3V3Manifest } from "./night-dining-car-aquarium-v3/manifest";
 export { paintCorridorPlaygroundV3V3Manifest } from "./paint-corridor-playground-v3/manifest";
 export { paintCorridorPlaygroundV3AnchoredV3Manifest } from "./paint-corridor-playground-v3-anchored/manifest";

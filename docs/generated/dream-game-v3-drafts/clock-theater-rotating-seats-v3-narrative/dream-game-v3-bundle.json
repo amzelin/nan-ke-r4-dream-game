@@ -1,0 +1,29 @@
+{
+  "slug": "clock-theater-rotating-seats-v3-narrative",
+  "id": "clock-theater-rotating-seats-v3-narrative-lab",
+  "label": "V3 钟表剧场旋转座椅",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "clock-theater-rotating-seats-v3-narrative"
+  ],
+  "notes": {
+    "promptVersion": "P3-motion-law-narrative-2026-05-22",
+    "directorSource": "docs/generated/dream-game-v3-drafts/clock-theater-rotating-seats-v3-narrative/director.json",
+    "directorVersion": "2026-05-21-v3-director-v2-discipline",
+    "v3ContractVersion": "C3-motion-law-2026-05-22b",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.4-medium",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/clock-theater-rotating-seats-v3-narrative",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/clock-theater-rotating-seats-v3-narrative/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/clock-theater-rotating-seats-v3-narrative/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/clock-theater-rotating-seats-v3-narrative/manifest.ts"
+  }
+}

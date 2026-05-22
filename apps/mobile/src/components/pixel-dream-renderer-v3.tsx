@@ -14,6 +14,7 @@ import type {
 import type { DreamRendererExtension, DreamRendererHelpers } from "../game/dream-renderer-extension";
 import type {
   PixelDreamV3GameSpec,
+  PixelDreamV3EffectSpec,
   PixelDreamV3GeometryAnchorSpec,
   PixelDreamV3LevelSpec,
   PixelDreamV3OccludingFrameSpec,
@@ -751,6 +752,7 @@ function V3DebugOverlay({
   const visibleWalkableZones = (level.walkableZones ?? []).filter((zone) => isWalkableZoneVisible(zone, activeFlags));
   const visibleFrames = ((v3Level.occludingFrames ?? []) as PixelDreamV3OccludingFrameSpec[]).filter((frame) => isV3FrameVisible(frame, activeFlags));
   const visibleInteractions = level.objects.filter((object) => object.interaction && isObjectVisible(object, activeFlags));
+  const visibleEffects = (level.effects ?? []) as PixelDreamV3EffectSpec[];
   const exitReach = getExitReach(level);
 
   return (
@@ -766,6 +768,21 @@ function V3DebugOverlay({
           <Text style={[styles.v3DebugText, { color: "#e9d5ff", fontSize: 10 * scale }]}>{frame.debugLabel ?? frame.id}</Text>
         </View>
       ))}
+      {visibleEffects.map((effect) => {
+        const active = effect.triggerFlag ? activeFlags[effect.triggerFlag] !== undefined : true;
+        return (
+          <View
+            key={`${effect.id}-effect-debug`}
+            style={[
+              styles.v3EffectDebug,
+              rect(effect.y, effect.x, effect.width, effect.height, scale),
+              { borderColor: active ? "#f472b6" : "#9ca3af", opacity: active ? 1 : 0.56 },
+            ]}
+          >
+            <Text style={[styles.v3DebugText, { color: active ? "#fbcfe8" : "#e5e7eb", fontSize: 10 * scale }]}>{`effect:${effect.type}`}</Text>
+          </View>
+        );
+      })}
       {visibleInteractions.map((object) => {
         const bounds = getInteractionDebugBounds(object);
         return (
@@ -4697,6 +4714,12 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(168, 85, 247, 0.08)",
     borderColor: "#a855f7",
     borderStyle: "dashed",
+    borderWidth: 2,
+    position: "absolute",
+  },
+  v3EffectDebug: {
+    backgroundColor: "rgba(244, 114, 182, 0.07)",
+    borderStyle: "dotted",
     borderWidth: 2,
     position: "absolute",
   },
