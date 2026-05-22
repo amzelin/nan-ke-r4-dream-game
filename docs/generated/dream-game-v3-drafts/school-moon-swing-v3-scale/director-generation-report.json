@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "school-moon-swing-v3-scale",
+  "id": "school-moon-swing-v3-scale-lab",
+  "label": "V3 学校月亮秋千尺度测试",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/school-moon-swing-v3-scale/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/school-moon-swing-v3-scale"
+}

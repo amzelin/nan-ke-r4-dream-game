@@ -424,6 +424,32 @@
         "Later v6.2 diagnostic variants are hidden and preserved only to analyze playable-space failure modes; none are promoted as positive samples yet.",
         "The over-specific keybed/root rule was removed after review because it risked template-locking future dreams."
       ]
+    },
+    {
+      "runId": "v3-scale-anchor-school-moon-2026-05-22",
+      "promptVersion": "2026-05-22-v3-scale-anchor-contract",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "diagnostic",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "school-moon-swing-v3-scale"
+      ],
+      "averageScores": null,
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "First generated V3 sample after adding the scale_anchor quality gate.",
+        "Used a scale-pressure dream with a giant half moon, teaching building, low swing row, narrow moonlight road, and roof gym threshold.",
+        "Generation completed without 524. Build passed.",
+        "Quality gate reported scaleAnchorWarnings: 0 and one non-core warning for an unanchored ordinary playground walkable zone.",
+        "Awaiting user gameplay score before treating this as evidence for or against the new contract."
+      ]
     }
   ]
 }

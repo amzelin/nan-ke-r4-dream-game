@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "slug": "school-moon-swing-v3-scale",
+  "id": "school-moon-swing-v3-scale-lab",
+  "label": "V3 学校月亮秋千尺度测试",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/school-moon-swing-v3-scale",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone walk-playground-asphalt has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "hanging_moon_fragments",
+        "roof_door_frame",
+        "school_moon_playground_system",
+        "small_roof_gym",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "hanging_moon_fragments",
+        "roof_door_frame",
+        "school_moon_playground_system",
+        "small_roof_gym"
+      ],
+      "specEffects": [
+        "fragment_clock_sway",
+        "moon_shadow_grid_push",
+        "narrow_moonlight_surface",
+        "roof_gym_threshold_afterglow",
+        "window_eyelid_closure"
+      ],
+      "extensionEffects": [
+        "fragment_clock_sway",
+        "moon_shadow_grid_push",
+        "narrow_moonlight_surface",
+        "roof_gym_threshold_afterglow",
+        "window_eyelid_closure"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 9,
+        "occludingFrames": 4,
+        "emptyHotspots": 6,
+        "anchoredRecords": 29,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 83,
+        "highLuminanceCount": 9,
+        "lowLuminanceCount": 53
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 83,
+        "compositorAnchors": 2,
+        "extensionLineCount": 581,
+        "extensionViewCount": 88,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 11,
+        "nonGroundWalkableZones": 2,
+        "objectCount": 10,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 14,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "effectCount": 5
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/school-moon-swing-v3-scale"
+}

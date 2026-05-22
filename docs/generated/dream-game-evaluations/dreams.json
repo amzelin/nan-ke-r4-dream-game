@@ -1665,6 +1665,40 @@
       "ratedBy": null,
       "ratedAt": null,
       "notes": "页面可见是为了调试 V3 表达链路；不代表进入优秀样本或 prompt baseline。"
+    },
+    {
+      "slug": "school-moon-swing-v3-scale",
+      "label": "V3 学校月亮秋千尺度测试",
+      "userInput": "我梦见自己半夜站在一所空学校的操场上，操场边有教学楼、旗杆和一排很矮的秋千。天上的月亮特别巨大，像快要压在教学楼后面，只能看见半个圆，边缘几乎贴着楼顶。操场上没有别人，但教学楼每一层窗户里都有很小的黑影。后来我坐上秋千，秋千轻轻荡一下，月亮的阴影就往操场前面推一格，窗户里的黑影一排排闭上眼。荡到第三下的时候，月光落在地上，像一条很窄的白色路从秋千脚下伸向教学楼屋顶。我沿着月光路走上去，屋顶门打开，里面不是楼梯，而是一间很小的体育馆，体育馆中央悬着很多小月亮碎片，像天花板掉下来的钟。",
+      "promptVersion": "2026-05-22-v3-scale-anchor-contract",
+      "promptRunId": "v3-scale-anchor-school-moon-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=school-moon-swing-v3-scale",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/school-moon-swing-v3-scale/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/school-moon-swing-v3-scale/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "新 scale_anchor 质量门下生成的尺度压力样本，质量门未提示尺度参照缺失。"
+      ],
+      "issues": [
+        "尚未试玩评分；装配时仍提示普通操场地面的 walkableZone 缺 anchorId。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "用于测试巨月、教学楼、低矮秋千、月光路和屋顶体育馆的 V3 生成效果；不自动作为优秀样本。"
     }
   ]
 }

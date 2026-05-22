@@ -91,6 +91,7 @@ const visiblePixelDreamEntryIds = new Set([
   "v3-assembled-smoke-lab",
   "glass-library-v3-llm-smoke-lab",
   "paint-corridor-playground-v3-skybrush-lab",
+  "school-moon-swing-v3-scale-lab",
   "saturn-highway-renderer-v2",
   "leaf-birds-side-scroller",
   "saturn-highway-side-scroller-legacy",

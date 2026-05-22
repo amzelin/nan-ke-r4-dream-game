@@ -9,5 +9,6 @@ export { paintCorridorPlaygroundV3AnchoredReadableV3Manifest } from "./paint-cor
 export { paintCorridorPlaygroundV3ExpressionClosureV3Manifest } from "./paint-corridor-playground-v3-expression-closure/manifest";
 export { paintCorridorPlaygroundV3ResponsesTestV3Manifest } from "./paint-corridor-playground-v3-responses-test/manifest";
 export { paintCorridorPlaygroundV3SkybrushV3Manifest } from "./paint-corridor-playground-v3-skybrush/manifest";
+export { schoolMoonSwingV3ScaleV3Manifest } from "./school-moon-swing-v3-scale/manifest";
 export { v3AssembledSmokeV3Manifest } from "./v3-assembled-smoke/manifest";
 export { generatedV3Manifests } from "./validate-generated-v3-manifests";

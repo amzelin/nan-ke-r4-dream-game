@@ -1,0 +1,380 @@
+{
+  "slug": "school-moon-swing-v3-scale",
+  "id": "school-moon-swing-v3-scale-lab",
+  "label": "V3 学校月亮秋千尺度测试",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己半夜站在一所空学校的操场上，操场边有教学楼、旗杆和一排很矮的秋千。天上的月亮特别巨大，像快要压在教学楼后面，只能看见半个圆，边缘几乎贴着楼顶。操场上没有别人，但教学楼每一层窗户里都有很小的黑影。后来我坐上秋千，秋千轻轻荡一下，月亮的阴影就往操场前面推一格，窗户里的黑影一排排闭上眼。荡到第三下的时候，月光落在地上，像一条很窄的白色路从秋千脚下伸向教学楼屋顶。我沿着月光路走上去，屋顶门打开，里面不是楼梯，而是一间很小的体育馆，体育馆中央悬着很多小月亮碎片，像天花板掉下来的钟。",
+  "dreamCore": "A tiny school playground is measured by a giant half moon, low swings, closing window shadows, and a narrow moonlight road to a roof gym.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "empty school playground at midnight",
+      "teaching building at the edge",
+      "flagpole",
+      "row of very low swings",
+      "huge half moon behind the building",
+      "small black shadows in every floor of windows",
+      "swing moves three times",
+      "moon shadow pushes forward by one grid",
+      "window shadows close eyes by rows",
+      "narrow white moonlight road from swing feet to roof",
+      "roof door opens",
+      "small gym instead of stairs",
+      "many small moon fragments hang like fallen clocks"
+    ],
+    "allowedReadabilityExpansion": [
+      "paint playground court lines as shadow grid units",
+      "make the swing seat visibly usable and low",
+      "show roof door as a framed threshold",
+      "give moon fragments clock-like cords and slow sway"
+    ],
+    "rejectedExpansions": [
+      "no students or teachers enter",
+      "no monster in the windows",
+      "no explanation for the moon",
+      "no generic platformer obstacle course"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen shows the player alone on a midnight school playground facing the building.",
+    "mainSpatialRead": "The low swing sits in front, the building blocks a giant half moon, and the roof becomes reachable by moonlight.",
+    "mustRecognize": [
+      "huge half moon",
+      "teaching building windows with tiny shadows",
+      "low swing row",
+      "narrow moonlight road",
+      "small roof gym"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "flagpole height",
+      "window rows",
+      "low swing seats",
+      "player height",
+      "roof edge"
+    ],
+    "visualReadingOrder": [
+      "giant moon pressing behind the roof",
+      "tiny black figures in window rows",
+      "low swing and the white road that grows from it"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "school playground with building, moon, swing, and roof line",
+    "phaseVsSceneReason": "The swing beats, shadow push, eye closing, and moonlight road are phases in the same playground; the roof door reveals a second real interior place.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "The only transition is walking on the moonlight road into the roof door."
+  },
+  "scenePlan": [
+    {
+      "id": "midnight-playground",
+      "role": "core",
+      "place": "empty school playground",
+      "coreSpaceRead": "A flat court faces a teaching building with a giant half moon trapped behind its roof.",
+      "largestShape": "half moon nearly touching the roof edge",
+      "scaleIntent": "The moon feels impossibly huge and the swing row feels childishly low.",
+      "scaleReference": [
+        "flagpole",
+        "window floors",
+        "player beside low swing"
+      ],
+      "layers": {
+        "background": "Deep night sky and cropped giant half moon.",
+        "midground": "Teaching building with repeated window rows and roof door marker.",
+        "ground": "Playground court lines that also mark shadow steps.",
+        "world": "Low swing row, flagpole, player, and growing moonlight road.",
+        "foreground": "Dark schoolyard edge frame and slight swing-chain occlusion."
+      },
+      "mainInteraction": {
+        "focus": "the lowest usable swing",
+        "playerGesture": "sit and trigger three gentle swing beats",
+        "preRead": "Black window shadows watch from every floor while the moon is half hidden.",
+        "worldResponse": "Each swing beat pushes the moon shadow one court grid forward and closes one row of window eyes.",
+        "responseFrames": [
+          "swing at rest and windows open",
+          "swing arcs once as shadow slides one marked grid",
+          "third beat lays a narrow white road from swing feet to roof"
+        ],
+        "playableConsequence": "The player can walk up the moonlight road to the roof door."
+      },
+      "visualRisk": "The moonlight road may read as a generic platform unless it stays thin, white, and rooted at the swing feet.",
+      "mustShow": [
+        "empty playground",
+        "building and flagpole",
+        "low swings",
+        "giant half moon",
+        "window shadows",
+        "three swing beats",
+        "moonlight road to roof"
+      ]
+    },
+    {
+      "id": "roof-gym-threshold",
+      "role": "closure",
+      "place": "roof door opening into a small gym",
+      "coreSpaceRead": "The roof door frame replaces expected stairs with a compact indoor gym.",
+      "largestShape": "small gym box seen through the roof doorway",
+      "scaleIntent": "The gym feels too small for a roof interior while the hanging moon fragments feel close and numerous.",
+      "scaleReference": [
+        "door frame",
+        "gym floor lines",
+        "player under fragments"
+      ],
+      "layers": {
+        "background": "Dark roof edge and last visible curve of the giant moon.",
+        "midground": "Open roof door with occluding frame.",
+        "ground": "Short gym floor panel with court lines.",
+        "world": "Hanging moon fragments like small clock bodies.",
+        "foreground": "Door jamb and ceiling lip clip the fragments."
+      },
+      "mainInteraction": {
+        "focus": "open roof door",
+        "playerGesture": "enter from the end of the moonlight road",
+        "preRead": "The door suggests stairs but only black interior is visible.",
+        "worldResponse": "The door opens to a small gym and the moon fragments sway in place.",
+        "responseFrames": [
+          "door shut at roof edge",
+          "door opens with frame occluding the player",
+          "small gym appears with suspended moon-clock fragments"
+        ],
+        "playableConsequence": "The route ends in a still interior afterimage."
+      },
+      "visualRisk": "The gym may become a normal room if the roof door frame and missing stairs are not explicit.",
+      "mustShow": [
+        "roof door opens",
+        "not stairs",
+        "small gym",
+        "hanging moon fragments like clocks"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "school_moon_playground_system",
+    "dominantFrame": "The complete exterior system of playground, building, roof, half moon, windows, swing row, shadow grid, and moonlight road.",
+    "ownsInternalSubjects": [
+      "building window shadows",
+      "giant moon crop",
+      "moon shadow grid",
+      "low swing row",
+      "moonlight road"
+    ],
+    "stateFlags": [
+      "swing_beat_one",
+      "swing_beat_two",
+      "swing_beat_three",
+      "moonlight_road_unlocked"
+    ],
+    "hotspotsOnlyObjects": [
+      "usable low swing",
+      "roof door",
+      "road end"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate building windows",
+      "duplicate moon shadow",
+      "duplicate moonlight road"
+    ],
+    "whyOneCompositor": "The scale test depends on one locked composition where the moon, roof, windows, swing, and road share exact alignment."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "door",
+      "window",
+      "room"
+    ],
+    "frame": "The building facade is the main frame, and the roof door is a smaller occluding threshold frame.",
+    "inside": "The player side is the open playground and later the small gym floor just beyond the door.",
+    "outside": "The giant moon remains outside behind the roof and is partly hidden by the building.",
+    "occlusion": "The building clips the moon, the window frames clip the black shadows, and the roof door jamb clips the player during entry.",
+    "movingParts": [
+      "swing arc",
+      "moon shadow steps",
+      "window eyelids",
+      "roof door panel",
+      "hanging moon fragments"
+    ],
+    "scaleReferences": [
+      "roof line against moon edge",
+      "window rows against tiny shadows",
+      "low swing against player legs"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The moonlight becomes a traversable route from playground to roof.",
+    "beforeCarrier": "moonlight lying offscreen behind the giant moon and not yet on the ground",
+    "originSurface": "the bright ground contact under the usable swing seat",
+    "continuousGrowthFrames": [
+      "no path, only court lines and shadow grid",
+      "thin white strip extends one segment per swing beat",
+      "complete narrow strip connects swing feet to roof lip"
+    ],
+    "afterAffordance": "path",
+    "unlockFlag": "moonlight_road_unlocked",
+    "playerRoute": "walk from the swing feet along the narrow white light to the roof door.",
+    "visualCollisionMapping": "Each walkable segment matches a visible white strip segment with debug anchors at its four corners.",
+    "nextInteractionPosition": "the player stops on the roof lip directly in front of the door."
+  },
+  "motionPlan": [
+    {
+      "id": "swing-three-beats",
+      "trigger": "player_sits_on_swing",
+      "movingSubject": "usable low swing and seated player",
+      "pathOrChange": "The swing makes three shallow arcs without leaving the low row.",
+      "timing": "gesture",
+      "readableFrames": [
+        "swing hangs still",
+        "seat moves forward and back once",
+        "third return pauses at the path origin"
+      ],
+      "resultingState": "The swing stays still with moonlight under its feet.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "moon-shadow-push",
+      "trigger": "swing_beat_one",
+      "movingSubject": "moon shadow on the playground",
+      "pathOrChange": "The shadow advances toward the foreground by one court grid per beat.",
+      "timing": "light_push",
+      "readableFrames": [
+        "shadow starts near the building",
+        "shadow slides across marked court lines",
+        "third step leaves the narrow white road exposed"
+      ],
+      "resultingState": "Three dark grid steps remain visible on the playground.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "window-eye-rows-close",
+      "trigger": "swing_beat_one",
+      "movingSubject": "tiny black shadows in the window rows",
+      "pathOrChange": "Rows of small eyes close from lower floors upward or back to front.",
+      "timing": "group_behavior",
+      "readableFrames": [
+        "all window shadows have small open eyes",
+        "one row becomes dark slits after each swing beat",
+        "three rows are visibly closed when the road appears"
+      ],
+      "resultingState": "The facade becomes quieter with closed rows of black figures.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "roof-door-gym-reveal",
+      "trigger": "player_reaches_roof_door",
+      "movingSubject": "roof door and interior gym reveal",
+      "pathOrChange": "The door opens inward and swaps expected stairs for a small gym with hanging fragments.",
+      "timing": "door_open",
+      "readableFrames": [
+        "closed door on the roof",
+        "door panel rotates and clips the player edge",
+        "small gym and moon-clock fragments are visible"
+      ],
+      "resultingState": "The player stands inside the small gym under suspended moon fragments.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "approach the low swing and sit",
+      "visibleChange": "the swing starts the measured three-beat sequence",
+      "responseMode": "motion",
+      "stateFlag": "player_sits_on_swing",
+      "persistent": true
+    },
+    {
+      "action": "wait through each gentle swing beat",
+      "visibleChange": "moon shadow advances and one row of window eyes closes",
+      "responseMode": "group_behavior",
+      "stateFlag": "swing_beat_three",
+      "persistent": true
+    },
+    {
+      "action": "step onto the completed white road",
+      "visibleChange": "the player can climb the thin moonlight route to the roof",
+      "responseMode": "space_rewrite",
+      "stateFlag": "moonlight_road_unlocked",
+      "persistent": true
+    },
+    {
+      "action": "touch the roof door",
+      "visibleChange": "the door opens into a small gym with hanging moon fragments",
+      "responseMode": "motion",
+      "stateFlag": "gym_revealed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "school_moon_playground_system",
+      "purpose": "draws the locked exterior composition and its stateful moon, building, windows, shadows, swing row, and road",
+      "state": "always"
+    },
+    {
+      "id": "player_silhouette",
+      "purpose": "shows the lone dreamer standing, sitting, walking the light road, and entering the door",
+      "state": "always"
+    },
+    {
+      "id": "roof_door_frame",
+      "purpose": "draws the occluding roof threshold and inward-opening door",
+      "state": "before"
+    },
+    {
+      "id": "small_roof_gym",
+      "purpose": "draws the compact gym interior revealed behind the roof door",
+      "state": "after"
+    },
+    {
+      "id": "hanging_moon_fragments",
+      "purpose": "draws many small moon pieces suspended like fallen clocks",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "moon_shadow_grid_push",
+      "trigger": "swing_beat_one",
+      "visualJob": "attaches to playground court lines to show the moon shadow advancing by measured cells"
+    },
+    {
+      "id": "window_eyelid_closure",
+      "trigger": "swing_beat_one",
+      "visualJob": "attaches to each window row so tiny black shadows close their eyes in rows"
+    },
+    {
+      "id": "narrow_moonlight_surface",
+      "trigger": "swing_beat_three",
+      "visualJob": "attaches to the swing footpoint and roof lip as the visible walkable white route"
+    },
+    {
+      "id": "fragment_clock_sway",
+      "trigger": "gym_revealed",
+      "visualJob": "attaches to hanging moon fragments to make them read as suspended clock-like pieces"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor for the exterior scale system, then unlock a visible moonlight walkable path into an occluded roof-door gym reveal.",
+    "avoid": [
+      "do not scatter moon, windows, and swing as unrelated sprites",
+      "do not make the white road an invisible collision ramp",
+      "do not add enemies, classmates, or puzzles",
+      "do not turn the gym into a large sports level"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "oneWayPlatform",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "The third swing beat converts the measured moon shadow and closing window rows into a narrow climbable moonlight road.",
+    "weakPoint": "Precise scale and collision alignment are required so the giant moon, roof, and road remain believable.",
+    "doNotOvergeneralize": "This is a school moon scale test, not a reusable platformer or haunted school template."
+  }
+}

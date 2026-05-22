@@ -1,0 +1,28 @@
+{
+  "slug": "school-moon-swing-v3-scale",
+  "id": "school-moon-swing-v3-scale-lab",
+  "label": "V3 学校月亮秋千尺度测试",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "school-moon-swing-v3-scale"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "notes": {
+    "promptVersion": "2026-05-22-v3-scale-anchor-contract",
+    "directorSource": "docs/generated/dream-game-v3-drafts/school-moon-swing-v3-scale/director.json",
+    "directorVersion": "2026-05-21-v3-director-v2-discipline",
+    "v3ContractVersion": "v3-base-engineering-contract-2026-05-22a",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.5",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/school-moon-swing-v3-scale",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  }
+}

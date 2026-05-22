@@ -27,6 +27,7 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 | `night-dining-car-aquarium-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
 | `giant-umbrella-stairwell-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
 | `fish-clock-market-v3-quality-gate` | Quality-gate diagnostic | No | Creative atmosphere/expression; quality still average. |
+| `school-moon-swing-v3-scale` | Scale-anchor diagnostic | Yes | New scale-pressure candidate; awaiting user score. |
 
 ## Current V3 Stage
 
