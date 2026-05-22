@@ -9,6 +9,7 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 - Generated app modules for these drafts live under `apps/mobile/src/game/generated-v3/`.
 - A draft may be accessible by direct URL without being visible in the page switcher.
 - Do not treat `candidate` status as a quality endorsement.
+- Renderer, prompt, capability, and sample names are separate: `R3` is the renderer line, `P3-*` is the prompt strategy, `C3-*` is a capability contract, and the draft slug is only the concrete sample id.
 
 ## Current Samples
 
@@ -27,7 +28,7 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 | `night-dining-car-aquarium-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
 | `giant-umbrella-stairwell-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
 | `fish-clock-market-v3-quality-gate` | Quality-gate diagnostic | No | Creative atmosphere/expression; quality still average. |
-| `school-moon-swing-v3-scale` | Scale-anchor diagnostic | Yes | New scale-pressure candidate; awaiting user score. |
+| `school-moon-swing-v3-scale` | Scale-anchor diagnostic | Yes | User scored 4/4/4/4/3.5/3.5; keep, close to excellent but detail/alignment still need work. |
 
 ## Current V3 Stage
 

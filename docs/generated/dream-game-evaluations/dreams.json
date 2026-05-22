@@ -1681,24 +1681,26 @@
         "draftPath": "docs/generated/dream-game-v3-drafts/school-moon-swing-v3-scale/"
       },
       "visibility": "visible",
-      "classification": "unrated",
+      "classification": "keep",
       "scores": {
-        "readability": null,
-        "dreamCore": null,
-        "interactionResponse": null,
-        "motionProcess": null,
-        "sceneComposition": null,
-        "visualDetail": null
+        "readability": 4,
+        "dreamCore": 4,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 3.5,
+        "visualDetail": 3.5
       },
       "strengths": [
+        "整体变化丰富，比较看得懂。",
         "新 scale_anchor 质量门下生成的尺度压力样本，质量门未提示尺度参照缺失。"
       ],
       "issues": [
-        "尚未试玩评分；装配时仍提示普通操场地面的 walkableZone 缺 anchorId。"
+        "精细度和场景的准确表达还可以再提升。",
+        "装配时仍提示普通操场地面的 walkableZone 缺 anchorId。"
       ],
-      "ratedBy": null,
-      "ratedAt": null,
-      "notes": "用于测试巨月、教学楼、低矮秋千、月光路和屋顶体育馆的 V3 生成效果；不自动作为优秀样本。"
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "用户评价：整体还是不错的，有很多丰富的变化，而且比较看得懂；但精细度和场景准确表达仍需提升。用于测试巨月、教学楼、低矮秋千、月光路和屋顶体育馆的 V3 生成效果；不自动作为优秀样本。"
     }
   ]
 }

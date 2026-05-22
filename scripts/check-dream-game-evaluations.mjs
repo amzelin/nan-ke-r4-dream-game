@@ -200,6 +200,10 @@ function isFullyRated(dream) {
   return Boolean(dream.scores && scoreKeys.every((key) => typeof dream.scores[key] === "number"));
 }
 
+function isValidScore(score) {
+  return score === null || (typeof score === "number" && Number.isFinite(score) && score >= 1 && score <= 5 && Number.isInteger(score * 2));
+}
+
 function computeAverageScores(records) {
   const rated = records.filter(isFullyRated);
   if (!rated.length) {
@@ -285,7 +289,7 @@ function main() {
     }
     for (const key of scoreKeys) {
       const score = dream.scores[key];
-      if (!(score === null || (Number.isInteger(score) && score >= 1 && score <= 5))) {
+      if (!isValidScore(score)) {
         addError("Invalid score for " + dream.slug + "." + key + ": " + score);
       }
     }

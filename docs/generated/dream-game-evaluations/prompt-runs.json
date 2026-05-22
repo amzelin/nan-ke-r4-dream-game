@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-05-20",
+  "updatedAt": "2026-05-22",
   "items": [
     {
       "runId": "runtime-v6-baseline-pressure-test",
@@ -439,8 +439,18 @@
       "generatedDreamSlugs": [
         "school-moon-swing-v3-scale"
       ],
-      "averageScores": null,
-      "bestDreams": [],
+      "averageScores": {
+        "readability": 4,
+        "dreamCore": 4,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 3.5,
+        "visualDetail": 3.5,
+        "overall": 3.83
+      },
+      "bestDreams": [
+        "school-moon-swing-v3-scale"
+      ],
       "regressions": [],
       "decision": "needs-more-samples",
       "notes": [
@@ -448,7 +458,8 @@
         "Used a scale-pressure dream with a giant half moon, teaching building, low swing row, narrow moonlight road, and roof gym threshold.",
         "Generation completed without 524. Build passed.",
         "Quality gate reported scaleAnchorWarnings: 0 and one non-core warning for an unanchored ordinary playground walkable zone.",
-        "Awaiting user gameplay score before treating this as evidence for or against the new contract."
+        "User score: readability 4, dreamCore 4, interactionResponse 4, motionProcess 4, sceneComposition 3.5, visualDetail 3.5.",
+        "User judged it generally good, readable, and rich in changes, while visual detail and scene accuracy still need improvement."
       ]
     }
   ]

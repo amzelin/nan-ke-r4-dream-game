@@ -1,16 +1,17 @@
 # Dream Game Evaluations
 
 状态：梦境互动游戏评分数据库
-最后更新：2026-05-20
+最后更新：2026-05-22
 
 这个目录保存“梦境文本 -> 可试玩小游戏”实验的评分数据。它不是 app 运行入口，也不是 prompt 本体。
 
 当前已完成一次基础入库：
 
-- `dreams.json` 已记录 28 个样本，其中包含当前页面 15 个默认可见样本、优秀参考、回归反例、broken 样本和隐藏候选。
-- `prompt-runs.json` 已记录 10 个生成/参考批次，并把 active baseline、实验归档、回归批次、流程 smoke run 和历史手工参考分开。
+- `dreams.json` 已记录 50 个样本，其中包含当前页面可见样本、优秀参考、回归反例、broken 样本和隐藏候选。
+- `prompt-runs.json` 已记录 13 个生成/参考批次，并把 active baseline、实验归档、回归批次、流程 smoke run、V3 诊断 run 和历史手工参考分开。
 - 当前页面 15 个默认可见样本已由用户评分。当前趋势是：互动回应和动作过程相对更强，画面可读性、视觉精细度和场景编排仍是主要短板。
 - 2026-05-20 新增 3 个 v6.0 flow smoke 页面候选，已完成试玩评分；该 run 的短板集中在场景编排和梦核表达。
+- 2026-05-22 新增 V3 scale-anchor 样本评分，支持 0.5 分。
 - 缺失来源已经补齐：可从 draft 恢复的使用原始 `sourceDreamText`，历史样本使用 `【重建摘要，不是原始输入】` 前缀，损坏样本使用 `【不可恢复】` 前缀。
 - 未评分样本继续保持 `null`，不伪造平均分。
 
@@ -59,7 +60,7 @@ node scripts/check-dream-game-evaluations.mjs
 
 ```text
 用户输入
--> promptVersion
+-> rendererVersion / promptVersion / promptRunId
 -> dream slug / generated files
 -> user scores
 -> classification
@@ -71,6 +72,27 @@ promptVersion
 -> average scores
 -> decision
 ```
+
+## 版本命名
+
+从 2026-05-22 开始，数据库解释版本时使用四层边界：
+
+```text
+R = Renderer，例如 PixelDreamRendererV2 / PixelDreamRendererV3。
+P = Prompt Pack / 生成策略，例如 P6.0、P6.1、P3-scale-anchor。
+C = Capability Contract，例如 C3-scale-anchor、C3-walkable-top-edge。
+S = Sample，也就是 dreams.json 里的 slug。
+```
+
+字段对应：
+
+- `rendererVersion` 对应 `R`，只记录运行时 renderer。
+- `promptVersion` 对应 `P`。历史值如 `2026-05-19-runtime-v6.0-baseline` 保持不改，但应理解为 `P6.0` 的历史别名。
+- `promptRunId` 对应一次生成批次，用来把多个 `S` 样本和一个 `P` 版本关联起来。
+- `generatedFiles` 对应 `S` 的实际文件位置。
+- `classification` 和 `scores` 只评价 `S` 的质量，不直接等同于 `P` 或 `R` 的质量。
+
+新记录尽量不要把版本都塞进 slug。slug 只负责让页面和文件可定位；真正的 renderer、prompt、capability 信息放在字段和 notes 里。
 
 ## 更新规则
 

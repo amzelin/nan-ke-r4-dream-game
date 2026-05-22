@@ -5,6 +5,13 @@
 
 本文只规划 PixelDream Renderer V3。它不修改旧视频/Veo 链路，不替换当前 `PixelDream Renderer v2` 主线，不直接改变 prompt baseline，也不把 Phaser 接入产品主线。
 
+命名约定：
+
+- `R2 / R3` 只表示 Renderer 版本，例如 `PixelDreamRendererV2`、`PixelDreamRendererV3`。
+- `P6.0 / P6.1 / P3-*` 表示 Prompt Pack / 生成策略版本。历史上的 `runtime-v6.0` 应按 `P6.0` 理解，不是 renderer 版本。
+- `C3-*` 表示 V3 capability contract，例如尺度锚点、悬挂运动、可走表面顶边等工程能力边界。
+- `S [slug]` 表示一次具体梦境样本。样本 slug 可以带 `v3` 线索，但不承担 prompt 或 renderer 的版本语义。
+
 当前命名边界：
 
 - `v2 stable`：已经跑通的旧小游戏生成链路，包括 `scripts/generate-dream-game-bundle.mjs`、`scripts/assemble-dream-game-bundle.mjs`、现有 `apps/mobile/src/game/generated/**` v2 manifest。除非明确修 bug，否则 V3 开发不改这里。
