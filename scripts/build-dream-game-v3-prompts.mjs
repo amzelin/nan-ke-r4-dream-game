@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "..");
 const defaultOutRoot = path.join(repoRoot, ".tmp", "dream-game-v3-prompt-smoke");
-const promptVersion = "2026-05-21-v3-expression-closure-contract";
-const v3ContractVersion = "v3-base-engineering-contract-2026-05-21j";
+const promptVersion = "2026-05-22-v3-scale-anchor-contract";
+const v3ContractVersion = "v3-base-engineering-contract-2026-05-22a";
 
 const forbiddenPromptRefs = [
   { pattern: /apps\/mobile\/src\/game\/generated\//i, message: "old v2 generated path" },
@@ -141,6 +141,7 @@ function createBaseV3Contract() {
       "If using a heroCompositor, it owns internal subjects, motion, frame edges, occlusion, and state changes. Objects outside it should normally be hotspots, exits, collectibles, or genuinely separate foreground props.",
       "Effects must attach to the subject or spatial boundary that causes them; direction and rhythm come from the dream meaning.",
       "Scale is narrative. Important bodies, giant objects, tiny objects, and distance must have readable reference objects.",
+      "Scale anchors are not a template. When the dream depends on a giant, planet, moon, eye, distant object, tiny figure, or compressed room, the scene must make the size relationship readable through silhouettes, partial cropping, horizon contact, nearby buildings/doors/windows/people, shadows, or foreground objects. Do not leave a scale-critical subject as an isolated medium-sized icon.",
       "Every level needs enough visual structure to be understandable without reading dialogue: background depth, midground architecture or carrier object, main subject silhouette, and foreground contact/shadow cues. These are drawing responsibilities, not fixed scene templates.",
       "Do not leave the dream core as a blank rectangle, empty wall, or flat color block. Doors, windows, paintings, cabins, elevators, corridors, giant bodies, machines, trees, and rooms need inner structure, edge thickness, shadow, contact points, and one or two meaning-specific details.",
       "The first viewport after spawning should show or strongly hint at the main dream subject, its scale, and the likely interaction target. If the dream intentionally hides the subject, use framing, shadows, sound/trace objects, or route geometry to make the concealment legible.",

@@ -844,6 +844,8 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   const helperRectCount = countPattern(extensionSource, /\bhelpers\.rect\s*\(/g);
   const lineCount = String(extensionSource).split(/\r?\n/u).length;
   const hasMotionBeats = triggerFlags.length > 0 || effects.some((effect) => effect.triggerFlag || /durationMs\s*:/.test(effect.raw ?? ""));
+  const scaleReport = analyzeScaleAnchors(anchors, objects, extensionSource);
+  warnings.push(...scaleReport.warnings);
 
   if (levels.length > 0 && compositorAnchors.length === 0 && objects.length + effects.length >= 6) {
     warnings.push("quality gate: no geometryAnchor role \"compositor\" found; V3 scenes may fragment into loose sprites instead of one readable spatial system");
@@ -911,8 +913,44 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
       motionBeatCount: triggerFlags.length + effects.filter((effect) => effect.triggerFlag).length,
       nonGroundWalkableZones: nonGroundWalkableZones.length,
       objectCount: objects.length,
+      scaleAnchorWarnings: scaleReport.warnings.length,
+      scaleKeywordRecords: scaleReport.stats.scaleKeywordRecords,
+      largeSubjectAnchors: scaleReport.stats.largeSubjectAnchors,
       stepReachWarningCount: stepReachWarnings.length,
       effectCount: effects.length,
+    },
+  };
+}
+
+function analyzeScaleAnchors(anchors, objects, extensionSource) {
+  const warnings = [];
+  const records = [...anchors, ...objects];
+  const subjectAnchors = anchors.filter((anchor) => anchor.role === "subject");
+  const largeSubjectAnchors = subjectAnchors.filter(isLargeScaleRecord);
+  const scaleKeywordRecords = records.filter(hasScaleKeyword);
+  const referenceRecords = records.filter(isScaleReferenceRecord);
+
+  for (const subject of largeSubjectAnchors) {
+    const otherReferences = referenceRecords.filter((record) => record.id !== subject.id && record.anchorId !== subject.id);
+    if (otherReferences.length === 0) {
+      warnings.push(`quality gate: large subject ${subject.id ?? subject.label ?? "unknown"} has no obvious scale-reference record; add readable nearby buildings, doors, people, windows, ground contact, or foreground objects`);
+    }
+    if (subject.id && !sourceMentionsId(extensionSource, subject.id) && !/\bgeometryAnchors\b/.test(extensionSource)) {
+      warnings.push(`quality gate: large subject anchor ${subject.id} is not referenced by extension; scale-critical silhouettes may be absent from the drawn scene`);
+    }
+  }
+
+  const undersizedScaleSubjects = scaleKeywordRecords.filter((record) => isScaleCriticalRecord(record) && !isDistantScaleRecord(record) && !isLargeScaleRecord(record));
+  if (undersizedScaleSubjects.length > 0) {
+    warnings.push(`quality gate: scale-critical records look small or average-sized; verify the dream's size relationship is readable: ${undersizedScaleSubjects.map((record) => record.id ?? record.label ?? "unknown").join(", ")}`);
+  }
+
+  return {
+    warnings,
+    stats: {
+      largeSubjectAnchors: largeSubjectAnchors.length,
+      scaleKeywordRecords: scaleKeywordRecords.length,
+      scaleReferenceRecords: referenceRecords.length,
     },
   };
 }
@@ -962,6 +1000,30 @@ function intervalGap(firstStart, firstEnd, secondStart, secondEnd) {
 function isGroundLikeWalkableZone(zone) {
   const text = [zone.id, zone.label, zone.role, zone.debugLabel].filter(Boolean).join(" ").toLowerCase();
   return /(^|[-_\s])(floor|ground|road|street|aisle|base|floorzone|groundzone)([-_\s]|$)/.test(text);
+}
+
+function hasScaleKeyword(record) {
+  return /巨|巨大|巨型|巨人|巨眼|大眼|土星|星球|行星|月亮|地平线|giant|huge|massive|enormous|tall|planet|saturn|moon|horizon|eye/.test(recordText(record));
+}
+
+function isScaleCriticalRecord(record) {
+  return /巨大|巨型|巨人|巨眼|大眼|土星|星球|行星|giant|huge|massive|enormous|planet|saturn/.test(recordText(record));
+}
+
+function isDistantScaleRecord(record) {
+  return /远|远处|distant|far|background|horizon/.test(recordText(record));
+}
+
+function isLargeScaleRecord(record) {
+  return (record.width ?? 0) >= 280 || (record.height ?? 0) >= 220 || ((record.width ?? 0) >= 210 && (record.height ?? 0) >= 170);
+}
+
+function isScaleReferenceRecord(record) {
+  return /player|person|human|child|crowd|building|classroom|floor|ground|door|window|bus|car|elevator|chair|tree|sign|stair|road|rail|hand|umbrella|我|人|小人|孩子|人群|楼|教学楼|地面|门|窗|公交|车|电梯|椅|树|站牌|道路|楼梯|手|伞/.test(recordText(record));
+}
+
+function recordText(record) {
+  return [record.id, record.label, record.role, record.sprite, record.debugLabel, record.anchorId].filter(Boolean).join(" ").toLowerCase();
 }
 
 function sourceMentionsId(source, id) {
