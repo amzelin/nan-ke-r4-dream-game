@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, "..");
 const defaultOutRoot = path.join(repoRoot, ".tmp", "dream-game-v3-prompt-smoke");
-const promptVersion = "2026-05-22-v3-scale-anchor-contract";
-const v3ContractVersion = "v3-base-engineering-contract-2026-05-22a";
+const promptVersion = "P3-motion-law-2026-05-22";
+const v3ContractVersion = "C3-motion-law-2026-05-22a";
 
 const forbiddenPromptRefs = [
   { pattern: /apps\/mobile\/src\/game\/generated\//i, message: "old v2 generated path" },
@@ -133,6 +133,8 @@ function createBaseV3Contract() {
       "Air-standing is a failure. Any enabled walkableZone must have a visible top edge at the same coordinates by the time the player can land on it. Avoid broad or hidden collision zones unless they are ordinary floor/ground, and use enableDelayMs only when the visible surface appears on the same timing.",
       "If motion happens inside a door, window, cabin, elevator, mirror, screen, or photo boundary, the extension must keep it clipped inside that boundary.",
       "Main interaction changes should have a visible process unless the dream itself is a sudden jump cut. The process should show what changes, where it comes from, and what new action or route it creates.",
+      "Choose a motion law that fits the object instead of moving parts independently. This is an anti-drift contract, not a realism template. If the dream itself says the object violates physics, detaches, floats, desynchronizes, or moves impossibly, show that violation intentionally as the dream core with readable cause and timing.",
+      "Mechanical or attached motion should normally be derived from one shared pivot, center, rail, or anchor. Ropes should remain attached to seats, clock hands should stay pinned to the dial center, doors should rotate or slide from their frame, and brushes should leave marks from the moving tip unless the director explicitly makes the broken attachment or impossible motion meaningful.",
       "Every real scene or level needs a clear expressive job. If a middle scene is only a passage, make the passage itself readable as a spatial system with a subject, boundary, and route; otherwise keep it as a flag phase inside the same level.",
       "Important acting subjects named by the dream need an action process, not only presence. A brush should paint or drag color, a giant should move or turn, a machine should push or shake, a door should open through a visible gap, and so on according to the dream.",
       "A later scene should not end with only a static object and disabled exit unless the dream is explicitly about stasis. Give the final core subject a reachable interaction, attached trigger, or timed process that completes the dream image.",
@@ -331,6 +333,12 @@ function v3Phase(context: { activeFlags: Record<string, number>; now: number }, 
 function v3Loop(context: { now: number }, durationMs: number, offsetMs?: number): number;
 function v3Yoyo(value: number): number;
 function v3EaseInOut(value: number): number;
+function v3EaseOut(value: number): number;
+function v3Oscillate(context: { now: number }, durationMs: number, amplitude?: number, offsetMs?: number): number;
+function v3PendulumAngle(context: { now: number }, durationMs: number, amplitudeDeg: number, offsetMs?: number): number;
+function v3RotationAngle(context: { now: number }, durationMs: number, degrees?: number, offsetDeg?: number, offsetMs?: number): number;
+function v3PointOnRotatedSegment(pivotX: number, pivotY: number, length: number, angleDeg: number, baseAngleDeg?: number): { x: number; y: number };
+function v3OrbitPoint(centerX: number, centerY: number, radiusX: number, radiusY: number, angleDeg: number): { x: number; y: number };
 \`\`\`
 
 Important implementation details:
@@ -342,6 +350,7 @@ Important implementation details:
 - V3 primitives such as \`V3OccludingFrame\`, \`V3LightBeam\`, \`V3AttachedGlow\`, \`V3DriftingMotes\`, and \`V3RisingMotes\` require numeric \`left\`, \`top\`, \`width\`, \`height\`, and \`scale\` props. Do not pass percentage strings to these primitives.
 - \`V3DriftingMotes\` and \`V3RisingMotes\` also require \`color\` and \`count\`.
 - Call \`v3Loop({ now: context.now }, 2400)\`, not \`v3Loop({ now: context.now, durationMs: 2400 })\`.
+- Use motion-law helpers when the dream object has a physical or symbolic constraint. For hanging/swinging objects, use \`v3PendulumAngle\` plus \`v3PointOnRotatedSegment\` from a stable pivot. For clocks, wheels, dials, or rotating moons, use \`v3RotationAngle\` around a stable center. For orbiting fragments or circling lights, use \`v3OrbitPoint\`. These helpers are not realism templates; they keep connected visual parts from drifting unless the dream intentionally breaks the connection.
 - \`effectTypes\` receive \`DreamEffectRenderContext\`; effect geometry and color live under \`context.effect.x\`, \`context.effect.y\`, \`context.effect.width\`, \`context.effect.height\`, and \`context.effect.color\`. Do not read \`context.x\`, \`context.y\`, \`context.width\`, \`context.height\`, or \`context.color\`.
 - \`context.effect.color\` and \`context.effect.secondaryColor\` are optional. Before passing them into helpers typed as \`string\`, fall back to \`context.palette.accent\`, \`context.palette.glow\`, or another concrete color.
 - Do not pass \`DreamEffectRenderContext\` into helper components typed as \`DreamObjectRenderContext\`.
@@ -363,6 +372,8 @@ ${v3ContractPromptBlock}
 - Treat each full-scene compositor as a real scene painting. It should establish floor/wall/ceiling or horizon, foreground/midground/background, main subject silhouette, and contact shadows. Avoid flat empty panels unless emptiness itself is the dream subject, and even then give emptiness a readable boundary.
 - Large doors, windows, paintings, cabins, vehicles, trees, machines, and bodies should have internal readable detail: frame thickness, seams, handles, posts, branches, face/limb cues, scale references, or depth marks according to what the dream needs.
 - Main changes need process. Prefer \`v3Progress\`, \`v3Phase\`, \`v3Loop\`, \`v3Yoyo\`, and \`v3EaseInOut\` over instant swaps when motion is part of the dream.
+- Main motion also needs a fitting law. A subject can hang, rotate, orbit, slide, open, pulse, fall, rise, ripple, drift, stretch, detach, desynchronize, or draw a trace, but the chosen law should come from the dream object. Do not use the same floating wobble for unrelated objects.
+- When parts are connected, calculate them from the same geometric source. A seat follows its ropes, a rope follows its pivot, a clock hand follows its dial center, a drip follows its tube/window edge, and a drawn trail follows the moving brush tip. If the dream breaks that connection, make the break readable as an event or condition, not an accidental layout error.
 - Use the V2 flag animation discipline: interaction flags store start timestamps, not elapsed age. \`needsContinuousClock: true\` is required when a compositor or effect keeps changing after the trigger. Do not show only the final state immediately after interaction.
 - For heroCompositor/spatial-system dreams, the compositor should read \`activeFlags\` and animate the scene internally through start/middle/result states. Hotspots should not redraw the main subject.
 - Frame-contained things must render inside \`V3OccludingFrame\` or an equivalent overflow-hidden structure so they do not drift outside their boundary.

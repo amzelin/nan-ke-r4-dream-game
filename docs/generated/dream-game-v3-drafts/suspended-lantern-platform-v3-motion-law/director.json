@@ -1,0 +1,373 @@
+{
+  "slug": "suspended-lantern-platform-v3-motion-law",
+  "id": "suspended-lantern-platform-v3-motion-law-lab",
+  "label": "V3 悬挂灯笼站台 motion law",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己站在一座半夜的高架站台上，站台边没有铁轨，只有很深的黑水。顶棚下挂着一排旧纸灯笼，每个灯笼都用很细的线吊着。风从黑水下面吹上来，灯笼不是一起摆，而是像有人从看不见的地方依次轻轻推它们。最靠近我的一个灯笼摆到最高点时，灯笼里面出现一小段楼梯的影子。等它摆回来，那段影子落到站台地面上，变成能踩的窄台阶。我沿着这些灯影台阶走到站台尽头，发现最后一盏灯笼里面不是火光，而是一间很小的候车室，里面有一把空椅子也在跟着灯笼的节奏轻轻晃。",
+  "dreamCore": "A midnight elevated platform is crossed by narrow walkable stair shadows cast from sequentially swinging paper lanterns.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "midnight elevated platform",
+      "platform edge without rails",
+      "deep black water below",
+      "roof canopy",
+      "row of old paper lanterns",
+      "thin suspension lines",
+      "wind rising from black water",
+      "lanterns swing one after another",
+      "nearest lantern reveals a stair shadow inside",
+      "shadow falls onto platform as narrow steps",
+      "walk to platform end on lantern-shadow steps",
+      "last lantern contains a tiny waiting room",
+      "empty chair sways with lantern rhythm"
+    ],
+    "allowedReadabilityExpansion": [
+      "visible canopy beams hold the lantern wires",
+      "black water is visible past the platform edge",
+      "shadow steps align to the station floor",
+      "the final lantern can be approached at platform end"
+    ],
+    "rejectedExpansions": [
+      "trains or tracks",
+      "other passengers",
+      "station staff",
+      "symbolic explanations",
+      "new rooms outside the lantern"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen shows the player on a high station platform beside a rail-less edge over black water.",
+    "mainSpatialRead": "A canopy row of lanterns controls a shadow-stair route along the platform floor.",
+    "mustRecognize": [
+      "old paper lantern row",
+      "deep black water",
+      "thin hanging wires",
+      "shadow stair treads",
+      "tiny waiting room inside final lantern",
+      "swaying empty chair"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "human-sized platform slabs",
+      "small lanterns under a large canopy",
+      "tiny chair inside the final lantern"
+    ],
+    "visualReadingOrder": [
+      "rail-less platform over black water",
+      "sequential lantern swing under canopy",
+      "walkable stair shadows leading to the final lantern"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "the elevated platform under the lantern canopy",
+    "phaseVsSceneReason": "The station, black water, lantern row, shadow stairs, and final lantern room all remain in one place; only lantern states and walkable shadows change.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Progression must come from lantern swing timing and shadow-stair materialization."
+  },
+  "scenePlan": [
+    {
+      "id": "midnight-platform",
+      "role": "core",
+      "place": "elevated station platform above black water",
+      "coreSpaceRead": "The player stands on a long platform with no track side, only dark water below.",
+      "largestShape": "the horizontal platform and canopy frame",
+      "scaleIntent": "The platform feels normal sized while the water depth feels immense.",
+      "scaleReference": [
+        "player height against platform edge",
+        "canopy columns",
+        "lantern row spacing"
+      ],
+      "layers": {
+        "background": "distant black void with faint water sheen",
+        "midground": "deep black water beyond the platform edge",
+        "ground": "station platform floor with visible slabs",
+        "world": "canopy, wires, lanterns, and generated shadow treads",
+        "foreground": "occluding canopy beams and nearest lantern rims"
+      },
+      "mainInteraction": {
+        "focus": "nearest paper lantern and its falling stair shadow",
+        "playerGesture": "wait near or touch the lantern rhythm marker",
+        "preRead": "The lantern is swinging upward while a tiny stair silhouette appears inside it.",
+        "worldResponse": "The lantern swings back and casts that silhouette onto the platform as narrow usable steps.",
+        "responseFrames": [
+          "lantern reaches high point with stair shadow inside",
+          "lantern crosses center while shadow stretches down",
+          "thin stair treads lock onto platform floor"
+        ],
+        "playableConsequence": "The player can walk along the new shadow steps toward the platform end."
+      },
+      "visualRisk": "The player may not understand that shadows are solid unless each tread remains visible underfoot.",
+      "mustShow": [
+        "high platform over black water",
+        "old lantern row",
+        "sequential swing",
+        "nearest lantern stair shadow",
+        "walkable narrow steps"
+      ]
+    },
+    {
+      "id": "platform-end-lantern",
+      "role": "closure",
+      "place": "same platform end under the final lantern",
+      "coreSpaceRead": "The shadow route ends at the last lantern hanging over the platform tip.",
+      "largestShape": "the final lantern used as a framed miniature room",
+      "scaleIntent": "The waiting room inside the lantern feels impossibly small but legible.",
+      "scaleReference": [
+        "lantern paper rim",
+        "tiny room floor line",
+        "empty chair proportion"
+      ],
+      "layers": {
+        "background": "black water and far station darkness",
+        "midground": "platform end with final shadow treads",
+        "ground": "last visible shadow steps on the floor",
+        "world": "final lantern cutaway containing a tiny waiting room and chair",
+        "foreground": "paper lantern shell clipping the miniature room"
+      },
+      "mainInteraction": {
+        "focus": "last lantern interior",
+        "playerGesture": "step onto the last tread and face the lantern",
+        "preRead": "The lantern glows less like fire and more like a tiny room window.",
+        "worldResponse": "The lantern shell reveals a miniature waiting room with an empty chair swaying to the same rhythm.",
+        "responseFrames": [
+          "fire glow dims",
+          "paper shell frames a tiny room",
+          "empty chair sways in time with the lantern"
+        ],
+        "playableConsequence": "The level holds on the swaying chair as the reachable route stops."
+      },
+      "visualRisk": "The lantern room may read as a normal window unless the paper shell visibly frames and occludes it.",
+      "mustShow": [
+        "last lantern contains tiny waiting room",
+        "empty chair sways",
+        "platform end",
+        "lantern rhythm"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "suspended_lantern_station_system",
+    "dominantFrame": "the complete elevated platform, canopy, black water edge, lantern row, and shadow-stair route",
+    "ownsInternalSubjects": [
+      "platform slabs",
+      "canopy beams",
+      "black water edge",
+      "lantern wires",
+      "paper lantern row",
+      "shadow stair treads",
+      "final lantern room",
+      "swaying empty chair"
+    ],
+    "stateFlags": [
+      "nearest_lantern_read",
+      "shadow_steps_cast",
+      "end_lantern_reached",
+      "waiting_room_revealed"
+    ],
+    "hotspotsOnlyObjects": [
+      "nearest lantern rhythm marker",
+      "last shadow tread",
+      "final lantern interior"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate lanterns",
+      "separate generic platforms",
+      "separate waiting room backdrop",
+      "loose chair outside lantern"
+    ],
+    "whyOneCompositor": "The walkable shadows, swinging lanterns, canopy occlusion, and water edge need one aligned spatial painting."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "gap",
+      "room"
+    ],
+    "frame": "The canopy and platform edge frame the exterior gap, while the final paper lantern rim frames the tiny waiting room.",
+    "inside": "The player's side is the station platform floor and the shadow steps lying on it.",
+    "outside": "The other side is the deep black water below the rail-less edge and the miniature room inside the last lantern.",
+    "occlusion": "Canopy beams clip lantern wires, lantern paper rims clip interior shadows, and the platform edge hides lower water motion.",
+    "movingParts": [
+      "sequential lantern swing",
+      "thin wires bending slightly",
+      "wind shimmer rising from water",
+      "chair sway inside final lantern"
+    ],
+    "scaleReferences": [
+      "platform slabs",
+      "lantern paper rims",
+      "tiny chair inside lantern"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The dream turns a lantern shadow into narrow steps the player can walk on.",
+    "beforeCarrier": "a small stair silhouette inside the nearest swinging lantern",
+    "originSurface": "the lit lower paper face of the lantern and its projected footprint on the station floor",
+    "continuousGrowthFrames": [
+      "stair silhouette appears inside the lantern at the swing high point",
+      "projected shadow stretches down across the air gap to the platform slabs",
+      "individual narrow treads settle visibly on the floor as dark solid pieces"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "shadow_steps_cast",
+    "playerRoute": "The player walks from the starting platform area along the shadow treads to the final lantern at the platform end.",
+    "visualCollisionMapping": "Each walkableZone must match a visible dark tread polygon on the platform floor with no invisible air support.",
+    "nextInteractionPosition": "The final tread places the player directly beneath the last lantern room frame."
+  },
+  "motionPlan": [
+    {
+      "id": "black-water-wind",
+      "trigger": "scene_start",
+      "movingSubject": "wind rising from the black water",
+      "pathOrChange": "thin vertical ripples and lifted dust move upward from the water edge toward the lanterns",
+      "timing": "smoke_flow",
+      "readableFrames": [
+        "water surface dark and still",
+        "vertical wind lines rise past platform edge",
+        "lantern wires begin to respond"
+      ],
+      "resultingState": "The wind source reads as coming from below.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "lantern-sequence-swing",
+      "trigger": "nearest_lantern_read",
+      "movingSubject": "row of old paper lanterns",
+      "pathOrChange": "lanterns swing in offset order from near to far as if lightly pushed one after another",
+      "timing": "light_push",
+      "readableFrames": [
+        "nearest lantern begins its arc",
+        "middle lanterns follow with delayed arcs",
+        "far lantern continues after the nearest slows"
+      ],
+      "resultingState": "The row establishes a visible motion law instead of synchronized bobbing.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "shadow-stair-cast",
+      "trigger": "nearest_lantern_high_point",
+      "movingSubject": "stair shadow inside nearest lantern",
+      "pathOrChange": "the internal stair silhouette projects down and lands as narrow treads on the platform floor",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "stair shadow appears inside the lantern",
+        "shadow stretches while the lantern swings back",
+        "solid dark treads align to floor anchors"
+      ],
+      "resultingState": "A usable stair route remains on visible floor pieces.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "chair-lantern-sway",
+      "trigger": "end_lantern_reached",
+      "movingSubject": "empty chair inside final lantern room",
+      "pathOrChange": "the tiny chair sways in the same phase as the final lantern shell",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "final lantern glow dims",
+        "tiny room appears inside paper rim",
+        "chair rocks gently with lantern rhythm"
+      ],
+      "resultingState": "The ending image remains a small room suspended inside the lantern.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Stand near the first lantern and wait through its high point.",
+      "visibleChange": "A stair shadow appears inside the lantern and falls onto the platform.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "shadow_steps_cast",
+      "persistent": true
+    },
+    {
+      "action": "Walk on each visible shadow tread along the platform.",
+      "visibleChange": "The route carries the player toward the platform end while farther lanterns swing in delayed order.",
+      "responseMode": "motion",
+      "stateFlag": "end_lantern_reached",
+      "persistent": true
+    },
+    {
+      "action": "Face the final lantern from the last tread.",
+      "visibleChange": "The lantern interior resolves into a tiny waiting room with a swaying empty chair.",
+      "responseMode": "transformation",
+      "stateFlag": "waiting_room_revealed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "suspended_lantern_station_system",
+      "purpose": "draws the platform, canopy, water edge, lantern row, shadow steps, and final lantern room",
+      "state": "always"
+    },
+    {
+      "id": "player_silhouette",
+      "purpose": "marks the dreamer scale and walks only on platform slabs or visible shadow treads",
+      "state": "always"
+    },
+    {
+      "id": "lantern_shadow_tread_set",
+      "purpose": "provides visible narrow stair pieces and matching walkable zones",
+      "state": "after"
+    },
+    {
+      "id": "final_lantern_room_insert",
+      "purpose": "draws the tiny waiting room and empty chair inside the last lantern frame",
+      "state": "after"
+    },
+    {
+      "id": "debug_geometry_anchors",
+      "purpose": "marks lantern pivots, tread polygons, platform edge, and final approach point for development",
+      "state": "always"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "underwater_wind_rise",
+      "trigger": "scene_start",
+      "visualJob": "attaches upward wind streaks to the black water edge below the platform"
+    },
+    {
+      "id": "paper_lantern_glow_pulse",
+      "trigger": "lantern_sequence_active",
+      "visualJob": "attaches dim uneven glow to each swinging paper lantern"
+    },
+    {
+      "id": "shadow_projection_ribbon",
+      "trigger": "nearest_lantern_high_point",
+      "visualJob": "connects the lantern interior silhouette to the floor treads during surface growth"
+    },
+    {
+      "id": "chair_sway_sync",
+      "trigger": "waiting_room_revealed",
+      "visualJob": "keeps the tiny chair motion phase-locked to the final lantern shell"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor with timeline-driven lantern offsets, geometry-anchored shadow treads, and collision zones that appear only when the projected treads visibly land.",
+    "avoid": [
+      "generic floating platforms",
+      "synchronized lantern bobbing",
+      "adding train tracks",
+      "separating the waiting room into a normal room level",
+      "invisible collision under shadows"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "The nearest lantern swings back and turns its internal stair shadow into a real narrow route on the station floor.",
+    "weakPoint": "The solid-shadow affordance must be readable without making the steps look like ordinary platforms.",
+    "doNotOvergeneralize": "This is a lantern-shadow motion law on one station platform, not a reusable platformer template."
+  }
+}

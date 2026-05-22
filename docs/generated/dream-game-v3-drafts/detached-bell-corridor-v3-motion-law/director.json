@@ -1,0 +1,319 @@
+{
+  "slug": "detached-bell-corridor-v3-motion-law",
+  "id": "detached-bell-corridor-v3-motion-law-lab",
+  "label": "V3 脱线铃铛走廊 motion law",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己走在学校两栋楼之间的窄走廊里，头顶挂着一只旧上课铃。铃铛下面本来有一根绳子，可是我一抬头，绳子和铃铛已经分开了：绳子还垂在原地，铃铛却慢慢飘到走廊另一边。奇怪的是，每次绳子自己晃一下，远处那个没有绳子的铃铛才会迟半拍响一声。铃声响过之后，墙上的门牌会往下掉一格，像电梯数字一样换成更低的楼层。我拉住原地的绳子，绳子没有带动铃铛，反而把走廊地面拉出一道裂缝。裂缝里露出一间倒着的教室，教室里的吊扇在天花板下面反方向转，粉笔灰像雨一样往上落。",
+  "dreamCore": "A cramped school corridor obeys a delayed law between a hanging rope, a detached bell, falling floor numbers, and an opened upside-down classroom.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "school corridor between two buildings",
+      "old class bell overhead",
+      "rope hanging in the original place",
+      "bell detached and drifting to the other side",
+      "rope swings before the bell rings late",
+      "wall doorplate drops to a lower floor number",
+      "pulled rope tears a crack in the floor",
+      "upside-down classroom with reverse fan and upward chalk dust"
+    ],
+    "allowedReadabilityExpansion": [
+      "narrow walls and overhead crossbeam clarify the corridor",
+      "doorplates use stacked number slots like elevator digits",
+      "floor crack keeps visible broken corridor tiles as its edge"
+    ],
+    "rejectedExpansions": [
+      "new students or teachers",
+      "a generic platformer school level",
+      "symbolic explanation of time or grades"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen shows a narrow outdoor school passage squeezed between two building walls.",
+    "mainSpatialRead": "The rope stays above the player while the bell drifts away across the corridor.",
+    "mustRecognize": [
+      "detached rope",
+      "distant old bell",
+      "falling doorplate number",
+      "floor crack with inverted classroom below"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "tight wall spacing",
+      "doorplate at shoulder height",
+      "overhead bell beam"
+    ],
+    "visualReadingOrder": [
+      "hanging rope above the player",
+      "bell across the corridor",
+      "floor opening into the upside-down classroom"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "narrow school corridor between two buildings",
+    "phaseVsSceneReason": "The bell drift, delayed ringing, number drop, and floor crack are phases inside the same corridor, while the inverted classroom is revealed through the floor boundary.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "State changes must be caused by the rope, bell sound, wall number, or floor crack."
+  },
+  "scenePlan": [
+    {
+      "id": "corridor-law",
+      "role": "core",
+      "place": "school corridor between two buildings",
+      "coreSpaceRead": "A long thin corridor has tall side walls, an overhead rope, and a bell hovering farther right.",
+      "largestShape": "the corridor shell with a cracked floor zone",
+      "scaleIntent": "The corridor should feel cramped while the bell feels unreachable but visible.",
+      "scaleReference": [
+        "doorplate digits",
+        "wall seams",
+        "old bell size above head"
+      ],
+      "layers": {
+        "background": "faded opposite building wall and narrow sky slot",
+        "midground": "wall doorplate track and distant detached bell",
+        "ground": "corridor tiles that can split open",
+        "world": "player, hanging rope, bell, number plate, crack edge",
+        "foreground": "near wall edges that occlude the bell path"
+      },
+      "mainInteraction": {
+        "focus": "hanging rope under the empty bell hook",
+        "playerGesture": "pull the rope after observing its self-swing",
+        "preRead": "The rope dangles in place while the bell floats away from it.",
+        "worldResponse": "The rope fails to move the bell and instead pulls a jagged crack through the corridor floor.",
+        "responseFrames": [
+          "rope taut under empty hook",
+          "tiles buckle into a dark zigzag split",
+          "inverted classroom appears below with fan and rising chalk dust"
+        ],
+        "playableConsequence": "The player can stand along visible broken tile lips and look into the revealed upside-down classroom."
+      },
+      "visualRisk": "The bell, rope, and crack may read as unrelated unless their delayed motions share one timeline.",
+      "mustShow": [
+        "detached bell and rope",
+        "delayed ring",
+        "dropping floor number",
+        "inverted classroom below"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "corridor_motion_law_system",
+    "dominantFrame": "the whole narrow corridor with overhead rope, drifting bell, wall number track, and crackable floor",
+    "ownsInternalSubjects": [
+      "rope",
+      "detached bell",
+      "doorplate digits",
+      "floor crack",
+      "inverted classroom view"
+    ],
+    "stateFlags": [
+      "rope_self_swung",
+      "bell_late_rang",
+      "doorplate_lowered",
+      "floor_cracked"
+    ],
+    "hotspotsOnlyObjects": [
+      "rope grip",
+      "crack edge look point"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "separate duplicate bell",
+      "separate duplicate doorplate",
+      "separate duplicate classroom"
+    ],
+    "whyOneCompositor": "The dream depends on one spatial law linking distant objects inside a single corridor frame."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "corridor",
+      "gap",
+      "room"
+    ],
+    "frame": "Tall parallel school walls, a narrow sky slit, and a tiled floor define the corridor shell.",
+    "inside": "The player side contains the empty rope, reachable floor tiles, and the first wall number.",
+    "outside": "The far side contains the drifting bell and the revealed upside-down classroom below the floor.",
+    "occlusion": "Foreground wall ribs and the crack lip must clip the bell drift, falling number, fan, and chalk dust.",
+    "movingParts": [
+      "rope swing",
+      "bell drift and ring",
+      "doorplate number drop",
+      "floor crack opening",
+      "reverse fan rotation",
+      "upward chalk dust"
+    ],
+    "scaleReferences": [
+      "doorplate height",
+      "tile width",
+      "fan size inside classroom"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "Pulling the rope turns the corridor floor boundary into a visible broken ledge and viewpoint over the inverted classroom.",
+    "beforeCarrier": "flat corridor tile floor under the rope",
+    "originSurface": "the center seam of the corridor tiles between the two school walls",
+    "continuousGrowthFrames": [
+      "hairline crack follows the tile seam",
+      "jagged tiles lift and separate while still attached to the floor",
+      "two visible broken tile lips border the classroom gap"
+    ],
+    "afterAffordance": "raised_floor",
+    "unlockFlag": "floor_cracked",
+    "playerRoute": "The player can step onto the visible near crack lip and reach the look point above the inverted classroom.",
+    "visualCollisionMapping": "Walkable zones must match the broken tile lips and never extend over the dark open gap.",
+    "nextInteractionPosition": "The next meaningful position is the near crack lip aligned above the upside-down fan."
+  },
+  "motionPlan": [
+    {
+      "id": "rope-self-swing",
+      "trigger": "start_state_idle",
+      "movingSubject": "hanging rope",
+      "pathOrChange": "The rope swings alone under the empty hook without pulling the bell.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "rope vertical",
+        "rope arcs left and right",
+        "rope returns below empty hook"
+      ],
+      "resultingState": "The rope is clearly detached from the bell.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "bell-late-ring",
+      "trigger": "rope_self_swung",
+      "movingSubject": "detached old bell",
+      "pathOrChange": "The bell drifts farther across the corridor and rings after a half-beat delay.",
+      "timing": "other",
+      "readableFrames": [
+        "bell floating silently at far side",
+        "delay pause after rope swing",
+        "bell shakes once with sound marks"
+      ],
+      "resultingState": "The delayed law between rope and bell is readable.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "doorplate-drop",
+      "trigger": "bell_late_rang",
+      "movingSubject": "wall doorplate digit",
+      "pathOrChange": "The displayed floor number slides downward one slot to a lower floor.",
+      "timing": "door_open",
+      "readableFrames": [
+        "current number centered in plate",
+        "number drops through the slot",
+        "lower number locks into place"
+      ],
+      "resultingState": "The wall claims the corridor is now one floor lower.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "rope-pull-crack",
+      "trigger": "player_pulled_rope",
+      "movingSubject": "corridor floor and revealed classroom",
+      "pathOrChange": "The taut rope tears the tile seam open and exposes an upside-down classroom below.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "rope pulled tight from above",
+        "jagged crack grows along floor tiles",
+        "inverted fan turns while chalk dust rises"
+      ],
+      "resultingState": "A visible crack ledge becomes a walkable viewpoint over the inverted room.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "wait near the rope",
+      "visibleChange": "The rope swings by itself and the distant bell rings late.",
+      "responseMode": "motion",
+      "stateFlag": "bell_late_rang",
+      "persistent": true
+    },
+    {
+      "action": "watch the wall after the ring",
+      "visibleChange": "The doorplate number drops to a lower floor slot.",
+      "responseMode": "transformation",
+      "stateFlag": "doorplate_lowered",
+      "persistent": true
+    },
+    {
+      "action": "pull the hanging rope",
+      "visibleChange": "The floor cracks open instead of moving the bell.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "floor_cracked",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "corridor_motion_law_system",
+      "purpose": "draws the corridor shell, rope, bell, doorplate, floor crack, and inverted classroom view",
+      "state": "always"
+    },
+    {
+      "id": "player_small_school_walker",
+      "purpose": "draws the player at corridor scale with reach gestures for the rope",
+      "state": "always"
+    },
+    {
+      "id": "rope_grip_hotspot",
+      "purpose": "marks the reachable lower end of the hanging rope",
+      "state": "always"
+    },
+    {
+      "id": "crack_lip_walkable_anchor",
+      "purpose": "marks visible broken tile lips used for post-crack standing",
+      "state": "after"
+    },
+    {
+      "id": "inverted_fan_anchor",
+      "purpose": "anchors the reverse spinning fan inside the revealed classroom",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "late_bell_sound_marks",
+      "trigger": "bell_late_rang",
+      "visualJob": "attach a single delayed ring pulse to the detached bell"
+    },
+    {
+      "id": "doorplate_slot_shadow",
+      "trigger": "doorplate_lowered",
+      "visualJob": "attach a vertical slot shadow to the dropping floor number"
+    },
+    {
+      "id": "upward_chalk_dust",
+      "trigger": "floor_cracked",
+      "visualJob": "rise from the inverted classroom and clip inside the crack opening"
+    },
+    {
+      "id": "crack_tile_dust",
+      "trigger": "floor_cracked",
+      "visualJob": "attach brief dust to the corridor tile seam during the tear"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor with timeline flags so rope swing, delayed bell ring, number drop, and floor crack remain one readable motion law.",
+    "avoid": [
+      "splitting the classroom into a separate level",
+      "letting the player stand on invisible air over the crack",
+      "turning the corridor into a generic platformer"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Pulling the rope tears open the floor instead of moving the detached bell.",
+    "weakPoint": "The delayed rope-to-bell law must read before the player pulls the rope.",
+    "doNotOvergeneralize": "This is a single corridor with a broken motion law, not a reusable school platform template."
+  }
+}

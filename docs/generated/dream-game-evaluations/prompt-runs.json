@@ -461,6 +461,47 @@
         "User score: readability 4, dreamCore 4, interactionResponse 4, motionProcess 4, sceneComposition 3.5, visualDetail 3.5.",
         "User judged it generally good, readable, and rich in changes, while visual detail and scene accuracy still need improvement."
       ]
+    },
+    {
+      "runId": "p3-motion-law-three-dream-validation-2026-05-22",
+      "promptVersion": "P3-motion-law-2026-05-22",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "diagnostic",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "suspended-lantern-platform-v3-motion-law",
+        "clock-hall-rotating-hands-v3-motion-law",
+        "detached-bell-corridor-v3-motion-law"
+      ],
+      "averageScores": {
+        "readability": 3,
+        "dreamCore": 2.67,
+        "interactionResponse": 3.67,
+        "motionProcess": 3,
+        "sceneComposition": 2.67,
+        "visualDetail": 3.33,
+        "overall": 3.06
+      },
+      "bestDreams": [
+        "suspended-lantern-platform-v3-motion-law",
+        "detached-bell-corridor-v3-motion-law"
+      ],
+      "regressions": [
+        "clock-hall-rotating-hands-v3-motion-law"
+      ],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Three-sample V3 validation for C3-motion-law after user clarified that motion rules must not become realism templates.",
+        "Suspended lantern is kept on the page: readable and fairly polished, but lantern rope swing direction is wrong and content is short.",
+        "Clock hall is marked regression and hidden from the page: clock-hand rotation is wrong, expression is unclear, and an unnecessary stair/path appeared as a template-like artifact.",
+        "Detached bell is kept on the page: interaction and motion process are decent, the inverted classroom reveal works, but the dream feels flat and the revealed classroom cannot be entered.",
+        "Average scores include all three rated samples. Result is diagnostic, not a new baseline."
+      ]
     }
   ]
 }

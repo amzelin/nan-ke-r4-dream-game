@@ -1701,6 +1701,117 @@
       "ratedBy": "user",
       "ratedAt": "2026-05-22",
       "notes": "用户评价：整体还是不错的，有很多丰富的变化，而且比较看得懂；但精细度和场景准确表达仍需提升。用于测试巨月、教学楼、低矮秋千、月光路和屋顶体育馆的 V3 生成效果；不自动作为优秀样本。"
+    },
+    {
+      "slug": "suspended-lantern-platform-v3-motion-law",
+      "label": "V3 悬挂灯笼站台 motion law",
+      "userInput": "我梦见自己站在一座半夜的高架站台上，站台边没有铁轨，只有很深的黑水。顶棚下挂着一排旧纸灯笼，每个灯笼都用很细的线吊着。风从黑水下面吹上来，灯笼不是一起摆，而是像有人从看不见的地方依次轻轻推它们。最靠近我的一个灯笼摆到最高点时，灯笼里面出现一小段楼梯的影子。等它摆回来，那段影子落到站台地面上，变成能踩的窄台阶。我沿着这些灯影台阶走到站台尽头，发现最后一盏灯笼里面不是火光，而是一间很小的候车室，里面有一把空椅子也在跟着灯笼的节奏轻轻晃。",
+      "promptVersion": "P3-motion-law-2026-05-22",
+      "promptRunId": "p3-motion-law-three-dream-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=suspended-lantern-platform-v3-motion-law",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/suspended-lantern-platform-v3-motion-law/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/suspended-lantern-platform-v3-motion-law/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": 4,
+        "dreamCore": 3,
+        "interactionResponse": 4,
+        "motionProcess": 3,
+        "sceneComposition": 3,
+        "visualDetail": 4
+      },
+      "strengths": [
+        "灯笼站台画面可读性和精细度较好。",
+        "说明 C3-motion-law 对悬挂/摆动类动作有一定帮助。"
+      ],
+      "issues": [
+        "灯笼悬挂绳子的摆动方向反了。",
+        "内容偏短，场景太少，不够玩；如果作为测试样本可接受。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "用户评价：这个还可以，可以留在页面中；但灯笼摆动方向错误，内容长度不足。"
+    },
+    {
+      "slug": "clock-hall-rotating-hands-v3-motion-law",
+      "label": "V3 食堂钟表旋转 motion law",
+      "userInput": "我梦见自己在小学食堂里，所有桌子都被收起来，只剩下一只很大的圆形挂钟放在地面中央，像一个井盖。墙上还有一排小钟，每只钟的指针都停在不同时间。食堂灯很暗，我靠近地上的大钟时，它的秒针开始绕着中心快速转，但分针反而一格一格倒退。每转一圈，食堂地砖上的圆形线就多一圈，像操场跑道一样从钟面扩到地面。后来小钟的指针一起转向门口，门上的玻璃变成一只正在转动的表盘。我走过去时，门把手不是上下动，而是像指针一样绕着中心转了一圈才打开。",
+      "promptVersion": "P3-motion-law-2026-05-22",
+      "promptRunId": "p3-motion-law-three-dream-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle-with-resume",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=clock-hall-rotating-hands-v3-motion-law",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/clock-hall-rotating-hands-v3-motion-law/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/clock-hall-rotating-hands-v3-motion-law/"
+      },
+      "visibility": "hidden",
+      "classification": "regression",
+      "scores": {
+        "readability": 2,
+        "dreamCore": 2,
+        "interactionResponse": 3,
+        "motionProcess": 2,
+        "sceneComposition": 2,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "可作为 C3-motion-law 的反例，提醒 motion-law 不能把台阶/可走表面变成默认模板。"
+      ],
+      "issues": [
+        "表达不清楚。",
+        "时钟指针旋转错误。",
+        "出现低台阶但没有有效游玩意义。",
+        "过度复用台阶/平台测试痕迹，存在模板化风险。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "用户评价：隐藏为 regression；不要继续把楼梯/平台当作默认解决方案，钟表旋转必须围绕清晰中心和正确指针关系。"
+    },
+    {
+      "slug": "detached-bell-corridor-v3-motion-law",
+      "label": "V3 脱线铃铛走廊 motion law",
+      "userInput": "我梦见自己走在学校两栋楼之间的窄走廊里，头顶挂着一只旧上课铃。铃铛下面本来有一根绳子，可是我一抬头，绳子和铃铛已经分开了：绳子还垂在原地，铃铛却慢慢飘到走廊另一边。奇怪的是，每次绳子自己晃一下，远处那个没有绳子的铃铛才会迟半拍响一声。铃声响过之后，墙上的门牌会往下掉一格，像电梯数字一样换成更低的楼层。我拉住原地的绳子，绳子没有带动铃铛，反而把走廊地面拉出一道裂缝。裂缝里露出一间倒着的教室，教室里的吊扇在天花板下面反方向转，粉笔灰像雨一样往上落。",
+      "promptVersion": "P3-motion-law-2026-05-22",
+      "promptRunId": "p3-motion-law-three-dream-validation-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-bundle-with-mechanical-repair",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=detached-bell-corridor-v3-motion-law",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/detached-bell-corridor-v3-motion-law/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/detached-bell-corridor-v3-motion-law/"
+      },
+      "visibility": "visible",
+      "classification": "keep",
+      "scores": {
+        "readability": 3,
+        "dreamCore": 3,
+        "interactionResponse": 4,
+        "motionProcess": 4,
+        "sceneComposition": 3,
+        "visualDetail": 3
+      },
+      "strengths": [
+        "交互回应和动作过程较好。",
+        "最后反转教室的出现有梦感。",
+        "说明 motion-law 对分离主体和延迟响应有一定帮助。"
+      ],
+      "issues": [
+        "整体比较平淡。",
+        "画面精细度不足。",
+        "反转教室不能进入，后续游玩空间没有展开；如果作为测试样本可接受。"
+      ],
+      "ratedBy": "user",
+      "ratedAt": "2026-05-22",
+      "notes": "用户评价：可以留在页面中；平淡和精细度不足是主要问题，反转教室可作为后续可进入空间的设计参考。"
     }
   ]
 }

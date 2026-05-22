@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "slug": "suspended-lantern-platform-v3-motion-law",
+  "id": "suspended-lantern-platform-v3-motion-law-lab",
+  "label": "V3 悬挂灯笼站台 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/suspended-lantern-platform-v3-motion-law",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "quality gate: broad non-ground walkableZones need explicit visible top edges, otherwise players may stand in air: start-platform-walk"
+    ],
+    "stats": {
+      "specSprites": [
+        "suspended_lantern_station_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "suspended_lantern_station_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "chair_sway_sync",
+        "paper_lantern_glow_pulse",
+        "shadow_projection_ribbon",
+        "underwater_wind_rise"
+      ],
+      "extensionEffects": [
+        "chair_sway_sync",
+        "paper_lantern_glow_pulse",
+        "shadow_projection_ribbon",
+        "underwater_wind_rise"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 9,
+        "walkableZones": 8,
+        "occludingFrames": 3,
+        "emptyHotspots": 4,
+        "anchoredRecords": 21,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 56,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 45
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 1,
+        "colorCount": 56,
+        "compositorAnchors": 1,
+        "extensionLineCount": 939,
+        "extensionViewCount": 52,
+        "frameCount": 3,
+        "levelCount": 1,
+        "motionBeatCount": 9,
+        "nonGroundWalkableZones": 8,
+        "objectCount": 5,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/suspended-lantern-platform-v3-motion-law"
+}

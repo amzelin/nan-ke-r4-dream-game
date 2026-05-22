@@ -1,0 +1,29 @@
+{
+  "slug": "detached-bell-corridor-v3-motion-law",
+  "id": "detached-bell-corridor-v3-motion-law-lab",
+  "label": "V3 脱线铃铛走廊 motion law",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "detached-bell-corridor-v3-motion-law"
+  ],
+  "notes": {
+    "promptVersion": "P3-motion-law-2026-05-22",
+    "directorSource": "docs/generated/dream-game-v3-drafts/detached-bell-corridor-v3-motion-law/director.json",
+    "directorVersion": "2026-05-21-v3-director-v2-discipline",
+    "v3ContractVersion": "C3-motion-law-2026-05-22a",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.5",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/detached-bell-corridor-v3-motion-law",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/detached-bell-corridor-v3-motion-law/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/detached-bell-corridor-v3-motion-law/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/detached-bell-corridor-v3-motion-law/manifest.ts"
+  }
+}

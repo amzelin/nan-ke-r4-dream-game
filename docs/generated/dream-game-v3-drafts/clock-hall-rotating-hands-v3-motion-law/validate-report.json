@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "cafeteria_clock_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "cafeteria_clock_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "door_glass_clock_rotation",
+        "door_handle_clock_sweep",
+        "door_shadow_gap",
+        "minute_hand_tick_snap",
+        "ring_draw_trace",
+        "second_hand_sweep_blur"
+      ],
+      "extensionEffects": [
+        "door_glass_clock_rotation",
+        "door_handle_clock_sweep",
+        "door_shadow_gap",
+        "minute_hand_tick_snap",
+        "ring_draw_trace",
+        "second_hand_sweep_blur"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 9,
+        "walkableZones": 5,
+        "occludingFrames": 1,
+        "emptyHotspots": 3,
+        "anchoredRecords": 17,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 19,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 13
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 19,
+        "compositorAnchors": 1,
+        "extensionLineCount": 452,
+        "extensionViewCount": 40,
+        "frameCount": 1,
+        "levelCount": 1,
+        "motionBeatCount": 9,
+        "nonGroundWalkableZones": 3,
+        "objectCount": 4,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "effectCount": 6
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

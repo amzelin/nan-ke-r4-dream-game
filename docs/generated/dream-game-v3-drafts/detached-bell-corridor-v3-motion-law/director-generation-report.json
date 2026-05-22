@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "detached-bell-corridor-v3-motion-law",
+  "id": "detached-bell-corridor-v3-motion-law-lab",
+  "label": "V3 脱线铃铛走廊 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/detached-bell-corridor-v3-motion-law/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/detached-bell-corridor-v3-motion-law"
+}

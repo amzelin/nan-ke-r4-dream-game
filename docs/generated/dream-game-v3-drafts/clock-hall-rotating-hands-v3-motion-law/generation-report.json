@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "slug": "clock-hall-rotating-hands-v3-motion-law",
+  "id": "clock-hall-rotating-hands-v3-motion-law-lab",
+  "label": "V3 食堂钟表旋转 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/clock-hall-rotating-hands-v3-motion-law",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "cafeteria_clock_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "cafeteria_clock_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "door_glass_clock_rotation",
+        "door_handle_clock_sweep",
+        "door_shadow_gap",
+        "minute_hand_tick_snap",
+        "ring_draw_trace",
+        "second_hand_sweep_blur"
+      ],
+      "extensionEffects": [
+        "door_glass_clock_rotation",
+        "door_handle_clock_sweep",
+        "door_shadow_gap",
+        "minute_hand_tick_snap",
+        "ring_draw_trace",
+        "second_hand_sweep_blur"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 9,
+        "walkableZones": 5,
+        "occludingFrames": 1,
+        "emptyHotspots": 3,
+        "anchoredRecords": 17,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 19,
+        "highLuminanceCount": 2,
+        "lowLuminanceCount": 13
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 19,
+        "compositorAnchors": 1,
+        "extensionLineCount": 450,
+        "extensionViewCount": 40,
+        "frameCount": 1,
+        "levelCount": 1,
+        "motionBeatCount": 9,
+        "nonGroundWalkableZones": 3,
+        "objectCount": 4,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "effectCount": 6
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/clock-hall-rotating-hands-v3-motion-law"
+}

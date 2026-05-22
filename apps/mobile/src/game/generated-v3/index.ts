@@ -1,3 +1,5 @@
+export { clockHallRotatingHandsV3MotionLawV3Manifest } from "./clock-hall-rotating-hands-v3-motion-law/manifest";
+export { detachedBellCorridorV3MotionLawV3Manifest } from "./detached-bell-corridor-v3-motion-law/manifest";
 export { fishClockMarketV3QualityGateV3Manifest } from "./fish-clock-market-v3-quality-gate/manifest";
 export { giantUmbrellaStairwellV3V3Manifest } from "./giant-umbrella-stairwell-v3/manifest";
 export { glassLibraryV3LlmSmokeV3Manifest } from "./glass-library-v3-llm-smoke/manifest";
@@ -10,5 +12,6 @@ export { paintCorridorPlaygroundV3ExpressionClosureV3Manifest } from "./paint-co
 export { paintCorridorPlaygroundV3ResponsesTestV3Manifest } from "./paint-corridor-playground-v3-responses-test/manifest";
 export { paintCorridorPlaygroundV3SkybrushV3Manifest } from "./paint-corridor-playground-v3-skybrush/manifest";
 export { schoolMoonSwingV3ScaleV3Manifest } from "./school-moon-swing-v3-scale/manifest";
+export { suspendedLanternPlatformV3MotionLawV3Manifest } from "./suspended-lantern-platform-v3-motion-law/manifest";
 export { v3AssembledSmokeV3Manifest } from "./v3-assembled-smoke/manifest";
 export { generatedV3Manifests } from "./validate-generated-v3-manifests";

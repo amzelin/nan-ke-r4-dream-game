@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "checks": [
+    "required director identity",
+    "scenePlan present",
+    "continuityStrategy present",
+    "motionPlan present",
+    "spatial-system warning",
+    "heroCompositor warning"
+  ]
+}

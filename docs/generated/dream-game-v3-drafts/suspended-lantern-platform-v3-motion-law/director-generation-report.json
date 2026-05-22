@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "suspended-lantern-platform-v3-motion-law",
+  "id": "suspended-lantern-platform-v3-motion-law-lab",
+  "label": "V3 悬挂灯笼站台 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/suspended-lantern-platform-v3-motion-law/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/suspended-lantern-platform-v3-motion-law"
+}

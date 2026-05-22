@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "clock-hall-rotating-hands-v3-motion-law",
+  "id": "clock-hall-rotating-hands-v3-motion-law-lab",
+  "label": "V3 食堂钟表旋转 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/clock-hall-rotating-hands-v3-motion-law/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/clock-hall-rotating-hands-v3-motion-law"
+}

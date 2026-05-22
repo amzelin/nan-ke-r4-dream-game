@@ -29,6 +29,9 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 | `giant-umbrella-stairwell-v3` | Capability confirmation | No | Useful V3 capability reference, not scored. |
 | `fish-clock-market-v3-quality-gate` | Quality-gate diagnostic | No | Creative atmosphere/expression; quality still average. |
 | `school-moon-swing-v3-scale` | Scale-anchor diagnostic | Yes | User scored 4/4/4/4/3.5/3.5; keep, close to excellent but detail/alignment still need work. |
+| `suspended-lantern-platform-v3-motion-law` | Motion-law validation | Yes | User scored 4/3/4/3/3/4; keep, but lantern rope swing direction is wrong and content is short. |
+| `clock-hall-rotating-hands-v3-motion-law` | Motion-law validation | No | Regression; clock-hand rotation failed and an unnecessary stair/path appeared as a template-like artifact. |
+| `detached-bell-corridor-v3-motion-law` | Motion-law validation | Yes | User scored 3/3/4/4/3/3; keep, inverted classroom reveal works but the scene is flat and cannot be entered. |
 
 ## Current V3 Stage
 

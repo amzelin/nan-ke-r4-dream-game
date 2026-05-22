@@ -1,6 +1,6 @@
 # 梦境互动游戏 Renderer V3 开发计划
 
-状态：Phase 6.6 已增加 scale_anchor 质量门；能力卡不作为默认生成节点  
+状态：Phase 6.7 已开始 C3-motion-law；能力卡不作为默认生成节点  
 最后更新：2026-05-22
 
 本文只规划 PixelDream Renderer V3。它不修改旧视频/Veo 链路，不替换当前 `PixelDream Renderer v2` 主线，不直接改变 prompt baseline，也不把 Phaser 接入产品主线。
@@ -104,6 +104,7 @@ Phaser 不作为替换方案，但它提供了三类值得吸收的工程经验�
 | 调试框显示碰撞/交互/出口/frame | 已吸收 | V3 debug overlay，按 `G` 查看 |
 | 门窗/车厢/电梯遮挡系统 | 已吸收基础能力 | `occludingFrames`、`V3OccludingFrame` |
 | timeline / tween 式动作组织 | 已部分吸收 | `v3Progress`、`v3Phase`、`v3Loop`、`v3Yoyo`、`v3EaseInOut` |
+| 运动规律 / motion law | 已开始吸收 | `v3PendulumAngle`、`v3RotationAngle`、`v3PointOnRotatedSegment`、`v3OrbitPoint` |
 | 粒子/光晕/光束绑定主体 | 已部分吸收 | `V3AttachedGlow`、`V3LightBeam`、`V3RisingMotes`、`V3DriftingMotes` |
 | scene graph / depth discipline | 概念已吸收，生成质量不稳定 | 需要结合 v2 `heroCompositor` 纪律 |
 | Phaser 那种整体流畅度和特效质感 | 尚未完全达到 | 需要继续优化 RN View 渲染和生成约束 |
@@ -319,6 +320,36 @@ debug / validation 检查点
 - 人物比例根据梦境需要调整，不使用单一默认比例。
 - 质量门只提示尺度关系缺失，不把“巨物必须怎么画”固化成模板。
 
+### 6.7 `motion_law`
+
+目标：让动作像物体自己的运动，而不是把零件独立平移、漂移或瞬间换位置。它是反漂移的工程边界，不是真实物理模板。
+
+当前状态：先以 motion helper 和短契约落地，不新增生成节点，不作为剧情模板。
+
+能力：
+
+- 悬挂/摆动：稳定挂点、绳长和摆角，座板/吊灯/吊瓶/钟摆等从同一 pivot 推导。
+- 旋转：钟表指针、轮盘、门轴、转盘等绕稳定中心或铰链运动。
+- 环绕：碎片、光点、鱼群、月亮碎片等围绕可读中心或椭圆轨迹运动。
+- 轨道/滑动：门、抽屉、车窗、机器推杆等沿边框、轨道、缝隙或源物体边缘运动。
+- 轨迹：画笔、烟、雨线、滴落、树叶等应让观众看出来源和运动方向。
+- 反规律梦核：如果梦境明确描述断裂、错位、反物理、漂浮、不同步等不可能运动，应允许违背正常运动规律，但必须作为可读事件呈现，而不是像坐标错误。
+
+验收：
+
+- 连接件默认不漂移：绳子挂在挂点上，座板挂在绳子上，钟针钉在表盘中心。
+- 同一个动作系统里的零件共享 pivot / center / rail / source edge。
+- LLM 不能用同一种漂浮 wobble 表达所有梦。
+- 运动规律只约束几何关系，不规定梦境题材。
+- 如果梦核就是违背规律，违背本身要有触发、过程、视觉原因或后果。
+
+2026-05-22 三梦验证结论：
+
+- `motion_law` 方向有价值，但 `P3-motion-law` 不能升为 baseline。
+- 悬挂灯笼样本保留，但绳子摆动方向反了，说明悬挂系统还需要更明确的 pivot / rope / body 几何关系。
+- 钟表样本回归，指针旋转失败，并出现不必要的台阶。后续必须把 motion law 和 playable-space 解耦：动作规律不等于生成台阶，也不等于必须创造可走路线。
+- 脱线铃铛样本保留，说明反规律梦核可以被表达，但完整梦境仍需要更丰富的后续空间或余波。
+
 ## 7. 开发步骤
 
 ### Phase 0：冻结基线
@@ -522,6 +553,7 @@ npm exec --yes pnpm@10.33.2 -- --filter @dream/mobile build
 | continuous_motion_timeline | 动作过程流畅，flagAge 不写错 |
 | attached_effects | 特效绑定主体，不套统一滤镜 |
 | scale_anchor | 巨物比例清楚，有参照物 |
+| motion_law | 悬挂、旋转、环绕、滑动、轨迹等运动符合物体约束，零件不漂移 |
 
 ### 人工试玩测试
 

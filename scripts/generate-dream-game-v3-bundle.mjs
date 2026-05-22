@@ -472,10 +472,10 @@ function helperRectCallHasNearbyAbsolutePosition(text, matchIndex, variableName)
 
   const statementEnd = text.indexOf(";", matchIndex);
   const tailStart = statementEnd >= 0 ? statementEnd + 1 : matchIndex;
-  const tail = text.slice(tailStart, tailStart + 2200);
+  const tail = text.slice(tailStart, tailStart + 9000);
   const variableUse = tail.search(new RegExp(`\\b${escapeRegExp(variableName)}\\b`));
   const absoluteUse = tail.search(/position\s*:\s*["']absolute["']/);
-  return variableUse >= 0 && absoluteUse >= 0 && Math.abs(absoluteUse - variableUse) < 1200;
+  return variableUse >= 0 && absoluteUse >= 0 && Math.abs(absoluteUse - variableUse) < 8000;
 }
 
 function analyzeGeneratedV3Contract(gameSpecSource, extensionSource) {

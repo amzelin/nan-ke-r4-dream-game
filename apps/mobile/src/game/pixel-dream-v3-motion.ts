@@ -38,6 +38,43 @@ export function v3EaseInOut(value: number) {
   return t * t * (3 - 2 * t);
 }
 
+export function v3EaseOut(value: number) {
+  const t = v3Clamp01(value);
+  return 1 - (1 - t) * (1 - t);
+}
+
+export function v3Oscillate(context: { now: number }, durationMs: number, amplitude = 1, offsetMs = 0) {
+  return Math.sin(v3Loop(context, durationMs, offsetMs) * Math.PI * 2) * amplitude;
+}
+
+export function v3PendulumAngle(context: { now: number }, durationMs: number, amplitudeDeg: number, offsetMs = 0) {
+  return v3Oscillate(context, durationMs, amplitudeDeg, offsetMs);
+}
+
+export function v3RotationAngle(context: { now: number }, durationMs: number, degrees = 360, offsetDeg = 0, offsetMs = 0) {
+  return offsetDeg + v3Loop(context, durationMs, offsetMs) * degrees;
+}
+
+export function v3DegreesToRadians(degrees: number) {
+  return (degrees / 180) * Math.PI;
+}
+
+export function v3PointOnRotatedSegment(pivotX: number, pivotY: number, length: number, angleDeg: number, baseAngleDeg = 90) {
+  const radians = v3DegreesToRadians(baseAngleDeg + angleDeg);
+  return {
+    x: pivotX + Math.cos(radians) * length,
+    y: pivotY + Math.sin(radians) * length,
+  };
+}
+
+export function v3OrbitPoint(centerX: number, centerY: number, radiusX: number, radiusY: number, angleDeg: number) {
+  const radians = v3DegreesToRadians(angleDeg);
+  return {
+    x: centerX + Math.cos(radians) * radiusX,
+    y: centerY + Math.sin(radians) * radiusY,
+  };
+}
+
 export function v3Clamp01(value: number) {
   if (value < 0) return 0;
   if (value > 1) return 1;

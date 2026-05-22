@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "slug": "detached-bell-corridor-v3-motion-law",
+  "id": "detached-bell-corridor-v3-motion-law-lab",
+  "label": "V3 脱线铃铛走廊 motion law",
+  "model": "gpt-5.5",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/detached-bell-corridor-v3-motion-law",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "quality gate: broad non-ground walkableZones need explicit visible top edges, otherwise players may stand in air: walk-left-approach-after-crack"
+    ],
+    "stats": {
+      "specSprites": [
+        "corridor_motion_law_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "corridor_motion_law_system",
+        "v3_empty_hotspot"
+      ],
+      "specEffects": [
+        "delayed_ring_pulse",
+        "jagged_tile_tear_dust",
+        "pendulum_ghost_arc",
+        "reverse_fan_rotation",
+        "upward_chalk_rain_clipped",
+        "vertical_digit_drop_shadow"
+      ],
+      "extensionEffects": [
+        "delayed_ring_pulse",
+        "jagged_tile_tear_dust",
+        "pendulum_ghost_arc",
+        "reverse_fan_rotation",
+        "upward_chalk_rain_clipped",
+        "vertical_digit_drop_shadow"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 5,
+        "occludingFrames": 5,
+        "emptyHotspots": 5,
+        "anchoredRecords": 23,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 46,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 27
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 1,
+        "colorCount": 46,
+        "compositorAnchors": 1,
+        "extensionLineCount": 763,
+        "extensionViewCount": 53,
+        "frameCount": 5,
+        "levelCount": 1,
+        "motionBeatCount": 11,
+        "nonGroundWalkableZones": 3,
+        "objectCount": 6,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "effectCount": 6
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/detached-bell-corridor-v3-motion-law"
+}

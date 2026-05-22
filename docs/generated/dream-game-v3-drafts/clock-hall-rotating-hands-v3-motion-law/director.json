@@ -1,0 +1,362 @@
+{
+  "slug": "clock-hall-rotating-hands-v3-motion-law",
+  "id": "clock-hall-rotating-hands-v3-motion-law-lab",
+  "label": "V3 食堂钟表旋转 motion law",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "我梦见自己在小学食堂里，所有桌子都被收起来，只剩下一只很大的圆形挂钟放在地面中央，像一个井盖。墙上还有一排小钟，每只钟的指针都停在不同时间。食堂灯很暗，我靠近地上的大钟时，它的秒针开始绕着中心快速转，但分针反而一格一格倒退。每转一圈，食堂地砖上的圆形线就多一圈，像操场跑道一样从钟面扩到地面。后来小钟的指针一起转向门口，门上的玻璃变成一只正在转动的表盘。我走过去时，门把手不是上下动，而是像指针一样绕着中心转了一圈才打开。",
+  "dreamCore": "A dark primary school cafeteria is governed by a floor clock whose hands rewrite the tiles toward a clock-door.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "primary school cafeteria",
+      "tables stored away",
+      "giant round wall clock lying in center of floor",
+      "clock like a manhole cover",
+      "row of small wall clocks",
+      "small clocks stopped at different times",
+      "dim cafeteria lights",
+      "second hand spins fast while minute hand steps backward",
+      "circular tile lines expand outward like running tracks",
+      "small clock hands point to the door",
+      "door glass becomes a rotating clock face",
+      "door handle rotates like a hand before opening"
+    ],
+    "allowedReadabilityExpansion": [
+      "stacked tables along walls clarify removal",
+      "floor tile seams align with clock rings",
+      "door frame stays visible around clock glass"
+    ],
+    "rejectedExpansions": [
+      "new students or staff",
+      "time-travel explanation",
+      "monster clock",
+      "outside destination beyond the opened door"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen shows an empty school cafeteria with stacked tables at the sides and dim ceiling lamps.",
+    "mainSpatialRead": "The giant floor clock sits in the center and sends circular rules across the tile floor toward the door.",
+    "mustRecognize": [
+      "giant floor clock",
+      "row of small wall clocks",
+      "cafeteria door with glass",
+      "rotating handle"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "stored cafeteria tables",
+      "floor tiles",
+      "door height"
+    ],
+    "visualReadingOrder": [
+      "empty cafeteria and central floor clock",
+      "wall clocks and expanding tile rings",
+      "door glass and handle becoming clock parts"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "empty primary school cafeteria with clock floor center and clock-door threshold",
+    "phaseVsSceneReason": "All changes happen in the same cafeteria; the door is a threshold state, not a new place.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "State changes must be caused by approaching the floor clock and then the clock-directed door."
+  },
+  "scenePlan": [
+    {
+      "id": "cafeteria-clock-floor",
+      "role": "core",
+      "place": "empty primary school cafeteria",
+      "coreSpaceRead": "A dark cafeteria surrounds a huge round clock embedded flat in the floor.",
+      "largestShape": "giant circular clock face on the floor",
+      "scaleIntent": "The clock should feel manhole-sized and dominant under the player.",
+      "scaleReference": [
+        "player silhouette",
+        "cafeteria door",
+        "stacked tables"
+      ],
+      "layers": {
+        "background": "dim cafeteria back wall with a row of small clocks",
+        "midground": "stored tables pushed along the side walls",
+        "ground": "square tiles around the central clock face",
+        "world": "player, giant clock hands, expanding circular tile lines",
+        "foreground": "subtle top frame shadows from dark ceiling lights"
+      },
+      "mainInteraction": {
+        "focus": "edge of the giant floor clock",
+        "playerGesture": "walk close to the clock rim",
+        "preRead": "the second hand and minute hand are still, and the wall clocks show different times",
+        "worldResponse": "the second hand spins quickly, the minute hand ticks backward, and circular tile lines grow outward",
+        "responseFrames": [
+          "hands still inside the floor clock",
+          "second hand sweeps while minute hand snaps backward and first ring appears",
+          "multiple track-like rings reach across the cafeteria floor"
+        ],
+        "playableConsequence": "the new rings guide the route and reveal the door as the next focus"
+      },
+      "visualRisk": "The floor clock may read as a rug unless the rim, hands, and clock marks stay clear.",
+      "mustShow": [
+        "giant round clock lying in center of floor",
+        "dim cafeteria lights",
+        "row of small wall clocks",
+        "circular tile lines expand outward like running tracks"
+      ]
+    },
+    {
+      "id": "clock-door-threshold",
+      "role": "threshold",
+      "place": "same cafeteria facing the door",
+      "coreSpaceRead": "The expanded rings lead from the floor clock to the cafeteria door.",
+      "largestShape": "door glass turned into a rotating clock face",
+      "scaleIntent": "The door should feel normal-sized but controlled by the clock system.",
+      "scaleReference": [
+        "door frame",
+        "handle height",
+        "nearby wall clocks"
+      ],
+      "layers": {
+        "background": "cafeteria wall with small clocks whose hands now aim at the door",
+        "midground": "door frame with glass clock face",
+        "ground": "concentric tile rings ending near the threshold",
+        "world": "player at the door handle and rotating handle-hand",
+        "foreground": "door frame occlusion over the glass clock"
+      },
+      "mainInteraction": {
+        "focus": "door handle pivot",
+        "playerGesture": "stand by the handle and activate it",
+        "preRead": "all small clock hands point toward the door, and the door glass rotates as a clock face",
+        "worldResponse": "the handle rotates one full circle like a clock hand before the door opens",
+        "responseFrames": [
+          "handle at normal latch angle",
+          "handle sweeps around its center while glass dial turns behind it",
+          "door cracks open inside its frame"
+        ],
+        "playableConsequence": "the opened door becomes the final afterimage rather than a new level"
+      },
+      "visualRisk": "The handle rotation must look pivot-based, not like a normal door lever press.",
+      "mustShow": [
+        "small clock hands point to the door",
+        "door glass becomes a rotating clock face",
+        "door handle rotates like a hand before opening"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "cafeteria_clock_system",
+    "dominantFrame": "one cafeteria-wide clock system from central floor clock to wall clocks and door",
+    "ownsInternalSubjects": [
+      "giant floor clock",
+      "wall clock row",
+      "expanding tile rings",
+      "door glass clock face",
+      "rotating handle"
+    ],
+    "stateFlags": [
+      "floor_clock_awakened",
+      "rings_reached_door",
+      "door_clock_opened"
+    ],
+    "hotspotsOnlyObjects": [
+      "floor clock rim",
+      "door handle pivot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate wall clocks",
+      "separate generic clock door",
+      "loose circular platforms"
+    ],
+    "whyOneCompositor": "The dream reads as one room being rewritten by clock motion, not as separate props."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "door"
+    ],
+    "frame": "The cafeteria walls, floor grid, and door frame define the room shell.",
+    "inside": "The player stays inside the empty cafeteria on visible floor tiles and clock rings.",
+    "outside": "Only darkness beyond the cracked door is visible after opening.",
+    "occlusion": "The door frame must clip the rotating glass dial and the opening door panel.",
+    "movingParts": [
+      "floor clock second hand",
+      "floor clock minute hand",
+      "expanding tile rings",
+      "small clock hands",
+      "door glass dial",
+      "door handle"
+    ],
+    "scaleReferences": [
+      "stacked tables",
+      "square tiles",
+      "door frame"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The circular tile lines become visible walkable guidance and a route to the door.",
+    "beforeCarrier": "plain cafeteria floor tiles around the giant clock",
+    "originSurface": "outer rim of the giant floor clock where it meets the tile grid",
+    "continuousGrowthFrames": [
+      "no rings beyond the clock rim",
+      "thin circular lines draw outward across existing tiles",
+      "track-like rings remain visible as walkable floor markings"
+    ],
+    "afterAffordance": "path",
+    "unlockFlag": "floor_clock_awakened",
+    "playerRoute": "walk along or across the visible rings from the central clock to the door handle",
+    "visualCollisionMapping": "walkableZones stay on the cafeteria floor and align with visible tile and ring coordinates.",
+    "nextInteractionPosition": "door handle pivot at the end of the ring-guided route"
+  },
+  "motionPlan": [
+    {
+      "id": "floor-clock-hands-law",
+      "trigger": "floor_clock_awakened",
+      "movingSubject": "giant floor clock hands",
+      "pathOrChange": "the second hand rotates continuously around center while the minute hand steps backward by marks",
+      "timing": "other",
+      "readableFrames": [
+        "both hands are still",
+        "second hand blurs through a full sweep as minute hand jumps back one tick",
+        "hands continue under the expanded floor rings"
+      ],
+      "resultingState": "the floor clock remains active and sets the motion law for the room",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "tile-ring-expansion",
+      "trigger": "floor_clock_awakened",
+      "movingSubject": "circular tile lines",
+      "pathOrChange": "rings grow from the clock rim outward across the cafeteria floor toward the door",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "plain square tiles outside the clock",
+        "one circular line draws over the tiles",
+        "several running-track rings cover the route"
+      ],
+      "resultingState": "the floor route visibly connects clock center to door area",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "wall-clocks-aim-door",
+      "trigger": "rings_reached_door",
+      "movingSubject": "small wall clock hands",
+      "pathOrChange": "all small clock hands rotate from different stopped times until they point at the door",
+      "timing": "gesture",
+      "readableFrames": [
+        "each small clock shows a different time",
+        "hands turn together across the wall row",
+        "all hands aim toward the door"
+      ],
+      "resultingState": "the door is marked as the next active object",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "door-clock-opening",
+      "trigger": "door_clock_opened",
+      "movingSubject": "door glass dial and handle",
+      "pathOrChange": "the glass becomes a rotating clock face and the handle turns one full circle before the door opens",
+      "timing": "door_open",
+      "readableFrames": [
+        "door glass is normal and handle is still",
+        "glass dial rotates while handle sweeps around its pivot",
+        "door opens inside the frame"
+      ],
+      "resultingState": "a narrow dark opening remains at the cafeteria door",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "walk near the giant floor clock",
+      "visibleChange": "the second hand spins, the minute hand retreats, and rings grow across the tiles",
+      "responseMode": "space_rewrite",
+      "stateFlag": "floor_clock_awakened",
+      "persistent": true
+    },
+    {
+      "action": "follow the expanded rings toward the door",
+      "visibleChange": "the wall clocks rotate together and point at the door",
+      "responseMode": "group_behavior",
+      "stateFlag": "rings_reached_door",
+      "persistent": true
+    },
+    {
+      "action": "activate the door handle",
+      "visibleChange": "the handle rotates like a clock hand and the door opens",
+      "responseMode": "motion",
+      "stateFlag": "door_clock_opened",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "cafeteria_clock_system",
+      "purpose": "draws the room, floor clock, wall clocks, rings, and clock-door states",
+      "state": "always"
+    },
+    {
+      "id": "player_child_silhouette",
+      "purpose": "gives scale and receives walk inputs",
+      "state": "always"
+    },
+    {
+      "id": "stacked_tables",
+      "purpose": "shows the cafeteria tables have been put away",
+      "state": "always"
+    },
+    {
+      "id": "dim_lamp_pool",
+      "purpose": "marks the dark cafeteria lighting without hiding clock reads",
+      "state": "always"
+    },
+    {
+      "id": "door_shadow_gap",
+      "purpose": "shows the final opened threshold inside the same room",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "second_hand_sweep_blur",
+      "trigger": "floor_clock_awakened",
+      "visualJob": "attaches to the floor clock second hand to show fast continuous rotation"
+    },
+    {
+      "id": "minute_hand_tick_snap",
+      "trigger": "floor_clock_awakened",
+      "visualJob": "attaches to the floor clock minute hand to show backward stepped motion"
+    },
+    {
+      "id": "ring_draw_trace",
+      "trigger": "floor_clock_awakened",
+      "visualJob": "attaches to the floor tile surface as circular lines grow outward"
+    },
+    {
+      "id": "door_glass_clock_rotation",
+      "trigger": "rings_reached_door",
+      "visualJob": "attaches inside the door frame and stays clipped by the glass pane"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor with stateful timeline motion, anchored geometry for the clock center, ring radii, wall clock pivots, and door handle pivot.",
+    "avoid": [
+      "generic platformer platforms",
+      "separate portal room",
+      "decorative clocks that do not move",
+      "invisible collision not aligned to visible rings",
+      "normal latch animation for the handle"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Approaching the floor clock makes time hands obey opposite laws while visible floor rings grow toward the door.",
+    "weakPoint": "The many circular motions can become visual noise unless pivots, speeds, and phases are clearly separated.",
+    "doNotOvergeneralize": "This is a cafeteria clock-law scene, not a reusable clock platformer template."
+  }
+}
