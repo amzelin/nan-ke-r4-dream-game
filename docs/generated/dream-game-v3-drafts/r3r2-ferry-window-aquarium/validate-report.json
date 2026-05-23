@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "ferry_cabin_window_system",
+        "rusty_ticket_clip",
+        "speaker_grille",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "ferry_cabin_window_system",
+        "rusty_ticket_clip",
+        "speaker_grille"
+      ],
+      "specEffects": [
+        "rightward_slosh_highlight",
+        "seat_micro_sway",
+        "speaker_pulse_numbers",
+        "water_notch_marks"
+      ],
+      "extensionEffects": [
+        "rightward_slosh_highlight",
+        "seat_micro_sway",
+        "speaker_pulse_numbers",
+        "water_notch_marks"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 6,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 2,
+        "anchoredRecords": 13,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 68,
+        "highLuminanceCount": 4,
+        "lowLuminanceCount": 37
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 68,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1084,
+        "extensionViewCount": 65,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 5,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 0,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

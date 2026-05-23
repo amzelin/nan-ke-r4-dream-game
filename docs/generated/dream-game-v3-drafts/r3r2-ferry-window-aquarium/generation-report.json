@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "slug": "r3r2-ferry-window-aquarium",
+  "id": "r3r2-ferry-window-aquarium-lab",
+  "label": "R3.2 轮渡圆窗鱼缸",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r2-ferry-window-aquarium",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "ferry_cabin_window_system",
+        "rusty_ticket_clip",
+        "speaker_grille",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "ferry_cabin_window_system",
+        "rusty_ticket_clip",
+        "speaker_grille"
+      ],
+      "specEffects": [
+        "rightward_slosh_highlight",
+        "seat_micro_sway",
+        "speaker_pulse_numbers",
+        "water_notch_marks"
+      ],
+      "extensionEffects": [
+        "rightward_slosh_highlight",
+        "seat_micro_sway",
+        "speaker_pulse_numbers",
+        "water_notch_marks"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 6,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 2,
+        "anchoredRecords": 13,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 68,
+        "highLuminanceCount": 4,
+        "lowLuminanceCount": 37
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 68,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1083,
+        "extensionViewCount": 65,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 5,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 0,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r2-ferry-window-aquarium"
+}

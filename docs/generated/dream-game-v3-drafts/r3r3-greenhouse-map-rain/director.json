@@ -1,0 +1,289 @@
+{
+  "slug": "r3r3-greenhouse-map-rain",
+  "id": "r3r3-greenhouse-map-rain-lab",
+  "label": "R3.3 温室地图雨",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我在学校后面的小温室里避雨，玻璃顶上全是雨点，屋里却很干。墙上钉着一张旧地图，地图上的河流画得很细，像很多蓝色头发。温室中间有一个空花盆，里面没有土，只有一枚校徽。触摸校徽后，玻璃顶上的雨点没有往下落，而是沿着玻璃向四周爬，最后都汇到地图边缘。地图里的蓝色河流开始从纸上慢慢鼓起来，像湿线一样贴着墙面移动；它们没有变成路，只是绕着花盆画出一个越来越小的圈。圈合上以后，花盆里长出一座很小的操场，操场中央的旗杆比整个温室还高，顶端被玻璃顶挡住。",
+  "dreamCore": "A dry greenhouse room where rain and map rivers obey the badge and close into a tiny playground with a blocked giant flagpole.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A small greenhouse behind a school in rain.",
+      "The glass roof is covered with raindrops while the interior stays dry.",
+      "An old wall map hangs on the wall.",
+      "Its rivers are thin like many blue hairs.",
+      "An empty flowerpot sits in the middle with no soil and one school badge.",
+      "Touching the badge makes roof raindrops crawl outward and gather at the map edge.",
+      "The blue rivers bulge from the paper and move along the wall as wet lines.",
+      "They circle the pot tighter, then a tiny playground grows with a flagpole taller than the greenhouse and blocked by the glass roof."
+    ],
+    "allowedReadabilityExpansion": [
+      "Show school context only as vague exterior silhouettes beyond wet glass.",
+      "Use wall, floor, pot rim, and map frame as clear anchors for motion paths.",
+      "Keep the tiny playground visibly rooted inside the pot cavity."
+    ],
+    "rejectedExpansions": [
+      "No new school rooms or greenhouse aisles.",
+      "No route made from the rivers.",
+      "No extra character or memory subplot."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must clearly place the player inside a small dry greenhouse behind a school during rain.",
+    "mainSpatialRead": "The player stands between a wall map and a central empty pot under a glass roof.",
+    "mustRecognize": [
+      "glass roof with rain",
+      "old map with thin blue rivers",
+      "empty pot with school badge"
+    ],
+    "scaleStrategy": "deliberately_unstable",
+    "scaleReference": [
+      "pot size against player body",
+      "map size against wall boards",
+      "roof beams against the final flagpole"
+    ],
+    "visualReadingOrder": [
+      "dry room under wet roof",
+      "map and pot linked by central alignment",
+      "tiny playground and impossible flagpole"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "the greenhouse interior",
+    "phaseVsSceneReason": "All changes happen inside one room and should read as state changes of the same carrier objects.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Each state shift must begin from touching the badge or from the previous motion completing."
+  },
+  "scenePlan": [
+    {
+      "id": "greenhouse-core",
+      "role": "core",
+      "place": "inside the small greenhouse behind the school",
+      "coreSpaceRead": "A narrow dry room under a wet glass roof with the map on one wall and the empty pot in the center.",
+      "largestShape": "the slanted glass roof and wall map plane",
+      "scaleIntent": "The room feels intimate first, then spatially overruled by the rising flagpole.",
+      "scaleReference": [
+        "player next to pot",
+        "map pinned across wall planks",
+        "roof beams crossing above"
+      ],
+      "layers": {
+        "background": "blurred school rear shapes beyond wet glass",
+        "midground": "wall map, wall surface, roof supports",
+        "ground": "dry floor and central pot base",
+        "world": "hero compositor holds roof, wall, map, pot cavity, and final tiny field",
+        "foreground": "occluding pot rim and roof frame edges"
+      },
+      "mainInteraction": {
+        "focus": "the school badge inside the empty pot",
+        "playerGesture": "approach and touch the badge",
+        "preRead": "Rain stays on the roof, the map is flat, and the pot is empty.",
+        "worldResponse": "Raindrops crawl outward to the map edge, rivers swell from paper and tighten a wet circle around the pot, then a tiny playground grows and a huge flagpole rises until the roof blocks it.",
+        "responseFrames": [
+          "badge touched in dry pot",
+          "roof rain and wall rivers redirect into a tightening ring",
+          "mini playground appears and the flagpole hits the roof frame"
+        ],
+        "playableConsequence": "The same room enters a final impossible state for close inspection."
+      },
+      "visualRisk": "The river motion may read like generic particles unless it stays attached to the map face, wall plane, and pot-centered circle.",
+      "mustShow": [
+        "dry interior under wet roof",
+        "old wall map with hair-thin blue rivers",
+        "empty pot with only the school badge",
+        "raindrops crawling sideways on glass",
+        "wet lines circling the pot",
+        "tiny playground and blocked flagpole"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "greenhouse_room_system",
+    "dominantFrame": "The whole greenhouse interior as one framed room system.",
+    "ownsInternalSubjects": [
+      "glass roof rain field",
+      "old wall map and its rivers",
+      "central pot cavity",
+      "tiny playground and rising flagpole"
+    ],
+    "stateFlags": [
+      "badge_touched",
+      "rain_redirected",
+      "river_ring_closed"
+    ],
+    "hotspotsOnlyObjects": [
+      "school badge"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate map",
+      "duplicate pot",
+      "duplicate flagpole",
+      "free-floating river lines"
+    ],
+    "whyOneCompositor": "The dream depends on one coherent room where roof, wall, map, and pot exchange motion across fixed coordinates."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room"
+    ],
+    "frame": "Read the room by slanted roof panes, wall plane, and the circular pot opening centered on the floor.",
+    "inside": "Keep the player on the dry greenhouse floor with the pot reachable from the near side.",
+    "outside": "Show only muted school exterior through roof and wall glass as wet distance.",
+    "occlusion": "Roof frames must clip the final flagpole top, and the pot rim must clip the tiny playground base.",
+    "movingParts": [
+      "roof raindrops",
+      "map rivers",
+      "flagpole rise"
+    ],
+    "scaleReferences": [
+      "roof beams",
+      "wall map pins",
+      "pot rim thickness"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "No source object becomes a traversable route, and the rivers must stay non-walkable.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "before",
+      "middle",
+      "result"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The player only repositions within the same floor area for viewing and touching.",
+    "visualCollisionMapping": "Use normal floor bounds only.",
+    "nextInteractionPosition": "The pot front edge remains the meaningful position."
+  },
+  "motionPlan": [
+    {
+      "id": "roof-rain-redirection",
+      "trigger": "badge_touched",
+      "movingSubject": "roof raindrops",
+      "pathOrChange": "Drops stop falling and crawl sideways along the glass toward the wall map edges.",
+      "timing": "other",
+      "readableFrames": [
+        "roof is densely speckled",
+        "drops creep outward across panes",
+        "wet flow gathers around the map border"
+      ],
+      "resultingState": "The map edge reads as the new sink for the rain.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "map-river-bulge-ring",
+      "trigger": "rain_redirected",
+      "movingSubject": "blue rivers on the map",
+      "pathOrChange": "Thin painted rivers swell off the paper, cling to the wall, and draw a shrinking circle around the pot.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "rivers are flat blue hairs on paper",
+        "wet lines lift and travel from map to wall toward the pot",
+        "the ring closes tightly around the pot"
+      ],
+      "resultingState": "A closed wet ring marks the pot as the growth center.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "pot-playground-flagpole-rise",
+      "trigger": "river_ring_closed",
+      "movingSubject": "tiny playground and flagpole",
+      "pathOrChange": "A miniature school field grows from the empty pot cavity and its flagpole rises straight up until the roof blocks the top.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "pot cavity is empty except badge",
+        "mini field surface and track appear in the pot",
+        "flagpole outscales the room and clips at the roof"
+      ],
+      "resultingState": "The room holds a stable tiny playground with an impossible blocked flagpole.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Walk to the pot and touch the badge.",
+      "visibleChange": "Roof rain redirects sideways and gathers at the map edge.",
+      "responseMode": "light_weather",
+      "stateFlag": "badge_touched",
+      "persistent": true
+    },
+    {
+      "action": "Wait and watch the map after the redirect.",
+      "visibleChange": "Map rivers swell outward and close a wet ring around the pot.",
+      "responseMode": "transformation",
+      "stateFlag": "rain_redirected",
+      "persistent": true
+    },
+    {
+      "action": "Remain near the pot as the ring completes.",
+      "visibleChange": "A tiny playground grows in the pot and the flagpole rises into the roof frame.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "river_ring_closed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "player_avatar",
+      "purpose": "The player body for scale and pot approach.",
+      "state": "always"
+    },
+    {
+      "id": "greenhouse_room_system",
+      "purpose": "The full greenhouse shell, map, pot, rain path, and final miniature field.",
+      "state": "always"
+    },
+    {
+      "id": "school_badge_hotspot",
+      "purpose": "The reachable contact target inside the pot.",
+      "state": "before"
+    },
+    {
+      "id": "map_edge_anchor_mask",
+      "purpose": "A hidden anchor band that locks rain convergence to the map border.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "roof_rain_crawl_fx",
+      "trigger": "badge_touched",
+      "visualJob": "Attach to roof panes and move droplets sideways instead of downward."
+    },
+    {
+      "id": "map_river_wetline_fx",
+      "trigger": "rain_redirected",
+      "visualJob": "Attach to painted rivers and wall surface as bulging wet threads."
+    },
+    {
+      "id": "pot_growth_fx",
+      "trigger": "river_ring_closed",
+      "visualJob": "Attach to the pot cavity as the miniature playground surface emerges."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor with timeline flags so the room itself performs the dream logic while the player only supplies the badge touch and viewpoint.",
+    "avoid": [
+      "Do not split the room into multiple levels.",
+      "Do not turn the rivers into a path or puzzle track.",
+      "Do not let the final flagpole ignore roof occlusion.",
+      "Do not replace attached motions with loose decorative particles."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the badge reroutes roof rain into the map, which births wall-bound rivers and then the tiny field.",
+    "weakPoint": "The room may lose clarity if the map-to-wall-to-pot motion does not stay tightly anchored.",
+    "doNotOvergeneralize": "This is not a generic magical greenhouse or platform growth template."
+  }
+}

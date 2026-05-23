@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: occludingFrame ending-roof-occlusion has no anchorId; clipped motion may not align with its visible frame",
+    "v3 contract: occludingFrame ending-pot-rim-occlusion has no anchorId; clipped motion may not align with its visible frame",
+    "v3 contract: quality gate: broad particle-like effects can become generic full-screen texture; verify source, frame, and direction are readable: roof_rain_crawl_fx"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "occludingFrame ending-roof-occlusion has no anchorId; clipped motion may not align with its visible frame",
+      "occludingFrame ending-pot-rim-occlusion has no anchorId; clipped motion may not align with its visible frame",
+      "quality gate: broad particle-like effects can become generic full-screen texture; verify source, frame, and direction are readable: roof_rain_crawl_fx"
+    ],
+    "stats": {
+      "specSprites": [
+        "greenhouse_room_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "greenhouse_room_system"
+      ],
+      "specEffects": [
+        "map_river_wetline_fx",
+        "pot_growth_fx",
+        "roof_rain_crawl_fx"
+      ],
+      "extensionEffects": [
+        "map_river_wetline_fx",
+        "pot_growth_fx",
+        "roof_rain_crawl_fx"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 12,
+        "walkableZones": 2,
+        "occludingFrames": 4,
+        "emptyHotspots": 5,
+        "anchoredRecords": 16,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 73,
+        "highLuminanceCount": 7,
+        "lowLuminanceCount": 42
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 73,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1179,
+        "extensionViewCount": 53,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 7,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 7,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 2,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 1,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

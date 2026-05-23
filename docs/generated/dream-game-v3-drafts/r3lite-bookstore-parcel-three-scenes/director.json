@@ -1,0 +1,380 @@
+{
+  "slug": "r3lite-bookstore-parcel-three-scenes",
+  "id": "r3lite-bookstore-parcel-three-scenes-lab",
+  "label": "R3.2 书店快递柜邮轮厨房",
+  "directorVersion": "2026-05-23-v3-lite-scene-first-director",
+  "sourceDreamText": "梦到傍晚在一间很窄的旧书店取快递，叙事必须有三个真实场景。第一场景是书店前厅，木书架一直延伸到天花板，门口有一排金属快递柜，最下面的柜门不停往外渗海水，店员却像没看见一样继续给书盖章。我输入取件码，柜门没有完全打开，只露出黑蓝色的水光和一只贴着标签的湿包裹。第二场景是在快递柜里面的邮轮走廊，走廊很长，墙上有圆窗，窗外不是海面而是城市街灯在水下漂动，包裹自己在地毯上向前滑，沿途留下发光水迹。追到走廊尽头后，一扇白色厨房门从圆窗倒影里浮出来。第三场景是自己小时候家里的厨房，瓷砖地很亮，桌上放着那个湿包裹。打开包裹后里面不是东西，而是一只透明水母，水母触须轻轻碰到水槽，整个厨房的水迹开始倒流回包裹，最后快递柜的小标签贴在冰箱门上，像一张回家的门牌。",
+  "dreamCore": "A leaking parcel locker opens into a ship corridor that ends in a childhood kitchen reset by a jellyfish parcel.",
+  "literalAnchors": [
+    "A narrow old bookstore has ceiling-high wooden shelves.",
+    "A row of metal parcel lockers stands by the door.",
+    "The lowest locker leaks seawater while the clerk keeps stamping books.",
+    "The half-open locker shows dark blue waterlight and a wet labeled parcel.",
+    "Inside is a long ship corridor with round portholes.",
+    "City streetlights drift underwater outside the portholes.",
+    "The parcel slides by itself and leaves a glowing wet trail.",
+    "In the childhood kitchen the parcel opens into a transparent jellyfish and the locker label ends on the fridge."
+  ],
+  "readabilityThesis": {
+    "firstViewport": "Show the narrow bookstore, the locker row by the door, and the leaking bottom door in one read.",
+    "coreObject": "The parcel locker system carries the dream and becomes the route.",
+    "scaleReference": [
+      "Use the clerk, stamped books, and shelf height for cramped scale.",
+      "Use the portholes and corridor carpet for the locker interior scale.",
+      "Use the table, sink, and fridge for the kitchen scale."
+    ],
+    "wholePicture": "Each place should center one boundary object that controls the next state."
+  },
+  "continuityStrategy": {
+    "mode": "multi_space_sequence",
+    "phaseVsSceneReason": "The bookstore, locker corridor, and childhood kitchen are three real places, while their motions stay phase-based inside each place.",
+    "levelCountGuidance": "multi_levels_required"
+  },
+  "scenePlan": [
+    {
+      "id": "bookstore-front",
+      "role": "core",
+      "place": "The bookstore front room at dusk.",
+      "finishedSceneRead": "Tall shelves close the back wall, the clerk stamps at midground, and the locker row frames the door side in foreground reach.",
+      "mainSubject": "The leaking bottom parcel locker.",
+      "mainInteraction": {
+        "focus": "The keypad and half-open bottom locker.",
+        "playerGesture": "Enter the pickup code and pull the stalled door.",
+        "preRead": "Water leaks first and the clerk ignores it.",
+        "worldResponse": "The door jams open to a narrow slit with dark blue waterlight and the wet parcel inside.",
+        "responseFrames": [
+          "Dry keypad under leaking locker.",
+          "Door cracks and blue waterlight spills.",
+          "Wet labeled parcel becomes reachable in the gap."
+        ],
+        "playableConsequence": "The locker opening becomes the threshold into the corridor scene."
+      },
+      "mustShow": [
+        "Ceiling-high wooden shelves.",
+        "Metal lockers by the door.",
+        "Bottom locker leaking seawater.",
+        "Clerk stamping as if nothing is wrong.",
+        "Half-open view of the wet labeled parcel."
+      ]
+    },
+    {
+      "id": "locker-ship-corridor",
+      "role": "transition",
+      "place": "The ship corridor inside the parcel locker.",
+      "finishedSceneRead": "A long carpeted corridor recedes through center, portholes run along the wall, and the sliding parcel leads the eye to the far end.",
+      "mainSubject": "The self-moving wet parcel and its glowing trail.",
+      "mainInteraction": {
+        "focus": "The sliding parcel ahead on the carpet.",
+        "playerGesture": "Chase it down the corridor and reach the end.",
+        "preRead": "Underwater city lights drift outside the portholes before the parcel starts moving away.",
+        "worldResponse": "The parcel keeps sliding forward, the glowing trail lengthens, and a white kitchen door appears in a porthole reflection at the end.",
+        "responseFrames": [
+          "Parcel ahead with fresh wet glow.",
+          "Trail extends as porthole lights drift.",
+          "White kitchen door resolves from reflected glass."
+        ],
+        "playableConsequence": "Touching the reflected door shifts the player into the kitchen scene."
+      },
+      "mustShow": [
+        "Long corridor inside the locker.",
+        "Round portholes.",
+        "City streetlights drifting underwater outside.",
+        "Parcel sliding by itself.",
+        "Glowing wet trail.",
+        "White kitchen door emerging from reflection."
+      ]
+    },
+    {
+      "id": "childhood-kitchen",
+      "role": "closure",
+      "place": "The childhood home kitchen.",
+      "finishedSceneRead": "Bright tile floor fills the ground plane, the wet parcel sits on the table, and the sink and fridge anchor the room edges.",
+      "mainSubject": "The parcel opening into the transparent jellyfish.",
+      "mainInteraction": {
+        "focus": "The parcel on the table.",
+        "playerGesture": "Open the parcel and watch the jellyfish touch the sink.",
+        "preRead": "The wet parcel is still and the floor already reflects damp traces.",
+        "worldResponse": "The jellyfish touches the sink, all water traces reverse toward the parcel, and the locker label ends stuck on the fridge.",
+        "responseFrames": [
+          "Parcel opened on the table.",
+          "Jellyfish tendril reaches the sink.",
+          "Water runs backward and label fixes to the fridge."
+        ],
+        "playableConsequence": "The scene settles into the final home-sign image."
+      },
+      "mustShow": [
+        "Bright tiled floor.",
+        "Wet parcel on the table.",
+        "Transparent jellyfish inside the parcel.",
+        "Tendril touching the sink.",
+        "Water traces flowing backward.",
+        "Locker label on the fridge like a home marker."
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "parcel_locker_ship_system",
+    "owns": [
+      "The locker row, leaking door, interior corridor, porthole views, parcel path, and threshold state swaps.",
+      "The door slit framing and interior masking.",
+      "The reflected kitchen door reveal."
+    ],
+    "hotspotsOnly": [
+      "Keypad.",
+      "Wet parcel.",
+      "Final fridge label."
+    ]
+  },
+  "spatialSystem": {
+    "frameOrBoundary": "The parcel locker door is the main boundary.",
+    "insideOutsideRelation": "The front room stays exterior to the locker, then the corridor reads as its impossible interior, then the kitchen is a real destination.",
+    "occlusionNeed": "clip_inside_frame"
+  },
+  "playableSpace": {
+    "needed": true,
+    "sourceSurface": "The half-open bottom locker door and its interior threshold.",
+    "afterAffordance": "doorway",
+    "whyItBelongs": "It turns the visible jammed locker into the only route into the corridor."
+  },
+  "motionPlan": [
+    {
+      "id": "locker-seawater-leak",
+      "trigger": "scene_entry",
+      "movingSubject": "Seawater at the bottom locker seam.",
+      "change": "It seeps outward from the closed seam onto the bookstore floor.",
+      "readableFrames": [
+        "Dry seam with small bead.",
+        "Steady leak under the door.",
+        "Puddle reaches the player's side."
+      ],
+      "motionLaw": "material_flow"
+    },
+    {
+      "id": "locker-door-jam-open",
+      "trigger": "pickup_code_entered",
+      "movingSubject": "The bottom locker door.",
+      "change": "It unlocks and opens only partway, stopping at a narrow slit.",
+      "readableFrames": [
+        "Locked shut.",
+        "Hinge opens against pressure.",
+        "Door stalled with blue light inside."
+      ],
+      "motionLaw": "hinge"
+    },
+    {
+      "id": "parcel-corridor-slide",
+      "trigger": "corridor_scene_entry",
+      "movingSubject": "The wet parcel.",
+      "change": "It slides away along the corridor carpet toward the far end and draws a glowing trail.",
+      "readableFrames": [
+        "Parcel ahead near entry.",
+        "Parcel gliding under portholes.",
+        "Parcel near corridor end."
+      ],
+      "motionLaw": "slide"
+    },
+    {
+      "id": "underwater-city-drift",
+      "trigger": "corridor_scene_entry",
+      "movingSubject": "Streetlights outside the portholes.",
+      "change": "They drift laterally and downward as if submerged beyond the glass.",
+      "readableFrames": [
+        "Single light outside a porthole.",
+        "Lights drifting across several portholes.",
+        "Lights receding as the door reflection appears."
+      ],
+      "motionLaw": "background_scroll"
+    },
+    {
+      "id": "kitchen-door-reflection-rise",
+      "trigger": "corridor_end_reached",
+      "movingSubject": "The white kitchen door image.",
+      "change": "It forms from the porthole reflection and stabilizes into a touchable threshold.",
+      "readableFrames": [
+        "Only reflected corridor light.",
+        "Door silhouette in reflection.",
+        "Solid white door shape."
+      ],
+      "motionLaw": "intentional_break"
+    },
+    {
+      "id": "kitchen-water-reverse",
+      "trigger": "jellyfish_touches_sink",
+      "movingSubject": "Wet traces across the kitchen.",
+      "change": "They reverse direction from the sink and floor back into the open parcel.",
+      "readableFrames": [
+        "Still puddles and streaks.",
+        "Water pulling backward in lines.",
+        "Floor drying as the parcel gathers water."
+      ],
+      "motionLaw": "material_flow"
+    },
+    {
+      "id": "label-to-fridge",
+      "trigger": "kitchen_water_reversed",
+      "movingSubject": "The small locker label.",
+      "change": "It lifts from the parcel and sticks flat to the fridge door.",
+      "readableFrames": [
+        "Label on the wet parcel.",
+        "Label drifting across the kitchen.",
+        "Label fixed on the fridge."
+      ],
+      "motionLaw": "attached"
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Enter the pickup code at the leaking locker.",
+      "visibleChange": "The bottom door jams open and reveals the wet parcel in blue waterlight.",
+      "stateFlag": "locker_opened"
+    },
+    {
+      "action": "Reach into the slit and cross the locker threshold.",
+      "visibleChange": "The view shifts into the long ship corridor.",
+      "stateFlag": "entered_corridor"
+    },
+    {
+      "action": "Chase the sliding parcel to the corridor end.",
+      "visibleChange": "A white kitchen door appears in the porthole reflection.",
+      "stateFlag": "kitchen_reflection_door_shown"
+    },
+    {
+      "action": "Touch the reflected white door.",
+      "visibleChange": "The childhood kitchen replaces the corridor.",
+      "stateFlag": "entered_kitchen"
+    },
+    {
+      "action": "Open the parcel on the table.",
+      "visibleChange": "A transparent jellyfish appears and reaches toward the sink.",
+      "stateFlag": "jellyfish_released"
+    },
+    {
+      "action": "Let the tendril touch the sink.",
+      "visibleChange": "All water runs backward into the parcel and the label sticks to the fridge.",
+      "stateFlag": "home_label_fixed"
+    }
+  ],
+  "visualInventory": {
+    "sprites": [
+      {
+        "id": "parcel_locker_ship_system",
+        "purpose": "Draw the locker boundary, corridor interior, portholes, and threshold states as one system."
+      },
+      {
+        "id": "bookstore_shell",
+        "purpose": "Draw shelves, clerk desk, stamped books, and the front room frame."
+      },
+      {
+        "id": "wet_parcel",
+        "purpose": "Draw the labeled parcel in all three scenes."
+      },
+      {
+        "id": "childhood_kitchen_shell",
+        "purpose": "Draw the bright tile floor, table, sink, fridge, and final room state."
+      },
+      {
+        "id": "transparent_jellyfish",
+        "purpose": "Draw the opened parcel creature and its sink contact."
+      }
+    ],
+    "effects": [
+      {
+        "id": "seawater_leak_fx",
+        "trigger": "scene_entry",
+        "visualJob": "Attach a steady dark seawater seep to the bottom locker seam and floor edge."
+      },
+      {
+        "id": "blue_waterlight_fx",
+        "trigger": "locker_opened",
+        "visualJob": "Attach black-blue interior light to the door slit and parcel surface."
+      },
+      {
+        "id": "glowing_wet_trail_fx",
+        "trigger": "entered_corridor",
+        "visualJob": "Attach a luminous water trail behind the sliding parcel along the carpet."
+      },
+      {
+        "id": "reverse_water_fx",
+        "trigger": "jellyfish_touches_sink",
+        "visualJob": "Pull kitchen puddles and streaks backward from sink and floor into the open parcel."
+      }
+    ]
+  },
+  "engineNeeds": [
+    "heroCompositor",
+    "occludingFrames",
+    "walkableZones",
+    "timelineMotion",
+    "attachedEffects",
+    "debugOverlay"
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Build three compact scenes around one boundary-driven route where the locker system owns threshold reads, moving parcel cues, and the final reverse-water reset.",
+    "avoid": [
+      "Do not turn the corridor into a generic side-scrolling ship level.",
+      "Do not add extra bookstore or kitchen tasks.",
+      "Do not lose the locker door frame when the interior becomes a place."
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "The jellyfish touching the sink reverses every wet trace and resolves the fridge label.",
+    "weakPoint": "The corridor must read as the locker interior rather than a separate ship set.",
+    "doNotOvergeneralize": "This is a boundary-specific three-place dream, not a reusable parcel-portal template."
+  },
+  "spatialSystemRecipe": {
+    "frameOrBoundary": "The parcel locker door is the main boundary.",
+    "insideOutsideRelation": "The front room stays exterior to the locker, then the corridor reads as its impossible interior, then the kitchen is a real destination.",
+    "occlusionNeed": "clip_inside_frame"
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "sourceSurface": "The half-open bottom locker door and its interior threshold.",
+    "afterAffordance": "doorway",
+    "whyItBelongs": "It turns the visible jammed locker into the only route into the corridor."
+  },
+  "spriteList": [
+    {
+      "id": "parcel_locker_ship_system",
+      "purpose": "Draw the locker boundary, corridor interior, portholes, and threshold states as one system."
+    },
+    {
+      "id": "bookstore_shell",
+      "purpose": "Draw shelves, clerk desk, stamped books, and the front room frame."
+    },
+    {
+      "id": "wet_parcel",
+      "purpose": "Draw the labeled parcel in all three scenes."
+    },
+    {
+      "id": "childhood_kitchen_shell",
+      "purpose": "Draw the bright tile floor, table, sink, fridge, and final room state."
+    },
+    {
+      "id": "transparent_jellyfish",
+      "purpose": "Draw the opened parcel creature and its sink contact."
+    }
+  ],
+  "effectList": [
+    {
+      "id": "seawater_leak_fx",
+      "trigger": "scene_entry",
+      "visualJob": "Attach a steady dark seawater seep to the bottom locker seam and floor edge."
+    },
+    {
+      "id": "blue_waterlight_fx",
+      "trigger": "locker_opened",
+      "visualJob": "Attach black-blue interior light to the door slit and parcel surface."
+    },
+    {
+      "id": "glowing_wet_trail_fx",
+      "trigger": "entered_corridor",
+      "visualJob": "Attach a luminous water trail behind the sliding parcel along the carpet."
+    },
+    {
+      "id": "reverse_water_fx",
+      "trigger": "jellyfish_touches_sink",
+      "visualJob": "Pull kitchen puddles and streaks backward from sink and floor into the open parcel."
+    }
+  ]
+}

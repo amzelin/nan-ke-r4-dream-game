@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: walkableZone backstage-ground has no anchorId; visible surface and collision may drift apart",
+    "v3 contract: sloped walkableZone backstage-ground has endY but no anchorId; slope direction cannot be checked",
+    "v3 contract: quality gate: occludingFrames exist but extension does not read occludingFrames or mention frame ids; verify frame-bounded motion is actually clipped"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone backstage-ground has no anchorId; visible surface and collision may drift apart",
+      "sloped walkableZone backstage-ground has endY but no anchorId; slope direction cannot be checked",
+      "quality gate: occludingFrames exist but extension does not read occludingFrames or mention frame ids; verify frame-bounded motion is actually clipped"
+    ],
+    "stats": {
+      "specSprites": [
+        "backstage_mirror_space_system",
+        "lowest_mask_hotspot",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "backstage_mirror_space_system",
+        "lowest_mask_hotspot"
+      ],
+      "specEffects": [
+        "floor_runoff_attached",
+        "mask_drip_attached",
+        "mirror_reveal_edge"
+      ],
+      "extensionEffects": [
+        "floor_runoff_attached",
+        "mask_drip_attached",
+        "mirror_reveal_edge"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 10,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 3,
+        "anchoredRecords": 11,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 78,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 55
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 78,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1111,
+        "extensionViewCount": 70,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 5,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 3,
+        "largeSubjectAnchors": 1,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 0,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 3
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

@@ -35,6 +35,15 @@ This directory stores Renderer V3 draft bundles and diagnostics. These files are
 | `lantern-ticket-shadow-stairs-v3-narrative` | P3-motion-law narrative validation | Yes | Excellent; user scored 3.5/3.5/4/3.5/4/3.5. Strong light puzzle chain, but hotspot offset and split lantern swing remain. |
 | `clock-theater-rotating-seats-v3-narrative` | P3-motion-law narrative validation | Yes | Excellent; user scored 3.5/3.5/4/4/4/3.5. Good rotation/no-template-stair result, but story clarity and projection light can improve. |
 | `moon-drip-ward-elevator-v3-narrative` | P3-motion-law narrative validation | No | Regression; user judged it hard to understand, with unclear animation/transform meaning. |
+| `r3r1-paper-moth-library` | R3.1 convergence round 1 | Yes | Unrated candidate. Limited screenshot looked readable; paper moths and paper steps are source-bound, but collision and final window meaning still need playtest. |
+| `r3r1-rain-elevator-window` | R3.1 convergence round 1 | Yes | Unrated candidate. Good elevator/window spatial read in screenshot; rain stair, red umbrella, and photo need playtest confirmation. |
+| `r3r1-soup-bridge-canteen` | R3.1 convergence round 1 | Yes | Unrated candidate. Bowl/window/noodle bridge structure is readable but simpler; generation exposed and fixed a V3OccludingFrame API contract issue. |
+| `r3r2-mask-parade-mirror` | R3.1 convergence round 2 | Yes | Unrated candidate. Backstage/masks/mirror read well, but frame closure warning shows declared occludingFrames must be actually used. |
+| `r3r2-ferry-window-aquarium` | R3.1 convergence round 2 | Yes | Unrated candidate. Strongest round-2 first read; round portholes, cabin, water and ticket clip are clear, no quality-gate warnings. |
+| `r3r2-ash-hair-courtyard` | R3.1 convergence round 2 | Yes | Unrated candidate. Good non-rising ash/wet-line direction, but the gray courtyard read is weaker and needs playtest confirmation. |
+| `r3r3-postbox-sorting-room` | R3.1 convergence round 3 | Yes | Unrated candidate. Strong first read and true two-level space; non-ground walkables need playtest review. |
+| `r3r3-giant-hand-thread-classroom` | R3.1 convergence round 3 | Yes | Unrated candidate. Clean quality gate and readable classroom/thread setup; giant hand visibility needs interaction check. |
+| `r3r3-greenhouse-map-rain` | R3.1 convergence round 3 | Yes | Unrated candidate. Greenhouse/map/pot read well; fixed generated React key warning and recorded broad rain-effect risk. |
 
 ## Current V3 Stage
 

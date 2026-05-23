@@ -1,0 +1,312 @@
+{
+  "slug": "r3r2-ferry-window-aquarium",
+  "id": "r3r2-ferry-window-aquarium-lab",
+  "label": "R3.2 轮渡圆窗鱼缸",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我坐在一艘夜里的轮渡客舱里，窗外本来应该是江面，但每一扇圆窗都像鱼缸一样装着不同高度的水。船一直没有开动，座椅却轻轻前后晃。广播里没有报站，只反复念一串听不清的号码。走近中间的圆窗时，窗外有一条很长的银鱼从左到右游过，只能在圆窗里看到它的身体。银鱼游过以后，客舱灯光变暗，圆窗里的水位一格一格下降，露出窗外不是江，而是一条铺满湿车票的码头。窗框边有一枚生锈的船票夹，我夹住自己的票后，所有圆窗里的水同时向右倾斜，像整艘船终于开始转弯。",
+  "dreamCore": "A stalled night ferry cabin where round windows behave like separate aquariums and reveal a wet-ticket pier.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "Night ferry passenger cabin.",
+      "Each round window holds water at a different height.",
+      "The ship does not move.",
+      "Seats rock gently forward and back.",
+      "A broadcast repeats unclear numbers.",
+      "A long silver fish crosses only through the middle porthole.",
+      "The cabin dims and window water steps downward.",
+      "A rusty ticket clip makes all window water tilt right."
+    ],
+    "allowedReadabilityExpansion": [
+      "Use one readable cabin aisle with a row of portholes.",
+      "Show stepped waterlines with visible marks inside each round frame.",
+      "Reveal the outside pier as flat wet tickets after drainage."
+    ],
+    "rejectedExpansions": [
+      "No new dock workers or passengers.",
+      "No actual departure or river travel scene.",
+      "No symbolic fish boss or puzzle subplot."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as seated inside a ferry cabin facing a porthole wall.",
+    "mainSpatialRead": "One side of the cabin is an aisle and seats, and the other side is a band of round framed windows containing water.",
+    "mustRecognize": [
+      "Round windows with different water heights.",
+      "Gently rocking seat row.",
+      "Rusty ticket clip by a window frame."
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "Seat backs and armrests.",
+      "Window rims sized for a human cabin wall.",
+      "A hand-sized paper ticket."
+    ],
+    "visualReadingOrder": [
+      "Cabin wall with many portholes full of water.",
+      "Still ship but rocking seats and pulsing speaker.",
+      "Middle porthole, drained pier, then ticket clip."
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "The ferry cabin and its porthole wall.",
+    "phaseVsSceneReason": "Fish pass, dimming, drainage, and rightward tilt are state changes of the same cabin rather than new places.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Transitions must come from approaching the middle window and clipping the ticket."
+  },
+  "scenePlan": [
+    {
+      "id": "ferry-cabin-porthole-wall",
+      "role": "core",
+      "place": "Night ferry passenger cabin.",
+      "coreSpaceRead": "A narrow cabin aisle faces a continuous row of circular windows set into one wall.",
+      "largestShape": "The porthole wall band.",
+      "scaleIntent": "Human cabin scale with the windows dominating eye level.",
+      "scaleReference": [
+        "Seat row.",
+        "Paper ticket.",
+        "Speaker grille."
+      ],
+      "layers": {
+        "background": "The exterior seen only through the portholes.",
+        "midground": "The framed round windows and their waterlines.",
+        "ground": "Cabin floor and narrow aisle.",
+        "world": "Cabin shell, seat row, and overhead lights.",
+        "foreground": "Seat backs and near window rims that can occlude the player."
+      },
+      "mainInteraction": {
+        "focus": "The rusty ticket clip on the middle window frame.",
+        "playerGesture": "Approach the middle porthole, watch the fish pass, then place the held ticket into the clip.",
+        "preRead": "Different water heights, a faint speaker pulse, and one clip beside the center frame are already visible.",
+        "worldResponse": "A long silver fish passes through the center view, the cabin darkens, waterlines step down to reveal a pier covered in wet tickets, then all window water slants right together.",
+        "responseFrames": [
+          "Center porthole fills with the fish body.",
+          "Lights dim and water drops notch by notch.",
+          "Ticket clipped and every porthole surface leans right."
+        ],
+        "playableConsequence": "The same cabin becomes a turned-state afterimage with a new exterior read."
+      },
+      "visualRisk": "If the windows, exterior, and cabin are split into many unrelated sprites, the fish occlusion and synchronized water tilt will read as noise.",
+      "mustShow": [
+        "The ship still not moving.",
+        "Seats rocking gently.",
+        "Unclear repeated numbers.",
+        "Silver fish visible only inside the round frame.",
+        "Wet-ticket pier after water drains.",
+        "Rusty ticket clip causing the rightward tilt."
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "ferry_cabin_window_system",
+    "dominantFrame": "One side-on cabin composition containing the porthole wall, interior shell, exterior views, and phase changes.",
+    "ownsInternalSubjects": [
+      "All round window frames and waterlines.",
+      "The long silver fish.",
+      "The drained pier of wet tickets.",
+      "Seat sway and cabin light states."
+    ],
+    "stateFlags": [
+      "fish_seen",
+      "water_drained",
+      "ticket_clipped"
+    ],
+    "hotspotsOnlyObjects": [
+      "Rusty ticket clip",
+      "Speaker grille"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "Separate floating fish sprite outside the porthole system.",
+      "Duplicate exterior pier layer detached from the window frames.",
+      "Independent water planes not aligned to each porthole."
+    ],
+    "whyOneCompositor": "The dream depends on one coherent wall of framed water with synchronized occlusion, drainage, and tilt."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "vehicle",
+      "window",
+      "room"
+    ],
+    "frame": "The cabin wall and thick circular rims must clearly bound each water chamber.",
+    "inside": "The player's side reads through seat row, aisle strip, speaker, and dim cabin lamps.",
+    "outside": "Before drainage the windows show dark water volumes, and after drainage they show a flat pier surface covered by wet tickets.",
+    "occlusion": "Window rims clip the fish and exterior so the fish body is seen only inside the round openings, and near seats can partly hide the player.",
+    "movingParts": [
+      "Seat row rocking loop.",
+      "Fish crossing in the middle porthole.",
+      "Stepped waterline descent.",
+      "Global rightward water tilt."
+    ],
+    "scaleReferences": [
+      "Seat backs.",
+      "Ticket clip size.",
+      "Speaker and lamp spacing."
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "The dream is carried by a readable aisle and interaction states, not by a new transformed route.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The player only needs the cabin aisle to approach the middle window and clip.",
+    "visualCollisionMapping": "Use the visible aisle floor as the only walkable strip.",
+    "nextInteractionPosition": "The middle window frame."
+  },
+  "motionPlan": [
+    {
+      "id": "seat-rock-loop",
+      "trigger": "scene_start",
+      "movingSubject": "Seat row",
+      "pathOrChange": "The seats nudge forward and back while the hull remains still.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "Neutral seat angle.",
+        "Small forward push.",
+        "Small backward return."
+      ],
+      "resultingState": "The ship still reads as stalled but restless.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "silver-fish-pass",
+      "trigger": "player_at_middle_window",
+      "movingSubject": "Long silver fish",
+      "pathOrChange": "It swims left to right behind the porthole wall and is visible only within the circular openings, strongest at the center one.",
+      "timing": "other",
+      "readableFrames": [
+        "Fish body enters left edge of the center frame.",
+        "Longest body segment spans the middle porthole.",
+        "Tail exits right and disappears."
+      ],
+      "resultingState": "The fish is gone and the cabin holds on the changed mood.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "dim-and-drain",
+      "trigger": "fish_seen",
+      "movingSubject": "Cabin lights and all porthole waterlines",
+      "pathOrChange": "Lights dim first, then each waterline descends in visible notches to reveal the ticket-covered pier outside.",
+      "timing": "timelineMotion",
+      "readableFrames": [
+        "Normal light with mixed water heights.",
+        "Darker cabin and halfway lowered waterlines.",
+        "Low water and wet-ticket pier exposed."
+      ],
+      "resultingState": "The exterior no longer reads as river.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "global-right-tilt",
+      "trigger": "ticket_clipped",
+      "movingSubject": "All remaining window water surfaces",
+      "pathOrChange": "Every porthole water surface slants to the right at the same moment as if the ferry finally turns.",
+      "timing": "light_push",
+      "readableFrames": [
+        "Water surfaces level.",
+        "Surfaces beginning to slosh right.",
+        "Stable rightward tilt across all windows."
+      ],
+      "resultingState": "The whole cabin reads as entering a turn without leaving the dock.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Walk from the seat area to the middle porthole.",
+      "visibleChange": "The long silver fish crosses the center view inside the round frame.",
+      "responseMode": "motion",
+      "stateFlag": "fish_seen",
+      "persistent": true
+    },
+    {
+      "action": "Remain at the middle window after the fish passes.",
+      "visibleChange": "The cabin darkens and all porthole waterlines descend in steps to expose the wet-ticket pier.",
+      "responseMode": "light_weather",
+      "stateFlag": "water_drained",
+      "persistent": true
+    },
+    {
+      "action": "Clip the player's ticket into the rusty clip.",
+      "visibleChange": "All window water surfaces tilt right together.",
+      "responseMode": "group_behavior",
+      "stateFlag": "ticket_clipped",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "ferry_cabin_window_system",
+      "purpose": "Draw the cabin shell, seat row, porthole wall, fish, water states, and exterior reveal.",
+      "state": "always"
+    },
+    {
+      "id": "player_body",
+      "purpose": "Draw the player walking the aisle and performing the ticket gesture.",
+      "state": "always"
+    },
+    {
+      "id": "rusty_ticket_clip",
+      "purpose": "Provide the precise interaction point on the middle window frame.",
+      "state": "always"
+    },
+    {
+      "id": "speaker_grille",
+      "purpose": "Mark the source of the repeated unclear numbers.",
+      "state": "always"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "speaker_pulse_numbers",
+      "trigger": "scene_start",
+      "visualJob": "Attach a faint pulse or tiny unreadable numeral flicker to the speaker grille."
+    },
+    {
+      "id": "seat_micro_sway",
+      "trigger": "scene_start",
+      "visualJob": "Attach small oscillation cues to the seat row so motion reads without moving the whole cabin."
+    },
+    {
+      "id": "water_notch_marks",
+      "trigger": "fish_seen",
+      "visualJob": "Attach stepped descent cues to each porthole waterline during drainage."
+    },
+    {
+      "id": "rightward_slosh_highlight",
+      "trigger": "ticket_clipped",
+      "visualJob": "Attach a brief slosh edge and reflective skew to all water surfaces during the synchronized tilt."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor for the cabin-window system, a short walkable aisle for approach, and timeline state flags for fish pass, drainage, and final synchronized tilt.",
+    "avoid": [
+      "Do not turn the exterior into a free-roam dock level.",
+      "Do not make separate aquarium props for each window.",
+      "Do not replace the subtle seat rocking with full camera shake.",
+      "Do not show the whole silver fish outside the circular frames."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Clipping the ticket makes every porthole water surface lean right in one readable cabin-wide beat.",
+    "weakPoint": "The fish, drainage, and pier reveal can become visually muddled if the porthole frames do not own occlusion and timing.",
+    "doNotOvergeneralize": "This should stay a stalled ferry cabin with aquarium portholes, not a reusable haunted vehicle template."
+  }
+}

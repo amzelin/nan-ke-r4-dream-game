@@ -1,0 +1,29 @@
+{
+  "slug": "r3r1-soup-bridge-canteen",
+  "id": "r3r1-soup-bridge-canteen-lab",
+  "label": "R3.1 汤面食堂桥",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "r3r1-soup-bridge-canteen"
+  ],
+  "notes": {
+    "promptVersion": "P3-r3-convergence-2026-05-22a",
+    "directorSource": "docs/generated/dream-game-v3-drafts/r3r1-soup-bridge-canteen/director.json",
+    "directorVersion": "2026-05-21-v3-director-v2-discipline",
+    "v3ContractVersion": "C3-r3-convergence-2026-05-22a",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.4-medium",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r1-soup-bridge-canteen",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  },
+  "sourceFiles": {
+    "generatedGameSpec": "apps/mobile/src/game/generated-v3/r3r1-soup-bridge-canteen/game-spec.ts",
+    "generatedExtension": "apps/mobile/src/game/generated-v3/r3r1-soup-bridge-canteen/dream-renderer-extension.tsx",
+    "generatedManifest": "apps/mobile/src/game/generated-v3/r3r1-soup-bridge-canteen/manifest.ts"
+  }
+}

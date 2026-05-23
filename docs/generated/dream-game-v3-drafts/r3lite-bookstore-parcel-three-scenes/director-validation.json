@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "promptVersion": "2026-05-23-v3-lite-scene-first-director",
+  "checks": [
+    "required director identity",
+    "scenePlan present",
+    "continuityStrategy present",
+    "motionPlan present",
+    "spatial-system review",
+    "heroCompositor review"
+  ]
+}

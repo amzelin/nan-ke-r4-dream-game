@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: walkableZone ground-walk has no anchorId; visible surface and collision may drift apart"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone ground-walk has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "ash_stream",
+        "courtyard_space_system",
+        "iron_tongs",
+        "slippers_pair",
+        "stove_body",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "ash_stream",
+        "courtyard_space_system",
+        "iron_tongs",
+        "slippers_pair",
+        "stove_body"
+      ],
+      "specEffects": [
+        "ash_seam_darkening",
+        "threshold_hush_glow",
+        "warm_door_glow",
+        "wet_line_drip_sheen"
+      ],
+      "extensionEffects": [
+        "ash_seam_darkening",
+        "threshold_hush_glow",
+        "warm_door_glow",
+        "wet_line_drip_sheen"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 8,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 4,
+        "anchoredRecords": 16,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 64,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 53
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 64,
+        "compositorAnchors": 1,
+        "extensionLineCount": 968,
+        "extensionViewCount": 62,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 9,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

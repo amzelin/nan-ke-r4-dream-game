@@ -1,0 +1,356 @@
+{
+  "slug": "r3r1-paper-moth-library",
+  "id": "r3r1-paper-moth-library-lab",
+  "label": "R3.1 纸蛾图书馆",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我夜里在一间很旧的图书馆值班，书架很高，书脊像一排排窗户。桌上有一本借阅登记册，翻开后纸页不是翻过去，而是从书缝里一片片抖成白色纸蛾，先贴着书页爬动，再沿着灯光往上飞。天花板的吊灯像倒挂的玻璃瓶，瓶口落下很细的纸屑雪。远处一扇窄窗外有人影经过，但只有窗框里能看到，窗外的走廊像水一样慢慢变高。我需要顺着书页伸出来的纸阶靠近窗，最后发现窗框里的人影其实是我自己在还书。",
+  "dreamCore": "An old library room where a ledger sheds paper moths and grows paper steps toward a narrow window.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A very old library at night.",
+      "Very tall shelves with spine rows like windows.",
+      "A borrowing ledger on a desk.",
+      "Pages shake into white paper moths from the book seam.",
+      "Paper moths crawl on the page then fly up along the lamp light.",
+      "Ceiling lamps hang like upside down glass bottles.",
+      "Fine paper snow falls from the bottle mouths.",
+      "A narrow distant window shows a passing figure and a corridor that rises like water.",
+      "Paper steps extend from the book pages toward the window.",
+      "The figure in the window is the self returning a book."
+    ],
+    "allowedReadabilityExpansion": [
+      "The desk and ledger sit in the lower foreground.",
+      "The window stays small and framed deep in the room.",
+      "Each paper step is a visible folded page piece.",
+      "The corridor rise reads as a slow level line behind the window frame."
+    ],
+    "rejectedExpansions": [
+      "No librarian NPC.",
+      "No new rooms beyond the seen corridor side.",
+      "No monster moth swarm.",
+      "No symbolic double world outside the source window."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The player starts beside the duty desk inside one tall library aisle hall.",
+    "mainSpatialRead": "Desk low front, towering shelves around, narrow window far high right, paper route growing from ledger to window.",
+    "mustRecognize": [
+      "ledger",
+      "paper moths",
+      "bottle lamp",
+      "narrow window figure"
+    ],
+    "scaleStrategy": "player_small",
+    "scaleReference": [
+      "desk height",
+      "lamp chain length",
+      "shelf ladder spacing"
+    ],
+    "visualReadingOrder": [
+      "desk and opened ledger",
+      "moths and bottle lamp above",
+      "far window and paper stairs route"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "the old library duty room with the far narrow window",
+    "phaseVsSceneReason": "Ledger, moths, lamp snow, and paper stair growth are phases of one room; the final self-returning-book read is a threshold close view at the same window.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Transitions come from opening the ledger and reaching the window frame."
+  },
+  "scenePlan": [
+    {
+      "id": "library-floor",
+      "role": "core",
+      "place": "the old library duty hall",
+      "coreSpaceRead": "A deep shelf room with a desk below and a narrow window far above the aisle end.",
+      "largestShape": "the tall shelf walls",
+      "scaleIntent": "The room should dwarf the player and make the route feel delicate.",
+      "scaleReference": [
+        "oversized shelves",
+        "small desk",
+        "hanging bottle lamps"
+      ],
+      "layers": {
+        "background": "dark shelf tops and distant window wall",
+        "midground": "tall shelf faces and lamp chains",
+        "ground": "desk base, floor aisle, and later paper treads",
+        "world": "ledger opening drives moths and route growth",
+        "foreground": "near shelf edge and hanging frame occluders"
+      },
+      "mainInteraction": {
+        "focus": "the borrowing ledger on the desk",
+        "playerGesture": "open and hold the ledger",
+        "preRead": "The closed book sits under falling paper dust while a figure briefly crosses the far window.",
+        "worldResponse": "Pages tremble into moths, moths climb then rise into the lamp beam, and folded page pieces extend outward as a stair.",
+        "responseFrames": [
+          "book seam quivers",
+          "white moths peel and the first treads hinge out",
+          "a full paper stair reaches toward the window ledge"
+        ],
+        "playableConsequence": "A visible climbable route appears from the desk toward the window."
+      },
+      "visualRisk": "Paper moths and paper stair pieces may blur together and hide the walkable route.",
+      "mustShow": [
+        "old library at night",
+        "tall shelves like window rows",
+        "ledger on desk",
+        "paper moth emergence",
+        "bottle lamp with paper snow",
+        "far narrow window with passing figure"
+      ]
+    },
+    {
+      "id": "window-frame",
+      "role": "closure",
+      "place": "the narrow window threshold",
+      "coreSpaceRead": "The player reaches the window frame and reads the corridor only through that tight border.",
+      "largestShape": "the narrow window frame",
+      "scaleIntent": "The frame should compress the outside view and make the self-figure feel near but unreachable.",
+      "scaleReference": [
+        "window muntin width",
+        "book in the double's hands",
+        "corridor level line rising behind legs"
+      ],
+      "layers": {
+        "background": "the corridor surface line rising like water",
+        "midground": "the self silhouette returning a book",
+        "ground": "last paper tread and window ledge",
+        "world": "the frame clips all outside motion",
+        "foreground": "inner frame edge and shelf side"
+      },
+      "mainInteraction": {
+        "focus": "the window frame",
+        "playerGesture": "step onto the last paper tread and look in",
+        "preRead": "A passing figure is only partly readable inside the frame as the corridor level slowly rises.",
+        "worldResponse": "The figure pauses and resolves into the player-self placing a returned book, while the corridor keeps rising behind it.",
+        "responseFrames": [
+          "silhouette crossing",
+          "hand and book align in frame",
+          "self identity becomes clear in the return gesture"
+        ],
+        "playableConsequence": "The dream closes on recognition rather than a new area."
+      },
+      "visualRisk": "If the outside view is too large or too open, the window stops reading as a narrow framed glimpse.",
+      "mustShow": [
+        "only the window frame reveals the outside figure",
+        "corridor outside rises like water",
+        "the figure is the self returning a book"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "library_room_system",
+    "dominantFrame": "The whole library room with desk, shelves, lamps, window, and anchored paper stair path.",
+    "ownsInternalSubjects": [
+      "shelf walls",
+      "distant narrow window",
+      "lamp bottles",
+      "paper stair sockets"
+    ],
+    "stateFlags": [
+      "ledger_opened",
+      "paper_stair_grown",
+      "window_reached"
+    ],
+    "hotspotsOnlyObjects": [
+      "ledger hotspot",
+      "window inspect hotspot"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate window",
+      "duplicate shelf walls",
+      "free-floating stair pieces"
+    ],
+    "whyOneCompositor": "The room is one readable spatial system and the route must stay locked to visible shelf and window coordinates."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window",
+      "corridor"
+    ],
+    "frame": "The room shell is a tall aisle chamber ending in a narrow framed window.",
+    "inside": "The player side reads from desk to suspended page stair to window ledge.",
+    "outside": "The other side stays confined to the small corridor slice visible inside the window.",
+    "occlusion": "Window frame edges clip the self figure and corridor rise; near shelf edges clip the player during ascent.",
+    "movingParts": [
+      "paper moth stream",
+      "paper stair unfolding",
+      "corridor rise line"
+    ],
+    "scaleReferences": [
+      "desk",
+      "shelf rows",
+      "book size",
+      "lamp bottles"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The paper pages visibly transform into the only route to the window.",
+    "beforeCarrier": "the open borrowing ledger on the desk",
+    "originSurface": "the exposed page edges and book seam facing the window side",
+    "continuousGrowthFrames": [
+      "flat open pages",
+      "hinged folded page strips extend and stack",
+      "a complete paper stair with visible treads reaches the window ledge"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "ledger_opened",
+    "playerRoute": "The player climbs from desk height along folded page treads to the narrow window ledge.",
+    "visualCollisionMapping": "Each visible folded page tread gets a matching walkable zone, and thin risers use one-way tops to prevent air-standing.",
+    "nextInteractionPosition": "At the final tread beside the window frame."
+  },
+  "motionPlan": [
+    {
+      "id": "paper-moths-rise",
+      "trigger": "ledger_opened",
+      "movingSubject": "paper moths",
+      "pathOrChange": "They peel from the page seam, crawl across the open sheet, then lift into the lamp beam.",
+      "timing": "other",
+      "readableFrames": [
+        "white scraps tremble at the seam",
+        "moths creep over the page surface",
+        "moths spiral upward along the light"
+      ],
+      "resultingState": "A thinning moth stream continues around the lamp zone.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "paper-stair-unfolds",
+      "trigger": "ledger_opened",
+      "movingSubject": "page treads",
+      "pathOrChange": "Folded page strips extend from the book edge toward the window and lock into a climbable stair.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "first page corner lifts",
+        "several treads hinge outward in sequence",
+        "last tread meets the window ledge"
+      ],
+      "resultingState": "A stable visible stair remains for traversal.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "corridor-water-rise",
+      "trigger": "scene_event",
+      "movingSubject": "outside corridor level line and figure",
+      "pathOrChange": "A slow rising band fills the corridor slice while a silhouette crosses and later resolves into the self returning a book.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "low rise line and passing shadow",
+        "higher line around the legs",
+        "return gesture visible in the tight frame"
+      ],
+      "resultingState": "The window holds the double image with the corridor still elevated.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "paper-snow-fall",
+      "trigger": "scene_event",
+      "movingSubject": "fine paper dust from bottle lamps",
+      "pathOrChange": "Small paper flakes fall straight from each bottle mouth through the room.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "flakes gather at the mouth",
+        "steady vertical fall",
+        "continuous sparse drift"
+      ],
+      "resultingState": "The room keeps a quiet falling texture tied to the lamps.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Open the ledger.",
+      "visibleChange": "Pages become moths and the paper stair begins to grow.",
+      "responseMode": "transformation",
+      "stateFlag": "ledger_opened",
+      "persistent": true
+    },
+    {
+      "action": "Climb the unfolded paper stair.",
+      "visibleChange": "The player reaches the narrow window ledge.",
+      "responseMode": "motion",
+      "stateFlag": "window_reached",
+      "persistent": true
+    },
+    {
+      "action": "Inspect the window frame.",
+      "visibleChange": "The silhouette resolves into the self returning a book.",
+      "responseMode": "loop",
+      "stateFlag": "double_revealed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "library_room_system",
+      "purpose": "Draw the full library shell, desk, shelves, lamps, and window anchors.",
+      "state": "always"
+    },
+    {
+      "id": "player_night_clerk",
+      "purpose": "Draw the playable self in the library.",
+      "state": "always"
+    },
+    {
+      "id": "borrowing_ledger",
+      "purpose": "Draw the desk book and its open state source for moths and stairs.",
+      "state": "always"
+    },
+    {
+      "id": "paper_moth_stream",
+      "purpose": "Draw seam-born moth shapes that crawl and rise.",
+      "state": "after"
+    },
+    {
+      "id": "window_self_returning_book",
+      "purpose": "Draw the framed outside double during the closure read.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "lamp_paper_snow",
+      "trigger": "scene_event",
+      "visualJob": "Attach fine falling paper dust to each bottle lamp mouth."
+    },
+    {
+      "id": "ledger_seam_flutter",
+      "trigger": "ledger_opened",
+      "visualJob": "Attach a small quiver and white peel effect to the ledger seam."
+    },
+    {
+      "id": "window_rise_band",
+      "trigger": "scene_event",
+      "visualJob": "Attach a slow rising corridor level line inside the window frame only."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero-composited library room with anchored geometry, then grow a source-faithful paper stair from the ledger to the window and end on a framed self-reveal.",
+    "avoid": [
+      "Do not turn the paper route into generic floating platforms.",
+      "Do not let the outside corridor become a full explorable map.",
+      "Do not scatter shelves and window as unrelated props.",
+      "Do not replace the narrow frame read with a cutscene closeup that loses the border."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "oneWayPlatform",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Opening the ledger turns book matter into moths and simultaneously unfolds the only route to the window.",
+    "weakPoint": "Readable separation between decorative moth motion and actual climbable page treads.",
+    "doNotOvergeneralize": "This should stay a specific room-bound paper stair dream, not a reusable haunted library platformer."
+  }
+}

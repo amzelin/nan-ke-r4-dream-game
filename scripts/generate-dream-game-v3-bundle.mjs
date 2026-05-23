@@ -331,30 +331,33 @@ function processResponsesSseLine(line, state) {
 
 async function callTextStage({ config, maxTokens, model, prompt, stage, timeoutMs, workDir }) {
   const started = Date.now();
-  const response =
-    config.apiMode === "responses"
-      ? await fetchResponsesCompletion({
-          body: {
-            input: [{ role: "user", content: [{ type: "input_text", text: prompt }] }],
-            instructions:
-              "You are a strict source-file generation engine for an automated build pipeline. Follow the user prompt exactly. Return only the requested file content, without commentary, plans, tool calls, or extra wrapping.",
-            max_output_tokens: maxTokens,
-            model,
-            stream: true,
-          },
-          config,
-          timeoutMs,
-        })
-      : await fetchChatCompletion({
-          body: {
-            model,
-            messages: [{ role: "user", content: prompt }],
-            temperature: 0.12,
-            max_tokens: maxTokens,
-          },
-          config,
-          timeoutMs,
-        });
+  const response = await callWithTransientRetry(
+    () =>
+      config.apiMode === "responses"
+        ? fetchResponsesCompletion({
+            body: {
+              input: [{ role: "user", content: [{ type: "input_text", text: prompt }] }],
+              instructions:
+                "You are a strict source-file generation engine for an automated build pipeline. Follow the user prompt exactly. Return only the requested file content, without commentary, plans, tool calls, or extra wrapping.",
+              max_output_tokens: maxTokens,
+              model,
+              stream: true,
+            },
+            config,
+            timeoutMs,
+          })
+        : fetchChatCompletion({
+            body: {
+              model,
+              messages: [{ role: "user", content: prompt }],
+              temperature: 0.12,
+              max_tokens: maxTokens,
+            },
+            config,
+            timeoutMs,
+          }),
+    { logPrefix: "v3-generation", stage },
+  );
   const rawPath = path.join(workDir, `${stage}.raw.txt`);
   fs.writeFileSync(rawPath, response.rawText, "utf8");
 
@@ -367,6 +370,31 @@ async function callTextStage({ config, maxTokens, model, prompt, stage, timeoutM
   fs.writeFileSync(path.join(workDir, `${stage}.txt`), text, "utf8");
   console.log(`v3-generation: ${stage} done in ${Date.now() - started}ms via ${config.apiMode}`);
   return text;
+}
+
+async function callWithTransientRetry(operation, { logPrefix, stage }) {
+  const delaysMs = [15000, 30000];
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= delaysMs.length || !isTransientRequestError(error)) {
+        throw error;
+      }
+      const delayMs = delaysMs[attempt];
+      console.warn(`${logPrefix}: ${stage} transient request error (${error.message}); retrying in ${delayMs}ms`);
+      await sleep(delayMs);
+    }
+  }
+}
+
+function isTransientRequestError(error) {
+  const message = String(error?.message ?? error);
+  return /fetch failed|network|ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENOTFOUND|UND_ERR|aborted/i.test(message);
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function extractChatCompletionText(rawText, stage, rawPath) {
@@ -429,6 +457,9 @@ function validateGeneratedSource(source, stage) {
   }
   if (stage === "extension" && /\bcontext\.frame\b/.test(source)) {
     fatal.push("extension source must not use context.frame; define a numeric local frame object");
+  }
+  if (stage === "extension" && /<V3OccludingFrame\b[\s\S]*?\b(?:left|top|width|height)=\{/.test(source)) {
+    fatal.push("extension source must pass V3OccludingFrame geometry as frame={{ x, y, width, height }}, not direct left/top/width/height props");
   }
   if (
     stage === "extension" &&
@@ -830,6 +861,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   const objects = extractArrayRecords(gameSpecSource, "objects");
   const effects = extractArrayRecords(gameSpecSource, "effects");
   const levels = extractArrayRecords(gameSpecSource, "levels");
+  const exits = extractPropertyObjectRecords(gameSpecSource, "exit");
   const triggerFlags = extractQuotedValues(gameSpecSource, /\btriggerFlag\s*:\s*"([^"]+)"/g);
   const nextLevelIds = extractQuotedValues(gameSpecSource, /\bnextLevelId\s*:\s*"([^"]+)"/g);
   const colors = extractHexColors(`${gameSpecSource}\n${extensionSource}`);
@@ -857,7 +889,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   warnings.push(...particleReport.warnings);
 
   if (levels.length > 0 && compositorAnchors.length === 0 && objects.length + effects.length >= 6) {
-    warnings.push("quality gate: no geometryAnchor role \"compositor\" found; V3 scenes may fragment into loose sprites instead of one readable spatial system");
+    warnings.push("review: no geometryAnchor role \"compositor\" found; if this is a spatial-system dream, verify the scene still reads as one coherent drawing");
   }
 
   if (nonGroundWalkableZones.length > 0 && !extensionMentionsWalkables) {
@@ -876,7 +908,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
     warnings.push(`quality gate: non-ground walkableZones are not referenced by id or by walkableZones in extension; verify they are visibly drawn: ${unsignaledZones.map((zone) => zone.id).join(", ")}`);
   }
 
-  const unsyncedFlaggedZones = nonGroundWalkableZones.filter((zone) => zone.visibleWhenFlag && !sourceMentionsId(extensionSource, zone.visibleWhenFlag));
+  const unsyncedFlaggedZones = nonGroundWalkableZones.filter((zone) => zone.visibleWhenFlag && !sourceMentionsToken(extensionSource, zone.visibleWhenFlag));
   if (unsyncedFlaggedZones.length > 0) {
     warnings.push(`quality gate: flagged walkableZones use visibleWhenFlag values that extension does not mention; animation and collision timing may drift: ${unsyncedFlaggedZones.map((zone) => `${zone.id ?? "unknown"}:${zone.visibleWhenFlag}`).join(", ")}`);
   }
@@ -895,18 +927,19 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   }
 
   if (levels.length <= 1 && triggerFlags.length <= 1 && nextLevelIds.length === 0 && objects.length < 6 && effects.length < 3) {
-    warnings.push("quality gate: candidate appears thin for a playable dream; check whether it has enough setup, main change, and aftermath/exploration density");
+    warnings.push("review: compact single-space candidate; judge source fidelity and scene completion before adding any extra mechanic or object");
   }
   if (levels.length === 1 && triggerFlags.length <= 2 && nextLevelIds.length === 0 && objects.length <= 5 && effects.length <= 3) {
-    warnings.push("quality gate: single-space candidate is compact; this can be valid, but verify it does not feel like one interaction plus a short effect");
-  }
-
-  if (lineCount < 360 || extensionViewCount < 28 || colors.length < 10) {
-    warnings.push(`quality gate: extension looks visually sparse (lines:${lineCount}, views:${extensionViewCount}, colors:${colors.length}); verify readability and detail before scoring`);
+    warnings.push("review: single-space candidate is compact; this is acceptable when the dream image is complete, otherwise rerun expression rather than add filler");
   }
 
   if (helperRectCount > 0 && compositorAnchors.length === 0) {
-    warnings.push("quality gate: extension uses positioned helper rects without a compositor anchor; layout may be technically valid but hard to read as a unified place");
+    warnings.push("review: extension uses positioned helper rects without a compositor anchor; verify the scene is still visually unified");
+  }
+
+  const rightEdgeTransitionExits = exits.filter((exit) => !exit.disabled && exit.nextLevelId && Number(exit.x) >= 850);
+  if (rightEdgeTransitionExits.length > 0) {
+    warnings.push(`review: transition exits near the far right edge should be verified as visible dream thresholds rather than default side exits: ${rightEdgeTransitionExits.map((exit) => exit.label ?? exit.nextLevelId ?? "unknown").join(", ")}`);
   }
 
   return {
@@ -922,6 +955,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
       motionBeatCount: triggerFlags.length + effects.filter((effect) => effect.triggerFlag).length,
       nonGroundWalkableZones: nonGroundWalkableZones.length,
       objectCount: objects.length,
+      rightEdgeTransitionExitCount: rightEdgeTransitionExits.length,
       scaleAnchorWarnings: scaleReport.warnings.length,
       scaleKeywordRecords: scaleReport.stats.scaleKeywordRecords,
       largeSubjectAnchors: scaleReport.stats.largeSubjectAnchors,
@@ -1142,6 +1176,11 @@ function recordText(record) {
 
 function sourceMentionsId(source, id) {
   return new RegExp(`["'\`]${escapeRegExp(id)}["'\`]`).test(String(source));
+}
+
+function sourceMentionsToken(source, token) {
+  const escaped = escapeRegExp(token);
+  return new RegExp(`["'\`]${escaped}["'\`]|\\b${escaped}\\b`).test(String(source));
 }
 
 function countPattern(source, pattern) {

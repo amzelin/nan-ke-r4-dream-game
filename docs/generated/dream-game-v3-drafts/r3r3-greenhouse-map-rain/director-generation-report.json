@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3r3-greenhouse-map-rain",
+  "id": "r3r3-greenhouse-map-rain-lab",
+  "label": "R3.3 温室地图雨",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3r3-greenhouse-map-rain/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3r3-greenhouse-map-rain"
+}

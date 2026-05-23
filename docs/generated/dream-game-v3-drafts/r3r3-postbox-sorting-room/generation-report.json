@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "slug": "r3r3-postbox-sorting-room",
+  "id": "r3r3-postbox-sorting-room-lab",
+  "label": "R3.3 邮筒分拣室",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r3-postbox-sorting-room",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone hall-ground-zone has no anchorId; visible surface and collision may drift apart",
+      "walkableZone sorting-ground-zone has no anchorId; visible surface and collision may drift apart",
+      "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler"
+    ],
+    "stats": {
+      "specSprites": [
+        "hall_shell",
+        "mouth_wall_system",
+        "postcard_stack",
+        "round_stamp",
+        "sorting_room_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "hall_shell",
+        "mouth_wall_system",
+        "postcard_stack",
+        "round_stamp",
+        "sorting_room_system"
+      ],
+      "specEffects": [
+        "belt_sorting_pressure",
+        "paper_suction_tremble",
+        "slit_glow_envelope_flow",
+        "wall_flip_entry"
+      ],
+      "extensionEffects": [
+        "belt_sorting_pressure",
+        "paper_suction_tremble",
+        "slit_glow_envelope_flow",
+        "wall_flip_entry"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 10,
+        "walkableZones": 9,
+        "occludingFrames": 2,
+        "emptyHotspots": 2,
+        "anchoredRecords": 22,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 96,
+        "highLuminanceCount": 5,
+        "lowLuminanceCount": 72
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 96,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1123,
+        "extensionViewCount": 63,
+        "frameCount": 2,
+        "levelCount": 2,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 7,
+        "objectCount": 7,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 1,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r3-postbox-sorting-room"
+}

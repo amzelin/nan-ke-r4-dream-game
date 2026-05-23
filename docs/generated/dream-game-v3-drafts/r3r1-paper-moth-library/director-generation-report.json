@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3r1-paper-moth-library",
+  "id": "r3r1-paper-moth-library-lab",
+  "label": "R3.1 纸蛾图书馆",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3r1-paper-moth-library/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3r1-paper-moth-library"
+}

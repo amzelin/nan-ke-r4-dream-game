@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "slug": "r3r2-ash-hair-courtyard",
+  "id": "r3r2-ash-hair-courtyard-lab",
+  "label": "R3.2 炉灰湿线内院",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r2-ash-hair-courtyard",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone ground-walk has no anchorId; visible surface and collision may drift apart"
+    ],
+    "stats": {
+      "specSprites": [
+        "ash_stream",
+        "courtyard_space_system",
+        "iron_tongs",
+        "slippers_pair",
+        "stove_body",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "ash_stream",
+        "courtyard_space_system",
+        "iron_tongs",
+        "slippers_pair",
+        "stove_body"
+      ],
+      "specEffects": [
+        "ash_seam_darkening",
+        "threshold_hush_glow",
+        "warm_door_glow",
+        "wet_line_drip_sheen"
+      ],
+      "extensionEffects": [
+        "ash_seam_darkening",
+        "threshold_hush_glow",
+        "warm_door_glow",
+        "wet_line_drip_sheen"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 8,
+        "walkableZones": 1,
+        "occludingFrames": 2,
+        "emptyHotspots": 4,
+        "anchoredRecords": 16,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 64,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 53
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 64,
+        "compositorAnchors": 1,
+        "extensionLineCount": 967,
+        "extensionViewCount": 62,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 9,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r2-ash-hair-courtyard"
+}

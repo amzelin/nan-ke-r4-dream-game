@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "slug": "r3r3-giant-hand-thread-classroom",
+  "id": "r3r3-giant-hand-thread-classroom-lab",
+  "label": "R3.3 巨手穿线教室",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r3-giant-hand-thread-classroom",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "classroom_window_wall_system",
+        "giant_hand_outside",
+        "loose_thread_hotspot",
+        "plaster_bust_focus",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "classroom_window_wall_system",
+        "giant_hand_outside",
+        "loose_thread_hotspot",
+        "plaster_bust_focus"
+      ],
+      "specEffects": [
+        "blink_pulse",
+        "drag_mark_scrape",
+        "frame_wrinkle_pull",
+        "thread_pass_glint",
+        "thread_reroute"
+      ],
+      "extensionEffects": [
+        "blink_pulse",
+        "drag_mark_scrape",
+        "frame_wrinkle_pull",
+        "thread_pass_glint",
+        "thread_reroute"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 7,
+        "walkableZones": 1,
+        "occludingFrames": 4,
+        "emptyHotspots": 2,
+        "anchoredRecords": 17,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 59,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 34
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 59,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1135,
+        "extensionViewCount": 60,
+        "frameCount": 4,
+        "levelCount": 1,
+        "motionBeatCount": 7,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 6,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 3,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 5
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r3-giant-hand-thread-classroom"
+}

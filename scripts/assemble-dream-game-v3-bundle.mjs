@@ -164,6 +164,9 @@ function validateV3Source(gameSpecSource, extensionSource, { fatal, id }) {
   if (extensionSource && hasHelperRectWithoutAbsolutePosition(extensionSource)) {
     fatal.push("extensionSource uses context.helpers.rect(...) on a wrapper without nearby position: \"absolute\"; helper rect does not set positioning");
   }
+  if (extensionSource && /<V3OccludingFrame\b[\s\S]*?\b(?:left|top|width|height)=\{/.test(extensionSource)) {
+    fatal.push("extensionSource must pass V3OccludingFrame geometry as frame={{ x, y, width, height }}, not direct left/top/width/height props");
+  }
 }
 
 function hasHelperRectWithoutAbsolutePosition(source) {
@@ -543,6 +546,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   const objects = extractArrayRecords(gameSpecSource, "objects");
   const effects = extractArrayRecords(gameSpecSource, "effects");
   const levels = extractArrayRecords(gameSpecSource, "levels");
+  const exits = extractPropertyObjectRecords(gameSpecSource, "exit");
   const triggerFlags = extractQuotedValues(gameSpecSource, /\btriggerFlag\s*:\s*"([^"]+)"/g);
   const nextLevelIds = extractQuotedValues(gameSpecSource, /\bnextLevelId\s*:\s*"([^"]+)"/g);
   const colors = extractHexColors(`${gameSpecSource}\n${extensionSource}`);
@@ -570,7 +574,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   warnings.push(...particleReport.warnings);
 
   if (levels.length > 0 && compositorAnchors.length === 0 && objects.length + effects.length >= 6) {
-    warnings.push("quality gate: no geometryAnchor role \"compositor\" found; V3 scenes may fragment into loose sprites instead of one readable spatial system");
+    warnings.push("review: no geometryAnchor role \"compositor\" found; if this is a spatial-system dream, verify the scene still reads as one coherent drawing");
   }
 
   if (nonGroundWalkableZones.length > 0 && !extensionMentionsWalkables) {
@@ -589,7 +593,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
     warnings.push(`quality gate: non-ground walkableZones are not referenced by id or by walkableZones in extension; verify they are visibly drawn: ${unsignaledZones.map((zone) => zone.id).join(", ")}`);
   }
 
-  const unsyncedFlaggedZones = nonGroundWalkableZones.filter((zone) => zone.visibleWhenFlag && !sourceMentionsId(extensionSource, zone.visibleWhenFlag));
+  const unsyncedFlaggedZones = nonGroundWalkableZones.filter((zone) => zone.visibleWhenFlag && !sourceMentionsToken(extensionSource, zone.visibleWhenFlag));
   if (unsyncedFlaggedZones.length > 0) {
     warnings.push(`quality gate: flagged walkableZones use visibleWhenFlag values that extension does not mention; animation and collision timing may drift: ${unsyncedFlaggedZones.map((zone) => `${zone.id ?? "unknown"}:${zone.visibleWhenFlag}`).join(", ")}`);
   }
@@ -608,18 +612,19 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
   }
 
   if (levels.length <= 1 && triggerFlags.length <= 1 && nextLevelIds.length === 0 && objects.length < 6 && effects.length < 3) {
-    warnings.push("quality gate: candidate appears thin for a playable dream; check whether it has enough setup, main change, and aftermath/exploration density");
+    warnings.push("review: compact single-space candidate; judge source fidelity and scene completion before adding any extra mechanic or object");
   }
   if (levels.length === 1 && triggerFlags.length <= 2 && nextLevelIds.length === 0 && objects.length <= 5 && effects.length <= 3) {
-    warnings.push("quality gate: single-space candidate is compact; this can be valid, but verify it does not feel like one interaction plus a short effect");
-  }
-
-  if (lineCount < 360 || extensionViewCount < 28 || colors.length < 10) {
-    warnings.push(`quality gate: extension looks visually sparse (lines:${lineCount}, views:${extensionViewCount}, colors:${colors.length}); verify readability and detail before scoring`);
+    warnings.push("review: single-space candidate is compact; this is acceptable when the dream image is complete, otherwise rerun expression rather than add filler");
   }
 
   if (helperRectCount > 0 && compositorAnchors.length === 0) {
-    warnings.push("quality gate: extension uses positioned helper rects without a compositor anchor; layout may be technically valid but hard to read as a unified place");
+    warnings.push("review: extension uses positioned helper rects without a compositor anchor; verify the scene is still visually unified");
+  }
+
+  const rightEdgeTransitionExits = exits.filter((exit) => !exit.disabled && exit.nextLevelId && Number(exit.x) >= 850);
+  if (rightEdgeTransitionExits.length > 0) {
+    warnings.push(`review: transition exits near the far right edge should be verified as visible dream thresholds rather than default side exits: ${rightEdgeTransitionExits.map((exit) => exit.label ?? exit.nextLevelId ?? "unknown").join(", ")}`);
   }
 
   return {
@@ -635,6 +640,7 @@ function analyzeV3QualityGate(gameSpecSource, extensionSource) {
       motionBeatCount: triggerFlags.length + effects.filter((effect) => effect.triggerFlag).length,
       nonGroundWalkableZones: nonGroundWalkableZones.length,
       objectCount: objects.length,
+      rightEdgeTransitionExitCount: rightEdgeTransitionExits.length,
       scaleAnchorWarnings: scaleReport.warnings.length,
       scaleKeywordRecords: scaleReport.stats.scaleKeywordRecords,
       largeSubjectAnchors: scaleReport.stats.largeSubjectAnchors,
@@ -855,6 +861,11 @@ function recordText(record) {
 
 function sourceMentionsId(source, id) {
   return new RegExp(`["'\`]${escapeRegExp(id)}["'\`]`).test(String(source));
+}
+
+function sourceMentionsToken(source, token) {
+  const escaped = escapeRegExp(token);
+  return new RegExp(`["'\`]${escaped}["'\`]|\\b${escaped}\\b`).test(String(source));
 }
 
 function countPattern(source, pattern) {

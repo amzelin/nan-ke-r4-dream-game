@@ -1,0 +1,28 @@
+{
+  "slug": "r3lite-cinema-station-three-scenes",
+  "id": "r3lite-cinema-station-three-scenes-lab",
+  "label": "R3.2 影院银幕后车站",
+  "renderer": "v3",
+  "status": "candidate",
+  "aliases": [
+    "r3lite-cinema-station-three-scenes"
+  ],
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "notes": {
+    "promptVersion": "P3-r3-lite-scene-first-2026-05-23a",
+    "directorSource": "docs/generated/dream-game-v3-drafts/r3lite-cinema-station-three-scenes/director.json",
+    "directorVersion": "2026-05-23-v3-lite-scene-first-director",
+    "v3ContractVersion": "C3-r3-lite-scene-first-2026-05-23a",
+    "v3ContractMode": "base-engineering-contract",
+    "assembler": "scripts/assemble-dream-game-v3-bundle.mjs",
+    "boundary": "V3 bundle only. Do not use the v2 stable generator or v2 stable generated output path.",
+    "generatedBy": "scripts/generate-dream-game-v3-bundle.mjs",
+    "apiMode": "responses",
+    "model": "gpt-5.4-medium",
+    "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3lite-cinema-station-three-scenes",
+    "sourceDiscipline": "V3 draft source only; assemble separately with scripts/assemble-dream-game-v3-bundle.mjs."
+  }
+}

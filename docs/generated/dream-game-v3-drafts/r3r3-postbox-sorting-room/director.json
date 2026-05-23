@@ -1,0 +1,364 @@
+{
+  "slug": "r3r3-postbox-sorting-room",
+  "id": "r3r3-postbox-sorting-room-lab",
+  "label": "R3.3 邮筒分拣室",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我在一间很窄的邮局大厅里，柜台很低，墙上却有一只特别大的红色邮筒口，像一张闭着的嘴。大厅里没有工作人员，只有一叠空白明信片和一个很重的圆形邮戳。每次我把邮戳举起来，墙上的邮筒口都会轻轻吸气，柜台上的纸边被吸得发抖。我给一张空白明信片盖章后，邮筒口没有直接打开，而是先露出一条黄色灯缝，灯缝里有许多信封像鱼一样横着游过去。等我靠近灯缝，整面墙向内翻转，我不是进入另一间办公室，而是进入邮筒里面的分拣室。里面的地面是缓慢移动的黑色传送带，信封被一只看不见的手按颜色分开，最后最小的一封信停在出口边，上面写着我的名字。",
+  "dreamCore": "A giant wall postbox mouth in a cramped hall flips inward and reveals its own sorting room.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A very narrow post office hall with a low counter.",
+      "A giant red postbox slot sits on the wall like a closed mouth.",
+      "There are no workers, only blank postcards and a heavy round stamp.",
+      "Raising the stamp makes the mouth inhale and the paper edges tremble.",
+      "Stamping a blank postcard reveals a yellow light slit before any opening.",
+      "Many envelopes swim sideways in the slit like fish.",
+      "The whole wall flips inward and becomes entry into the postbox interior.",
+      "Inside is a slow black conveyor sorting room and the smallest envelope bears the player name."
+    ],
+    "allowedReadabilityExpansion": [
+      "Keep the hall side-on so the low counter and giant mouth read together.",
+      "Show the wall seam and hinge direction so the flip becomes a physical route.",
+      "Use visible conveyor edges and outlet lip so the named envelope has a clear stop point."
+    ],
+    "rejectedExpansions": [
+      "No clerk, manager, or unseen sender is added.",
+      "No extra office rooms or outdoor post office exterior are added.",
+      "No symbolic narration about identity, memory, or bureaucracy is added."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as a cramped public post hall facing one active wall.",
+    "mainSpatialRead": "The player stands at the low counter below a wall mouth that later becomes the way inside.",
+    "mustRecognize": [
+      "giant red postbox mouth",
+      "blank postcard stack",
+      "heavy round stamp",
+      "yellow slit with sideways envelopes",
+      "black conveyor sorting room"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "The low counter sits below the mouth.",
+      "The postcard stack and stamp fit in hand scale.",
+      "The player sprite is much smaller than the mouth opening."
+    ],
+    "visualReadingOrder": [
+      "Read the narrow hall and giant mouth.",
+      "Read the postcard stack and stamp on the low counter.",
+      "Read the slit opening, wall flip, and inner conveyor room."
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "threshold_viewpoint_shift",
+    "coreSpace": "The wall mouth threshold system carries both hall and postbox interior.",
+    "phaseVsSceneReason": "The hall actions are phases of one threshold wall, but the sorting room is a real inside place reached after the wall flips.",
+    "levelCountGuidance": "few_levels",
+    "transitionRule": "Every transition comes from stamping, the slit reveal, or the wall turning into the route."
+  },
+  "scenePlan": [
+    {
+      "id": "narrow-post-hall",
+      "role": "core",
+      "place": "A very narrow post office hall at a low counter facing the mouth wall.",
+      "coreSpaceRead": "A shallow side-on room with one dominant red mouth above the counter.",
+      "largestShape": "The closed red mouth slot on the wall.",
+      "scaleIntent": "The mouth feels too large for the cramped hall.",
+      "scaleReference": [
+        "Low counter",
+        "postcard stack",
+        "round stamp"
+      ],
+      "layers": {
+        "background": "Plain wall and narrow hall shell.",
+        "midground": "Low counter under the mouth.",
+        "ground": "Tight floor strip for the player.",
+        "world": "Mouth wall system with slit state.",
+        "foreground": "Optional close counter edge for cramped framing."
+      },
+      "mainInteraction": {
+        "focus": "The heavy round stamp beside the blank postcards.",
+        "playerGesture": "Pick up the stamp, then stamp one blank postcard.",
+        "preRead": "The mouth is shut and the paper stack is still.",
+        "worldResponse": "Raising the stamp causes a soft inhale, then stamping reveals a yellow slit with swimming envelopes.",
+        "responseFrames": [
+          "Stamp lifts and paper edges start trembling.",
+          "The mouth seam breathes and a thin yellow slit appears.",
+          "Envelope silhouettes glide sideways in the slit."
+        ],
+        "playableConsequence": "The wall becomes an active threshold that can be approached for entry."
+      },
+      "visualRisk": "If the slit is too small or the inhale too weak, the hall will feel static and the response will not read.",
+      "mustShow": [
+        "narrow hall",
+        "low counter",
+        "giant red mouth",
+        "blank postcards",
+        "heavy round stamp",
+        "paper trembling",
+        "yellow slit with sideways envelopes"
+      ]
+    },
+    {
+      "id": "postbox-sorting-room",
+      "role": "closure",
+      "place": "The inside of the postbox as a sorting room.",
+      "coreSpaceRead": "A dark interior chamber where the floor itself is a slow black conveyor.",
+      "largestShape": "The long black conveyor belt floor.",
+      "scaleIntent": "The player is small inside a machine-sized cavity.",
+      "scaleReference": [
+        "Player beside belt edge",
+        "envelopes crossing lanes",
+        "exit lip at room end"
+      ],
+      "layers": {
+        "background": "Interior red shell and outlet frame.",
+        "midground": "Envelope lanes and sorting area.",
+        "ground": "Walkable belt edge or narrow fixed side strip.",
+        "world": "Conveyor motion and invisible-hand sorting beats.",
+        "foreground": "Occluding frame of the mouth shell or belt guard."
+      },
+      "mainInteraction": {
+        "focus": "Approach the outlet edge where the smallest envelope is carried last.",
+        "playerGesture": "Step in after the wall flips and move with the belt read toward the outlet side.",
+        "preRead": "Envelopes move slowly while unseen sorting pressure separates them by color.",
+        "worldResponse": "The smallest envelope is allowed to stop at the outlet lip and shows the player's name.",
+        "responseFrames": [
+          "Wall finishes flipping and the conveyor room is revealed.",
+          "Envelopes are pressed into color groups by invisible downward forces.",
+          "The smallest envelope halts alone at the exit edge with the name visible."
+        ],
+        "playableConsequence": "The dream resolves on the named envelope as the final readable afterimage."
+      },
+      "visualRisk": "If the belt and side strip are not clearly distinguished, the player may seem to stand on moving air.",
+      "mustShow": [
+        "inside the postbox",
+        "slow black conveyor floor",
+        "invisible sorting by color",
+        "smallest envelope at outlet",
+        "player name on the envelope"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "mouth_wall_system",
+    "dominantFrame": "The hall wall, giant mouth, yellow slit, and inward flip are one coherent threshold painting.",
+    "ownsInternalSubjects": [
+      "mouth seam",
+      "yellow slit",
+      "envelope silhouettes in the slit",
+      "wall hinge and flipped interior face"
+    ],
+    "stateFlags": [
+      "stamp_raised",
+      "card_stamped",
+      "slit_revealed",
+      "wall_flipped"
+    ],
+    "hotspotsOnlyObjects": [
+      "postcard stack",
+      "round stamp"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "separate floating slit sprite",
+      "duplicate envelope fish outside the wall system",
+      "extra portal frame not present in the wall"
+    ],
+    "whyOneCompositor": "The threshold depends on one wall object changing state, clipping itself, and revealing internal motion without breaking the room read."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "door"
+    ],
+    "frame": "The room shell is a narrow hall wall whose face can hinge inward along a readable seam.",
+    "inside": "The player side is the low counter zone with a shallow floor strip and hand-scale props.",
+    "outside": "The other side is not another office but the red shell interior and sorting belt cavity.",
+    "occlusion": "The wall frame must clip the slit envelopes before entry and the mouth shell must partially occlude the sorting room after the flip.",
+    "movingParts": [
+      "mouth inhale seam",
+      "yellow slit opening",
+      "wall inward flip",
+      "conveyor belt floor",
+      "sorted envelope flow"
+    ],
+    "scaleReferences": [
+      "counter height",
+      "stamp diameter",
+      "belt edge",
+      "envelope sizes"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The wall must become a physically readable route into the postbox interior.",
+    "beforeCarrier": "The mouth wall in front of the player.",
+    "originSurface": "The lower wall seam beneath the mouth and slit.",
+    "continuousGrowthFrames": [
+      "Flat wall above the counter with shut seam.",
+      "Yellow slit reveals and the wall face loosens from its lower seam.",
+      "The wall panel flips inward and reads as a sloped entry floor into the sorting room."
+    ],
+    "afterAffordance": "path",
+    "unlockFlag": "slit_revealed",
+    "playerRoute": "The player crosses the counter-side boundary and steps down into the conveyor room edge.",
+    "visualCollisionMapping": "Walkable zones must sit on the visible flipped wall panel and then on a visible side strip or belt edge inside.",
+    "nextInteractionPosition": "Near the outlet edge where the smallest envelope can stop."
+  },
+  "motionPlan": [
+    {
+      "id": "stamp-inhale",
+      "trigger": "stamp_raised",
+      "movingSubject": "The mouth wall and loose paper edges.",
+      "pathOrChange": "The mouth seam subtly contracts inward while postcard corners flutter toward it.",
+      "timing": "light_push",
+      "readableFrames": [
+        "Stamp lifts from counter.",
+        "Paper edges tremble toward the wall.",
+        "The mouth settles but remains expectant."
+      ],
+      "resultingState": "The player understands the stamp controls the wall breath.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "slit-reveal",
+      "trigger": "card_stamped",
+      "movingSubject": "The mouth seam and inner envelope silhouettes.",
+      "pathOrChange": "A yellow slit opens across the mouth and small envelopes glide sideways behind it.",
+      "timing": "door_open",
+      "readableFrames": [
+        "Stamped card contact.",
+        "Thin yellow line opens.",
+        "Envelope fish cross the slit."
+      ],
+      "resultingState": "The wall is now a visible threshold with interior activity.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "wall-flip-entry",
+      "trigger": "player_near_slit",
+      "movingSubject": "The whole wall panel.",
+      "pathOrChange": "The wall rotates inward from the lower seam and becomes the entry path into the postbox interior.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "Player reaches the slit.",
+        "Wall tilts inward and exposes red shell depth.",
+        "The panel finishes as a sloped route to the sorting room."
+      ],
+      "resultingState": "The player can traverse into the inside room.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "sorting-final-envelope",
+      "trigger": "entered_sorting_room",
+      "movingSubject": "The conveyor flow and smallest envelope.",
+      "pathOrChange": "Envelopes drift across the black belt, invisible sorting presses separate colors, and the smallest envelope stops at the outlet lip.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "Mixed envelopes move on the belt.",
+        "Color groups are pressed apart by unseen force.",
+        "The smallest envelope halts with the player name visible."
+      ],
+      "resultingState": "The final named envelope becomes the room's focal endpoint.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Raise the round stamp.",
+      "visibleChange": "The mouth inhales and paper edges tremble.",
+      "responseMode": "motion",
+      "stateFlag": "stamp_raised",
+      "persistent": false
+    },
+    {
+      "action": "Stamp one blank postcard.",
+      "visibleChange": "A yellow slit opens in the mouth and envelopes swim across it.",
+      "responseMode": "transformation",
+      "stateFlag": "slit_revealed",
+      "persistent": true
+    },
+    {
+      "action": "Walk close to the slit.",
+      "visibleChange": "The wall flips inward and becomes a route inside.",
+      "responseMode": "space_rewrite",
+      "stateFlag": "wall_flipped",
+      "persistent": true
+    },
+    {
+      "action": "Enter the sorting room and approach the outlet edge.",
+      "visibleChange": "The smallest envelope stops and reveals the player name.",
+      "responseMode": "group_behavior",
+      "stateFlag": "name_envelope_arrived",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "hall_shell",
+      "purpose": "Draw the narrow hall, low counter, and floor strip.",
+      "state": "always"
+    },
+    {
+      "id": "mouth_wall_system",
+      "purpose": "Draw the giant red mouth wall, slit, envelope silhouettes, and wall flip states.",
+      "state": "always"
+    },
+    {
+      "id": "postcard_stack",
+      "purpose": "Draw the blank postcard pile and stamped-card pickup point.",
+      "state": "always"
+    },
+    {
+      "id": "round_stamp",
+      "purpose": "Draw the heavy circular stamp and its lifted or resting poses.",
+      "state": "always"
+    },
+    {
+      "id": "sorting_room_system",
+      "purpose": "Draw the postbox interior shell, belt edge, outlet lip, and final named envelope stop.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "paper_suction_tremble",
+      "trigger": "stamp_raised",
+      "visualJob": "Attach flutter motion to postcard edges and nearby paper corners toward the mouth."
+    },
+    {
+      "id": "slit_glow_envelope_flow",
+      "trigger": "slit_revealed",
+      "visualJob": "Attach yellow light and sideways envelope silhouettes inside the mouth slit."
+    },
+    {
+      "id": "belt_sorting_pressure",
+      "trigger": "entered_sorting_room",
+      "visualJob": "Attach moving belt scroll and invisible downward sorting nudges to envelope groups."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Make the hall readable first, then let one threshold wall object breathe, reveal its slit, flip into a visible route, and hand off to a conveyor-room endpoint.",
+    "avoid": [
+      "Do not turn the mouth into a generic glowing portal.",
+      "Do not make the interior a separate office or warehouse.",
+      "Do not hide walkable support under invisible collision.",
+      "Do not scatter slit envelopes as independent room props."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Stamping a blank postcard reveals the slit, then proximity makes the whole wall flip into an entry path.",
+    "weakPoint": "The route transition can become confusing if the wall seam, hinge, and new footing are not visually aligned.",
+    "doNotOvergeneralize": "This should stay a specific postbox-threshold dream, not a reusable secret-door platformer."
+  }
+}

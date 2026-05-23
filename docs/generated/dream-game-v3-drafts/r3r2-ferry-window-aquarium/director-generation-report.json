@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3r2-ferry-window-aquarium",
+  "id": "r3r2-ferry-window-aquarium-lab",
+  "label": "R3.2 轮渡圆窗鱼缸",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3r2-ferry-window-aquarium/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3r2-ferry-window-aquarium"
+}

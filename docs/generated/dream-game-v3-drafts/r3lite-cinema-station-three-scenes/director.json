@@ -1,0 +1,330 @@
+{
+  "slug": "r3lite-cinema-station-three-scenes",
+  "id": "r3lite-cinema-station-three-scenes-lab",
+  "label": "R3.2 影院银幕后车站",
+  "directorVersion": "2026-05-23-v3-lite-scene-first-director",
+  "sourceDreamText": "梦到自己半夜来到一座老电影院，叙事必须有三个真实场景。第一场景在电影院门口和售票厅，雨水从霓虹招牌下面落下来，海报上的女主角偶尔眨眼，售票窗口里伸出一张被水浸湿的电影票。拿到票之后，售票厅尽头的厚重帘子自己掀开。第二场景是在放映厅里，观众席很空，座椅像缓慢的潮水一样一排排起伏，银幕里不是电影，而是一个深夜火车站的站台灯。走近银幕时，放映机光束变成一条能穿过去的白雾走廊。第三场景是在银幕后面的火车站月台，电影院的红帘还挂在站台入口，远处列车没有车身，只有一排灯从雾里靠近。回头看时，银幕变成了车站时刻表，上面只剩自己的名字。",
+  "dreamCore": "An old cinema opens into a station platform through the screen itself.",
+  "literalAnchors": [
+    "Rain falls under a neon cinema sign.",
+    "A poster heroine sometimes blinks.",
+    "A wet ticket extends from the booth.",
+    "A heavy curtain at the lobby end lifts by itself.",
+    "Nearly empty seats rise and sink like a slow tide.",
+    "The screen shows station platform lamps instead of a film.",
+    "The projector beam becomes a white fog corridor you can pass through.",
+    "Behind the screen is a station platform with a red cinema curtain and a bodiless train made only of lights."
+  ],
+  "readabilityThesis": {
+    "firstViewport": "Show the cinema entrance, ticket hall depth, rain line, booth, poster, and the far curtain in one read.",
+    "coreObject": "The cinema-to-screen boundary system carries the dream.",
+    "scaleReference": [
+      "Door, booth window, seat rows.",
+      "Curtain height, screen size, platform lamps."
+    ],
+    "wholePicture": "Each place is centered on one strong framed depth axis that ends at the next threshold."
+  },
+  "continuityStrategy": {
+    "mode": "multi_space_sequence",
+    "phaseVsSceneReason": "The lobby, projection hall, and rear platform are three real places, while their motions are local phases inside each place.",
+    "levelCountGuidance": "few_levels"
+  },
+  "scenePlan": [
+    {
+      "id": "cinema-lobby",
+      "role": "core",
+      "place": "Cinema entrance and ticket hall at midnight.",
+      "finishedSceneRead": "Foreground rain and sign frame the doorway, midground booth and poster flank the hall, and the far curtain closes the depth line.",
+      "mainSubject": "The wet ticket at the booth and the curtain beyond it.",
+      "mainInteraction": {
+        "focus": "The ticket reaching out from the booth window.",
+        "playerGesture": "Approach and take the ticket.",
+        "preRead": "Rain falls, the poster blinks at intervals, and the curtain stays shut at the hall end.",
+        "worldResponse": "The ticket is claimed and the heavy curtain lifts on its own to reveal the projection hall entrance.",
+        "responseFrames": [
+          "Ticket extends from dark booth.",
+          "Hand contact and wet ticket pull.",
+          "Far curtain rises and opens the route."
+        ],
+        "playableConsequence": "A new route opens into the next real scene."
+      },
+      "mustShow": [
+        "Rain under neon sign.",
+        "Blinking poster heroine.",
+        "Wet ticket from the booth.",
+        "Self-lifting heavy curtain."
+      ]
+    },
+    {
+      "id": "projection-hall",
+      "role": "threshold",
+      "place": "Nearly empty screening room.",
+      "finishedSceneRead": "Foreground aisle leads into low seat waves, the projector beam cuts the room, and the screen holds distant station lamps.",
+      "mainSubject": "The screen and projector beam changing into a passable corridor.",
+      "mainInteraction": {
+        "focus": "The screen image and the beam path before it.",
+        "playerGesture": "Walk down the aisle and approach the screen.",
+        "preRead": "Seat rows slowly rise and sink, and the screen shows platform lamps instead of a film.",
+        "worldResponse": "The beam thickens into a white fog corridor aligned to the screen and becomes the passable threshold.",
+        "responseFrames": [
+          "Thin projector beam over moving seats.",
+          "Beam widens into dense white mist.",
+          "Screen plane opens as a traversable corridor."
+        ],
+        "playableConsequence": "The screen becomes the route into the station platform."
+      },
+      "mustShow": [
+        "Nearly empty hall.",
+        "Seats moving like a slow tide.",
+        "Station platform lamps on the screen.",
+        "Passable white fog corridor."
+      ]
+    },
+    {
+      "id": "rear-platform",
+      "role": "closure",
+      "place": "Train platform behind the cinema screen.",
+      "finishedSceneRead": "The red curtain hangs at the entry behind you, fog fills the track depth, and the approaching train is only a row of lights.",
+      "mainSubject": "The bodiless train lights ahead and the turned-back screen-timetable behind.",
+      "mainInteraction": {
+        "focus": "The rearward look back toward the former screen.",
+        "playerGesture": "Advance slightly toward the lights, then turn back.",
+        "preRead": "The red cinema curtain still marks the platform entrance and the train lights approach through fog with no visible body.",
+        "worldResponse": "Looking back converts the screen into a station timetable that shows only the player's own name.",
+        "responseFrames": [
+          "Platform with red curtain and distant lights.",
+          "Lights come nearer through fog without a train body.",
+          "Backward view reveals timetable with only one name."
+        ],
+        "playableConsequence": "The final viewpoint change seals the dream image without adding another level."
+      },
+      "mustShow": [
+        "Red cinema curtain at platform entrance.",
+        "Train with no body, only lights.",
+        "Foggy approach.",
+        "Timetable showing only the player's name."
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "cinema_screen_station_system",
+    "owns": [
+      "lobby depth axis, booth ticket, far curtain, projection hall screen, beam corridor, rear platform entry curtain, and backward timetable state"
+    ],
+    "hotspotsOnly": [
+      "poster blink",
+      "ticket grab point"
+    ]
+  },
+  "spatialSystem": {
+    "frameOrBoundary": "Curtain and screen are the key boundaries.",
+    "insideOutsideRelation": "Each scene looks down one deep axis toward the next boundary so the shift stays legible.",
+    "occlusionNeed": "foreground_frame"
+  },
+  "playableSpace": {
+    "needed": true,
+    "sourceSurface": "The projector beam and screen face.",
+    "afterAffordance": "bridge",
+    "whyItBelongs": "It is the dream's exact way to cross from the hall into the rear platform."
+  },
+  "motionPlan": [
+    {
+      "id": "poster-blink",
+      "trigger": "scene_idle_lobby",
+      "movingSubject": "Poster heroine face.",
+      "change": "Eyes close and reopen within the wall poster frame.",
+      "readableFrames": [
+        "Still poster stare.",
+        "Single blink.",
+        "Still poster stare again."
+      ],
+      "motionLaw": "attached"
+    },
+    {
+      "id": "ticket-offer",
+      "trigger": "scene_idle_lobby",
+      "movingSubject": "Wet ticket from booth.",
+      "change": "Ticket slides outward from booth darkness toward the player edge.",
+      "readableFrames": [
+        "Ticket hidden inside booth.",
+        "Ticket edge appears under window.",
+        "Full ticket offered outward."
+      ],
+      "motionLaw": "slide"
+    },
+    {
+      "id": "curtain-lift",
+      "trigger": "wet_ticket_taken",
+      "movingSubject": "Heavy lobby curtain.",
+      "change": "Curtain rises from floor-seal to open upper fold.",
+      "readableFrames": [
+        "Curtain closed.",
+        "Curtain lifting with weight.",
+        "Projection hall opening visible."
+      ],
+      "motionLaw": "slide"
+    },
+    {
+      "id": "seat-tide",
+      "trigger": "scene_idle_hall",
+      "movingSubject": "Seat rows.",
+      "change": "Rows rise and sink in a slow traveling wave from near to far.",
+      "readableFrames": [
+        "Rows level.",
+        "Mid rows crest while others dip.",
+        "Wave shifts onward."
+      ],
+      "motionLaw": "connectedMotion"
+    },
+    {
+      "id": "beam-corridor-form",
+      "trigger": "approach_screen_zone",
+      "movingSubject": "Projector beam.",
+      "change": "Beam thickens from a narrow light ray into a walkable fog corridor reaching the screen.",
+      "readableFrames": [
+        "Thin beam.",
+        "Wide mist beam.",
+        "Solid corridor through screen."
+      ],
+      "motionLaw": "material_flow"
+    },
+    {
+      "id": "train-lights-approach",
+      "trigger": "scene_idle_platform",
+      "movingSubject": "Train light row.",
+      "change": "A row of lights advances through fog without any visible carriage mass.",
+      "readableFrames": [
+        "Small distant lights.",
+        "Larger lights in denser fog.",
+        "Near lights with still no train body."
+      ],
+      "motionLaw": "background_scroll"
+    },
+    {
+      "id": "screen-to-timetable",
+      "trigger": "look_back_platform",
+      "movingSubject": "Former screen surface.",
+      "change": "The rearward screen view resolves into a station timetable containing only the player's name.",
+      "readableFrames": [
+        "Screen backside read.",
+        "Grid and text emerge.",
+        "Only one name remains."
+      ],
+      "motionLaw": "intentional_break"
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Take the wet ticket.",
+      "visibleChange": "The far curtain lifts open.",
+      "stateFlag": "wet_ticket_taken"
+    },
+    {
+      "action": "Approach the screen.",
+      "visibleChange": "The projector beam becomes a passable fog corridor.",
+      "stateFlag": "approach_screen_zone"
+    },
+    {
+      "action": "Turn back on the platform.",
+      "visibleChange": "The screen becomes a timetable with only your name.",
+      "stateFlag": "look_back_platform"
+    }
+  ],
+  "visualInventory": {
+    "sprites": [
+      {
+        "id": "cinema_screen_station_system",
+        "purpose": "Draw the three framed spaces, boundary states, and major threshold changes."
+      },
+      {
+        "id": "seat_wave_rows",
+        "purpose": "Draw connected seat-row tide motion in the hall."
+      },
+      {
+        "id": "train_light_row",
+        "purpose": "Draw the bodiless approaching train as lights in fog."
+      }
+    ],
+    "effects": [
+      {
+        "id": "neon_rain_sheet",
+        "trigger": "scene_idle_lobby",
+        "visualJob": "Rain falls from the sign edge at the entrance zone."
+      },
+      {
+        "id": "projector_fog_beam",
+        "trigger": "approach_screen_zone",
+        "visualJob": "White beam grows from projector to screen corridor in the hall center."
+      },
+      {
+        "id": "platform_track_fog",
+        "trigger": "scene_idle_platform",
+        "visualJob": "Fog sits along the track depth around the approaching light row."
+      }
+    ]
+  },
+  "engineNeeds": [
+    "heroCompositor",
+    "occludingFrames",
+    "walkableZones",
+    "timelineMotion",
+    "connectedMotion",
+    "attachedEffects"
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Build three authored spaces linked by stateful thresholds, with the screen-boundary system owning the major visual conversions and the beam becoming the only transformed route.",
+    "avoid": [
+      "Do not turn this into a generic side-scrolling platformer.",
+      "Do not split the screening room into separate levels for seat motion and beam change.",
+      "Do not replace the train-of-lights with a normal train body."
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Taking the wet ticket opens the distant curtain and reorients the whole lobby depth at once.",
+    "weakPoint": "The screen crossing must stay readable as a surface-to-route change rather than a magical teleport cut.",
+    "doNotOvergeneralize": "This is a specific cinema-screen threshold dream, not a reusable haunted theater template."
+  },
+  "spatialSystemRecipe": {
+    "frameOrBoundary": "Curtain and screen are the key boundaries.",
+    "insideOutsideRelation": "Each scene looks down one deep axis toward the next boundary so the shift stays legible.",
+    "occlusionNeed": "foreground_frame"
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "sourceSurface": "The projector beam and screen face.",
+    "afterAffordance": "bridge",
+    "whyItBelongs": "It is the dream's exact way to cross from the hall into the rear platform."
+  },
+  "spriteList": [
+    {
+      "id": "cinema_screen_station_system",
+      "purpose": "Draw the three framed spaces, boundary states, and major threshold changes."
+    },
+    {
+      "id": "seat_wave_rows",
+      "purpose": "Draw connected seat-row tide motion in the hall."
+    },
+    {
+      "id": "train_light_row",
+      "purpose": "Draw the bodiless approaching train as lights in fog."
+    }
+  ],
+  "effectList": [
+    {
+      "id": "neon_rain_sheet",
+      "trigger": "scene_idle_lobby",
+      "visualJob": "Rain falls from the sign edge at the entrance zone."
+    },
+    {
+      "id": "projector_fog_beam",
+      "trigger": "approach_screen_zone",
+      "visualJob": "White beam grows from projector to screen corridor in the hall center."
+    },
+    {
+      "id": "platform_track_fog",
+      "trigger": "scene_idle_platform",
+      "visualJob": "Fog sits along the track depth around the approaching light row."
+    }
+  ]
+}

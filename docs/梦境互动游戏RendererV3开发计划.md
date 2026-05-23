@@ -1,9 +1,21 @@
 # 梦境互动游戏 Renderer V3 开发计划
 
-状态：Phase 6.7 正在收束 C3-motion-law；能力卡不作为默认生成节点
-最后更新：2026-05-22
+状态：R3.2 收束完成前；下一阶段转入 Runtime R4
+最后更新：2026-05-23
 
-本文只规划 PixelDream Renderer V3。它不修改旧视频/Veo 链路，不替换当前 `PixelDream Renderer v2` 主线，不直接改变 prompt baseline，也不把 Phaser 接入产品主线。
+本文只规划 PixelDream Renderer V3 / PixelDream Runtime Core。它不修改旧视频/Veo 链路，不替换当前 `PixelDream Renderer v2` 主线，不直接改变 prompt baseline，也不把 Phaser 接入产品主线。
+
+当前架构目标补充：
+
+```text
+PixelDream 的目标不是把画面做得“像 Phaser”，
+而是拥有 Phaser 级别的游戏世界结构：
+统一坐标、统一物理、统一动画时钟、统一渲染层级。
+
+PixelDream 的产品特点不是让 LLM 随意写网页组件，
+而是让 LLM 在受 runtime 约束的游戏结构里，
+写出能稳定运行、可理解、可交互、可评分迭代的梦境小游戏。
+```
 
 命名约定：
 
@@ -21,34 +33,39 @@
 路线阶段：
 
 - `R3`：当前正在研发的 Renderer V3。目标是把 v2 的生成纪律和 Phaser 启发的底层能力合并起来。
-- `R4`：下一阶段候选方向，先解决画面质感和可读性，包括关键物体识别、材质层次、光影氛围、空间厚度和细节密度。
+- `R4`：下一阶段主线，转向 Phaser 级 PixelDream Runtime Core，而不是继续给 View renderer 打补丁。详见 `docs/梦境互动游戏RuntimeR4开发计划.md`。
 - `R5`：更远阶段候选方向，研究“通用运动事件 / 轻物理表达”。它不是足球系统，而是让梦里出现射门、投掷、坠落、滚动、撞击、飞过、被吸入、被推出等动作事件时，可以有更可信的互动和反馈。
 
-`R4 / R5` 目前只是路线标记，不代表已经新建 renderer 文件，也不改变当前 V3 主线。当前顺序仍然是：先让 R3 能稳定达到优秀 v2 样本水准，再进入 R4 画面质感；R5 不提前实现，避免把系统复杂度推得太高。
+`R4 / R5` 目前只是路线标记，不代表已经新建正式产品 runtime。当前顺序是：先提交当前 R3/R3.2 成果作为 checkpoint，再在隔离目录启动 R4 runtime lab。R5 不提前实现，避免把系统复杂度推得太高。
 
 ## 1. 目标
 
 Renderer V3 的目标可以简化为：
 
 ```text
-V3 = V2 生成纪律 + Phaser 式底层能力吸收
+V3 = V2 生成纪律 + Phaser 级游戏世界 runtime 能力
 ```
 
 更完整地说：
 
 ```text
 继承 PixelDream v2 的稳定结构
-+ 吸收 Phaser 实验中验证过的底层能力
++ 吸收 Phaser 实验中验证过的底层结构
++ 建立统一坐标、统一物理、统一动画时钟、统一渲染层级的 PixelDream Runtime Core
 + 建立 V3 基础工程契约和研发用 renderer capability library
--> 让 LLM 在不模板化的前提下，更稳定地产出可运行、可理解、动作更流畅的梦境小游戏
+-> 让 LLM 在不模板化的前提下，产出能被 runtime 稳定执行的梦境小游戏
 ```
 
-这里的 Phaser 吸收不是把 Phaser 作为正式 runtime 接入 App，也不是让 LLM 直接写 Phaser 工程。它的含义是：把 Phaser 实验里证明有效的手感、碰撞、遮挡、timeline、粒子和 debug 思路，重写成 PixelDream Renderer V3 的稳定能力。
+这里的 Phaser 吸收不是把 Phaser 作为正式 runtime 接入 App，也不是让 LLM 直接写 Phaser 工程。它的含义是：把 Phaser 实验里证明有效的 game loop、scene graph、physics/collision、camera、timeline、粒子、depth 和 debug 思路，重写成 PixelDream Runtime Core / Renderer V3 的稳定能力。
+
+这也意味着：像素边缘、锯齿感、颗粒感都只是表现层结果，不是目标本身。真正目标是游戏世界内部不再像一组 UI View 临时拼装，而是所有场景物体、玩家、碰撞、热点、特效和转场都服从同一套 runtime 规则。
 
 成功标准：
 
 - V3 兼容 v2 已有优秀样本，不能破坏 `midnight-photo-studio`、`saturn-highway-v2`、`night-bus-sea-window-runtime-v6` 等参考样本。
 - V3 至少跑通 2-3 个能力切片：可走表面、遮挡框架、持续动画/特效。
+- V3 必须逐步具备 Phaser 级结构能力：统一 world coordinate、统一 collision/physics、统一 game clock、统一 render graph/layer。
+- LLM 不能绕过 runtime 随意拼 UI；它生成的 spec / extension 必须能挂在统一游戏世界里运行，并且失败时能从 runtime/debug/quality gate 找到原因。
 - V3 的特效和动画能力来自梦境表达，不是所有梦套同一组雾、粒子和 glow。
 - 主流程只给 LLM 一份短版 V3 工程契约；capability library 只作为研发参考和后续能力维护资料，不作为默认生成节点。
 - V3 跑通后，再回到评分数据集工作流，用用户评分持续优化 prompt / renderer / 能力卡。
@@ -1396,3 +1413,110 @@ giant-umbrella-stairwell-v3
 
 - 跑完整 mobile build。
 - 若 build 通过，先用这层质量门守住 V3 基线，再决定是否继续修 renderer 手感或重新生成更高质量样本。
+## 2026-05-22 R3.1 九梦收束测试规则
+
+当前 R3 不是继续堆能力，而是用测试收束能力边界。执行规则：
+
+1. 每轮生成 3 个梦，总计 9 个梦；每轮结束后先观察问题，再做小范围工程修正。
+2. 修正必须归因到 runtime、prompt/contract、quality gate 或单个样本边界，避免“这个改好了那个坏了”。
+3. 不把某个成功机制写成固定剧情模板。能力规则只描述工程边界，例如来源对齐、frame 裁剪、动作同源、粒子来源和方向，不规定梦必须长成某种题材。
+4. 每轮样本先入库为 `unrated`，用户试玩后再决定是否保留、优秀、隐藏或回归。
+5. 本轮暂不进入 R4 画质大改；只做 R3 收束必须的稳定性、对齐、可读性和粒子/动作边界修正。
+
+Round 1 已完成生成与初步检查：
+
+```text
+r3r1-paper-moth-library
+r3r1-rain-elevator-window
+r3r1-soup-bridge-canteen
+```
+
+Round 1 的主要工程修正是 `V3OccludingFrame` API 契约检查和 flag 使用识别修正。下一步进入 Round 2。
+
+Round 2 已完成生成与初步检查：
+
+```text
+r3r2-mask-parade-mirror
+r3r2-ferry-window-aquarium
+r3r2-ash-hair-courtyard
+```
+
+Round 2 的主要工程修正是 frame 闭合契约：声明 `occludingFrames` 后必须实际用于裁剪或被 extension 明确引用，避免“有 frame 数据但没有 frame 行为”。该规则只约束工程闭合，不限制梦境内容。
+
+Round 3 测试重点：
+- 验证 frame 闭合规则是否减少未使用 frame。
+- 补一个真实多空间/阈值转换样本，避免 R3 退化成只会单场景。
+- 补一个强主体动作样本，观察动作同源是否比 Round2 更清楚。
+
+Round 3 已完成生成与初步检查：
+
+```text
+r3r3-postbox-sorting-room
+r3r3-giant-hand-thread-classroom
+r3r3-greenhouse-map-rain
+```
+
+Round 3 的工程修正：
+- V3 director/code 生成脚本增加瞬时 `fetch failed` 重试，减少人工补跑。
+- prompt 增加 React node array key 约束，避免 warning overlay 遮挡试玩。
+- `r3r3-greenhouse-map-rain` 已做对应 key 修复，draft source 和 generated module 同步。
+
+当前 R3.1 判断：
+- 九梦测试已覆盖粒子来源、frame 闭合、可走表面、多空间转换、强主体动作、材质/尺度变化。
+- R3.1 仍应停留在收束阶段，下一步不是直接进入 R4 大改，而是让用户试玩九个候选并评分，决定哪些保留为正向样本、哪些作为回归或诊断。
+
+## 2026-05-23 R3.2 纠偏规则
+
+R3.1 九梦测试暴露了一个方向问题：能力约束和质量门已经有用，但如果继续一次性大量生成并堆叠规则，LLM 会开始像完成清单，而不是先做一个完整、明确、精致的梦境场景。
+
+后续测试规则调整为：
+
+1. 每次只跑一轮，一轮 3 个梦。
+2. 一轮结束后先试玩、截图少量观察、记录问题，再决定是否修改 prompt / contract / quality gate / runtime。
+3. 不再为了覆盖能力而强行生成楼梯、平台、桥、多场景、粒子或 frame。
+4. 平台/楼梯/桥只有在梦境叙事需要“够到、进入、观察、逃离、触发下一步”时才出现；否则它们是失败倾向。
+5. 新规则必须少而准，避免继续把 prompt 变成补丁清单。
+
+R3.2 评估优先级：
+
+1. 场景一眼可读。
+2. 核心物体明确。
+3. 画面整体完成度。
+4. 互动从核心物体自然发生。
+5. 只有梦境需要时才生成平台/楼梯/多场景。
+6. 粒子、特效和 frame 只服务表达，不作为装饰或能力展示。
+
+其中“画面整体完成度”不是单纯元素数量，而是像照相馆样本那样：空间有明确边界，主物体有细节，前中后景关系清楚，色彩和光影统一，玩家不读文字也能理解这个画面在表达什么。
+
+## 2026-05-23 R3.2 脚本落地记录
+
+本次修正只处理 V3 生成链路，不改 V2 stable、不改视频/API/App 壳。
+
+已落地：
+- `scripts/build-dream-game-v3-prompts.mjs` 切到 `P3-r3-lite-scene-first-2026-05-23a` / `C3-r3-lite-scene-first-2026-05-23a`。
+- `scripts/generate-dream-game-v3-director.mjs` 切到 `2026-05-23-v3-lite-scene-first-director`。
+- director 输出回到 scene-first：先判断真实场景、阶段、核心物体、可读空间和主动作，再给 `engineNeeds` 做短工程提示。
+- `engineNeeds` 保留 Phaser 启发能力，但明确不是 checklist：walkableZones、occludingFrames、timelineMotion、connectedMotion、attachedEffects、debugOverlay 只在梦境表达需要时出现。
+- gameSpec / extension prompt 保留 V2 discipline：heroCompositor、flag-age animation、主体绑定特效、frame clipping、可走表面与视觉同源。
+- quality gate 的部分提示从“强制补能力”改为 `review:`，避免因为警告而把单空间梦补成平台/楼梯/能力演示。
+
+当前原则：
+- Phaser 吸收仍然是 R3 的工程目标，尤其是流畅运动、局部粒子、遮挡 frame、debug overlay、碰撞手感和连接运动。
+- Prompt 默认只给短工程契约，不把能力卡、样例库或检查项全部塞给 LLM。
+- 下一轮只跑 3 个梦，先看是否恢复“照相馆式”的明确场景和整体完成度，再决定是否进入新的小修正。
+
+## 2026-05-23 R3.2 物体承载换场与源文本细节边界
+
+用户反馈指出：很多新样本的换场仍像右侧固定出口，缺少“和画面里的东西交互后进入下一场”的梦境感；同时画面细节不够生动，音乐教室里钢琴琴键跳动那种主物体细节更接近目标。
+
+本次边界修正：
+- 换场优先由可见梦境物体、空间边界或变形后的路线承载，例如银幕、快递柜、帘子、照片、门缝、镜面、包裹、窗框、身体、钥匙等。
+- `object.interaction.nextLevelId` 应优先用于“触碰某物后进入下一真实地点”；`level.exit` 只用于梦里确实存在可走入的门、路、缝、框或边界。
+- 不再接受无动机的固定右侧出口作为默认推进。quality gate 只给 review warning，不硬卡。
+- 画面生动细节不是硬性配额。只有当源梦文本出现主动对象、异常材质、反复声音、小动作、环境响应或不稳定空间时，才应实现为绑定源物体的视觉细节。
+- 这些细节不能变成统一粒子、统一 glow 或统一 idle 动画；它们必须来自梦里的物、材质、声音或空间状态。
+
+对应版本：
+- `P3-r3-lite-scene-object-transition-2026-05-23b`
+- `C3-r3-lite-scene-object-transition-2026-05-23b`
+- `2026-05-23-v3-lite-scene-object-transition-director`

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-05-22",
+  "updatedAt": "2026-05-23",
   "items": [
     {
       "runId": "runtime-v6-baseline-pressure-test",
@@ -542,6 +542,150 @@
         "Clock theater sample is marked excellent: rotation and revealed aisle progression worked without default stair/platform filler; story clarity and projection-room light expression still need improvement.",
         "Moon drip ward sample is marked regression and hidden: multi-space structure exists, but the image is hard to understand and the animation/transform meaning is unclear.",
         "Average scores include the user-provided scores; moon readability was inferred as 2 from ????? because that field was omitted."
+      ]
+    },
+    {
+      "runId": "r3-convergence-round1-2026-05-22",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "r3-convergence-round",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "r3r1-paper-moth-library",
+        "r3r1-rain-elevator-window",
+        "r3r1-soup-bridge-canteen"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Round 1 of the requested 9-dream R3 convergence test.",
+        "All three samples used the user-text to director to prompt to bundle to assemble V3 flow.",
+        "Generation used responses streaming and did not hit 524.",
+        "Paper moth library and rain elevator window looked readable in limited screenshots; soup bridge canteen is simpler and needs user playtesting.",
+        "This run exposed one API contract issue: V3OccludingFrame must receive frame={...}. The prompt, generator, and assembler now check that contract."
+      ]
+    },
+    {
+      "runId": "r3-convergence-round2-2026-05-22",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "r3-convergence-round",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "r3r2-mask-parade-mirror",
+        "r3r2-ferry-window-aquarium",
+        "r3r2-ash-hair-courtyard"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Round 2 of the requested 9-dream R3 convergence test.",
+        "All three samples generated through the current V3 director and responses flow without 524.",
+        "Ferry window aquarium had no quality-gate warnings and looked like the most stable frame-contained sample in limited screenshots.",
+        "Mask parade mirror exposed a frame-closure warning: occludingFrames were declared but not read or referenced by the extension.",
+        "After this round, the extension prompt was tightened so declared occludingFrames must be used for clipping or not declared."
+      ]
+    },
+    {
+      "runId": "r3-convergence-round3-2026-05-22",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.5",
+      "codeModel": "gpt-5.5",
+      "qualityMode": "r3-convergence-round",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "r3r3-postbox-sorting-room",
+        "r3r3-giant-hand-thread-classroom",
+        "r3r3-greenhouse-map-rain"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "Round 3 of the requested 9-dream R3 convergence test.",
+        "This round intentionally covered true multi-space conversion, strong connected subject motion, and glass/map/rain material transformation.",
+        "The supplier endpoint had multiple transient fetch failures; V3 director and bundle scripts now retry transient request errors with short backoff.",
+        "Postbox sorting room is readable and multi-space, but quality gate warns about several non-ground walkable zones.",
+        "Giant hand thread classroom has no quality-gate warnings and a clear classroom/thread first read, but the giant hand itself needs playtest confirmation.",
+        "Greenhouse map rain is readable after a manual React key repair; the prompt now requires stable keys for helper-returned node arrays."
+      ]
+    },
+    {
+      "runId": "r3-lite-scene-first-three-scene-test-2026-05-23",
+      "promptVersion": "P3-r3-lite-scene-first-2026-05-23a",
+      "promptPath": "scripts/build-dream-game-v3-prompts.mjs",
+      "activeAtRunTime": true,
+      "rendererVersion": "PixelDreamRendererV3",
+      "generatorScript": "scripts/generate-dream-game-v3-bundle.mjs",
+      "directorModel": "gpt-5.4-medium",
+      "codeModel": "gpt-5.4-medium",
+      "qualityMode": "r3-lite-scene-first-three-scene-test",
+      "transport": "responses",
+      "generatedDreamSlugs": [
+        "r3lite-cinema-station-three-scenes",
+        "r3lite-bookstore-parcel-three-scenes"
+      ],
+      "averageScores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null,
+        "overall": null
+      },
+      "bestDreams": [],
+      "regressions": [],
+      "decision": "needs-more-samples",
+      "notes": [
+        "User requested two samples only, both with narrative requiring three real scenes.",
+        "This run tests the R3.2 lite scene-first correction after R3.1 overemphasized capability coverage.",
+        "Phaser-inspired V3 capabilities remain available as engineering support, but the prompt should not force platforms, particles, or capability demos.",
+        "Cinema sample has walkable-zone and particle-source warnings that need playtest confirmation.",
+        "Bookstore parcel sample has one threshold walkable-zone sync warning that needs playtest confirmation."
       ]
     }
   ]

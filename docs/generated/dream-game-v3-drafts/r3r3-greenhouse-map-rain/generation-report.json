@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "slug": "r3r3-greenhouse-map-rain",
+  "id": "r3r3-greenhouse-map-rain-lab",
+  "label": "R3.3 温室地图雨",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r3-greenhouse-map-rain",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "occludingFrame ending-roof-occlusion has no anchorId; clipped motion may not align with its visible frame",
+      "occludingFrame ending-pot-rim-occlusion has no anchorId; clipped motion may not align with its visible frame",
+      "quality gate: broad particle-like effects can become generic full-screen texture; verify source, frame, and direction are readable: roof_rain_crawl_fx"
+    ],
+    "stats": {
+      "specSprites": [
+        "greenhouse_room_system",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "greenhouse_room_system"
+      ],
+      "specEffects": [
+        "map_river_wetline_fx",
+        "pot_growth_fx",
+        "roof_rain_crawl_fx"
+      ],
+      "extensionEffects": [
+        "map_river_wetline_fx",
+        "pot_growth_fx",
+        "roof_rain_crawl_fx"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 12,
+        "walkableZones": 2,
+        "occludingFrames": 4,
+        "emptyHotspots": 5,
+        "anchoredRecords": 16,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 73,
+        "highLuminanceCount": 7,
+        "lowLuminanceCount": 42
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 73,
+        "compositorAnchors": 2,
+        "extensionLineCount": 1178,
+        "extensionViewCount": 53,
+        "frameCount": 4,
+        "levelCount": 2,
+        "motionBeatCount": 7,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 7,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 2,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 1,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r3-greenhouse-map-rain"
+}

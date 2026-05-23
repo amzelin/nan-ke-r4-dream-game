@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [],
+    "stats": {
+      "specSprites": [
+        "classroom_window_wall_system",
+        "giant_hand_outside",
+        "loose_thread_hotspot",
+        "plaster_bust_focus",
+        "v3_empty_hotspot"
+      ],
+      "extensionSprites": [
+        "classroom_window_wall_system",
+        "giant_hand_outside",
+        "loose_thread_hotspot",
+        "plaster_bust_focus"
+      ],
+      "specEffects": [
+        "blink_pulse",
+        "drag_mark_scrape",
+        "frame_wrinkle_pull",
+        "thread_pass_glint",
+        "thread_reroute"
+      ],
+      "extensionEffects": [
+        "blink_pulse",
+        "drag_mark_scrape",
+        "frame_wrinkle_pull",
+        "thread_pass_glint",
+        "thread_reroute"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 7,
+        "walkableZones": 1,
+        "occludingFrames": 4,
+        "emptyHotspots": 2,
+        "anchoredRecords": 17,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 59,
+        "highLuminanceCount": 1,
+        "lowLuminanceCount": 34
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 59,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1136,
+        "extensionViewCount": 60,
+        "frameCount": 4,
+        "levelCount": 1,
+        "motionBeatCount": 7,
+        "nonGroundWalkableZones": 0,
+        "objectCount": 6,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 3,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 0,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 1,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 5
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}

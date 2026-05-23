@@ -14,6 +14,17 @@ export { paintCorridorPlaygroundV3AnchoredReadableV3Manifest } from "./paint-cor
 export { paintCorridorPlaygroundV3ExpressionClosureV3Manifest } from "./paint-corridor-playground-v3-expression-closure/manifest";
 export { paintCorridorPlaygroundV3ResponsesTestV3Manifest } from "./paint-corridor-playground-v3-responses-test/manifest";
 export { paintCorridorPlaygroundV3SkybrushV3Manifest } from "./paint-corridor-playground-v3-skybrush/manifest";
+export { r3liteBookstoreParcelThreeScenesV3Manifest } from "./r3lite-bookstore-parcel-three-scenes/manifest";
+export { r3liteCinemaStationThreeScenesV3Manifest } from "./r3lite-cinema-station-three-scenes/manifest";
+export { r3r1PaperMothLibraryV3Manifest } from "./r3r1-paper-moth-library/manifest";
+export { r3r1RainElevatorWindowV3Manifest } from "./r3r1-rain-elevator-window/manifest";
+export { r3r1SoupBridgeCanteenV3Manifest } from "./r3r1-soup-bridge-canteen/manifest";
+export { r3r2AshHairCourtyardV3Manifest } from "./r3r2-ash-hair-courtyard/manifest";
+export { r3r2FerryWindowAquariumV3Manifest } from "./r3r2-ferry-window-aquarium/manifest";
+export { r3r2MaskParadeMirrorV3Manifest } from "./r3r2-mask-parade-mirror/manifest";
+export { r3r3GiantHandThreadClassroomV3Manifest } from "./r3r3-giant-hand-thread-classroom/manifest";
+export { r3r3GreenhouseMapRainV3Manifest } from "./r3r3-greenhouse-map-rain/manifest";
+export { r3r3PostboxSortingRoomV3Manifest } from "./r3r3-postbox-sorting-room/manifest";
 export { schoolMoonSwingV3ScaleV3Manifest } from "./school-moon-swing-v3-scale/manifest";
 export { suspendedLanternPlatformV3MotionLawV3Manifest } from "./suspended-lantern-platform-v3-motion-law/manifest";
 export { v3AssembledSmokeV3Manifest } from "./v3-assembled-smoke/manifest";

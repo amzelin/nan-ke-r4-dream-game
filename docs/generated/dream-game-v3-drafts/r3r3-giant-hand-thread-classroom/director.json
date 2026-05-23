@@ -1,0 +1,324 @@
+{
+  "slug": "r3r3-giant-hand-thread-classroom",
+  "id": "r3r3-giant-hand-thread-classroom-lab",
+  "label": "R3.3 巨手穿线教室",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我在美术教室里，桌上摆着没画完的石膏像，窗外的天空很暗。玻璃外有一只巨大的手，比整扇窗还大，它没有敲窗，而是拿着一根绿色的线，从窗框的缝里一针一针穿进来。每穿一针，教室里的桌椅就会被线轻轻拉动一点，像被缝在地面上。黑板上的粉笔画本来是一个空圆，线经过以后，圆里出现一只眨眼的眼睛。我靠近窗边的线头，线头突然绷紧，巨手在窗外慢慢转动手腕，把窗框像布一样扯出皱褶。最后线从石膏像的嘴里穿出来，石膏像没有说话，只是把头转向窗外那只手。",
+  "dreamCore": "A giant hand sews a dark classroom inward through the window frame.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "art classroom with unfinished plaster busts on tables",
+      "dark sky outside the window",
+      "a hand larger than the whole window outside the glass",
+      "a green thread stitched through the window frame gap",
+      "each stitch drags desks and chairs slightly",
+      "an empty chalk circle becomes a blinking eye",
+      "the thread end near the window suddenly goes taut",
+      "the hand twists its wrist and wrinkles the window frame like cloth",
+      "the thread exits from a plaster bust mouth",
+      "the bust turns its head toward the hand"
+    ],
+    "allowedReadabilityExpansion": [
+      "show one clear window wall, blackboard wall, and table row",
+      "make the thread path visibly cross room objects in sequence",
+      "use slight floor anchors under furniture so the sewing pull reads"
+    ],
+    "rejectedExpansions": [
+      "no attack or escape plot",
+      "no extra people or speaking statue",
+      "no portal travel outside the classroom"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The player starts inside the classroom beside tables facing the window wall.",
+    "mainSpatialRead": "The giant hand stays outside while the green thread crosses the frame and reorders the room inside.",
+    "mustRecognize": [
+      "giant hand beyond window",
+      "green thread line",
+      "unfinished plaster bust",
+      "blackboard circle eye change"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "full classroom window",
+      "desk and chair row",
+      "plaster bust on table"
+    ],
+    "visualReadingOrder": [
+      "window with giant hand and dark sky",
+      "green thread through desks toward blackboard and bust",
+      "taut thread and warped frame result"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "the art classroom window wall and table row",
+    "phaseVsSceneReason": "All major changes happen in one room, so stitching, chalk-eye, frame warping, and bust turn are phases of the same space.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Transitions must come from thread contact, tension, and sewn room state."
+  },
+  "scenePlan": [
+    {
+      "id": "stitched-classroom",
+      "role": "core",
+      "place": "inside the art classroom facing the window and blackboard corner",
+      "coreSpaceRead": "A side-view room slice shows the window wall, table row, blackboard, and a reachable loose thread end near the window.",
+      "largestShape": "the giant hand filling the window frame from outside",
+      "scaleIntent": "The hand must dwarf the whole room opening while the player stays desk-sized.",
+      "scaleReference": [
+        "window frame height",
+        "desk legs and chair backs",
+        "plaster bust head size"
+      ],
+      "layers": {
+        "background": "dark sky beyond glass",
+        "midground": "window frame, hand, blackboard, tables, chairs, busts",
+        "ground": "classroom floor with stitch pull marks",
+        "world": "green thread path crossing the room",
+        "foreground": "near window mullion and hanging thread end occlude the player slightly"
+      },
+      "mainInteraction": {
+        "focus": "the loose green thread end near the window edge",
+        "playerGesture": "walk to the thread end and touch or pull it",
+        "preRead": "The hand keeps feeding stitches and furniture is already nudged into slight misalignment.",
+        "worldResponse": "The thread snaps taut, the hand rotates, the frame wrinkles, and the bust mouth becomes the new thread exit while the bust turns outward.",
+        "responseFrames": [
+          "loose end sways near the sill",
+          "thread straightens and furniture slides a little",
+          "window cloth-wrinkles and bust head finishes turning"
+        ],
+        "playableConsequence": "The room settles into a sewn final state with the altered eye and turned bust as the afterimage."
+      },
+      "visualRisk": "If the thread path and clipping are vague, the sewing action will look like random decoration.",
+      "mustShow": [
+        "dark sky outside the window",
+        "hand larger than the window",
+        "green thread entering through frame gaps",
+        "furniture pulled by each stitch",
+        "chalk circle becoming a blinking eye",
+        "wrinkled window frame",
+        "thread exiting bust mouth",
+        "bust head turning to the hand"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "classroom_window_wall_system",
+    "dominantFrame": "The full classroom wall system owns the window, blackboard, table row, floor anchors, and thread route.",
+    "ownsInternalSubjects": [
+      "window frame and cloth wrinkles",
+      "blackboard circle eye state",
+      "table and chair offsets",
+      "thread route through room",
+      "bust mouth exit alignment"
+    ],
+    "stateFlags": [
+      "stitch_cycle_seen",
+      "thread_touched",
+      "thread_taut",
+      "final_sewn_state"
+    ],
+    "hotspotsOnlyObjects": [
+      "loose thread end",
+      "player start lane"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate blackboard eye",
+      "duplicate furniture slide sprites",
+      "duplicate window frame wrinkles"
+    ],
+    "whyOneCompositor": "One painted room system keeps the stitch path, occlusion, and scale coherent across all chained changes."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "window",
+      "room"
+    ],
+    "frame": "The window frame and classroom wall must read as a rigid shell before becoming cloth-wrinkled.",
+    "inside": "The player side is a shallow floor strip with tables, chairs, blackboard, and one plaster bust in clear relation.",
+    "outside": "The exterior is only dark sky and the oversized hand pressing scale against the glass boundary.",
+    "occlusion": "Window mullions and frame edges clip the hand and thread entry, while tables partly hide furniture shifts and the bust partly hides the thread exit.",
+    "movingParts": [
+      "hand wrist rotation",
+      "thread insertion and tension",
+      "small desk and chair drags",
+      "blackboard eye blink",
+      "bust head turn",
+      "window frame wrinkling"
+    ],
+    "scaleReferences": [
+      "window span versus hand span",
+      "chair size versus thread thickness",
+      "bust head versus human player"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "No source object needs to become a traversable route because the dream is about altering one room by tension and view.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The player only repositions within the classroom floor lane.",
+    "visualCollisionMapping": "Use the visible floor strip and table gaps as the only walkable zone.",
+    "nextInteractionPosition": "the thread end by the window"
+  },
+  "motionPlan": [
+    {
+      "id": "stitch-feed-loop",
+      "trigger": "scene_enter",
+      "movingSubject": "giant hand and green thread",
+      "pathOrChange": "The hand feeds the thread through frame gaps in repeated inward stitches.",
+      "timing": "timelineMotion",
+      "readableFrames": [
+        "thread poised at frame seam",
+        "needle-like push through the gap",
+        "new thread segment hangs inside"
+      ],
+      "resultingState": "The room shows one more stitched segment and slight pull direction.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "furniture-sewn-pull",
+      "trigger": "stitch_cycle_seen",
+      "movingSubject": "desks and chairs",
+      "pathOrChange": "Furniture slides a small step toward the active thread line as if lightly sewn to the floor.",
+      "timing": "light_push",
+      "readableFrames": [
+        "resting classroom layout",
+        "brief drag toward thread",
+        "new offset with floor tension marks"
+      ],
+      "resultingState": "The room becomes subtly misaligned and more stitched.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "chalk-eye-awaken",
+      "trigger": "stitch_cycle_seen",
+      "movingSubject": "blackboard circle drawing",
+      "pathOrChange": "The empty chalk circle fills into an eye and blinks once after the passing thread aligns with it.",
+      "timing": "gesture",
+      "readableFrames": [
+        "empty chalk circle",
+        "iris appears",
+        "blink open"
+      ],
+      "resultingState": "An eye remains inside the chalk circle.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "taut-frame-bust-finale",
+      "trigger": "thread_touched",
+      "movingSubject": "thread, hand, window frame, and plaster bust",
+      "pathOrChange": "The thread tightens, the hand rotates outside, the frame wrinkles like cloth, and the thread reroutes out of the bust mouth as the bust turns.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "loose end near sill",
+        "straight pull and wrist turn",
+        "wrinkled frame with turned bust and mouth exit"
+      ],
+      "resultingState": "The classroom holds a final sewn pose aimed at the hand.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "watch one stitch cycle from inside the room",
+      "visibleChange": "the hand inserts another green stitch and furniture drifts slightly",
+      "responseMode": "motion",
+      "stateFlag": "stitch_cycle_seen",
+      "persistent": true
+    },
+    {
+      "action": "move to the window and touch the loose thread end",
+      "visibleChange": "the thread snaps taut and starts the room-wide final pull",
+      "responseMode": "motion",
+      "stateFlag": "thread_touched",
+      "persistent": true
+    },
+    {
+      "action": "remain in the room during the pull",
+      "visibleChange": "the frame wrinkles, the chalk eye stays alive, and the bust turns toward the hand",
+      "responseMode": "space_rewrite",
+      "stateFlag": "final_sewn_state",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "classroom_window_wall_system",
+      "purpose": "draws the room shell, window, blackboard, furniture offsets, thread path, and bust placement",
+      "state": "always"
+    },
+    {
+      "id": "giant_hand_outside",
+      "purpose": "draws the oversized exterior hand and wrist motion behind the window frame",
+      "state": "always"
+    },
+    {
+      "id": "player_student",
+      "purpose": "draws the player figure for scale and thread interaction",
+      "state": "always"
+    },
+    {
+      "id": "loose_thread_hotspot",
+      "purpose": "marks the reachable thread end near the window without owning the full thread path",
+      "state": "before"
+    },
+    {
+      "id": "plaster_bust_focus",
+      "purpose": "draws the nearest unfinished bust head turn and mouth exit detail",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "frame_gap_thread_pass",
+      "trigger": "scene_enter",
+      "visualJob": "attaches to the window seams to show each thread pass point clearly"
+    },
+    {
+      "id": "floor_tension_marks",
+      "trigger": "stitch_cycle_seen",
+      "visualJob": "attaches under desk and chair feet to show the sewn drag direction"
+    },
+    {
+      "id": "chalk_eye_blink",
+      "trigger": "stitch_cycle_seen",
+      "visualJob": "attaches to the blackboard circle so the eye change reads from afar"
+    },
+    {
+      "id": "cloth_frame_wrinkle",
+      "trigger": "thread_touched",
+      "visualJob": "attaches along the window frame border during the hand twist and final pull"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful classroom compositor with timeline stitching, a single reachable thread-end interaction, and occluded exterior hand motion driving interior rewrites.",
+    "avoid": [
+      "do not turn the dream into a combat event",
+      "do not separate every object into noisy independent sprites",
+      "do not add a platform route through the window",
+      "do not lose the thread path through unclear layering"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the loose thread triggers one continuous pull that wrinkles the frame and makes the bust become the thread outlet.",
+    "weakPoint": "The sewn causality may fail if furniture motion is too small or the thread route is hard to track.",
+    "doNotOvergeneralize": "This should stay a single-room sewing tableau, not a reusable haunted classroom template."
+  }
+}

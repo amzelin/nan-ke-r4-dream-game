@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3r3-postbox-sorting-room",
+  "id": "r3r3-postbox-sorting-room-lab",
+  "label": "R3.3 邮筒分拣室",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-21-v3-director-v2-discipline",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3r3-postbox-sorting-room/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3r3-postbox-sorting-room"
+}

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3lite-bookstore-parcel-three-scenes",
+  "id": "r3lite-bookstore-parcel-three-scenes-lab",
+  "label": "R3.2 书店快递柜邮轮厨房",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-23-v3-lite-scene-first-director",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3lite-bookstore-parcel-three-scenes/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3lite-bookstore-parcel-three-scenes"
+}

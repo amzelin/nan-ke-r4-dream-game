@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "slug": "r3lite-cinema-station-three-scenes",
+  "id": "r3lite-cinema-station-three-scenes-lab",
+  "label": "R3.2 影院银幕后车站",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptVersion": "2026-05-23-v3-lite-scene-first-director",
+  "directorPath": "docs/generated/dream-game-v3-drafts/r3lite-cinema-station-three-scenes/director.json",
+  "warnings": [],
+  "tmp": ".tmp/dream-game-v3-director/r3lite-cinema-station-three-scenes"
+}

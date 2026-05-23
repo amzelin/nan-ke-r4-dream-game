@@ -1,0 +1,308 @@
+{
+  "slug": "r3r2-mask-parade-mirror",
+  "id": "r3r2-mask-parade-mirror-lab",
+  "label": "R3.2 面具游行镜",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我在小学礼堂后台等演出，墙上挂着一排纸面具，每个面具都像刚被雨淋过，边缘往下滴水。镜子里不是后台，而是一支慢慢走过操场的游行队伍，队伍里所有人都戴着同样的面具，但现实中后台很安静。靠近镜子时，最矮的面具先从墙上滑下来，挂到我胸口的位置；我摸到它以后，镜子里的游行队伍停住，所有面具同时慢慢转向我。随后镜面下沿像幕布一样往上卷，露出镜子后面一个很大的纸龙头，龙头比后台门还高，眼睛却是空的。墙上面具滴下来的水没有变成路，只是沿着地面流到龙头脚下，最后龙头低头，空眼睛里出现我自己的脸。",
+  "dreamCore": "A quiet backstage wall and mirror hold a distant parade until the mirror lifts to reveal a giant hollow paper dragon head.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "小学礼堂后台很安静。",
+      "墙上有一排淋湿般滴水的纸面具。",
+      "镜子里是操场上的缓慢游行队伍。",
+      "最矮的面具先滑下并挂到胸口高度。",
+      "摸到面具后镜中游行停住并一起转向我。",
+      "镜面下沿像幕布一样往上卷。",
+      "镜后露出比后台门还高的纸龙头。",
+      "龙头低头后空眼里出现我自己的脸。"
+    ],
+    "allowedReadabilityExpansion": [
+      "用后台门和镜框给龙头与镜内队伍做尺度参照。",
+      "让水沿墙脚和地面形成可见流向。",
+      "把镜中操场压在镜框内并保留后台反差静止。"
+    ],
+    "rejectedExpansions": [
+      "不要把操场做成可进入的新关卡。",
+      "不要增加演员老师或旁观者。",
+      "不要把滴水变成道路或战斗机制。",
+      "不要解释面具含义。"
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "第一屏必须清楚玩家在小学礼堂后台的墙与镜子前。",
+    "mainSpatialRead": "现实后台是静止前景，镜框内另有操场游行，镜后还能揭出更深一层龙头。",
+    "mustRecognize": [
+      "墙上纸面具排",
+      "镜中的游行队伍",
+      "镜后巨大纸龙头"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "后台门高于玩家而低于龙头。",
+      "镜框与墙面让镜中队伍显得远。",
+      "胸口高度的滑下面具给近身尺度。"
+    ],
+    "visualReadingOrder": [
+      "先读后台墙面具与镜子并列。",
+      "再读镜内操场游行与现实安静反差。",
+      "最后读镜幕后巨龙头和眼中人脸。"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "小学礼堂后台的墙与镜子前",
+    "phaseVsSceneReason": "所有变化都发生在同一后台位置，镜中游行和镜后龙头都是同一镜面系统的状态变化。",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "只允许由靠近镜子、触摸面具、镜面卷起这些物件状态触发变化。"
+  },
+  "scenePlan": [
+    {
+      "id": "backstage-mirror-wall",
+      "role": "core",
+      "place": "小学礼堂后台",
+      "coreSpaceRead": "左侧是滴水面具墙，中央是大镜子，近地面能看到水流，门在后方给尺度。",
+      "largestShape": "卷起后露出的纸龙头",
+      "scaleIntent": "先是压抑近景，后让龙头突然占满后台高度。",
+      "scaleReference": [
+        "后台门",
+        "镜框",
+        "玩家身高与胸口面具"
+      ],
+      "layers": {
+        "background": "后台墙和门。",
+        "midground": "面具排与镜框。",
+        "ground": "墙脚积水与细流。",
+        "world": "镜内操场游行和镜后龙头系统。",
+        "foreground": "靠近镜前时挂到胸前的单个面具。"
+      },
+      "mainInteraction": {
+        "focus": "滑到胸口的最矮面具",
+        "playerGesture": "靠近镜子并伸手触摸面具。",
+        "preRead": "最矮面具先脱离墙面悬挂在玩家前，镜中队伍仍在慢走。",
+        "worldResponse": "游行停住并集体转向，随后镜面下沿上卷露出龙头，水继续流到龙头脚下，龙头再低头显出人脸。",
+        "responseFrames": [
+          "面具滑下悬停胸前。",
+          "镜内全队停步并转面向外。",
+          "镜面卷起后龙头低头且空眼显脸。"
+        ],
+        "playableConsequence": "空间不切换，但后台核心画面进入最终凝视状态。"
+      },
+      "visualRisk": "如果镜框边界、镜内距离感和镜后遮挡不清，玩家会误读成三层无关贴图。",
+      "mustShow": [
+        "安静后台对比镜中运动。",
+        "滴水不是路，只沿地面流动。",
+        "最矮面具优先行动。",
+        "龙头高过后台门。",
+        "空眼里最后出现玩家脸。"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "backstage_mirror_space_system",
+    "dominantFrame": "一张统一拥有后台墙、镜框、镜内游行和镜后卷幕龙头的空间总图。",
+    "ownsInternalSubjects": [
+      "镜内游行队伍",
+      "镜面卷幕边",
+      "镜后纸龙头",
+      "眼中出现的人脸"
+    ],
+    "stateFlags": [
+      "near_mirror",
+      "mask_touched",
+      "mirror_unrolled",
+      "dragon_bowed"
+    ],
+    "hotspotsOnlyObjects": [
+      "最矮面具",
+      "镜前触发区"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "不要把游行者拆成外部独立精灵。",
+      "不要把龙头另放成脱离镜框关系的怪物。",
+      "不要在镜外重复镜内面具脸。"
+    ],
+    "whyOneCompositor": "这个梦依赖同一画面里的三层对应和遮挡，拆散会失去镜框内外与卷幕后关系。"
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "mirror",
+      "room",
+      "door"
+    ],
+    "frame": "镜框和墙面是固定外壳，镜下沿可像幕布边一样上卷。",
+    "inside": "玩家侧是安静后台与滴水面具墙。",
+    "outside": "镜内显示远处操场游行，卷起后镜后显示巨大纸龙头。",
+    "occlusion": "镜框必须裁切游行与龙头，卷起的镜面边必须遮住被揭开的部分。",
+    "movingParts": [
+      "面具滴水",
+      "最矮面具滑下",
+      "镜内队伍慢走后停转",
+      "镜面下沿上卷",
+      "龙头低头"
+    ],
+    "scaleReferences": [
+      "后台门",
+      "玩家高度",
+      "镜框尺寸"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "梦的关键是观看和触摸后的空间揭示，不需要把镜子或水变成可走路线。",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "玩家只需在后台地面上靠近镜子并触摸面具。",
+    "visualCollisionMapping": "普通后台地面即可，镜框和墙面保持阻挡。",
+    "nextInteractionPosition": "镜前胸口面具位置"
+  },
+  "motionPlan": [
+    {
+      "id": "mirror-parade-slow-walk",
+      "trigger": "scene_start",
+      "movingSubject": "镜内游行队伍",
+      "pathOrChange": "队伍在镜框内从一侧缓慢横移经过操场。",
+      "timing": "slow_walk",
+      "readableFrames": [
+        "镜内队伍缓步出现。",
+        "队伍在镜中央经过。",
+        "靠近镜前前仍保持慢走。"
+      ],
+      "resultingState": "镜中运动与后台静止形成持续对比。",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "lowest-mask-slide-down",
+      "trigger": "near_mirror",
+      "movingSubject": "最矮纸面具",
+      "pathOrChange": "它沿墙面向下滑离挂点并停在玩家胸口前。",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "仍在墙排最下端。",
+        "滑到半途并脱离整排。",
+        "悬停在胸口高度。"
+      ],
+      "resultingState": "可触摸焦点从整排面具中被明确分离。",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "parade-freeze-turn",
+      "trigger": "mask_touched",
+      "movingSubject": "镜内游行队伍与所有面具",
+      "pathOrChange": "全队先同时停步，再缓慢把面具朝向镜外玩家。",
+      "timing": "gesture",
+      "readableFrames": [
+        "触摸瞬间队伍停住。",
+        "队列中段缓慢转向。",
+        "全体正面朝向玩家。"
+      ],
+      "resultingState": "镜中空间变成集体凝视状态。",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "mirror-roll-and-dragon-bow",
+      "trigger": "mask_touched",
+      "movingSubject": "镜面下沿与纸龙头",
+      "pathOrChange": "镜面下沿向上卷起露出龙头，随后龙头从高处低头，空眼中显出玩家脸。",
+      "timing": "other",
+      "readableFrames": [
+        "镜下沿开始上卷。",
+        "高过门的龙头完全露出。",
+        "龙头低头且眼中出现脸。"
+      ],
+      "resultingState": "后台最终由龙头和眼中自脸占据主导。",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "玩家在后台走近镜子。",
+      "visibleChange": "最矮面具从墙排滑下并挂到胸口前。",
+      "responseMode": "motion",
+      "stateFlag": "near_mirror",
+      "persistent": true
+    },
+    {
+      "action": "玩家触摸胸口前面具。",
+      "visibleChange": "镜中游行停住并集体转向玩家。",
+      "responseMode": "group_behavior",
+      "stateFlag": "mask_touched",
+      "persistent": true
+    },
+    {
+      "action": "触摸后保持在镜前观看。",
+      "visibleChange": "镜面下沿上卷露出龙头，龙头低头，眼中出现自己的脸。",
+      "responseMode": "space_rewrite",
+      "stateFlag": "dragon_bowed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "backstage_mirror_space_system",
+      "purpose": "绘制后台墙、镜框、镜内游行、卷幕和镜后龙头的统一空间。",
+      "state": "always"
+    },
+    {
+      "id": "mask_row_wall",
+      "purpose": "绘制墙上整排滴水纸面具并管理最矮面具脱离前状态。",
+      "state": "before"
+    },
+    {
+      "id": "lowest_mask_hotspot",
+      "purpose": "绘制滑下后悬停在胸口前的可触摸面具。",
+      "state": "after"
+    },
+    {
+      "id": "backstage_door_scale_ref",
+      "purpose": "提供龙头高过门的明确尺度参照。",
+      "state": "always"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "mask_drip_attached",
+      "trigger": "scene_start",
+      "visualJob": "附着在墙上面具边缘并持续向下滴水。"
+    },
+    {
+      "id": "floor_runoff_attached",
+      "trigger": "scene_start",
+      "visualJob": "附着在墙脚和地面，显示水沿地面流到龙头脚下而不成路。"
+    },
+    {
+      "id": "mirror_reveal_edge",
+      "trigger": "mask_touched",
+      "visualJob": "附着在镜面下沿，强调幕布式上卷边界和遮挡。"
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "用一个后台镜面总合成空间承载多阶段时间变化，玩家只做靠近与触摸，世界通过统一时间轴连续回应。",
+    "avoid": [
+      "不要把镜中操场做成独立可游玩地图。",
+      "不要把滴水做成可行走桥或泛用解谜液体。",
+      "不要把龙头做成突然冲出的独立敌人。",
+      "不要让镜框裁切失效。"
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "触摸胸口面具后，镜中全队停转加镜面上卷成一次连续强回应。",
+    "weakPoint": "三层空间如果尺度和裁切不稳，会失去镜内外和镜后的因果感。",
+    "doNotOvergeneralize": "这不是通用魔镜传送门模板，而是后台静止与镜中队列凝视的单一梦图。"
+  }
+}

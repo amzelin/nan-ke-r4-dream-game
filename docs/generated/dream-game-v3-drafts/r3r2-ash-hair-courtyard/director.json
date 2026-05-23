@@ -1,0 +1,312 @@
+{
+  "slug": "r3r2-ash-hair-courtyard",
+  "id": "r3r2-ash-hair-courtyard-lab",
+  "label": "R3.2 炉灰湿线内院",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我站在一座老居民楼的内院里，楼上每一层阳台都挂着黑色头发一样的湿线。院子中央有一口已经熄灭的炉子，炉灰没有飘起来，而是一点一点从炉口往下漏到地砖缝里。远处楼道门半开着，门缝里有很暖的黄光，但我走近时门会退后一点。触摸炉子旁边的铁钳后，阳台上的湿线开始一层一层往下垂，像有人在楼上慢慢放下头发。炉灰顺着地砖缝流向楼道门，形成一条很暗的轨迹，不是路，只是指向门缝。等黑线垂到接近地面时，楼道门终于不再后退，黄光里露出一双拖鞋，拖鞋自己向内院走了半步又停住。",
+  "dreamCore": "A courtyard holds a dead stove, hanging wet hair-lines, and a warm stair door that yields only after the building lowers itself.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "Old apartment courtyard.",
+      "Wet black lines hang from every balcony.",
+      "A dead stove stands in the center.",
+      "Ash leaks down from the stove mouth into tile gaps.",
+      "A stair door is half open with warm yellow light.",
+      "The door retreats when approached.",
+      "Touching iron tongs starts the hanging lines descending floor by floor.",
+      "Slippers appear in the yellow light and step out half a pace."
+    ],
+    "allowedReadabilityExpansion": [
+      "Show stacked balconies as one readable courtyard wall.",
+      "Make tile seams dark enough to carry the ash trail.",
+      "Keep the door on a far corridor axis for readable retreat."
+    ],
+    "rejectedExpansions": [
+      "No person above the balconies.",
+      "No new room behind the door.",
+      "No symbolic hair or ghost explanation."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as standing in a closed residential courtyard facing the far stair door.",
+    "mainSpatialRead": "The stove is central, the balconies rise on one side, and the warm door sits beyond the floor seam line.",
+    "mustRecognize": [
+      "Dead stove.",
+      "Iron tongs.",
+      "Half-open warm door.",
+      "Wet hanging black lines."
+    ],
+    "scaleStrategy": "normal",
+    "scaleReference": [
+      "Balcony railings.",
+      "Door frame.",
+      "Floor tiles."
+    ],
+    "visualReadingOrder": [
+      "Stove in center.",
+      "Warm door in distance.",
+      "Wet black lines above."
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "The apartment courtyard and its far stair doorway.",
+    "phaseVsSceneReason": "All changes happen in one courtyard and the door remains a visible boundary inside it.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Changes come from approach to the door and touching the tongs."
+  },
+  "scenePlan": [
+    {
+      "id": "courtyard-core",
+      "role": "core",
+      "place": "Old apartment courtyard facing the stair door.",
+      "coreSpaceRead": "A boxed inner yard with stacked balconies, a central stove, and a distant warm doorway.",
+      "largestShape": "The vertical balcony wall with hanging lines.",
+      "scaleIntent": "Human scale with the building slightly looming.",
+      "scaleReference": [
+        "Railing heights.",
+        "Door size.",
+        "Tile grid."
+      ],
+      "layers": {
+        "background": "Upper balconies and facade.",
+        "midground": "Far stair door with warm slit.",
+        "ground": "Tile floor seams and ash track.",
+        "world": "Central stove and nearby tongs.",
+        "foreground": "Occasional hanging lines near camera edge."
+      },
+      "mainInteraction": {
+        "focus": "Iron tongs beside the stove.",
+        "playerGesture": "Walk to the stove, inspect the ash leak, then touch the tongs.",
+        "preRead": "The door subtly withdraws on approach and the wet lines stay suspended above.",
+        "worldResponse": "Balcony lines descend layer by layer, ash gathers into a dark seam trail, and the door stops retreating.",
+        "responseFrames": [
+          "Tongs still, lines high, door yielding away.",
+          "Upper lines sag lower and ash begins tracking toward the door.",
+          "Lines near ground, door holds, slippers appear and step half a pace."
+        ],
+        "playableConsequence": "The far doorway becomes a stable final focal point instead of a receding tease."
+      },
+      "visualRisk": "The dark lines, dark ash, and distant door can merge into one unreadable mass.",
+      "mustShow": [
+        "Central dead stove.",
+        "Ash leaking into tile gaps.",
+        "Warm half-open stair door.",
+        "Door retreat on approach.",
+        "Descending wet black lines.",
+        "Slippers in the light."
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "courtyard_space_system",
+    "dominantFrame": "The full courtyard wall, central stove zone, floor seams, and far stair door in one aligned system.",
+    "ownsInternalSubjects": [
+      "Balconies and wet lines.",
+      "Door frame and warm slit.",
+      "Tile seam network and ash route."
+    ],
+    "stateFlags": [
+      "door_recedes",
+      "tongs_touched",
+      "lines_lowered",
+      "door_holds",
+      "slippers_revealed"
+    ],
+    "hotspotsOnlyObjects": [
+      "Iron tongs.",
+      "Stove rim."
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "Duplicate balconies.",
+      "Separate floating door.",
+      "Standalone ash trail."
+    ],
+    "whyOneCompositor": "The dream depends on one coherent courtyard painting with internal alignment, clipping, and phased motion."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "door",
+      "corridor",
+      "room"
+    ],
+    "frame": "The courtyard wall and the stair door frame must stay rigid and measurable.",
+    "inside": "The player side is the tiled yard around the stove.",
+    "outside": "The other side is only a shallow warm stair threshold, not a full room reveal.",
+    "occlusion": "Door frame clips the light gap and slippers, and balcony rails clip descending lines.",
+    "movingParts": [
+      "Door retreat offset.",
+      "Wet line descent by floors.",
+      "Slipper half-step."
+    ],
+    "scaleReferences": [
+      "Tiles.",
+      "Railing bays.",
+      "Door jamb."
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": false,
+    "why": "The dream uses pursuit and response, not a new traversable surface.",
+    "beforeCarrier": "none",
+    "originSurface": "none",
+    "continuousGrowthFrames": [
+      "none",
+      "none",
+      "none"
+    ],
+    "afterAffordance": "none",
+    "unlockFlag": "none",
+    "playerRoute": "The existing courtyard floor is enough.",
+    "visualCollisionMapping": "Ground collision follows visible tile floor and stove footprint only.",
+    "nextInteractionPosition": "At the tongs beside the stove and then near the held door axis."
+  },
+  "motionPlan": [
+    {
+      "id": "door-retreat",
+      "trigger": "scene start and player enters approach range",
+      "movingSubject": "Far stair door and its light gap",
+      "pathOrChange": "The doorway shifts back a short distance along its corridor axis while staying half open.",
+      "timing": "other",
+      "readableFrames": [
+        "Door visible and inviting.",
+        "Door slightly farther as player advances.",
+        "Door settles back but remains in sight."
+      ],
+      "resultingState": "The door feels evasive but still linked to the courtyard.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "ash-leak-and-flow",
+      "trigger": "scene start, then intensifies at tongs_touched",
+      "movingSubject": "Ash from the dead stove",
+      "pathOrChange": "Ash leaks downward from the stove mouth into floor seams, then extends a dark track toward the door.",
+      "timing": "smoke_flow",
+      "readableFrames": [
+        "Small downward leak at the stove mouth.",
+        "Ash entering nearby tile gaps.",
+        "A thin dark seam line points to the door."
+      ],
+      "resultingState": "The floor carries a visible but non-walkable direction cue.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "wet-lines-descent",
+      "trigger": "tongs_touched",
+      "movingSubject": "Wet black hanging lines on the balconies",
+      "pathOrChange": "They lower floor by floor from the upper balconies toward the yard.",
+      "timing": "other",
+      "readableFrames": [
+        "Lines hang high and still.",
+        "Middle floors release longer lengths.",
+        "The lowest ends hover near ground level."
+      ],
+      "resultingState": "The whole wall feels lowered and the door stops retreating.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "slippers-half-step",
+      "trigger": "lines_lowered",
+      "movingSubject": "A pair of slippers inside the warm doorway",
+      "pathOrChange": "They emerge from the yellow light, step half a pace into the courtyard, and stop.",
+      "timing": "gesture",
+      "readableFrames": [
+        "Only warm light in the gap.",
+        "Slippers appear at the threshold.",
+        "They move out half a step and freeze."
+      ],
+      "resultingState": "The final image is a held invitation without a full reveal.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Approach the warm stair door.",
+      "visibleChange": "The half-open door withdraws slightly deeper into its corridor.",
+      "responseMode": "motion",
+      "stateFlag": "door_recedes",
+      "persistent": false
+    },
+    {
+      "action": "Touch the iron tongs by the stove.",
+      "visibleChange": "The balcony lines begin lowering and the ash trail strengthens toward the door.",
+      "responseMode": "group_behavior",
+      "stateFlag": "tongs_touched",
+      "persistent": true
+    },
+    {
+      "action": "Wait or hold position as the descent completes.",
+      "visibleChange": "The door stops retreating and slippers step from the light.",
+      "responseMode": "motion",
+      "stateFlag": "slippers_revealed",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "courtyard_space_system",
+      "purpose": "Draw the full courtyard shell, balconies, door frame, floor seams, warm slit, and internal phased states.",
+      "state": "always"
+    },
+    {
+      "id": "stove_body",
+      "purpose": "Draw the dead stove as a central collision and anchor object.",
+      "state": "always"
+    },
+    {
+      "id": "iron_tongs",
+      "purpose": "Provide the main reachable hotspot beside the stove.",
+      "state": "always"
+    },
+    {
+      "id": "ash_stream",
+      "purpose": "Render the leaking ash source and seam-bound dark flow.",
+      "state": "always"
+    },
+    {
+      "id": "slippers_pair",
+      "purpose": "Render the final threshold figure inside the door light.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "warm_door_glow",
+      "trigger": "scene start",
+      "visualJob": "Attach a soft yellow spill to the door gap and threshold floor."
+    },
+    {
+      "id": "wet_line_drip_sheen",
+      "trigger": "scene start",
+      "visualJob": "Attach damp highlights and sparse drips to the hanging black lines."
+    },
+    {
+      "id": "ash_seam_darkening",
+      "trigger": "tongs_touched",
+      "visualJob": "Attach progressive dark fill to tile seams from the stove toward the door."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful courtyard compositor with proximity-based door retreat, a hotspot on the tongs, and timeline motions that alter the same framed space.",
+    "avoid": [
+      "Do not turn the ash line into a walkable path.",
+      "Do not make the doorway a teleport portal.",
+      "Do not scatter balcony lines as independent props without rail occlusion.",
+      "Do not reveal a full human body behind the slippers."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the tongs makes the whole building lower its wet lines until the evasive door finally holds and answers with slippers.",
+    "weakPoint": "The dark materials can flatten unless the door light, tile seams, and balcony tiers stay sharply separated.",
+    "doNotOvergeneralize": "This is not a generic haunted courtyard or platform puzzle."
+  }
+}

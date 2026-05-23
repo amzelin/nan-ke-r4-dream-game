@@ -1,0 +1,318 @@
+{
+  "slug": "r3r1-soup-bridge-canteen",
+  "id": "r3r1-soup-bridge-canteen-lab",
+  "label": "R3.1 汤面食堂桥",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见小学食堂晚上还亮着灯，所有桌椅都叠在墙边，地上只有一只巨大的白瓷汤碗。碗里的汤面像一面很平的湖，湖面漂着葱花和饭票。食堂另一侧的打饭窗口很高，我够不到。靠近汤碗时，汤面的油光先围着碗旋转，然后几根面条从碗沿慢慢搭出来，变成湿漉漉的窄桥通向打饭窗口。桥会轻轻晃，葱花像小绿灯一样顺着面条往下滑。到窗口后，里面没有阿姨，只有一只很大的勺子自己敲了三下碗边。",
+  "dreamCore": "An empty lit school canteen where soup noodles grow from a giant bowl into a narrow bridge to a high serving window.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "A school canteen is lit at night.",
+      "All tables and chairs are stacked by the wall.",
+      "A giant white porcelain soup bowl sits on the floor.",
+      "The soup surface is flat like a lake.",
+      "Scallions and meal tickets float on the soup.",
+      "The serving window is high on the far side.",
+      "Noodles slowly extend from the rim into a wet narrow bridge.",
+      "A large spoon inside the window knocks the bowl rim three times."
+    ],
+    "allowedReadabilityExpansion": [
+      "Use the stacked furniture and wall lines as scale cues.",
+      "Show the bridge as visibly rooted on the bowl rim and landing at the window ledge.",
+      "Let the window frame and bowl rim provide clipping and contact points."
+    ],
+    "rejectedExpansions": [
+      "No canteen worker appears.",
+      "No new rooms or kitchen interiors appear.",
+      "No collectible ticket quest or symbolic food meaning is added."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The player starts on the canteen floor facing the giant bowl and the far high window.",
+    "mainSpatialRead": "The bowl is the low central source and the window is the unreachable high destination across the same room.",
+    "mustRecognize": [
+      "giant bowl",
+      "high serving window",
+      "stacked tables and chairs",
+      "noodle bridge"
+    ],
+    "scaleStrategy": "hero_giant",
+    "scaleReference": [
+      "stacked lunch tables",
+      "chair legs",
+      "window counter height"
+    ],
+    "visualReadingOrder": [
+      "lit empty canteen with stacked furniture",
+      "giant bowl with flat soup and floating bits",
+      "high window reached only after noodle bridge growth"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "the school canteen floor between the bowl and the serving window",
+    "phaseVsSceneReason": "The bowl, bridge, and window are all one room system, so the dream reads as state changes inside one place.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "All changes must emerge from the soup, bowl rim, bridge state, or window state."
+  },
+  "scenePlan": [
+    {
+      "id": "canteen-floor-window-span",
+      "role": "core",
+      "place": "the lit school canteen at night",
+      "coreSpaceRead": "A wide room with empty floor center, stacked furniture on the sides, bowl low near player, and serving window high far across.",
+      "largestShape": "the giant white soup bowl",
+      "scaleIntent": "The bowl feels too large for the child scale player but still crossable once transformed.",
+      "scaleReference": [
+        "chair stacks against wall",
+        "counter opening",
+        "bowl rim taller than the player knee"
+      ],
+      "layers": {
+        "background": "lit canteen walls and the high serving window",
+        "midground": "stacked tables and chairs pushed to both side walls",
+        "ground": "empty tile floor with the bowl placed off center",
+        "world": "the soup surface, floating scallions, meal tickets, rim-grown noodle bridge, and the spoon inside the window",
+        "foreground": "occluding bowl rim and window frame edges during approach and climb"
+      },
+      "mainInteraction": {
+        "focus": "the near side of the giant bowl rim",
+        "playerGesture": "walk close to the bowl and then cross the grown noodle bridge to the window",
+        "preRead": "The soup is still, the window is too high, and no route exists.",
+        "worldResponse": "Oil sheen circles the soup, noodles extend from the rim into a narrow swaying bridge, scallions slide down it, and the spoon knocks after arrival.",
+        "responseFrames": [
+          "still soup under the high unreachable window",
+          "rotating sheen and noodles half grown from the rim",
+          "complete wet bridge with spoon knock at the window"
+        ],
+        "playableConsequence": "A visible route opens from floor level to the serving window ledge."
+      },
+      "visualRisk": "If the bridge is detached from the bowl rim or the window ledge, the room loses its dream logic and the player may seem to stand in air.",
+      "mustShow": [
+        "lit night canteen",
+        "stacked tables and chairs",
+        "giant white bowl on the floor",
+        "flat soup with scallions and meal tickets",
+        "high serving window",
+        "self-moving spoon"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "canteen_bowl_window_system",
+    "dominantFrame": "The whole canteen span from bowl to window in one continuous side read.",
+    "ownsInternalSubjects": [
+      "giant bowl",
+      "soup surface",
+      "floating scallions",
+      "meal tickets",
+      "grown noodle bridge",
+      "serving window frame",
+      "stacked furniture silhouettes"
+    ],
+    "stateFlags": [
+      "bowl_approached",
+      "bridge_grown",
+      "window_reached",
+      "spoon_knocked"
+    ],
+    "hotspotsOnlyObjects": [
+      "bowl rim trigger zone",
+      "window ledge arrival zone"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "duplicate bowl",
+      "duplicate noodle bridge",
+      "duplicate window frame",
+      "duplicate floating toppings"
+    ],
+    "whyOneCompositor": "One painted room system keeps the bowl, bridge, and high window aligned so the transformation reads as one coherent space."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "room",
+      "window",
+      "gap"
+    ],
+    "frame": "The room shell is a side-view canteen with strong floor line, side walls, and a framed serving window cut into the far wall.",
+    "inside": "The player side is the empty tiled floor with the bowl occupying the center route.",
+    "outside": "The window interior stays dark and shallow so the spoon reads without opening a new room.",
+    "occlusion": "The bowl rim hides lower noodle roots, and the window frame clips the spoon until it leans or knocks.",
+    "movingParts": [
+      "oil sheen ring on soup",
+      "noodle bridge growth and sway",
+      "sliding scallions",
+      "spoon knock motion"
+    ],
+    "scaleReferences": [
+      "stacked chairs",
+      "table edges",
+      "window sill height"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The noodle bridge is a source object that becomes the only traversable route to the high window.",
+    "beforeCarrier": "The bowl only has a visible rim above a flat soup surface.",
+    "originSurface": "The near upper bowl rim where several noodles catch and drape outward.",
+    "continuousGrowthFrames": [
+      "bare rim with only soup and sheen",
+      "noodles stretching from rim toward the wall",
+      "linked noodle strands resting on the window ledge as a narrow bridge"
+    ],
+    "afterAffordance": "bridge",
+    "unlockFlag": "bridge_grown",
+    "playerRoute": "The player steps from floor to bowl rim contact point, then across the noodle bridge to the serving window ledge.",
+    "visualCollisionMapping": "Walkable zones must follow the visible noodle bundle centerline and the bowl rim and window ledge contact patches.",
+    "nextInteractionPosition": "At the window ledge in front of the dark opening where the spoon becomes active."
+  },
+  "motionPlan": [
+    {
+      "id": "soup-sheen-orbit",
+      "trigger": "bowl_approached",
+      "movingSubject": "oil sheen on the soup surface",
+      "pathOrChange": "A bright slick ring rotates around the bowl interior before any bridge appears.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "flat quiet soup",
+        "single circling sheen around the inner edge",
+        "sheen settles as noodle growth begins"
+      ],
+      "resultingState": "The soup feels awake and ready to transform.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "noodle-bridge-growth",
+      "trigger": "bowl_approached",
+      "movingSubject": "several noodles from the bowl rim",
+      "pathOrChange": "They lift, drape outward, and attach to the serving window ledge as one wet narrow bridge.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "no route",
+        "half-spanned strands reaching outward",
+        "complete swaying bridge between rim and ledge"
+      ],
+      "resultingState": "A stable but gently moving walkable bridge remains.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "scallion-slide",
+      "trigger": "bridge_grown",
+      "movingSubject": "small scallion pieces on the noodle bridge",
+      "pathOrChange": "They slide downward along the noodle strands like tiny green signal lights.",
+      "timing": "stillness_loop",
+      "readableFrames": [
+        "scallions resting near the bridge top",
+        "scallions slipping along strands",
+        "scallions collecting lower on the bridge or bowl side"
+      ],
+      "resultingState": "The bridge feels slick and alive without changing its route.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "spoon-three-knocks",
+      "trigger": "window_reached",
+      "movingSubject": "large spoon inside the serving window",
+      "pathOrChange": "The spoon rises from the dark opening and knocks the bowl rim direction three times.",
+      "timing": "gesture",
+      "readableFrames": [
+        "dark empty window",
+        "spoon swings out for repeated knocks",
+        "spoon settles back inside after the third knock"
+      ],
+      "resultingState": "The window stays empty except for the spoon afterimage.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "Approach the giant bowl.",
+      "visibleChange": "The soup sheen begins circling and noodles start extending from the rim.",
+      "responseMode": "motion",
+      "stateFlag": "bowl_approached",
+      "persistent": true
+    },
+    {
+      "action": "Wait through the full noodle extension.",
+      "visibleChange": "A complete narrow bridge connects the bowl rim to the high serving window ledge.",
+      "responseMode": "transformation",
+      "stateFlag": "bridge_grown",
+      "persistent": true
+    },
+    {
+      "action": "Cross the noodle bridge to the window.",
+      "visibleChange": "Scallions keep sliding and the spoon appears to knock three times.",
+      "responseMode": "motion",
+      "stateFlag": "window_reached",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "canteen_bowl_window_system",
+      "purpose": "Draw the full room, bowl, soup, bridge, window, and furniture as one aligned system.",
+      "state": "always"
+    },
+    {
+      "id": "player_child",
+      "purpose": "Provide the child-scale body crossing the room and bridge.",
+      "state": "always"
+    },
+    {
+      "id": "window_spoon",
+      "purpose": "Handle the large spoon emergence and three-knock gesture inside the window frame.",
+      "state": "after"
+    },
+    {
+      "id": "bridge_contact_markers",
+      "purpose": "Hold debug-friendly anchors for bowl rim start and window ledge landing.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "soup_oil_sheen",
+      "trigger": "bowl_approached",
+      "visualJob": "Attach a rotating highlight band to the soup surface to announce activation."
+    },
+    {
+      "id": "noodle_wet_sway",
+      "trigger": "bridge_grown",
+      "visualJob": "Attach subtle continuous sway and gloss to the noodle bridge so its walkable shape stays readable."
+    },
+    {
+      "id": "scallion_slide_lights",
+      "trigger": "bridge_grown",
+      "visualJob": "Attach tiny moving green accents to sliding scallions along the bridge."
+    },
+    {
+      "id": "spoon_knock_echo",
+      "trigger": "window_reached",
+      "visualJob": "Attach brief rim-hit pulses near the bowl direction during the three knocks."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one stateful room compositor with anchored transformed walkable geometry so the visible noodle strands become the actual route from bowl rim to window ledge.",
+    "avoid": [
+      "Do not split the canteen into separate levels.",
+      "Do not make generic floating platforms or invisible bridge collision.",
+      "Do not open a full kitchen room behind the window.",
+      "Do not turn the spoon knock into combat or dialogue."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Approaching the bowl causes the soup to animate and visibly grow the only bridge to the unreachable window.",
+    "weakPoint": "The bridge must stay readable as source-shaped noodles while still supporting traversal.",
+    "doNotOvergeneralize": "This is not a generic canteen platformer; the route exists only because noodles grow from the bowl rim."
+  }
+}

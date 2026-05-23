@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-05-22",
+  "updatedAt": "2026-05-23",
   "items": [
     {
       "slug": "midnight-photo-studio",
@@ -1920,6 +1920,398 @@
       "ratedBy": "user",
       "ratedAt": "2026-05-22",
       "notes": "???????????????????????? 2??????????????????"
+    },
+    {
+      "slug": "r3r1-paper-moth-library",
+      "label": "R3.1 纸蛾图书馆",
+      "userInput": "梦见我夜里在一间很旧的图书馆值班，书架很高，书脊像一排排窗户。桌上有一本借阅登记册，翻开后纸页不是翻过去，而是从书缝里一片片抖成白色纸蛾，先贴着书页爬动，再沿着灯光往上飞。天花板的吊灯像倒挂的玻璃瓶，瓶口落下很细的纸屑雪。远处一扇窄窗外有人影经过，但只有窗框里能看到，窗外的走廊像水一样慢慢变高。我需要顺着书页伸出来的纸阶靠近窗，最后发现窗框里的人影其实是我自己在还书。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round1-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r1-paper-moth-library",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r1-paper-moth-library/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r1-paper-moth-library/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "首屏截图可读：旧图书馆、书架、桌面登记册、窗框关系成立。",
+        "纸蛾、纸屑雪和纸阶都来自纸页/灯具，粒子方向与来源较清楚。"
+      ],
+      "issues": [
+        "仍需试玩确认纸阶碰撞是否与可见折页对齐。",
+        "需确认窗框人影和最终还书表达是否足够清楚。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round1 candidate；页面可见用于测试，不代表优秀样本。"
+    },
+    {
+      "slug": "r3r1-rain-elevator-window",
+      "label": "R3.1 雨梯窗井",
+      "userInput": "梦见我站在一部没有按钮的老电梯里，电梯门不是开在前面，而是开在右侧一扇很窄的窗里。窗外是竖直的雨井，雨水沿着井壁向上流，偶尔有一把红伞从下面升上来，只能在窗框里看见。电梯地板上有一条湿脚印，脚印会一格一格亮起来，引我靠近窗边。触摸窗框后，门缝里伸出一根细线，把雨水拉成一条可以短暂停住的透明台阶。我踩上去看窗外，红伞停住，伞下露出一张没有脸的证件照。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round1-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r1-rain-elevator-window",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r1-rain-elevator-window/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r1-rain-elevator-window/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "电梯轿厢、窄窗和窗外雨井的空间系统在截图中比较清楚。",
+        "雨线、红伞、脚印和透明台阶都被限制在窄窗/轿厢边界附近，符合 R3 frame 目标。"
+      ],
+      "issues": [
+        "需试玩确认透明台阶是否能被看懂并且没有空气站立。",
+        "需要确认红伞下证件照是否能在互动后读出来。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round1 candidate；当前更像空间系统和 frame 能力正向样本，仍待用户评分。"
+    },
+    {
+      "slug": "r3r1-soup-bridge-canteen",
+      "label": "R3.1 汤面食堂桥",
+      "userInput": "梦见小学食堂晚上还亮着灯，所有桌椅都叠在墙边，地上只有一只巨大的白瓷汤碗。碗里的汤面像一面很平的湖，湖面漂着葱花和饭票。食堂另一侧的打饭窗口很高，我够不到。靠近汤碗时，汤面的油光先围着碗旋转，然后几根面条从碗沿慢慢搭出来，变成湿漉漉的窄桥通向打饭窗口。桥会轻轻晃，葱花像小绿灯一样顺着面条往下滑。到窗口后，里面没有阿姨，只有一只很大的勺子自己敲了三下碗边。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round1-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle-plus-api-contract-fix",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r1-soup-bridge-canteen",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r1-soup-bridge-canteen/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r1-soup-bridge-canteen/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "巨碗、打饭窗口和面条桥的结构在截图中基本能看懂。",
+        "面条桥是从碗沿生长出来的可走路线，方向上符合叙事因果。"
+      ],
+      "issues": [
+        "截图里巨碗尺度压迫感可能还不够。",
+        "整体画面比前两个更简单，需要试玩确认桥、葱花和勺子敲击是否有足够表达。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round1 candidate；生成时暴露 V3OccludingFrame prop 契约问题，已在 prompt/generate/assemble 层增加检查。"
+    },
+    {
+      "slug": "r3r2-mask-parade-mirror",
+      "label": "R3.2 面具游行镜",
+      "userInput": "梦见我在小学礼堂后台等演出，墙上挂着一排纸面具，每个面具都像刚被雨淋过，边缘往下滴水。镜子里不是后台，而是一支慢慢走过操场的游行队伍，队伍里所有人都戴着同样的面具，但现实中后台很安静。靠近镜子时，最矮的面具先从墙上滑下来，挂到我胸口的位置；我摸到它以后，镜子里的游行队伍停住，所有面具同时慢慢转向我。随后镜面下沿像幕布一样往上卷，露出镜子后面一个很大的纸龙头，龙头比后台门还高，眼睛却是空的。墙上面具滴下来的水没有变成路，只是沿着地面流到龙头脚下，最后龙头低头，空眼睛里出现我自己的脸。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round2-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r2-mask-parade-mirror",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r2-mask-parade-mirror/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r2-mask-parade-mirror/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "后台、纸面具、滴水和镜子构图清楚，身份揭示方向成立。"
+      ],
+      "issues": [
+        "首屏镜面内部偏空，镜中游行需要试玩确认。",
+        "质量门提示声明了 occludingFrames 但 extension 没有实际读取/使用 frame，需要作为 Round2 的工程修正来源。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round2 candidate；页面可见用于测试，不代表优秀样本。"
+    },
+    {
+      "slug": "r3r2-ferry-window-aquarium",
+      "label": "R3.2 轮渡圆窗鱼缸",
+      "userInput": "梦见我坐在一艘夜里的轮渡客舱里，窗外本来应该是江面，但每一扇圆窗都像鱼缸一样装着不同高度的水。船一直没有开动，座椅却轻轻前后晃。广播里没有报站，只反复念一串听不清的号码。走近中间的圆窗时，窗外有一条很长的银鱼从左到右游过，只能在圆窗里看到它的身体。银鱼游过以后，客舱灯光变暗，圆窗里的水位一格一格下降，露出窗外不是江，而是一条铺满湿车票的码头。窗框边有一枚生锈的船票夹，我夹住自己的票后，所有圆窗里的水同时向右倾斜，像整艘船终于开始转弯。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round2-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r2-ferry-window-aquarium",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r2-ferry-window-aquarium/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r2-ferry-window-aquarium/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "圆窗鱼缸、客舱座椅、广播和船票夹都较清楚。",
+        "质量门无 warning，是 Round2 首屏最稳的 frame-contained 样本。"
+      ],
+      "issues": [
+        "圆窗排列略拥挤，需要试玩确认银鱼和水位变化是否可读。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round2 candidate；当前截图观察为本轮较稳样本。"
+    },
+    {
+      "slug": "r3r2-ash-hair-courtyard",
+      "label": "R3.2 炉灰湿线内院",
+      "userInput": "梦见我站在一座老居民楼的内院里，楼上每一层阳台都挂着黑色头发一样的湿线。院子中央有一口已经熄灭的炉子，炉灰没有飘起来，而是一点一点从炉口往下漏到地砖缝里。远处楼道门半开着，门缝里有很暖的黄光，但我走近时门会退后一点。触摸炉子旁边的铁钳后，阳台上的湿线开始一层一层往下垂，像有人在楼上慢慢放下头发。炉灰顺着地砖缝流向楼道门，形成一条很暗的轨迹，不是路，只是指向门缝。等黑线垂到接近地面时，楼道门终于不再后退，黄光里露出一双拖鞋，拖鞋自己向内院走了半步又停住。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round2-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r2-ash-hair-courtyard",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r2-ash-hair-courtyard/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r2-ash-hair-courtyard/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "灰、炉子、暖门和下垂湿线的关系方向成立，没有变成通用上浮粒子。"
+      ],
+      "issues": [
+        "首屏灰度过重，内院/居民楼的识别度一般。",
+        "炉灰轨迹和门后拖鞋需要试玩确认是否能被理解。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round2 candidate；用于观察非上浮粒子和下垂主体运动。"
+    },
+    {
+      "slug": "r3r3-postbox-sorting-room",
+      "label": "R3.3 邮筒分拣室",
+      "userInput": "梦见我在一间很窄的邮局大厅里，柜台很低，墙上却有一只特别大的红色邮筒口，像一张闭着的嘴。大厅里没有工作人员，只有一叠空白明信片和一个很重的圆形邮戳。每次我把邮戳举起来，墙上的邮筒口都会轻轻吸气，柜台上的纸边被吸得发抖。我给一张空白明信片盖章后，邮筒口没有直接打开，而是先露出一条黄色灯缝，灯缝里有许多信封像鱼一样横着游过去。等我靠近灯缝，整面墙向内翻转，我不是进入另一间办公室，而是进入邮筒里面的分拣室。里面的地面是缓慢移动的黑色传送带，信封被一只看不见的手按颜色分开，最后最小的一封信停在出口边，上面写着我的名字。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round3-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle-with-retry",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r3-postbox-sorting-room",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r3-postbox-sorting-room/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r3-postbox-sorting-room/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "首屏邮局大厅和巨大红色邮筒口非常清楚，多空间转换方向成立。"
+      ],
+      "issues": [
+        "质量门提示非地面 walkableZones 较多，需要试玩确认是否有不必要的平台/空气站立。",
+        "内部分拣室要试玩后才能判断是否与大厅建立了连续关系。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round3 candidate；用于验证真实多空间/阈值转换。"
+    },
+    {
+      "slug": "r3r3-giant-hand-thread-classroom",
+      "label": "R3.3 巨手穿线教室",
+      "userInput": "梦见我在美术教室里，桌上摆着没画完的石膏像，窗外的天空很暗。玻璃外有一只巨大的手，比整扇窗还大，它没有敲窗，而是拿着一根绿色的线，从窗框的缝里一针一针穿进来。每穿一针，教室里的桌椅就会被线轻轻拉动一点，像被缝在地面上。黑板上的粉笔画本来是一个空圆，线经过以后，圆里出现一只眨眼的眼睛。我靠近窗边的线头，线头突然绷紧，巨手在窗外慢慢转动手腕，把窗框像布一样扯出皱褶。最后线从石膏像的嘴里穿出来，石膏像没有说话，只是把头转向窗外那只手。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round3-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle-with-retry",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r3-giant-hand-thread-classroom",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r3-giant-hand-thread-classroom/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r3-giant-hand-thread-classroom/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "质量门无 warning。",
+        "首屏能看出美术教室、黑板、窗框、绿色线和石膏像，动作同源方向较清楚。"
+      ],
+      "issues": [
+        "首屏没有明显看到巨手主体，需要试玩确认互动后是否出现足够清楚的手部动作。",
+        "细节仍偏简洁，画面精细度有待评分确认。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round3 candidate；当前工程信号最干净，视觉上需确认巨手是否足够可见。"
+    },
+    {
+      "slug": "r3r3-greenhouse-map-rain",
+      "label": "R3.3 温室地图雨",
+      "userInput": "梦见我在学校后面的小温室里避雨，玻璃顶上全是雨点，屋里却很干。墙上钉着一张旧地图，地图上的河流画得很细，像很多蓝色头发。温室中间有一个空花盆，里面没有土，只有一枚校徽。触摸校徽后，玻璃顶上的雨点没有往下落，而是沿着玻璃向四周爬，最后都汇到地图边缘。地图里的蓝色河流开始从纸上慢慢鼓起来，像湿线一样贴着墙面移动；它们没有变成路，只是绕着花盆画出一个越来越小的圈。圈合上以后，花盆里长出一座很小的操场，操场中央的旗杆比整个温室还高，顶端被玻璃顶挡住。",
+      "promptVersion": "P3-r3-convergence-2026-05-22a",
+      "promptRunId": "r3-convergence-round3-2026-05-22",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle-with-retry-plus-key-fix",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3r3-greenhouse-map-rain",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3r3-greenhouse-map-rain/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3r3-greenhouse-map-rain/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "首屏温室、玻璃顶、地图、空花盆和校徽关系清楚。",
+        "雨点沿玻璃、地图河流湿线和花盆生长方向符合非通用粒子目标。"
+      ],
+      "issues": [
+        "质量门提示 broad rain effect 可能变成泛化纹理，需要试玩确认方向是否清楚。",
+        "生成 extension 首次出现 React child key warning，已修正样本和 prompt。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.1 round3 candidate；用于验证材质/尺度变化和 React key 工程闭合。"
+    },
+    {
+      "slug": "r3lite-cinema-station-three-scenes",
+      "label": "R3.2 影院银幕后车站",
+      "userInput": "梦到自己半夜来到一座老电影院，叙事必须有三个真实场景。第一场景在电影院门口和售票厅，雨水从霓虹招牌下面落下来，海报上的女主角偶尔眨眼，售票窗口里伸出一张被水浸湿的电影票。拿到票之后，售票厅尽头的厚重帘子自己掀开。第二场景是在放映厅里，观众席很空，座椅像缓慢的潮水一样一排排起伏，银幕里不是电影，而是一个深夜火车站的站台灯。走近银幕时，放映机光束变成一条能穿过去的白雾走廊。第三场景是在银幕后面的火车站月台，电影院的红帘还挂在站台入口，远处列车没有车身，只有一排灯从雾里靠近。回头看时，银幕变成了车站时刻表，上面只剩自己的名字。",
+      "promptVersion": "P3-r3-lite-scene-first-2026-05-23a",
+      "promptRunId": "r3-lite-scene-first-three-scene-test-2026-05-23",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3lite-cinema-station-three-scenes",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3lite-cinema-station-three-scenes/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3lite-cinema-station-three-scenes/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "严格生成 3 个 level，对应电影院门口/售票厅、放映厅、银幕后车站三个真实场景。",
+        "使用银幕、帘子、放映机光束和站台灯作为空间转换线索，符合 scene-first 目标。"
+      ],
+      "issues": [
+        "质量门提示两个非地面 walkableZones 较宽，需要试玩确认是否有空气站立或不必要平台感。",
+        "粒子/雾效有 source 绑定提醒，需确认雨、雾、放映机光束是否服务场景而不是泛化特效。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.2 lite scene-first two-sample test requested by user; narrative explicitly requires three real scenes."
+    },
+    {
+      "slug": "r3lite-bookstore-parcel-three-scenes",
+      "label": "R3.2 书店快递柜邮轮厨房",
+      "userInput": "梦到傍晚在一间很窄的旧书店取快递，叙事必须有三个真实场景。第一场景是书店前厅，木书架一直延伸到天花板，门口有一排金属快递柜，最下面的柜门不停往外渗海水，店员却像没看见一样继续给书盖章。我输入取件码，柜门没有完全打开，只露出黑蓝色的水光和一只贴着标签的湿包裹。第二场景是在快递柜里面的邮轮走廊，走廊很长，墙上有圆窗，窗外不是海面而是城市街灯在水下漂动，包裹自己在地毯上向前滑，沿途留下发光水迹。追到走廊尽头后，一扇白色厨房门从圆窗倒影里浮出来。第三场景是自己小时候家里的厨房，瓷砖地很亮，桌上放着那个湿包裹。打开包裹后里面不是东西，而是一只透明水母，水母触须轻轻碰到水槽，整个厨房的水迹开始倒流回包裹，最后快递柜的小标签贴在冰箱门上，像一张回家的门牌。",
+      "promptVersion": "P3-r3-lite-scene-first-2026-05-23a",
+      "promptRunId": "r3-lite-scene-first-three-scene-test-2026-05-23",
+      "rendererVersion": "PixelDreamRendererV3",
+      "generationMethod": "generate-dream-game-v3-director-to-bundle",
+      "transport": "responses",
+      "previewUrl": "/pixel-dream?dream=r3lite-bookstore-parcel-three-scenes",
+      "generatedFiles": {
+        "appModulePath": "apps/mobile/src/game/generated-v3/r3lite-bookstore-parcel-three-scenes/",
+        "draftPath": "docs/generated/dream-game-v3-drafts/r3lite-bookstore-parcel-three-scenes/"
+      },
+      "visibility": "visible",
+      "classification": "unrated",
+      "scores": {
+        "readability": null,
+        "dreamCore": null,
+        "interactionResponse": null,
+        "motionProcess": null,
+        "sceneComposition": null,
+        "visualDetail": null
+      },
+      "strengths": [
+        "严格生成 3 个 level，对应旧书店、快递柜内邮轮走廊、童年厨房三个真实场景。",
+        "快递柜、圆窗、湿包裹、水母和倒流水迹形成连续物件链，较适合测试 R3.2 的三场景叙事。"
+      ],
+      "issues": [
+        "质量门提示快递柜门槛 walkableZone 没有被 extension 明确读取，需试玩确认碰撞和画面是否同步。",
+        "三场景链路较完整，但需要确认书店、邮轮走廊、厨房之间是否有清楚的视觉因果。"
+      ],
+      "ratedBy": null,
+      "ratedAt": null,
+      "notes": "R3.2 lite scene-first two-sample test requested by user; narrative explicitly requires three real scenes."
     }
   ]
 }

@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "slug": "r3r1-soup-bridge-canteen",
+  "id": "r3r1-soup-bridge-canteen-lab",
+  "label": "R3.1 汤面食堂桥",
+  "model": "gpt-5.4-medium",
+  "apiMode": "responses",
+  "promptDir": ".tmp/dream-game-v3-prompt-smoke/r3r1-soup-bridge-canteen",
+  "sourceFiles": {
+    "gameSpec": "source/game-spec.ts",
+    "extension": "source/dream-renderer-extension.tsx"
+  },
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "walkableZone floor-ground has no anchorId; visible surface and collision may drift apart",
+      "quality gate: scale-critical records look small or average-sized; verify the dream's size relationship is readable: bowl-subject",
+      "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler",
+      "quality gate: flagged walkableZones use visibleWhenFlag values that extension does not mention; animation and collision timing may drift: noodle-walk-1:bridge_grown, noodle-walk-2:bridge_grown, noodle-walk-3:bridge_grown, noodle-walk-4:bridge_grown, window-ledge-walk:bridge_grown"
+    ],
+    "stats": {
+      "specSprites": [
+        "canteen_bowl_window_system",
+        "v3_empty_hotspot",
+        "window_spoon"
+      ],
+      "extensionSprites": [
+        "canteen_bowl_window_system",
+        "window_spoon"
+      ],
+      "specEffects": [
+        "noodle_wet_sway",
+        "scallion_slide_lights",
+        "soup_oil_sheen",
+        "spoon_knock_echo"
+      ],
+      "extensionEffects": [
+        "noodle_wet_sway",
+        "scallion_slide_lights",
+        "soup_oil_sheen",
+        "spoon_knock_echo"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 12,
+        "walkableZones": 7,
+        "occludingFrames": 2,
+        "emptyHotspots": 3,
+        "anchoredRecords": 19,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 46,
+        "highLuminanceCount": 7,
+        "lowLuminanceCount": 13
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 46,
+        "compositorAnchors": 1,
+        "extensionLineCount": 884,
+        "extensionViewCount": 45,
+        "frameCount": 2,
+        "levelCount": 1,
+        "motionBeatCount": 8,
+        "nonGroundWalkableZones": 6,
+        "objectCount": 6,
+        "scaleAnchorWarnings": 1,
+        "scaleKeywordRecords": 2,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 1,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 0,
+        "particlePrimitiveUsages": 0,
+        "effectCount": 4
+      }
+    }
+  },
+  "tmp": ".tmp/dream-game-v3-generation/r3r1-soup-bridge-canteen"
+}

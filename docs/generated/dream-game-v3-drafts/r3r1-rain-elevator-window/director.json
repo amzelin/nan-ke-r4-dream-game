@@ -1,0 +1,316 @@
+{
+  "slug": "r3r1-rain-elevator-window",
+  "id": "r3r1-rain-elevator-window-lab",
+  "label": "R3.1 雨梯窗井",
+  "directorVersion": "2026-05-21-v3-director-v2-discipline",
+  "sourceDreamText": "梦见我站在一部没有按钮的老电梯里，电梯门不是开在前面，而是开在右侧一扇很窄的窗里。窗外是竖直的雨井，雨水沿着井壁向上流，偶尔有一把红伞从下面升上来，只能在窗框里看见。电梯地板上有一条湿脚印，脚印会一格一格亮起来，引我靠近窗边。触摸窗框后，门缝里伸出一根细线，把雨水拉成一条可以短暂停住的透明台阶。我踩上去看窗外，红伞停住，伞下露出一张没有脸的证件照。",
+  "dreamCore": "A cramped old elevator reveals a narrow side window onto an upward rain shaft that briefly becomes a standable stair.",
+  "sourceAnchorAudit": {
+    "literalAnchors": [
+      "An old elevator has no buttons.",
+      "Its opening is a narrow right-side window.",
+      "Outside is a vertical rain shaft.",
+      "Rain flows upward along the shaft walls.",
+      "A red umbrella rises from below and only appears in the window frame.",
+      "A wet footprint trail on the floor lights step by step.",
+      "Touching the window frame releases a thin line from the door seam.",
+      "The line pulls rain into a brief transparent stair and the umbrella stops under a faceless ID photo."
+    ],
+    "allowedReadabilityExpansion": [
+      "The player can sidestep inside the elevator to follow the lit trail.",
+      "The stair grows from the visible window seam and hangs inside the shaft.",
+      "The umbrella and photo stay partly occluded by the narrow frame."
+    ],
+    "rejectedExpansions": [
+      "No extra floors or destination rooms.",
+      "No named owner of the photo or umbrella.",
+      "No symbolic explanation of the faceless image."
+    ]
+  },
+  "readabilityStrategy": {
+    "playerWhere": "The first screen must read as inside a small old elevator facing a right wall window.",
+    "mainSpatialRead": "The player is enclosed inside while the narrow window frames the only view into the rain shaft.",
+    "mustRecognize": [
+      "the narrow side window",
+      "the lit wet footprints",
+      "the red umbrella in the shaft"
+    ],
+    "scaleStrategy": "intimate",
+    "scaleReference": [
+      "elevator floor tiles",
+      "window frame width",
+      "human footprint size"
+    ],
+    "visualReadingOrder": [
+      "read the elevator shell and odd side window",
+      "read the glowing footprint path to the window",
+      "read the stopped umbrella and faceless photo beyond the stair"
+    ]
+  },
+  "continuityStrategy": {
+    "mode": "same_core_space_stateful",
+    "coreSpace": "the old elevator interior with the window and rain shaft view",
+    "phaseVsSceneReason": "All changes happen in one spatial system and the outside remains a framed view plus a brief standable extension.",
+    "levelCountGuidance": "one_level_preferred",
+    "transitionRule": "Changes come from the footprints, the touched frame, and the grown rain stair."
+  },
+  "scenePlan": [
+    {
+      "id": "elevator-window-core",
+      "role": "core",
+      "place": "inside the old elevator beside the narrow right-side window",
+      "coreSpaceRead": "A boxed interior holds the player while a tall slit window exposes the rain shaft.",
+      "largestShape": "the elevator wall with the narrow window cut into it",
+      "scaleIntent": "Cramped human scale with the shaft feeling taller than the room.",
+      "scaleReference": [
+        "floor tile rows",
+        "door seam height",
+        "umbrella size in frame"
+      ],
+      "layers": {
+        "background": "dark vertical shaft wall with upward rain tracks",
+        "midground": "window opening where umbrella and photo pass",
+        "ground": "elevator floor with wet footprint trail",
+        "world": "old elevator shell and right wall frame",
+        "foreground": "window edge and door seam occluding the shaft view"
+      },
+      "mainInteraction": {
+        "focus": "the narrow window frame",
+        "playerGesture": "follow the lit footprints and touch the frame, then step onto the formed stair",
+        "preRead": "The footprints pulse toward the window while the umbrella occasionally rises through the slit.",
+        "worldResponse": "A thin line slips from the seam and pulls upward rain into short transparent treads that hold briefly.",
+        "responseFrames": [
+          "frame touch at the window edge",
+          "line stretches into the shaft and catches rain",
+          "clear stair appears and the umbrella freezes with the faceless photo visible"
+        ],
+        "playableConsequence": "The player gains a short route onto the stair for a closer threshold view."
+      },
+      "visualRisk": "The stair and photo may disappear if the frame occlusion and rain contrast are too weak.",
+      "mustShow": [
+        "no buttons in the elevator",
+        "right-side narrow window opening",
+        "upward rain in the shaft",
+        "red umbrella only inside the frame",
+        "lit wet footprints",
+        "thin line from the seam",
+        "transparent stair",
+        "faceless ID photo under the umbrella"
+      ]
+    }
+  ],
+  "heroCompositor": {
+    "needed": true,
+    "spriteId": "elevator_window_shaft_system",
+    "dominantFrame": "the entire elevator wall, narrow window, shaft view, seam, and floor trail as one aligned system",
+    "ownsInternalSubjects": [
+      "window frame",
+      "door seam",
+      "floor footprints",
+      "shaft rain bands",
+      "red umbrella",
+      "faceless photo",
+      "rain stair"
+    ],
+    "stateFlags": [
+      "footprints_lit",
+      "frame_touched",
+      "stair_formed",
+      "umbrella_stopped"
+    ],
+    "hotspotsOnlyObjects": [
+      "window touch point"
+    ],
+    "forbiddenExternalVisibleObjects": [
+      "separate floating umbrella sprite outside the window system",
+      "separate loose stair pieces not aligned to the seam"
+    ],
+    "whyOneCompositor": "The dream depends on one precise framed relationship between interior shell, slit window, occlusion, and outside motion."
+  },
+  "spatialSystemRecipe": {
+    "appliesTo": [
+      "window",
+      "elevator",
+      "gap",
+      "photo"
+    ],
+    "frame": "The elevator wall and narrow window must read as a rigid cutout with a visible seam on its inner edge.",
+    "inside": "The player stands on a shallow floor plane with the footprint trail leading laterally to the right wall.",
+    "outside": "The shaft is a tall vertical slice with wall-hugging upward rain and occasional umbrella rise.",
+    "occlusion": "The window frame must clip the umbrella, photo, line, and stair so they only exist within the slit and just beyond it.",
+    "movingParts": [
+      "glowing footprint sequence",
+      "umbrella ascent",
+      "thin line extension",
+      "rain stair formation"
+    ],
+    "scaleReferences": [
+      "floor tiles",
+      "frame thickness",
+      "ID photo size"
+    ]
+  },
+  "playableSpacePlan": {
+    "needed": true,
+    "why": "The rain is transformed into a brief standable route that changes the player's reachable viewpoint.",
+    "beforeCarrier": "upward rain outside the window",
+    "originSurface": "the inner door seam and lower window edge where the line emerges",
+    "continuousGrowthFrames": [
+      "rain remains only vertical streaks",
+      "line draws a first suspended tread from the seam into the shaft",
+      "2-3 transparent treads form a short stair aligned to the window opening"
+    ],
+    "afterAffordance": "stair",
+    "unlockFlag": "frame_touched",
+    "playerRoute": "The player steps from the elevator floor through the window edge onto the first short stair for a closer look outward.",
+    "visualCollisionMapping": "Each visible transparent tread is a matching walkable zone anchored to the line pull path and clipped by the frame.",
+    "nextInteractionPosition": "the highest safe tread at the window midpoint where the umbrella freeze is centered"
+  },
+  "motionPlan": [
+    {
+      "id": "footprint-pulse",
+      "trigger": "scene_start",
+      "movingSubject": "wet footprint trail",
+      "pathOrChange": "Individual prints light in sequence from the player's start spot toward the right window.",
+      "timing": "light_push",
+      "readableFrames": [
+        "all prints dim",
+        "next print flashes ahead",
+        "whole trail has pointed the route to the window"
+      ],
+      "resultingState": "A faint lit path remains readable on the floor.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "umbrella-rise",
+      "trigger": "scene_start",
+      "movingSubject": "red umbrella",
+      "pathOrChange": "The umbrella rises from below through the narrow shaft view and exits unless later frozen.",
+      "timing": "background_scroll",
+      "readableFrames": [
+        "umbrella tip enters from the bottom of the slit",
+        "umbrella body crosses the middle of frame",
+        "umbrella passes upward or freezes if the stair event has fired"
+      ],
+      "resultingState": "The shaft keeps a readable external motion cycle or a stopped pose.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "line-pulls-rain",
+      "trigger": "frame_touched",
+      "movingSubject": "thin line and rain surface",
+      "pathOrChange": "A line slips from the seam into the shaft and drags upward rain into 2-3 clear stair treads.",
+      "timing": "surface_growth",
+      "readableFrames": [
+        "line tip emerges from seam",
+        "first tread catches and holds the rain",
+        "short stair is fully readable outside the window"
+      ],
+      "resultingState": "A brief standable transparent stair remains aligned to the frame.",
+      "mustUseTimeProgress": true
+    },
+    {
+      "id": "umbrella-freeze-photo-reveal",
+      "trigger": "player_on_stair",
+      "movingSubject": "red umbrella and hidden photo",
+      "pathOrChange": "The umbrella stops mid-rise and the underside angle exposes a faceless ID photo.",
+      "timing": "gesture",
+      "readableFrames": [
+        "umbrella still moving",
+        "motion halts under the window midpoint",
+        "faceless photo is fully visible beneath the umbrella"
+      ],
+      "resultingState": "The dream holds on the stopped umbrella and photo as the final readable image.",
+      "mustUseTimeProgress": true
+    }
+  ],
+  "playableProgression": [
+    {
+      "action": "walk right following the lit footprints",
+      "visibleChange": "The footprint trail sequentially brightens and leads to the window.",
+      "responseMode": "light_weather",
+      "stateFlag": "footprints_lit",
+      "persistent": true
+    },
+    {
+      "action": "touch the window frame",
+      "visibleChange": "A thin line emerges from the seam and shapes the rain into transparent steps.",
+      "responseMode": "transformation",
+      "stateFlag": "frame_touched",
+      "persistent": true
+    },
+    {
+      "action": "step onto the formed stair",
+      "visibleChange": "The umbrella freezes and reveals the faceless ID photo underneath.",
+      "responseMode": "motion",
+      "stateFlag": "player_on_stair",
+      "persistent": true
+    }
+  ],
+  "spriteList": [
+    {
+      "id": "elevator_window_shaft_system",
+      "purpose": "Draw the full elevator shell, narrow window, floor trail, seam, shaft, umbrella, photo, and stair states.",
+      "state": "always"
+    },
+    {
+      "id": "player_body",
+      "purpose": "Show the player inside the elevator and stepping onto the transparent stair.",
+      "state": "always"
+    },
+    {
+      "id": "window_touch_hotspot",
+      "purpose": "Provide the precise frame contact point that unlocks the line.",
+      "state": "before"
+    },
+    {
+      "id": "stair_walk_mask",
+      "purpose": "Expose the short walkable tread positions only after the rain stair forms.",
+      "state": "after"
+    }
+  ],
+  "effectList": [
+    {
+      "id": "upward_rain_flow",
+      "trigger": "scene_start",
+      "visualJob": "Attach upward rain streak motion to the shaft walls inside the window system."
+    },
+    {
+      "id": "footprint_glow_chain",
+      "trigger": "scene_start",
+      "visualJob": "Attach traveling wet highlights to each footprint so the route reads in order."
+    },
+    {
+      "id": "line_tension_sheen",
+      "trigger": "frame_touched",
+      "visualJob": "Attach a taut shine to the thin line so the pull direction into the stair is readable."
+    },
+    {
+      "id": "glass_stair_hold",
+      "trigger": "frame_touched",
+      "visualJob": "Attach brief suspended shimmer to each transparent tread so standable surfaces stay visible."
+    }
+  ],
+  "implementationIntent": {
+    "primaryMechanism": "Use one hero compositor for the full framed space, then unlock a short aligned walkable stair grown directly from the visible window seam and rain.",
+    "avoid": [
+      "Do not turn the shaft into a separate platforming stage.",
+      "Do not place the umbrella or photo as unframed free sprites.",
+      "Do not use invisible air platforms beyond the visible treads."
+    ],
+    "v3AbilitiesNeeded": [
+      "heroCompositor",
+      "geometryAnchors",
+      "occludingFrames",
+      "walkableZones",
+      "timelineMotion",
+      "attachedEffects",
+      "debugOverlay"
+    ]
+  },
+  "reviewCard": {
+    "bestWorldResponse": "Touching the frame pulls the upward rain into a brief standable stair.",
+    "weakPoint": "The narrow slit view can hide the photo and stair if anchors and occlusion are not exact.",
+    "doNotOvergeneralize": "This is a framed elevator-window dream with a source-shaped stair, not a generic rainy climb scene."
+  }
+}

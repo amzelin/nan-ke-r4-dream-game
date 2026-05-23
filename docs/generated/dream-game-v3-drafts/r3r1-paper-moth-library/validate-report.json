@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "fatal": [],
+  "warnings": [
+    "v3 contract: quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler"
+  ],
+  "v3ContractReport": {
+    "ok": true,
+    "fatal": [],
+    "warnings": [
+      "quality gate: motion-law candidate creates non-ground walkableZones; keep them only when they are narrative-causal routes that help the player reach, enter, observe, escape, or trigger a dream subject, not default stair/platform filler"
+    ],
+    "stats": {
+      "specSprites": [
+        "borrowing_ledger",
+        "library_room_system",
+        "paper_moth_stream",
+        "v3_empty_hotspot",
+        "window_self_returning_book"
+      ],
+      "extensionSprites": [
+        "borrowing_ledger",
+        "library_room_system",
+        "paper_moth_stream",
+        "window_self_returning_book"
+      ],
+      "specEffects": [
+        "corridor_water_rise",
+        "ledger_seam_flutter",
+        "paper_moths_rise"
+      ],
+      "extensionEffects": [
+        "corridor_water_rise",
+        "ledger_seam_flutter",
+        "paper_moths_rise"
+      ],
+      "smallLevels": [],
+      "geometryAnchors": {
+        "anchors": 15,
+        "walkableZones": 8,
+        "occludingFrames": 3,
+        "emptyHotspots": 2,
+        "anchoredRecords": 21,
+        "duplicateAnchors": []
+      },
+      "readability": {
+        "colorCount": 66,
+        "highLuminanceCount": 3,
+        "lowLuminanceCount": 38
+      },
+      "qualityGate": {
+        "broadFloatingWalkableZones": 0,
+        "colorCount": 66,
+        "compositorAnchors": 1,
+        "extensionLineCount": 1034,
+        "extensionViewCount": 65,
+        "frameCount": 3,
+        "levelCount": 1,
+        "motionBeatCount": 5,
+        "nonGroundWalkableZones": 8,
+        "objectCount": 6,
+        "scaleAnchorWarnings": 0,
+        "scaleKeywordRecords": 0,
+        "largeSubjectAnchors": 0,
+        "stepReachWarningCount": 0,
+        "motionLawRouteReviewWarnings": 1,
+        "particleSemanticWarnings": 0,
+        "particleLikeEffects": 0,
+        "particlePrimitiveUsages": 4,
+        "effectCount": 3
+      }
+    }
+  },
+  "checks": [
+    "slug/path scope",
+    "v3 required exports",
+    "forbidden core/API/video imports",
+    "v3 sprite/effect contract",
+    "generated-v3 module scaffold",
+    "generated-v3 manifest registry refresh"
+  ]
+}
