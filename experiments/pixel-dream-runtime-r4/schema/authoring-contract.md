@@ -32,6 +32,15 @@ The LLM owns:
 - timelines that mutate entity transforms or flags
 - scene switches through timeline `switchScene` events when the dream truly changes place
 
+Every scene must include:
+
+- exactly one player entity with id matching `spec.player.entityId`
+- `kind: "player"`
+- `visual.type: "player"`
+- `body.type: "dynamic"`
+
+This applies to scenes reached by `switchScene`; otherwise the runtime has no controllable player after transition.
+
 Minimum stable entity pattern:
 
 ```json
@@ -98,6 +107,8 @@ Scene switching:
 - Trigger a scene change from a visible object through a transition timeline, then use a `switchScene` event near the end of that timeline.
 - The target scene must include its own player entity and playable floor/body setup.
 - The target scene should not feel empty after arrival. It needs either another visible interaction, a visible closure response, or a readable loop/stasis signal.
+- If the dream text has phase cues such as "then", "after", "behind", "inside", "through", "climb", "reach", "return", or "suddenly", split the playable progression into at least 2 scenes unless the dream is explicitly about being trapped in one fixed room.
+- Do not output a single scene with 3+ sequential interaction timelines for a phase-rich dream. That feels like one screen with state toggles, not a playable dream progression.
 
 R4.4A composition rule:
 
@@ -105,6 +116,7 @@ R4.4A composition rule:
 - Scale is part of dream meaning. A giant, moon, elevator, machine, tree, room, field, or corridor should be sized around the dream's emotional logic, with reference objects that make the scale readable.
 - Use semantic visuals as drawing vocabulary, not as story templates. Do not default to buses, rain, windows, umbrellas, pianos, stairs, or platforms unless the dream calls for them.
 - Interactions should come from dream objects. Avoid generic right-edge exits and debug-only trigger zones.
+- Later interaction anchors must become obvious after the previous world change. A tiny line, small circle, hidden object, or decorative stroke is usually too weak as the only next trigger.
 - If an object becomes walkable, climbable, blocked, opened, or entered, the visible object and runtime body/trigger must stay same-entity or clearly attached. No invisible platform workaround.
 - Particle, rain, water, and light primitives should express the dream material. Their direction and behavior should change with the dream object instead of becoming a universal sparkle layer.
 

@@ -1,0 +1,6 @@
+{
+  "errors": [],
+  "warnings": [
+    "classroom-window is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay"
+  ]
+}

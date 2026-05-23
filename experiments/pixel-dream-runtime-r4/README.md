@@ -22,7 +22,7 @@ http://localhost:4184/?sample=protocol
 http://localhost:4184/?sample=rain-bus-expression-reference
 http://localhost:4184/?sample=night-bus-window-one-pass-reference
 http://localhost:4184/?sample=corridor-window
-http://localhost:4184/?sample=r4-protocol-bridge-mirror-hall-v2
+http://localhost:4184/?sample=r4-protocol-bridge-mirror-hall-v5
 http://localhost:4184/?sample=r4q1-rain-bus-umbrella-platform
 http://localhost:4184/?sample=r4q1-giant-broom-courtyard
 ```
@@ -50,7 +50,7 @@ R4.2 protocol smoke target:
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
-- `?sample=r4-protocol-bridge-mirror-hall-v2` is a real LLM protocol-bridge smoke after timeline track-field validation was tightened. It is not a scoring sample.
+- `?sample=r4-protocol-bridge-mirror-hall-v5` is a real LLM protocol-bridge smoke after timeline track-field validation, phase-rich scene split guidance, and per-scene player validation were tightened. It is not a scoring sample.
 
 R4.4A expression-layer development:
 

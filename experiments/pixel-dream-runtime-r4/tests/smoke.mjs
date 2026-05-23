@@ -89,6 +89,16 @@ assert.ok(
   "validator must reject trigger timeline references that cannot start",
 );
 
+const missingScenePlayerSpec = structuredClone(protocolSmokeSpec);
+missingScenePlayerSpec.scenes[0].entities = missingScenePlayerSpec.scenes[0].entities.filter(
+  (entity) => entity.id !== "player",
+);
+const missingScenePlayerValidation = validateR4Spec(missingScenePlayerSpec);
+assert.ok(
+  missingScenePlayerValidation.errors.some((error) => error.includes("must include player entity")),
+  "validator must reject scenes that do not include the runtime player entity",
+);
+
 const duplicateTimelineSpec = structuredClone(protocolSmokeSpec);
 duplicateTimelineSpec.scenes[0].timelines.push(structuredClone(duplicateTimelineSpec.scenes[0].timelines[0]));
 const duplicateTimelineValidation = validateR4Spec(duplicateTimelineSpec);

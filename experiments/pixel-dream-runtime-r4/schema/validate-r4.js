@@ -104,8 +104,8 @@ export function validateR4Spec(spec) {
       validateTimeline(timeline, ids, sceneIds, errors, warnings);
     }
 
-    if (!scene.entities.some((entity) => entity.kind === "player")) {
-      warnings.push(`scene ${sceneLabel} has no player entity`);
+    if (!scene.entities.some((entity) => entity.id === spec.player?.entityId && entity.kind === "player")) {
+      errors.push(`scene ${sceneLabel} must include player entity ${spec.player?.entityId}`);
     }
     if (!scene.entities.some((entity) => entity.body?.type === "solid" || entity.body?.type === "one_way_platform")) {
       warnings.push(`scene ${sceneLabel} has no solid or one-way platform body`);
@@ -152,6 +152,10 @@ function validateSceneCompleteness(scene, spec, warnings) {
     0,
   );
   const isSwitchTarget = isSceneSwitchTarget(spec, scene.id);
+  const totalTimelineCount = (spec.scenes || []).reduce(
+    (count, item) => count + (Array.isArray(item.timelines) ? item.timelines.length : 0),
+    0,
+  );
 
   if (visibleEntities.length >= 10) {
     const lowLevelRatio = lowLevelVisibleCount / visibleEntities.length;
@@ -195,6 +199,14 @@ function validateSceneCompleteness(scene, spec, warnings) {
     }
   }
 
+  for (const triggerEntity of triggerEntities) {
+    if (isTinyOrWeakTrigger(triggerEntity)) {
+      warnings.push(
+        `${triggerEntity.id} is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay`,
+      );
+    }
+  }
+
   if (triggerEntities.length > 0 && timelines.length > 0 && visibleOrPhysicalTrackCount === 0) {
     warnings.push(`scene ${sceneLabel} has trigger timelines but no visible/physical motion tracks`);
   }
@@ -205,6 +217,12 @@ function validateSceneCompleteness(scene, spec, warnings) {
 
   if (spec.scenes.length > 1 && isSwitchTarget && triggerEntities.length === 0 && timelines.length === 0) {
     warnings.push(`scene ${sceneLabel} is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival`);
+  }
+
+  if (spec.scenes.length === 1 && totalTimelineCount >= 3) {
+    warnings.push(
+      `spec has one scene with ${totalTimelineCount} timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene`,
+    );
   }
 
   for (const entity of entities) {
@@ -462,6 +480,24 @@ function isNonGroundWalkableBody(entity, spec) {
 function isWeakWalkableVisual(entity) {
   const type = entity.visual?.type || "none";
   return type === "none" || LOW_LEVEL_VISUAL_TYPES.has(type);
+}
+
+function isTinyOrWeakTrigger(entity) {
+  const transform = entity.transform || {};
+  const width = typeof transform.width === "number" ? transform.width : 0;
+  const height = typeof transform.height === "number" ? transform.height : 0;
+  const type = entity.visual?.type || "none";
+  const alpha = entity.visual?.alpha;
+  if (alpha === 0) {
+    return true;
+  }
+  if ((type === "line" || type === "circle") && (width < 48 || height < 32)) {
+    return true;
+  }
+  if (LOW_LEVEL_VISUAL_TYPES.has(type) && width < 44 && height < 44) {
+    return true;
+  }
+  return false;
 }
 
 function findEntity(spec, id) {

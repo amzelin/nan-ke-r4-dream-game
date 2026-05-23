@@ -112,6 +112,7 @@ Runtime goal:
 - Timelines move entity transforms or visual numeric fields through the runtime clock.
 - If a visible object becomes walkable, use the same entity for visual and body.
 - Non-ground walkable bodies must read as visible surfaces or source objects. Prefer walkableSurface, whiteKey, framedOpening sill, book/shelf-like semantic source objects, or another supported semantic visual instead of an invisible or plain rectangle collider.
+- Every scene must include exactly one player entity with id "player", kind "player", visual type "player", and dynamic body. This includes scenes reached by switchScene.
 
 Allowed entity kinds:
 player, solid, platform, trigger, prop, effect, frame
@@ -177,15 +178,28 @@ Spec shape:
   "scenes": [{ "id": "...", "entities": [], "timelines": [] }]
 }
 
+Required player entity in every scene:
+{
+  "id": "player",
+  "kind": "player",
+  "transform": { "x": 160, "y": 390, "width": 34, "height": 68 },
+  "visual": { "type": "player" },
+  "body": { "type": "dynamic", "vx": 0, "vy": 0, "grounded": false },
+  "layer": "actor"
+}
+
 Design target:
 - Keep the game compact but complete. Do not shrink the dream into a thin engineering demo.
 - Start from the dream's main image, then compose each playable scene around one dominant readable object, 2-4 supporting reference objects, clear ground/space, and atmosphere/material motion when the dream supports it.
 - Make scale serve the dream: a giant, moon, building, elevator, room, field, machine, or animal should have readable proportions and reference objects around it.
 - Use scenes only for real place or viewpoint changes. Use timelines/flags for state changes inside the same place.
-- If the dream has genuinely different places or viewpoints, use 2-3 scenes and switchScene near the end of a transition timeline. Each switched-to scene still needs its own visible interaction or closure response.
+- If the dream has genuinely different places, viewpoints, or traversable spaces, use 2-3 scenes and switchScene near the end of a transition timeline. Each switched-to scene still needs its own visible interaction or closure response.
+- If the dream text contains phase cues such as "then", "after", "behind", "inside", "through", "climb", "reach", "return", or "suddenly", split the playable progression into at least 2 scenes unless the dream is explicitly about being trapped in one fixed room.
+- Do not output a single scene with 3+ sequential interaction timelines for a phase-rich dream. That feels like one screen with state toggles, not a playable dream progression.
 - Include usually 2-3 meaningful interactions/timelines unless the dream is intentionally minimal. The interaction chain should come from dream objects, not generic portals.
 - Avoid generic right-edge exits. Interact with meaningful scene objects.
 - Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, light, machine, bag, tree, sign, or handle. Do not create debug-only interaction zones.
+- Later interaction anchors must become obvious after the previous change. Do not use tiny lines, small circles, invisible objects, or narrow decorative strokes as the only next trigger. If the visible dream object is small, attach the trigger to a readable frame, sill, handle, doorway, machine, or surface around it.
 - If a surface becomes walkable, climbable, blocked, opened, or entered, the visible object and its body/trigger must be the same entity or clearly attached sibling entities. Do not make invisible platforms.
 - Use particleField/rainField/lightBeam/waterSurface only when their direction, color, and motion express the dream object. Do not use the same generic sparkle effect for every dream.
 - The last interaction should produce a visible dream response, spatial change, transformed object, loop signal, or readable stasis. A message-only ending is acceptable only when the dream itself is about silence/stasis, and the trigger still needs a visible object.

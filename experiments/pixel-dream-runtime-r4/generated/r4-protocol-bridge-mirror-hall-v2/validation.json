@@ -1,4 +1,8 @@
 {
   "errors": [],
-  "warnings": []
+  "warnings": [
+    "frame-chalk-edge is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay",
+    "paper-moon is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
 }
