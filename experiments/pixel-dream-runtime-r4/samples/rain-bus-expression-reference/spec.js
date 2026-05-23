@@ -200,6 +200,13 @@ export const rainBusExpressionReferenceSpec = {
           layer: "world",
         },
         {
+          id: "ticket-water-specks",
+          kind: "effect",
+          transform: { x: 1014, y: 326, width: 150, height: 82 },
+          visual: { type: "particleField", count: 22, colors: ["#d8c29b", "#93e7f2"], alpha: 0, driftX: 0.25, driftY: -0.65, speed: 42, size: 3 },
+          layer: "effect",
+        },
+        {
           id: "player",
           kind: "player",
           transform: { x: 160, y: 388, width: 28, height: 50 },
@@ -219,6 +226,7 @@ export const rainBusExpressionReferenceSpec = {
           tracks: [
             { entityId: "window-water", delay: 0, duration: 1.25, ease: "inOutSine", to: { x: 358, y: 198, width: 634, height: 92 } },
             { entityId: "wet-ticket", delay: 0.15, duration: 0.55, ease: "outCubic", to: { x: 1058, y: 354, width: 82, height: 44 } },
+            { entityId: "ticket-water-specks", delay: 0.1, duration: 0.7, ease: "outCubic", visualTo: { alpha: 0.5 } },
           ],
           events: [
             { type: "message", message: "Water rises in the window, but the seats stay dry.", at: 0.75 },
@@ -279,6 +287,13 @@ export const rainBusExpressionReferenceSpec = {
           layer: "effect",
         },
         {
+          id: "bell-paused-drops",
+          kind: "effect",
+          transform: { x: 742, y: 146, width: 220, height: 215 },
+          visual: { type: "particleField", count: 28, colors: ["#fde68a", "#bfdbfe"], alpha: 0, driftX: 0.08, driftY: 0.12, speed: 12, size: 3, twinkle: false },
+          layer: "effect",
+        },
+        {
           id: "player",
           kind: "player",
           transform: { x: 170, y: 388, width: 28, height: 50 },
@@ -298,6 +313,7 @@ export const rainBusExpressionReferenceSpec = {
           tracks: [
             { entityId: "platform-glow", delay: 0, duration: 1.2, ease: "inOutSine", visualTo: { alpha: 0.24 } },
             { entityId: "umbrella-roof", delay: 0, duration: 1.0, ease: "inOutSine", to: { x: 126, y: 96, width: 850, height: 195 } },
+            { entityId: "bell-paused-drops", delay: 0.25, duration: 0.85, ease: "inOutSine", visualTo: { alpha: 0.42 } },
           ],
           events: [
             { type: "message", message: "Every umbrella holds one small yellow reflection.", at: 0.65 },

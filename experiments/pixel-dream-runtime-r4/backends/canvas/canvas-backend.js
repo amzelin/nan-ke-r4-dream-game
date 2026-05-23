@@ -45,6 +45,9 @@ export class CanvasBackend {
       case "rainField":
         drawRainField(this.ctx, world, entity, visual);
         break;
+      case "particleField":
+        drawParticleField(this.ctx, world, entity, visual);
+        break;
       case "waterSurface":
         drawWaterSurface(this.ctx, world, entity, visual);
         break;
@@ -257,6 +260,40 @@ function drawRainField(ctx, world, entity, visual) {
   ctx.restore();
 }
 
+function drawParticleField(ctx, world, entity, visual) {
+  const rect = toScreen(world, entity.transform);
+  const t = world.time;
+  const count = visual.count || 24;
+  const speed = visual.speed || 34;
+  const driftX = visual.driftX ?? 0;
+  const driftY = visual.driftY ?? -1;
+  const size = visual.size || 4;
+  const colors = Array.isArray(visual.colors) && visual.colors.length > 0 ? visual.colors : [visual.color || "#fef3c7"];
+  const twinkle = visual.twinkle === false ? 0 : 1;
+  const baseAlpha = visual.alpha ?? 0.35;
+  const width = Math.max(1, rect.width);
+  const height = Math.max(1, rect.height);
+  ctx.save();
+  ctx.globalCompositeOperation = visual.blend === "normal" ? "source-over" : "lighter";
+  for (let i = 0; i < count; i += 1) {
+    const seedX = (i * 97) % width;
+    const seedY = (i * 53) % height;
+    const phase = (t * speed + i * 17) % Math.max(width, height);
+    const x = rect.x + positiveModulo(seedX + driftX * phase, width);
+    const y = rect.y + positiveModulo(seedY + driftY * phase, height);
+    const pulse = twinkle ? 0.72 + Math.sin(t * 4.1 + i * 1.7) * 0.28 : 1;
+    const particleSize = Math.max(1, Math.round(size + (i % 3) - 1));
+    ctx.globalAlpha = baseAlpha * pulse;
+    ctx.fillStyle = colors[i % colors.length];
+    if (visual.shape === "line") {
+      ctx.fillRect(Math.round(x), Math.round(y), particleSize * 3, Math.max(1, Math.round(particleSize / 2)));
+    } else {
+      ctx.fillRect(Math.round(x), Math.round(y), particleSize, particleSize);
+    }
+  }
+  ctx.restore();
+}
+
 function drawWaterSurface(ctx, world, entity, visual) {
   const rect = toScreen(world, entity.transform);
   const t = world.time;
@@ -270,6 +307,10 @@ function drawWaterSurface(ctx, world, entity, visual) {
     ctx.fillRect(Math.round(x), Math.round(y), 58, 3);
   }
   ctx.restore();
+}
+
+function positiveModulo(value, modulo) {
+  return ((value % modulo) + modulo) % modulo;
 }
 
 function drawWaterGround(ctx, rect, visual) {

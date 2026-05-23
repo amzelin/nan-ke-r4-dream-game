@@ -76,7 +76,7 @@ R4.4A expression-layer visual types:
 
 ```text
 rect, circle, line, none
-classroomBackground, moteField, staffLines, sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam
+classroomBackground, moteField, staffLines, sceneBackdrop, buildingRow, rainField, particleField, waterSurface, waterGround, lightBeam
 window, player, piano, whiteKey, blackKey, yard
 busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
 ```

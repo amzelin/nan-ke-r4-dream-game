@@ -8,6 +8,7 @@ export const R4_AMBIENT_VISUAL_TYPES = [
   "sceneBackdrop",
   "buildingRow",
   "rainField",
+  "particleField",
   "waterSurface",
   "waterGround",
   "lightBeam",
