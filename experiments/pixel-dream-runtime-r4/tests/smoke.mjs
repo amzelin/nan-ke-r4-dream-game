@@ -46,6 +46,14 @@ assert.ok(
   "R4Q1 failed diagnostic should expose empty switched-to scene closure",
 );
 
+const unsupportedVisualSpec = structuredClone(protocolSmokeSpec);
+unsupportedVisualSpec.scenes[0].entities.find((entity) => entity.id === "panel").visual.type = "dreamOnlyUnsupportedVisual";
+const unsupportedVisualValidation = validateR4Spec(unsupportedVisualSpec);
+assert.ok(
+  unsupportedVisualValidation.warnings.some((warning) => warning.includes("unsupported visual type")),
+  "validator must warn when the spec uses a visual type the backend cannot draw",
+);
+
 const separatedColliderSpec = structuredClone(musicClassroomSpec);
 separatedColliderSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").body.x = 123;
 const separatedColliderValidation = validateR4Spec(separatedColliderSpec);

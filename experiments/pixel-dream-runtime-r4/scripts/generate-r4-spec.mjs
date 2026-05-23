@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { R4_SUPPORTED_VISUAL_TYPES } from "../schema/r4-game-schema.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
 
 dotenv.config();
@@ -118,10 +119,9 @@ Allowed layers:
 background, far, world, actor, effect, foreground, ui
 
 Supported visual types:
-rect, circle, line, player, none, window,
-sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam,
-busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
-Use semantic visual types when they match the dream object; use rect/circle/line only for simple parts or details. Do not invent custom visual types for this test.
+${formatVisualTypeList(R4_SUPPORTED_VISUAL_TYPES)}
+Use semantic visual types only when they match the dream object. They are drawing vocabulary, not story templates.
+Use rect/circle/line only for simple parts or details. Do not invent custom visual types for this test because the canvas backend cannot draw them yet.
 
 Supported body:
 { "type": "solid", "enabled": true }
@@ -181,6 +181,14 @@ Design target:
 
 Dream:
 ${dream}`;
+}
+
+function formatVisualTypeList(types) {
+  const lines = [];
+  for (let index = 0; index < types.length; index += 8) {
+    lines.push(types.slice(index, index + 8).join(", "));
+  }
+  return lines.join(",\n");
 }
 
 function readTextApiConfig(apiModeArg) {

@@ -75,9 +75,12 @@ R4.2 first version only allows declarative specs. Dream-specific code helpers ar
 R4.4A expression-layer visual types:
 
 ```text
-rect, circle, line, window, player, none
-sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam
+rect, circle, line, none
+classroomBackground, moteField, staffLines, sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam
+window, player, piano, whiteKey, blackKey, yard
 busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
 ```
 
 Use semantic visual types only when they fit the dream object. They are drawing vocabulary, not story templates.
+
+The generator and validator share this list through `schema/r4-game-schema.js`. If the renderer gains a new reusable visual primitive, add it there first; otherwise the LLM may invent an unsupported type and the canvas backend will fall back to a rectangle.

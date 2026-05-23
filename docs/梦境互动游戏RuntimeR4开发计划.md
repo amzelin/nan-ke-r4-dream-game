@@ -363,3 +363,18 @@ R4.4A 的 scene completeness gate 只作为开发期诊断，不作为评分，�
 - 触发 timeline 只有文字事件，没有可见/物理运动过程。
 
 这个 gate 的边界是：指出“为什么薄”，不决定“梦必须怎么写”。如果梦本身需要极简、静止、循环或反常运动，可以保留 warning，由人类判断是否符合梦核。
+
+R4.4A 还需要让 renderer 能力和 LLM authoring 协议保持同源：
+
+```text
+schema/r4-game-schema.js
+  -> R4_SUPPORTED_VISUAL_TYPES
+  -> generator prompt
+  -> validator warning
+  -> authoring contract
+```
+
+原则：
+- 新增可复用 visual primitive 时，先加到 schema 的支持列表，再让 backend 绘制，再让 prompt 暴露给 LLM。
+- semantic visual type 是绘画词汇，不是梦境模板；例如 `piano/whiteKey` 只在梦里需要钢琴或键盘空间时使用。
+- 如果 LLM 生成了 backend 不支持的 visual type，validator 只给 warning，不硬卡；但该 warning 表示画面可能会退化成矩形，不能作为高质量样本。

@@ -1,19 +1,16 @@
-import { R4_ENTITY_KINDS, R4_LAYERS } from "./r4-game-schema.js";
+import {
+  R4_AMBIENT_VISUAL_TYPES,
+  R4_ENTITY_KINDS,
+  R4_LAYERS,
+  R4_LOW_LEVEL_VISUAL_TYPES,
+  R4_SUPPORTED_VISUAL_TYPES,
+} from "./r4-game-schema.js";
 
 const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
 const R4_EASINGS = ["linear", "outCubic", "inOutSine"];
-const LOW_LEVEL_VISUAL_TYPES = new Set(["rect", "circle", "line", "none"]);
-const AMBIENT_VISUAL_TYPES = new Set([
-  "classroomBackground",
-  "moteField",
-  "staffLines",
-  "sceneBackdrop",
-  "buildingRow",
-  "rainField",
-  "waterSurface",
-  "waterGround",
-  "lightBeam",
-]);
+const LOW_LEVEL_VISUAL_TYPES = new Set(R4_LOW_LEVEL_VISUAL_TYPES);
+const AMBIENT_VISUAL_TYPES = new Set(R4_AMBIENT_VISUAL_TYPES);
+const SUPPORTED_VISUAL_TYPES = new Set(R4_SUPPORTED_VISUAL_TYPES);
 
 export function validateR4Spec(spec) {
   const errors = [];
@@ -73,6 +70,9 @@ export function validateR4Spec(spec) {
       }
       if (entity.trigger && entity.visual?.separateTrigger === true) {
         errors.push(`${entity.id} trigger must derive from entity transform, not a separate trigger`);
+      }
+      if (entity.visual?.type && !SUPPORTED_VISUAL_TYPES.has(entity.visual.type)) {
+        warnings.push(`${entity.id} uses unsupported visual type ${entity.visual.type}; canvas backend will fall back to a rectangle`);
       }
     }
 
