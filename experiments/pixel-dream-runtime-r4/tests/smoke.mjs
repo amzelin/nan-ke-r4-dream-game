@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { updatePhysics } from "../runtime/physics.js";
+import { startTimeline, updateTimelines } from "../runtime/timeline.js";
+import { createWorld, getEntity } from "../runtime/world.js";
+import { validateR4Spec } from "../schema/validate-r4.js";
+import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
+
+const validation = validateR4Spec(musicClassroomSpec);
+assert.deepEqual(validation.errors, [], "R4 spec must validate");
+
+const world = createWorld(musicClassroomSpec);
+const key0 = getEntity(world, "white-key-0");
+assert.equal(key0.visual.type, "whiteKey", "white key must carry its own visual");
+assert.equal(key0.body.type, "one_way_platform", "white key must carry its own platform body");
+assert.equal(key0.body.enabled, false, "key platform body starts disabled");
+
+assert.equal(startTimeline(world, "keyStairRaise"), true, "key stair timeline starts");
+for (let i = 0; i < 140; i += 1) {
+  world.time += 1 / 60;
+  updateTimelines(world);
+}
+
+assert.equal(world.completedTimelines.has("keyStairRaise"), true, "key stair timeline completes");
+assert.equal(key0.body.enabled, true, "key collider enables after visual alignment");
+assert.ok(Math.abs(key0.transform.x - 508) < 0.001, "key visual x reaches stair target");
+assert.ok(Math.abs(key0.transform.y - 405) < 0.001, "key visual y reaches stair target");
+
+const player = getEntity(world, "player");
+player.transform.x = key0.transform.x + 8;
+player.transform.y = key0.transform.y - 96;
+player.body.vx = 0;
+player.body.vy = 0;
+player.body.grounded = false;
+world.input = { left: false, right: false, jump: false, down: false, justDown: false };
+
+for (let i = 0; i < 80; i += 1) {
+  world.time += 1 / 60;
+  updatePhysics(world, 1 / 60);
+}
+
+assert.equal(player.body.grounded, true, "player lands on key platform");
+assert.equal(player.body.groundedOnOneWay, true, "player stands on one-way key platform");
+assert.ok(Math.abs(player.transform.y - (key0.transform.y - player.transform.height)) < 0.001, "player top aligns to key collider top");
+
+world.input = { left: false, right: false, jump: false, down: true, justDown: true };
+world.time += 1 / 60;
+updatePhysics(world, 1 / 60);
+assert.ok(world.dropThroughUntil > world.time, "drop-through window opens");
+assert.equal(player.body.grounded, false, "player leaves one-way platform after drop input");
+
+console.log("R4 runtime smoke test passed.");
+
