@@ -40,6 +40,7 @@ export function validateR4Spec(spec) {
         errors.push(`${entity.id} has invalid layer ${entity.layer}`);
       }
       validateTransform(entity, errors);
+      validateAttachedRuntimeShape(entity, errors);
       if (entity.body && entity.visual?.separateCollider === true) {
         errors.push(`${entity.id} body must derive from entity transform, not a separate collider`);
       }
@@ -80,6 +81,27 @@ function validateTransform(entity, errors) {
       errors.push(`${entity.id}.transform.${key} must be a number`);
     }
   }
+  if (typeof transform.width === "number" && transform.width <= 0) {
+    errors.push(`${entity.id}.transform.width must be positive`);
+  }
+  if (typeof transform.height === "number" && transform.height <= 0) {
+    errors.push(`${entity.id}.transform.height must be positive`);
+  }
+}
+
+function validateAttachedRuntimeShape(entity, errors) {
+  const geometryKeys = ["x", "y", "width", "height", "left", "top", "right", "bottom", "offsetX", "offsetY"];
+  for (const containerKey of ["body", "trigger"]) {
+    const container = entity[containerKey];
+    if (!container) {
+      continue;
+    }
+    for (const key of geometryKeys) {
+      if (key in container) {
+        errors.push(`${entity.id}.${containerKey}.${key} is not allowed; ${containerKey} must derive from entity.transform`);
+      }
+    }
+  }
 }
 
 function findEntity(spec, id) {
@@ -92,4 +114,3 @@ function findEntity(spec, id) {
   }
   return null;
 }
-

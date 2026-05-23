@@ -174,6 +174,35 @@ UI/App 壳管理页面、选择梦、评分、描述
 
 R4 可以先用 canvas backend，因为它更接近游戏画布，也更容易控制像素、camera 和 draw order。Phaser backend 可以作为对照实验，但不要让产品协议依赖 Phaser 私有 API。
 
+### 2.6 Body / Display 一体化策略
+
+最终目标是接近成熟引擎里的 body/display object 一体化：一个游戏对象同时拥有显示状态、物理状态、触发状态和调试信息。
+
+但 R4 必须考虑 LLM 是否能稳定写出来。因此分三层推进：
+
+| 层级 | 描述 | 何时使用 |
+|---|---|---|
+| R4.1 single-entity binding | 一个 `Entity` 只有一个 `transform`，`visual`、`body`、`trigger`、`debug` 都从这个 transform 派生。 | 默认层级，LLM 最容易稳定生成。 |
+| R4.x attached-part binding | 一个主体 entity 可以有少量 child / attachment，例如琴键属于钢琴、门缝属于电梯门，但每个可碰撞 part 仍有自己的 entity transform。 | 当梦境需要对象内部部件参与碰撞或触发。 |
+| future backend-native binding | backend display object 和 physics body 进一步合并，接近 Phaser/引擎内部对象。 | 等 LLM 协议稳定后再考虑，不作为 R4.1/R4.2 前提。 |
+
+当前执行原则：
+
+```text
+先让 LLM 写稳 single-entity binding，
+再逐步开放 attached parts，
+不要一开始要求它理解完整引擎对象模型。
+```
+
+Validator 必须禁止 LLM 在 `body` 或 `trigger` 里再写一套独立坐标。只允许：
+
+```text
+entity.transform = 唯一位置和尺寸来源
+entity.visual = 如何画
+entity.body = 如何碰撞
+entity.trigger = 如何触发
+```
+
 ## 3. 选择性继承
 
 继承：

@@ -8,6 +8,14 @@ import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js"
 const validation = validateR4Spec(musicClassroomSpec);
 assert.deepEqual(validation.errors, [], "R4 spec must validate");
 
+const separatedColliderSpec = structuredClone(musicClassroomSpec);
+separatedColliderSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").body.x = 123;
+const separatedColliderValidation = validateR4Spec(separatedColliderSpec);
+assert.ok(
+  separatedColliderValidation.errors.some((error) => error.includes("body.x is not allowed")),
+  "validator must reject body-local geometry because collider derives from entity transform",
+);
+
 const world = createWorld(musicClassroomSpec);
 const key0 = getEntity(world, "white-key-0");
 assert.equal(key0.visual.type, "whiteKey", "white key must carry its own visual");
@@ -49,4 +57,3 @@ assert.ok(world.dropThroughUntil > world.time, "drop-through window opens");
 assert.equal(player.body.grounded, false, "player leaves one-way platform after drop input");
 
 console.log("R4 runtime smoke test passed.");
-
