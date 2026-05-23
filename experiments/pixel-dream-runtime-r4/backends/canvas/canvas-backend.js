@@ -148,16 +148,22 @@ function drawClassroom(ctx, world) {
   const cameraX = Math.round(world.camera.x);
   ctx.fillStyle = "#182132";
   ctx.fillRect(0, 0, 960, 448);
-  for (let i = -1; i < 20; i += 1) {
-    const x = i * 80 - (cameraX % 80);
-    ctx.fillStyle = i % 2 === 0 ? "#202b3d" : "#182132";
+  const wallTileWidth = 80;
+  const firstWallTile = Math.floor(cameraX / wallTileWidth) - 1;
+  for (let i = 0; i < 20; i += 1) {
+    const worldIndex = firstWallTile + i;
+    const x = worldIndex * wallTileWidth - cameraX;
+    ctx.fillStyle = worldIndex % 2 === 0 ? "#202b3d" : "#182132";
     ctx.fillRect(x, 82, 78, 366);
   }
   ctx.fillStyle = "#443128";
   ctx.fillRect(0, 448, 960, 92);
-  for (let i = -1; i < 18; i += 1) {
-    const x = i * 72 - (cameraX % 72);
-    ctx.fillStyle = i % 2 === 0 ? "#32231d" : "#443128";
+  const floorTileWidth = 72;
+  const firstFloorTile = Math.floor(cameraX / floorTileWidth) - 1;
+  for (let i = 0; i < 18; i += 1) {
+    const worldIndex = firstFloorTile + i;
+    const x = worldIndex * floorTileWidth - cameraX;
+    ctx.fillStyle = worldIndex % 2 === 0 ? "#32231d" : "#443128";
     ctx.fillRect(x, 448, 70, 92);
   }
   ctx.fillStyle = "#1d3a2b";
@@ -226,4 +232,3 @@ function drawStaffLines(ctx, world, entity) {
   }
   ctx.restore();
 }
-
