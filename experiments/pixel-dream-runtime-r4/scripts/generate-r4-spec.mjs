@@ -167,6 +167,8 @@ Design target:
 - Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
 - Include at least two interactions and two timelines.
 - Avoid generic right-edge exits. Interact with meaningful scene objects.
+- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, or light. Do not create debug-only interaction zones.
+- The last interaction should produce a visible dream response, spatial change, or transformed object. A message-only ending is acceptable only when the dream itself is about stasis or silence, and the trigger still needs a visible object.
 - No fixed template: choose entities and motion from the dream.
 
 Dream:

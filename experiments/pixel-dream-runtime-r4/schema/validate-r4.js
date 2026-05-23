@@ -162,6 +162,9 @@ function validateTimeline(timeline, ids, errors, warnings) {
   if ((timeline.tracks || []).length === 0 && (timeline.events || []).length === 0) {
     warnings.push(`timeline ${timeline.id} has no tracks or events`);
   }
+  if ((timeline.tracks || []).length === 0 && (timeline.events || []).length > 0) {
+    warnings.push(`timeline ${timeline.id} has events but no visible or physical track`);
+  }
 }
 
 function validateTrack(timeline, track, ids, errors) {

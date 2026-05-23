@@ -1,4 +1,6 @@
 {
   "errors": [],
-  "warnings": []
+  "warnings": [
+    "timeline moon_whisper has events but no visible or physical track"
+  ]
 }
