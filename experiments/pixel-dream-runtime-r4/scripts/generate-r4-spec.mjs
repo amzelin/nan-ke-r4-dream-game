@@ -114,8 +114,8 @@ Allowed layers:
 background, far, world, actor, effect, foreground, ui
 
 Supported visual types:
-rect, player, none, window
-You may use rect with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
+rect, circle, line, player, none, window
+You may use rect/circle/line with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
 
 Supported body:
 { "type": "solid", "enabled": true }
@@ -144,7 +144,8 @@ Supported timeline:
     { "type": "enableBody", "entityId": "...", "at": 0.8 },
     { "type": "disableBody", "entityId": "...", "at": 0.2 },
     { "type": "setFlag", "flag": "...", "at": 0.5 },
-    { "type": "message", "message": "...", "at": 0.9 }
+    { "type": "message", "message": "...", "at": 0.9 },
+    { "type": "switchScene", "sceneId": "...", "message": "...", "at": 1.2 }
   ]
 }
 
@@ -166,6 +167,7 @@ Design target:
 - Keep it small but playable.
 - Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
 - Include at least two interactions and two timelines.
+- If the dream has genuinely different places, use multiple scenes and switchScene near the end of a transition timeline.
 - Avoid generic right-edge exits. Interact with meaningful scene objects.
 - Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, or light. Do not create debug-only interaction zones.
 - The last interaction should produce a visible dream response, spatial change, or transformed object. A message-only ending is acceptable only when the dream itself is about stasis or silence, and the trigger still needs a visible object.

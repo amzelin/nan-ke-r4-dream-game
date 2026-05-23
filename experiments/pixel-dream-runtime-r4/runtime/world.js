@@ -10,14 +10,8 @@ export const LAYER_ORDER = {
 
 export function createWorld(spec) {
   const scene = spec.scenes.find((item) => item.id === spec.activeSceneId) || spec.scenes[0];
-  const entities = new Map();
-
-  for (const entity of scene.entities) {
-    const copy = clone(entity);
-    copy.baseTransform = clone(entity.transform);
-    copy.runtime = {};
-    entities.set(copy.id, copy);
-  }
+  const entities = createEntityMap(scene);
+  const player = entities.get(spec.player.entityId);
 
   return {
     spec,
@@ -30,6 +24,10 @@ export function createWorld(spec) {
     debug: false,
     message: spec.initialMessage || "",
     dropThroughUntil: 0,
+    playerStart: {
+      x: player?.transform?.x ?? spec.player.start.x,
+      y: player?.transform?.y ?? spec.player.start.y,
+    },
     camera: {
       x: 0,
       y: 0,
@@ -50,6 +48,17 @@ export function createWorld(spec) {
   };
 }
 
+function createEntityMap(scene) {
+  const entities = new Map();
+  for (const entity of scene.entities) {
+    const copy = clone(entity);
+    copy.baseTransform = clone(entity.transform);
+    copy.runtime = {};
+    entities.set(copy.id, copy);
+  }
+  return entities;
+}
+
 export function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -68,6 +77,25 @@ export function setMessage(world, message) {
 
 export function setFlag(world, flag) {
   world.flags[flag] = world.time;
+}
+
+export function switchScene(world, sceneId) {
+  const scene = world.spec.scenes.find((item) => item.id === sceneId);
+  if (!scene) {
+    return false;
+  }
+  world.scene = scene;
+  world.entities = createEntityMap(scene);
+  world.activeTimelines.clear();
+  world.dropThroughUntil = 0;
+  const player = world.entities.get(world.spec.player.entityId);
+  world.playerStart = {
+    x: player?.transform?.x ?? world.spec.player.start.x,
+    y: player?.transform?.y ?? world.spec.player.start.y,
+  };
+  world.camera.x = 0;
+  world.camera.y = 0;
+  return true;
 }
 
 export function hasFlag(world, flag) {
@@ -109,4 +137,3 @@ export function inflate(rect, amount) {
 export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
-

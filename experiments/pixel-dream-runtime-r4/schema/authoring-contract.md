@@ -26,10 +26,11 @@ The LLM owns:
 - dream scenes
 - entities
 - transforms
-- visual intent using supported `VisualSpec`
+- visual intent using supported `VisualSpec` (`rect`, `circle`, `line`, `window`, `player`, `none`)
 - body type attached to an entity transform
 - trigger action attached to an entity transform
 - timelines that mutate entity transforms or flags
+- scene switches through timeline `switchScene` events when the dream truly changes place
 
 Minimum stable entity pattern:
 
@@ -62,5 +63,11 @@ Interaction readability:
 - A trigger should be a visible dream object, or it should clearly overlap a visible object.
 - Do not create interaction zones that only become understandable through the debug overlay.
 - A timeline that only changes messages is allowed as a quiet ending, but it should be treated as weak for normal dream play. Prefer visible motion, spatial change, light, body enablement, or object transformation.
+
+Scene switching:
+
+- Use multiple scenes only when the dream changes place, not for small state changes inside one room.
+- Trigger a scene change from a visible object through a transition timeline, then use a `switchScene` event near the end of that timeline.
+- The target scene must include its own player entity and playable floor/body setup.
 
 R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.

@@ -48,6 +48,23 @@ Renderer Backend
 
 R4 的关键不是先决定最终用不用 Phaser，而是先确保我们有自己的 runtime core 语义。Renderer backend 可以变，但 LLM 面向的游戏协议不能乱。
 
+### 1.1 命名边界
+
+为避免把 runtime、renderer、prompt 策略和样本混在一起，R4 阶段采用以下命名：
+
+| 名称 | 含义 | 示例 |
+|---|---|---|
+| `R4.x` | Runtime 开发阶段/里程碑，只描述引擎和流程阶段 | `R4.3 app integration gate`、`R4.4 quality round` |
+| `V2/V3` | 历史 renderer/generated 路线，不再用来命名 R4 runtime | `generated-v3`、`Renderer V3` |
+| `v6.x` | 历史 prompt 策略版本，只用于旧 V2/V3 生成链路 | `runtime-v6.0-baseline` |
+| `r4qN-*` | R4 quality round 的试玩样本 slug，不代表 prompt 或 runtime 版本 | `r4q1-station-umbrella` |
+| `r4-protocol-YYYY-MM-DD` | R4 LLM authoring prompt/协议快照名 | `r4-protocol-2026-05-23` |
+
+执行原则：
+- 不把 `R4.4` 写进梦境 slug，除非它是阶段记录；样本 slug 用 `r4q1-*` 这类 round 标记。
+- 不再用 `v6.0/v6.1` 指代 R4 prompt；`v` 保留给历史 prompt pack。
+- 若未来 R4 prompt 需要版本化，使用 `r4-protocol-*` 或 `P4-*`，不要和 runtime 阶段号混用。
+
 ## 2. R4 具体结构草图
 
 R4 的结构要具体到“开发时不会误回 View 拼装”，但不要提前锁死最终 backend。建议先按下面的中层结构实现。

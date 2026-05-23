@@ -1,6 +1,6 @@
 import { R4_ENTITY_KINDS, R4_LAYERS } from "./r4-game-schema.js";
 
-const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message"];
+const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
 const R4_EASINGS = ["linear", "outCubic", "inOutSine"];
 
 export function validateR4Spec(spec) {
@@ -23,14 +23,17 @@ export function validateR4Spec(spec) {
 
   const sceneIds = new Set();
   for (const scene of spec.scenes) {
-    const sceneLabel = scene.id || "(missing scene id)";
     if (!scene.id) {
       errors.push("scene missing id");
     } else if (sceneIds.has(scene.id)) {
       errors.push(`duplicate scene id: ${scene.id}`);
+    } else {
+      sceneIds.add(scene.id);
     }
-    sceneIds.add(scene.id);
+  }
 
+  for (const scene of spec.scenes) {
+    const sceneLabel = scene.id || "(missing scene id)";
     const ids = new Set();
     if (!Array.isArray(scene.entities)) {
       errors.push(`scene ${sceneLabel} must have entities`);
@@ -66,7 +69,7 @@ export function validateR4Spec(spec) {
 
     const timelines = Array.isArray(scene.timelines) ? scene.timelines : [];
     for (const timeline of timelines) {
-      validateTimeline(timeline, ids, errors, warnings);
+      validateTimeline(timeline, ids, sceneIds, errors, warnings);
     }
 
     if (!scene.entities.some((entity) => entity.kind === "player")) {
@@ -141,7 +144,7 @@ function validateTriggers(scene, ids, timelineIds, errors) {
   }
 }
 
-function validateTimeline(timeline, ids, errors, warnings) {
+function validateTimeline(timeline, ids, sceneIds, errors, warnings) {
   if (typeof timeline.duration !== "number" || timeline.duration <= 0) {
     errors.push(`timeline ${timeline.id} duration must be a positive number`);
   }
@@ -156,7 +159,7 @@ function validateTimeline(timeline, ids, errors, warnings) {
     validateTrack(timeline, track, ids, errors);
   }
   for (const event of timeline.events || []) {
-    validateEvent(timeline, event, ids, errors);
+    validateEvent(timeline, event, ids, sceneIds, errors);
   }
 
   if ((timeline.tracks || []).length === 0 && (timeline.events || []).length === 0) {
@@ -189,7 +192,7 @@ function validateTrack(timeline, track, ids, errors) {
   validateNumericObject(track.visualTo, `timeline ${timeline.id} track ${track.entityId}.visualTo`, errors);
 }
 
-function validateEvent(timeline, event, ids, errors) {
+function validateEvent(timeline, event, ids, sceneIds, errors) {
   if (!R4_EVENT_TYPES.includes(event.type)) {
     errors.push(`timeline ${timeline.id} event has unsupported type ${event.type}`);
   }
@@ -207,6 +210,13 @@ function validateEvent(timeline, event, ids, errors) {
   }
   if (event.type === "message" && typeof event.message !== "string") {
     errors.push(`timeline ${timeline.id} message event requires message`);
+  }
+  if (event.type === "switchScene") {
+    if (!event.sceneId) {
+      errors.push(`timeline ${timeline.id} switchScene event requires sceneId`);
+    } else if (!sceneIds.has(event.sceneId)) {
+      errors.push(`timeline ${timeline.id} switchScene event points to missing scene ${event.sceneId}`);
+    }
   }
 }
 

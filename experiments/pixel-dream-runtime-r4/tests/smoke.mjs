@@ -56,6 +56,22 @@ assert.ok(
   "validator must reject runtime events that cannot resolve an entity",
 );
 
+const sceneSwitchSpec = structuredClone(protocolSmokeSpec);
+const targetScene = structuredClone(sceneSwitchSpec.scenes[0]);
+targetScene.id = "warm-room";
+targetScene.entities.find((entity) => entity.id === "room-bg").visual.color = "#1f1a10";
+targetScene.entities.find((entity) => entity.id === "player").transform.x = 150;
+targetScene.entities.find((entity) => entity.id === "player").transform.y = 396;
+sceneSwitchSpec.scenes.push(targetScene);
+sceneSwitchSpec.scenes[0].timelines[0].events.push({
+  type: "switchScene",
+  sceneId: "warm-room",
+  message: "The elevator opens into another room.",
+  at: 1.34,
+});
+const sceneSwitchValidation = validateR4Spec(sceneSwitchSpec);
+assert.deepEqual(sceneSwitchValidation.errors, [], "validator must allow switchScene events that point to real scenes");
+
 const world = createWorld(musicClassroomSpec);
 const key0 = getEntity(world, "white-key-0");
 assert.equal(key0.visual.type, "whiteKey", "white key must carry its own visual");
@@ -110,5 +126,14 @@ assert.equal(protocolWorld.completedTimelines.has("openDoors"), true, "protocol 
 assert.equal(protocolWorld.flags.warm_light_visible >= 0, true, "protocol smoke declarative timeline can set flags");
 assert.ok(getEntity(protocolWorld, "left-door").transform.x < 438, "left door moved by declarative timeline");
 assert.ok(getEntity(protocolWorld, "right-door").transform.x > 595, "right door moved by declarative timeline");
+
+const sceneSwitchWorld = createWorld(sceneSwitchSpec);
+assert.equal(startTimeline(sceneSwitchWorld, "openDoors"), true, "scene switch timeline starts");
+for (let i = 0; i < 90; i += 1) {
+  sceneSwitchWorld.time += 1 / 60;
+  updateTimelines(sceneSwitchWorld);
+}
+assert.equal(sceneSwitchWorld.scene.id, "warm-room", "switchScene event changes the active scene");
+assert.equal(getEntity(sceneSwitchWorld, "player").transform.x, 150, "switchScene loads target scene entities");
 
 console.log("R4 authoring protocol smoke test passed.");

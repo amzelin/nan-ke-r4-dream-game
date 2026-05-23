@@ -44,8 +44,8 @@ export function updatePhysics(world, dt) {
   }
 
   if (player.transform.y > world.spec.height + 120) {
-    player.transform.x = world.spec.player.start.x;
-    player.transform.y = world.spec.player.start.y;
+    player.transform.x = world.playerStart.x;
+    player.transform.y = world.playerStart.y;
     body.vx = 0;
     body.vy = 0;
   }
@@ -88,4 +88,3 @@ function resolveVerticalCollision(world, player, previous, solid) {
     body.groundedOnOneWay = solid.body.type === "one_way_platform";
   }
 }
-

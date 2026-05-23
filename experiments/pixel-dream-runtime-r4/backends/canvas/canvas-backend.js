@@ -70,6 +70,12 @@ export class CanvasBackend {
           strokeRect(this.ctx, rect, visual.stroke, visual.strokeWidth || 2);
         }
         break;
+      case "circle":
+        drawCircle(this.ctx, rect, visual);
+        break;
+      case "line":
+        drawLine(this.ctx, rect, visual);
+        break;
     }
   }
 
@@ -141,6 +147,41 @@ function strokeRect(ctx, rect, color, width) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.strokeRect(Math.round(rect.x), Math.round(rect.y), Math.round(rect.width), Math.round(rect.height));
+  ctx.restore();
+}
+
+function drawCircle(ctx, rect, visual) {
+  ctx.save();
+  ctx.globalAlpha = visual.alpha ?? 1;
+  ctx.fillStyle = visual.color || "#ffffff";
+  ctx.beginPath();
+  ctx.ellipse(
+    Math.round(rect.x + rect.width / 2),
+    Math.round(rect.y + rect.height / 2),
+    Math.max(1, Math.round(rect.width / 2)),
+    Math.max(1, Math.round(rect.height / 2)),
+    0,
+    0,
+    Math.PI * 2,
+  );
+  ctx.fill();
+  if (visual.stroke) {
+    ctx.strokeStyle = visual.stroke;
+    ctx.lineWidth = visual.strokeWidth || 2;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawLine(ctx, rect, visual) {
+  ctx.save();
+  ctx.globalAlpha = visual.alpha ?? 1;
+  ctx.strokeStyle = visual.color || "#ffffff";
+  ctx.lineWidth = visual.strokeWidth || 2;
+  ctx.beginPath();
+  ctx.moveTo(Math.round(rect.x), Math.round(rect.y));
+  ctx.lineTo(Math.round(rect.x + rect.width), Math.round(rect.y + rect.height));
+  ctx.stroke();
   ctx.restore();
 }
 

@@ -1,4 +1,4 @@
-import { getEntity, setFlag, setMessage } from "./world.js";
+import { getEntity, setFlag, setMessage, switchScene } from "./world.js";
 
 const EASING = {
   linear: (t) => t,
@@ -122,5 +122,11 @@ function fireEvent(world, event) {
   }
   if (event.type === "message" && event.message) {
     setMessage(world, event.message);
+  }
+  if (event.type === "switchScene" && event.sceneId) {
+    switchScene(world, event.sceneId);
+    if (event.message) {
+      setMessage(world, event.message);
+    }
   }
 }
