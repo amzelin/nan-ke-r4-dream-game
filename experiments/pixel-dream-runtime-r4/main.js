@@ -3,10 +3,12 @@ import { createInput } from "./runtime/input.js";
 import { createGameLoop } from "./runtime/loop.js";
 import { createWorld } from "./runtime/world.js";
 import { validateR4Spec } from "./schema/validate-r4.js";
-import { musicClassroomSpec } from "./samples/music-classroom-handmade/spec.js";
+import { getSampleByName } from "./samples/index.js";
 
 const canvas = document.getElementById("game");
-const validation = validateR4Spec(musicClassroomSpec);
+const sampleName = new URLSearchParams(window.location.search).get("sample") || "music";
+const activeSpec = getSampleByName(sampleName);
+const validation = validateR4Spec(activeSpec);
 
 if (validation.errors.length > 0) {
   const ctx = canvas.getContext("2d");
@@ -19,10 +21,9 @@ if (validation.errors.length > 0) {
   throw new Error(validation.errors.join("\n"));
 }
 
-const world = createWorld(musicClassroomSpec);
+const world = createWorld(activeSpec);
 const input = createInput(window);
 const backend = new CanvasBackend(canvas);
 const loop = createGameLoop({ world, input, backend });
 
 loop.start();
-

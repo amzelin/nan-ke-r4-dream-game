@@ -1,0 +1,61 @@
+# R4 LLM Authoring Contract
+
+The LLM writes a declarative `R4GameSpec`.
+
+It must not write:
+
+- React components
+- CSS layout
+- Phaser scenes
+- DOM nodes
+- free-form `setInterval` or custom game loops
+- body-local or trigger-local geometry
+
+The runtime owns:
+
+- input
+- physics
+- collision
+- timeline clock
+- camera
+- render graph
+- debug overlay
+
+The LLM owns:
+
+- dream scenes
+- entities
+- transforms
+- visual intent using supported `VisualSpec`
+- body type attached to an entity transform
+- trigger action attached to an entity transform
+- timelines that mutate entity transforms or flags
+
+Minimum stable entity pattern:
+
+```json
+{
+  "id": "white-key-0",
+  "kind": "platform",
+  "transform": { "x": 348, "y": 362, "width": 19, "height": 24 },
+  "visual": { "type": "whiteKey", "color": "#f0ead8" },
+  "body": { "type": "one_way_platform", "enabled": false },
+  "layer": "world"
+}
+```
+
+Forbidden pattern:
+
+```json
+{
+  "id": "white-key-0",
+  "transform": { "x": 348, "y": 362, "width": 19, "height": 24 },
+  "visual": { "type": "whiteKey" },
+  "body": { "type": "one_way_platform", "x": 508, "y": 405, "width": 48, "height": 11 }
+}
+```
+
+Reason: body geometry must derive from `entity.transform`, otherwise visual and collider can drift apart.
+
+R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.
+

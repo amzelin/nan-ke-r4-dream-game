@@ -14,6 +14,13 @@ Open:
 http://localhost:4184/
 ```
 
+Samples:
+
+```text
+http://localhost:4184/?sample=music
+http://localhost:4184/?sample=protocol
+```
+
 Controls:
 
 - `A/D` or arrow keys: move
@@ -30,3 +37,7 @@ R4.1 target:
 - One render graph / layer order.
 - Visual, collider, trigger, and debug data derived from the same entity transform.
 
+R4.2 protocol smoke target:
+
+- `?sample=protocol` uses only declarative entities and timelines.
+- It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.

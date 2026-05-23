@@ -4,6 +4,7 @@ import { startTimeline, updateTimelines } from "../runtime/timeline.js";
 import { createWorld, getEntity } from "../runtime/world.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
 import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
+import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
 
 const validation = validateR4Spec(musicClassroomSpec);
 assert.deepEqual(validation.errors, [], "R4 spec must validate");
@@ -57,3 +58,18 @@ assert.ok(world.dropThroughUntil > world.time, "drop-through window opens");
 assert.equal(player.body.grounded, false, "player leaves one-way platform after drop input");
 
 console.log("R4 runtime smoke test passed.");
+
+const protocolValidation = validateR4Spec(protocolSmokeSpec);
+assert.deepEqual(protocolValidation.errors, [], "R4 protocol smoke spec must validate");
+const protocolWorld = createWorld(protocolSmokeSpec);
+assert.equal(startTimeline(protocolWorld, "openDoors"), true, "protocol smoke door timeline starts");
+for (let i = 0; i < 90; i += 1) {
+  protocolWorld.time += 1 / 60;
+  updateTimelines(protocolWorld);
+}
+assert.equal(protocolWorld.completedTimelines.has("openDoors"), true, "protocol smoke door timeline completes");
+assert.equal(protocolWorld.flags.warm_light_visible >= 0, true, "protocol smoke declarative timeline can set flags");
+assert.ok(getEntity(protocolWorld, "left-door").transform.x < 438, "left door moved by declarative timeline");
+assert.ok(getEntity(protocolWorld, "right-door").transform.x > 595, "right door moved by declarative timeline");
+
+console.log("R4 authoring protocol smoke test passed.");

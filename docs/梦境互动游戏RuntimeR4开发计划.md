@@ -1,6 +1,6 @@
 # 梦境互动游戏 Runtime R4 开发计划
 
-状态：R4.1 runtime lab 已启动
+状态：R4.2 authoring protocol smoke 已启动
 最后更新：2026-05-23
 
 R4 是一次较大的架构升级，不是继续给 R3 View renderer 打补丁。
