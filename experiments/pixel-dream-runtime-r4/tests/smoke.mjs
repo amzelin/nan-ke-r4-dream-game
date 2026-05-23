@@ -10,8 +10,9 @@ import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
 const validation = validateR4Spec(musicClassroomSpec);
 assert.deepEqual(validation.errors, [], "R4 spec must validate");
 
+const sampleRecords = listSamples();
 const sampleKeys = new Set();
-for (const record of listSamples()) {
+for (const record of sampleRecords) {
   assert.ok(record.key, "R4 sample record must have key");
   assert.ok(record.label, `${record.key} must have label`);
   assert.ok(record.stage, `${record.key} must have stage`);
@@ -23,6 +24,27 @@ for (const record of listSamples()) {
   const sampleValidation = validateR4Spec(record.spec);
   assert.deepEqual(sampleValidation.errors, [], `${record.key} must not have validation errors`);
 }
+
+const expressionReferenceValidation = validateR4Spec(
+  sampleRecords.find((record) => record.key === "rain-bus-expression-reference").spec,
+);
+assert.equal(
+  expressionReferenceValidation.warnings.some((warning) => warning.includes("likely visually thin")),
+  false,
+  "R4 expression reference should not be diagnosed as visually thin",
+);
+
+const failedRoundValidation = validateR4Spec(
+  sampleRecords.find((record) => record.key === "r4q1-rain-bus-umbrella-platform").spec,
+);
+assert.ok(
+  failedRoundValidation.warnings.some((warning) => warning.includes("likely visually thin")),
+  "R4Q1 failed diagnostic should expose low-level visual thinness",
+);
+assert.ok(
+  failedRoundValidation.warnings.some((warning) => warning.includes("no trigger/timeline closure")),
+  "R4Q1 failed diagnostic should expose empty switched-to scene closure",
+);
 
 const separatedColliderSpec = structuredClone(musicClassroomSpec);
 separatedColliderSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").body.x = 123;

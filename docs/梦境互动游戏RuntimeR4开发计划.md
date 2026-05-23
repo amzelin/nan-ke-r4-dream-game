@@ -280,7 +280,7 @@ LLM 可以决定梦境表达，但 runtime 决定这些表达如何稳定运行�
 | R4.1 runtime lab | 在隔离目录做 Phaser 级 runtime core 最小闭环 | world/entity/collider/timeline/layer/debug/camera 的最小实现；默认 canvas backend；手写音乐教室参考样本 | 能看到统一 debug overlay；琴键视觉与 collider 同源；动作走统一 clock | 手感和结构明显优于 View 拼装才继续 |
 | R4.2 LLM authoring protocol | 证明 LLM 能按 R4 协议写游戏，而不是写散乱 UI | R4 schema、短 prompt、validator、1-2 个 LLM 生成样本；第一版先不开放任意 code helper | 生成内容不直接写 DOM/View；能通过 schema/运行检查；可试玩 | LLM 写不稳则先收窄协议，不扩功能 |
 | R4.3 app integration gate | 决定如何接回产品试玩页 | `/pixel-dream-r4` 或独立 R4 lab 页面；不破坏 V2/V3 | V2/V3 旧样本仍可打开；R4 样本可打开；构建通过 | 通过后再进入评分数据集流程 |
-| R4.4A expression layer | 修复 R4Q1 暴露的空洞单薄问题，先补作品级表达层 | 语义化 visual primitives、持续氛围/粒子、组合物体、一个手写或半手写 reference 样本 | reference 样本明显比 R4Q1 更可读、更丰富；R4 smoke/UTF-8/mobile build 通过 | 通过后才重新尝试质量轮 |
+| R4.4A expression layer | 修复 R4Q1 暴露的空洞单薄问题，先补作品级表达层 | 语义化 visual primitives、持续氛围/粒子、组合物体、一个手写或半手写 reference 样本、场景完整度诊断 gate | reference 样本明显比 R4Q1 更可读、更丰富；R4 smoke/UTF-8/mobile build 通过；失败样本能被 warning 定位薄弱点 | 通过后才重新尝试质量轮 |
 | R4.4B quality round retry | 用用户评分判断 R4 是否成为新主线 | 一轮 3 个梦，包含多场景、强主体动作、空间变形各一类 | 用户六项评分 + 问题归因；对比音乐教室、照相馆、夜车海窗 | 只有达到或接近优秀样本，才存档为 R4 baseline |
 
 每一步只做当前目标，不提前塞复杂能力。若验证失败，先修当前层，不继续堆 prompt 补丁。
@@ -354,3 +354,12 @@ R4Q1 已证明 R4 还不能进入正式评分。下一步进入 R4.4A expression
 验证语义化 visual primitives、持续氛围、组合物体和互动过程，
 再决定是否重跑 R4.4B quality round。
 ```
+
+R4.4A 的 scene completeness gate 只作为开发期诊断，不作为评分，也不作为硬模板。它只提醒以下风险：
+
+- 场景虽然实体很多，但主要由 `rect/circle/line` 低级图元堆砌，缺少可命名的梦中物体。
+- 场景缺少氛围/材质层、前中后景层级或可见交互锚点。
+- 多场景切换后的目标场景没有触发、动作或结尾反馈，容易变成“到达后空掉”。
+- 触发 timeline 只有文字事件，没有可见/物理运动过程。
+
+这个 gate 的边界是：指出“为什么薄”，不决定“梦必须怎么写”。如果梦本身需要极简、静止、循环或反常运动，可以保留 warning，由人类判断是否符合梦核。

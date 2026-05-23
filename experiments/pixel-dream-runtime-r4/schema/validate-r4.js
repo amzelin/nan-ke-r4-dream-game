@@ -2,6 +2,18 @@ import { R4_ENTITY_KINDS, R4_LAYERS } from "./r4-game-schema.js";
 
 const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
 const R4_EASINGS = ["linear", "outCubic", "inOutSine"];
+const LOW_LEVEL_VISUAL_TYPES = new Set(["rect", "circle", "line", "none"]);
+const AMBIENT_VISUAL_TYPES = new Set([
+  "classroomBackground",
+  "moteField",
+  "staffLines",
+  "sceneBackdrop",
+  "buildingRow",
+  "rainField",
+  "waterSurface",
+  "waterGround",
+  "lightBeam",
+]);
 
 export function validateR4Spec(spec) {
   const errors = [];
@@ -84,6 +96,7 @@ export function validateR4Spec(spec) {
     if (!Array.isArray(scene.timelines) || scene.timelines.length === 0) {
       warnings.push(`scene ${sceneLabel} has no timelines`);
     }
+    validateSceneCompleteness(scene, spec, warnings);
   }
 
   if (spec.activeSceneId && !sceneIds.has(spec.activeSceneId)) {
@@ -95,6 +108,84 @@ export function validateR4Spec(spec) {
   }
 
   return { errors, warnings };
+}
+
+function validateSceneCompleteness(scene, spec, warnings) {
+  const sceneLabel = scene.id || "(missing scene id)";
+  const entities = Array.isArray(scene.entities) ? scene.entities : [];
+  const timelines = Array.isArray(scene.timelines) ? scene.timelines : [];
+  const visibleEntities = entities.filter(isVisibleEntity);
+  const visualTypes = visibleEntities.map((entity) => entity.visual?.type).filter(Boolean);
+  const uniqueVisualTypes = new Set(visualTypes);
+  const semanticVisualTypes = new Set(
+    visualTypes.filter((type) => type !== "player" && !LOW_LEVEL_VISUAL_TYPES.has(type)),
+  );
+  const lowLevelVisibleCount = visibleEntities.filter((entity) => LOW_LEVEL_VISUAL_TYPES.has(entity.visual?.type)).length;
+  const layerSet = new Set(visibleEntities.map((entity) => entity.layer).filter(Boolean));
+  const triggerEntities = entities.filter((entity) => entity.trigger);
+  const visibleTriggerEntities = triggerEntities.filter(isVisibleEntity);
+  const trackCount = timelines.reduce((count, timeline) => count + (timeline.tracks || []).length, 0);
+  const visibleOrPhysicalTrackCount = timelines.reduce(
+    (count, timeline) =>
+      count +
+      (timeline.tracks || []).filter((track) => Boolean(track.to) || Boolean(track.visualTo)).length,
+    0,
+  );
+  const isSwitchTarget = isSceneSwitchTarget(spec, scene.id);
+
+  if (visibleEntities.length >= 10) {
+    const lowLevelRatio = lowLevelVisibleCount / visibleEntities.length;
+    if (lowLevelRatio >= 0.65 && semanticVisualTypes.size < 4) {
+      warnings.push(
+        `scene ${sceneLabel} is likely visually thin: ${lowLevelVisibleCount}/${visibleEntities.length} visible entities use low-level drawing primitives and only ${semanticVisualTypes.size} semantic visual types`,
+      );
+    }
+  }
+
+  if (visibleEntities.length >= 8 && semanticVisualTypes.size < 3) {
+    warnings.push(
+      `scene ${sceneLabel} may be hard to read: only ${semanticVisualTypes.size} non-generic visual types are used`,
+    );
+  }
+
+  if (
+    visibleEntities.length >= 8 &&
+    !visualTypes.some((type) => AMBIENT_VISUAL_TYPES.has(type)) &&
+    !uniqueVisualTypes.has("window")
+  ) {
+    warnings.push(`scene ${sceneLabel} has no obvious atmosphere/material visual primitive`);
+  }
+
+  if (visibleEntities.length >= 8 && (!layerSet.has("background") || !layerSet.has("world") || layerSet.size < 4)) {
+    warnings.push(
+      `scene ${sceneLabel} has weak layer spread; expected readable background/world plus depth/effect/foreground layers`,
+    );
+  }
+
+  if (triggerEntities.length > 0 && visibleTriggerEntities.length === 0) {
+    warnings.push(`scene ${sceneLabel} has triggers but no visible trigger object`);
+  }
+
+  if (triggerEntities.length > 0 && visibleTriggerEntities.length > 0) {
+    const lowLevelTriggerCount = visibleTriggerEntities.filter((entity) =>
+      LOW_LEVEL_VISUAL_TYPES.has(entity.visual?.type),
+    ).length;
+    if (lowLevelTriggerCount === visibleTriggerEntities.length && semanticVisualTypes.size < 4) {
+      warnings.push(`scene ${sceneLabel} trigger objects are only low-level primitives; interaction may feel unanchored`);
+    }
+  }
+
+  if (triggerEntities.length > 0 && timelines.length > 0 && visibleOrPhysicalTrackCount === 0) {
+    warnings.push(`scene ${sceneLabel} has trigger timelines but no visible/physical motion tracks`);
+  }
+
+  if (timelines.length > 0 && trackCount < Math.min(2, triggerEntities.length)) {
+    warnings.push(`scene ${sceneLabel} has very little motion for its interaction count`);
+  }
+
+  if (spec.scenes.length > 1 && isSwitchTarget && triggerEntities.length === 0 && timelines.length === 0) {
+    warnings.push(`scene ${sceneLabel} is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival`);
+  }
 }
 
 function validateTimelineIds(scene, errors) {
@@ -267,6 +358,35 @@ function validateAttachedRuntimeShape(entity, errors) {
       }
     }
   }
+}
+
+function isVisibleEntity(entity) {
+  if (!entity?.visual) {
+    return false;
+  }
+  if (entity.visual.type === "none") {
+    return false;
+  }
+  if (entity.visual.alpha === 0) {
+    return false;
+  }
+  return true;
+}
+
+function isSceneSwitchTarget(spec, sceneId) {
+  if (!sceneId) {
+    return false;
+  }
+  for (const scene of spec.scenes || []) {
+    for (const timeline of scene.timelines || []) {
+      for (const event of timeline.events || []) {
+        if (event.type === "switchScene" && event.sceneId === sceneId) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
 }
 
 function findEntity(spec, id) {
