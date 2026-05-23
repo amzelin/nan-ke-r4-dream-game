@@ -5,6 +5,7 @@ import { createWorld, getEntity } from "../runtime/world.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
 import { listSamples } from "../samples/index.js";
 import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
+import { nightBusWindowOnePassReferenceSpec } from "../samples/night-bus-window-one-pass-reference/spec.js";
 import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
 import { rainBusExpressionReferenceSpec } from "../samples/rain-bus-expression-reference/spec.js";
 
@@ -33,6 +34,15 @@ assert.equal(
   expressionReferenceValidation.warnings.some((warning) => warning.includes("likely visually thin")),
   false,
   "R4 expression reference should not be diagnosed as visually thin",
+);
+
+const onePassReferenceValidation = validateR4Spec(
+  sampleRecords.find((record) => record.key === "night-bus-window-one-pass-reference").spec,
+);
+assert.equal(
+  onePassReferenceValidation.warnings.some((warning) => warning.includes("likely visually thin")),
+  false,
+  "R4 one-pass expression reference should not be diagnosed as visually thin",
 );
 
 const failedRoundValidation = validateR4Spec(
@@ -213,3 +223,40 @@ assert.equal(rainBusWorld.scene.id, "umbrella-platform", "wet ticket transition 
 assert.equal(startTimeline(rainBusWorld, "bellGlow"), true, "umbrella platform retains a visible final response");
 
 console.log("R4 expression reference flow smoke test passed.");
+
+const onePassWorld = createWorld(nightBusWindowOnePassReferenceSpec);
+assert.equal(startTimeline(onePassWorld, "summonRouteBus"), true, "one-pass route map starts bus arrival");
+for (let i = 0; i < 140; i += 1) {
+  onePassWorld.time += 1 / 60;
+  updateTimelines(onePassWorld);
+}
+const onePassStep = getEntity(onePassWorld, "terminal-bus-step");
+assert.ok(Math.abs(onePassStep.transform.x - 962) < 0.001, "one-pass visible bus step arrives with the bus");
+assert.equal(onePassStep.body.enabled, true, "one-pass visible bus step collider enables after arrival");
+
+assert.equal(startTimeline(onePassWorld, "enterBusCabin"), true, "one-pass visible bus door starts cabin transition");
+for (let i = 0; i < 60; i += 1) {
+  onePassWorld.time += 1 / 60;
+  updateTimelines(onePassWorld);
+}
+assert.equal(onePassWorld.scene.id, "bus-window", "one-pass route enters the bus window scene");
+assert.equal(
+  getEntity(onePassWorld, "cabin-window-frame").visual.type,
+  "framedOpening",
+  "one-pass bus window remains a framed spatial opening",
+);
+
+assert.equal(startTimeline(onePassWorld, "raiseSeaWindow"), true, "one-pass window starts sea-rise sequence");
+for (let i = 0; i < 110; i += 1) {
+  onePassWorld.time += 1 / 60;
+  updateTimelines(onePassWorld);
+}
+assert.equal(startTimeline(onePassWorld, "leaveAtUmbrellas"), true, "one-pass rear exit starts umbrella transition");
+for (let i = 0; i < 60; i += 1) {
+  onePassWorld.time += 1 / 60;
+  updateTimelines(onePassWorld);
+}
+assert.equal(onePassWorld.scene.id, "umbrella-terminal", "one-pass route reaches the umbrella terminal");
+assert.equal(startTimeline(onePassWorld, "ringStillBell"), true, "one-pass umbrella terminal retains a final visible response");
+
+console.log("R4 one-pass expression reference flow smoke test passed.");

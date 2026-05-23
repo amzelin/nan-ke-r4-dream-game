@@ -1,4 +1,5 @@
 import { musicClassroomSpec } from "./music-classroom-handmade/spec.js";
+import { nightBusWindowOnePassReferenceSpec } from "./night-bus-window-one-pass-reference/spec.js";
 import { rainBusExpressionReferenceSpec } from "./rain-bus-expression-reference/spec.js";
 import { protocolSmokeSpec } from "./protocol-smoke/spec.js";
 import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
@@ -30,6 +31,14 @@ export const R4_SAMPLE_RECORDS = [
     stage: "R4.4A",
     role: "expression-layer reference, not for scoring",
     spec: rainBusExpressionReferenceSpec,
+  },
+  {
+    key: "night-bus-window-one-pass-reference",
+    label: "Night bus window one-pass reference",
+    source: "handmade",
+    stage: "R4.4A",
+    role: "clean one-pass expression reference, not for scoring",
+    spec: nightBusWindowOnePassReferenceSpec,
   },
   {
     key: "corridor-window",

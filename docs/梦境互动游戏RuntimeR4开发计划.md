@@ -389,3 +389,18 @@ schema/r4-game-schema.js
 - 粒子类表达使用可参数化 primitive，例如 `particleField`；方向、颜色、速度和形态必须服务于梦境物体本身，不能变成统一的“通用闪光特效”。
 - 空间类表达优先使用 `framedOpening`、`roomInterior`、`walkableSurface` 这类组合 primitive，让门、窗、房间、画框、可站立表面成为空间系统，而不是单个图标或隐形碰撞块。
 - 非地面可走 body 若只用 `none/rect/circle/line` 弱视觉承载，validator 应给 warning；这用于防止隐形平台和空气站立，不用于禁止梦境里的特殊支撑设定。
+
+R4.4A 当前修正：
+
+```text
+rain-bus-expression-reference 作为工程诊断 reference 保留；
+但它经过多轮补丁，不能继续当作品级 baseline。
+R4.4A 需要新增 clean one-pass expression reference，
+用一次完整构图验证表达层，而不是继续在旧样本上叠补丁。
+```
+
+这个 one-pass reference 的验收仍属于 R4.4A：
+- 只验证作品级表达层是否可能成立。
+- 不进入 R4.4B 生成评分。
+- 不替换 V2/V3 主线页面。
+- 不把其中的公交、雨夜、伞棚当模板；它只是检验“整体构图、同源交互、持续氛围、场景后果”能否同时成立。
