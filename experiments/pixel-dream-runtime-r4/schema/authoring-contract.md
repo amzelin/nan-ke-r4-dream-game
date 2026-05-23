@@ -70,6 +70,16 @@ Scene switching:
 - Use multiple scenes only when the dream changes place, not for small state changes inside one room.
 - Trigger a scene change from a visible object through a transition timeline, then use a `switchScene` event near the end of that timeline.
 - The target scene must include its own player entity and playable floor/body setup.
+- The target scene should not feel empty after arrival. It needs either another visible interaction, a visible closure response, or a readable loop/stasis signal.
+
+R4.4A composition rule:
+
+- Compact does not mean thin. A scene should have one dominant readable dream object, supporting reference objects, ground/space, and atmosphere/material motion when the dream supports it.
+- Scale is part of dream meaning. A giant, moon, elevator, machine, tree, room, field, or corridor should be sized around the dream's emotional logic, with reference objects that make the scale readable.
+- Use semantic visuals as drawing vocabulary, not as story templates. Do not default to buses, rain, windows, umbrellas, pianos, stairs, or platforms unless the dream calls for them.
+- Interactions should come from dream objects. Avoid generic right-edge exits and debug-only trigger zones.
+- If an object becomes walkable, climbable, blocked, opened, or entered, the visible object and runtime body/trigger must stay same-entity or clearly attached. No invisible platform workaround.
+- Particle, rain, water, and light primitives should express the dream material. Their direction and behavior should change with the dream object instead of becoming a universal sparkle layer.
 
 R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.
 

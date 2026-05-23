@@ -3,6 +3,7 @@ import { nightBusWindowOnePassReferenceSpec } from "./night-bus-window-one-pass-
 import { rainBusExpressionReferenceSpec } from "./rain-bus-expression-reference/spec.js";
 import { protocolSmokeSpec } from "./protocol-smoke/spec.js";
 import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
+import { generatedR4Spec as r4ProtocolBridgeMirrorHallSpec } from "../generated/r4-protocol-bridge-mirror-hall/spec.js";
 import { generatedR4Spec as r4q1GiantBroomCourtyardSpec } from "../generated/r4q1-giant-broom-courtyard/spec.js";
 import { generatedR4Spec as r4q1LibraryFoldingShelvesSpec } from "../generated/r4q1-library-folding-shelves/spec.js";
 import { generatedR4Spec as r4q1RainBusUmbrellaPlatformSpec } from "../generated/r4q1-rain-bus-umbrella-platform-retry1/spec.js";
@@ -47,6 +48,14 @@ export const R4_SAMPLE_RECORDS = [
     stage: "R4.2",
     role: "engineering smoke, not quality reference",
     spec: corridorWindowSmokeV2Spec,
+  },
+  {
+    key: "r4-protocol-bridge-mirror-hall",
+    label: "R4 protocol bridge mirror hall",
+    source: "real LLM",
+    stage: "R4.4A",
+    role: "protocol bridge smoke, not for scoring",
+    spec: r4ProtocolBridgeMirrorHallSpec,
   },
   {
     key: "r4q1-rain-bus-umbrella-platform",

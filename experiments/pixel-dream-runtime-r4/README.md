@@ -20,7 +20,9 @@ Samples:
 http://localhost:4184/?sample=music
 http://localhost:4184/?sample=protocol
 http://localhost:4184/?sample=rain-bus-expression-reference
+http://localhost:4184/?sample=night-bus-window-one-pass-reference
 http://localhost:4184/?sample=corridor-window
+http://localhost:4184/?sample=r4-protocol-bridge-mirror-hall
 http://localhost:4184/?sample=r4q1-rain-bus-umbrella-platform
 http://localhost:4184/?sample=r4q1-giant-broom-courtyard
 http://localhost:4184/?sample=r4q1-library-folding-shelves
@@ -49,10 +51,12 @@ R4.2 protocol smoke target:
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
+- `?sample=r4-protocol-bridge-mirror-hall` is a real LLM protocol-bridge smoke after R4.4A prompt cleanup. It checks whether the LLM can use semantic visuals and object-led interactions without defaulting to old reference templates.
 
 R4.4A expression-layer development:
 
 - `?sample=rain-bus-expression-reference` is a handmade reference for semantic visual primitives, sustained atmosphere, and multi-scene scene completeness. It is not a scoring sample.
+- `?sample=night-bus-window-one-pass-reference` is a clean one-pass expression reference. It tests whole-scene composition and interaction continuity without continuing to patch the older rain bus reference.
 
 R4.4 round 1 failed diagnostics:
 

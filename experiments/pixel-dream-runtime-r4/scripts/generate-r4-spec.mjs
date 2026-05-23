@@ -171,14 +171,18 @@ Spec shape:
 }
 
 Design target:
-- Keep it small but playable.
-- Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
-- Include at least two interactions and two timelines.
-- If the dream has genuinely different places, use multiple scenes and switchScene near the end of a transition timeline.
+- Keep the game compact but complete. Do not shrink the dream into a thin engineering demo.
+- Start from the dream's main image, then compose each playable scene around one dominant readable object, 2-4 supporting reference objects, clear ground/space, and atmosphere/material motion when the dream supports it.
+- Make scale serve the dream: a giant, moon, building, elevator, room, field, machine, or animal should have readable proportions and reference objects around it.
+- Use scenes only for real place or viewpoint changes. Use timelines/flags for state changes inside the same place.
+- If the dream has genuinely different places or viewpoints, use 2-3 scenes and switchScene near the end of a transition timeline. Each switched-to scene still needs its own visible interaction or closure response.
+- Include usually 2-3 meaningful interactions/timelines unless the dream is intentionally minimal. The interaction chain should come from dream objects, not generic portals.
 - Avoid generic right-edge exits. Interact with meaningful scene objects.
-- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, or light. Do not create debug-only interaction zones.
-- The last interaction should produce a visible dream response, spatial change, or transformed object. A message-only ending is acceptable only when the dream itself is about stasis or silence, and the trigger still needs a visible object.
-- No fixed template: choose entities and motion from the dream.
+- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, light, machine, bag, tree, sign, or handle. Do not create debug-only interaction zones.
+- If a surface becomes walkable, climbable, blocked, opened, or entered, the visible object and its body/trigger must be the same entity or clearly attached sibling entities. Do not make invisible platforms.
+- Use particleField/rainField/lightBeam/waterSurface only when their direction, color, and motion express the dream object. Do not use the same generic sparkle effect for every dream.
+- The last interaction should produce a visible dream response, spatial change, transformed object, loop signal, or readable stasis. A message-only ending is acceptable only when the dream itself is about silence/stasis, and the trigger still needs a visible object.
+- No fixed template: do not default to buses, rain, windows, umbrellas, pianos, stairs, or platforms unless the dream calls for them. Choose entities and motion from the dream.
 
 Dream:
 ${dream}`;
