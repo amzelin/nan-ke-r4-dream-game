@@ -49,8 +49,10 @@ R4.2 protocol smoke target:
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
 
-R4.4 quality round 1:
+R4.4 round 1 failed diagnostics:
 
 - `?sample=r4q1-rain-bus-umbrella-platform` tests multi-scene flow.
 - `?sample=r4q1-giant-broom-courtyard` tests strong subject action and object-to-platform transformation.
 - `?sample=r4q1-library-folding-shelves` tests spatial transformation.
+
+These three samples are engineering diagnostics. They failed the visual richness/readability bar and should not be used for scoring or as R4 baseline candidates.
