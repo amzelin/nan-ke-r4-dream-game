@@ -3,8 +3,14 @@
 Generated: 2026-05-23T08:22:46.257Z
 Model: gpt-5.4-medium
 Transport: responses
-Validation errors: 0
+Initial validation errors: 0
 Validation warnings: 0
+
+Status: archived invalid diagnostic after R4.4A track-field validation was tightened.
+
+Current validator rejects this first output because it put visual fields such as `alpha`
+inside `track.to`. Runtime only applies `track.to` to transform fields, so these
+visual changes would not render. Use `r4-protocol-bridge-mirror-hall-v2` instead.
 
 ## Dream
 

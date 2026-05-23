@@ -58,6 +58,33 @@ Forbidden pattern:
 
 Reason: body geometry must derive from `entity.transform`, otherwise visual and collider can drift apart.
 
+Timeline field boundary:
+
+- `track.to` only mutates transform fields: `x`, `y`, `width`, `height`, `rotation`.
+- `track.visualTo` only mutates numeric visual fields such as `alpha`, `glowAlpha`, `openAmount`, `density`, `driftX`, `driftY`, `speed`, `size`, `length`, `slant`, `floorRatio`, `panels`, `segments`.
+- Do not put visual fields inside `to`. They will not affect runtime rendering.
+
+Correct fade:
+
+```json
+{
+  "entityId": "chalk-dust",
+  "duration": 1,
+  "visualTo": { "alpha": 0.8 }
+}
+```
+
+Correct move and fade:
+
+```json
+{
+  "entityId": "paper-moon",
+  "duration": 1.2,
+  "to": { "x": 900, "y": 120, "width": 64, "height": 48 },
+  "visualTo": { "alpha": 1 }
+}
+```
+
 Interaction readability:
 
 - A trigger should be a visible dream object, or it should clearly overlap a visible object.

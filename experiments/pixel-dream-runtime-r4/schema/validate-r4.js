@@ -8,6 +8,26 @@ import {
 
 const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
 const R4_EASINGS = ["linear", "outCubic", "inOutSine"];
+const R4_TRACK_TRANSFORM_KEYS = new Set(["x", "y", "width", "height", "rotation"]);
+const R4_TRACK_VISUAL_KEYS = new Set([
+  "alpha",
+  "innerAlpha",
+  "glowAlpha",
+  "openAmount",
+  "count",
+  "density",
+  "driftX",
+  "driftY",
+  "speed",
+  "size",
+  "length",
+  "slant",
+  "strokeWidth",
+  "horizon",
+  "floorRatio",
+  "panels",
+  "segments",
+]);
 const LOW_LEVEL_VISUAL_TYPES = new Set(R4_LOW_LEVEL_VISUAL_TYPES);
 const AMBIENT_VISUAL_TYPES = new Set(R4_AMBIENT_VISUAL_TYPES);
 const SUPPORTED_VISUAL_TYPES = new Set(R4_SUPPORTED_VISUAL_TYPES);
@@ -289,6 +309,20 @@ function validateTrack(timeline, track, ids, errors) {
   }
   validateNumericObject(track.to, `timeline ${timeline.id} track ${track.entityId}.to`, errors);
   validateNumericObject(track.visualTo, `timeline ${timeline.id} track ${track.entityId}.visualTo`, errors);
+  validateAllowedNumericKeys(
+    track.to,
+    R4_TRACK_TRANSFORM_KEYS,
+    `timeline ${timeline.id} track ${track.entityId}.to`,
+    "transform",
+    errors,
+  );
+  validateAllowedNumericKeys(
+    track.visualTo,
+    R4_TRACK_VISUAL_KEYS,
+    `timeline ${timeline.id} track ${track.entityId}.visualTo`,
+    "visual",
+    errors,
+  );
 }
 
 function validateEvent(timeline, event, ids, sceneIds, errors) {
@@ -330,6 +364,17 @@ function validateNumericObject(value, label, errors) {
   for (const [key, nextValue] of Object.entries(value)) {
     if (typeof nextValue !== "number") {
       errors.push(`${label}.${key} must be a number`);
+    }
+  }
+}
+
+function validateAllowedNumericKeys(value, allowedKeys, label, targetName, errors) {
+  if (value === undefined || !value || typeof value !== "object" || Array.isArray(value)) {
+    return;
+  }
+  for (const key of Object.keys(value)) {
+    if (!allowedKeys.has(key)) {
+      errors.push(`${label}.${key} is not a supported ${targetName} track field`);
     }
   }
 }

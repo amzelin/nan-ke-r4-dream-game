@@ -1,4 +1,18 @@
 {
-  "errors": [],
+  "errors": [
+    "timeline reveal-classroom track chalk-dust.to.alpha is not a supported transform track field",
+    "timeline reveal-classroom track classroom-view.to.alpha is not a supported transform track field",
+    "timeline reveal-classroom track mirror-glass.to.alpha is not a supported transform track field",
+    "timeline draw-chalk-stairs track step-1.to.alpha is not a supported transform track field",
+    "timeline draw-chalk-stairs track step-2.to.alpha is not a supported transform track field",
+    "timeline draw-chalk-stairs track step-3.to.alpha is not a supported transform track field",
+    "timeline draw-chalk-stairs track step-4.to.alpha is not a supported transform track field",
+    "timeline draw-chalk-stairs track step-5.to.alpha is not a supported transform track field",
+    "timeline open-paper-moon track moon-disc.to.alpha is not a supported transform track field",
+    "timeline open-paper-moon track moon-left-page.to.alpha is not a supported transform track field",
+    "timeline open-paper-moon track moon-right-page.to.alpha is not a supported transform track field",
+    "timeline open-paper-moon track moon-crease.to.alpha is not a supported transform track field",
+    "timeline open-paper-moon track moon-beam.to.alpha is not a supported transform track field"
+  ],
   "warnings": []
 }

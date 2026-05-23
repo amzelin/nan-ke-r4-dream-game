@@ -105,6 +105,19 @@ assert.ok(
   "validator must reject runtime events that cannot resolve an entity",
 );
 
+const invalidTrackFieldSpec = structuredClone(musicClassroomSpec);
+invalidTrackFieldSpec.scenes[0].timelines[0].tracks[0].to.alpha = 1;
+invalidTrackFieldSpec.scenes[0].timelines[0].tracks[1].visualTo = { x: 10 };
+const invalidTrackFieldValidation = validateR4Spec(invalidTrackFieldSpec);
+assert.ok(
+  invalidTrackFieldValidation.errors.some((error) => error.includes(".to.alpha is not a supported transform track field")),
+  "validator must reject visual fields inside transform track.to",
+);
+assert.ok(
+  invalidTrackFieldValidation.errors.some((error) => error.includes(".visualTo.x is not a supported visual track field")),
+  "validator must reject transform fields inside visual track.visualTo",
+);
+
 const sceneSwitchSpec = structuredClone(protocolSmokeSpec);
 const targetScene = structuredClone(sceneSwitchSpec.scenes[0]);
 targetScene.id = "warm-room";

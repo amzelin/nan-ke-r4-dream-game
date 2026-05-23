@@ -156,6 +156,13 @@ Supported timeline:
   ]
 }
 
+Track field rules:
+- Use "to" only for transform fields: x, y, width, height, rotation.
+- Use "visualTo" only for visual numeric fields: alpha, innerAlpha, glowAlpha, openAmount, count, density, driftX, driftY, speed, size, length, slant, strokeWidth, horizon, floorRatio, panels, segments.
+- Do not put alpha, glowAlpha, openAmount, density, or other visual fields inside "to"; the runtime will not apply them.
+- Correct fade example: { "entityId": "chalk-dust", "duration": 1, "visualTo": { "alpha": 0.8 } }
+- Correct move-and-fade example: { "entityId": "paper-moon", "duration": 1.2, "to": { "x": 900, "y": 120, "width": 64, "height": 48 }, "visualTo": { "alpha": 1 } }
+
 Spec shape:
 {
   "id": "${slug}",

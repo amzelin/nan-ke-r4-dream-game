@@ -22,10 +22,9 @@ http://localhost:4184/?sample=protocol
 http://localhost:4184/?sample=rain-bus-expression-reference
 http://localhost:4184/?sample=night-bus-window-one-pass-reference
 http://localhost:4184/?sample=corridor-window
-http://localhost:4184/?sample=r4-protocol-bridge-mirror-hall
+http://localhost:4184/?sample=r4-protocol-bridge-mirror-hall-v2
 http://localhost:4184/?sample=r4q1-rain-bus-umbrella-platform
 http://localhost:4184/?sample=r4q1-giant-broom-courtyard
-http://localhost:4184/?sample=r4q1-library-folding-shelves
 ```
 
 The lab page shows each sample's stage, source, role, and validator status. This keeps R4 engineering samples separate from quality references.
@@ -51,7 +50,7 @@ R4.2 protocol smoke target:
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
-- `?sample=r4-protocol-bridge-mirror-hall` is a real LLM protocol-bridge smoke after R4.4A prompt cleanup. It checks whether the LLM can use semantic visuals and object-led interactions without defaulting to old reference templates.
+- `?sample=r4-protocol-bridge-mirror-hall-v2` is a real LLM protocol-bridge smoke after timeline track-field validation was tightened. It is not a scoring sample.
 
 R4.4A expression-layer development:
 
@@ -62,6 +61,7 @@ R4.4 round 1 failed diagnostics:
 
 - `?sample=r4q1-rain-bus-umbrella-platform` tests multi-scene flow.
 - `?sample=r4q1-giant-broom-courtyard` tests strong subject action and object-to-platform transformation.
-- `?sample=r4q1-library-folding-shelves` tests spatial transformation.
 
-These three samples are engineering diagnostics. They failed the visual richness/readability bar and should not be used for scoring or as R4 baseline candidates.
+These samples are engineering diagnostics. They failed the visual richness/readability bar and should not be used for scoring or as R4 baseline candidates.
+
+The old generated `r4q1-library-folding-shelves` is kept in `generated/` as archived evidence, but it is no longer registered in the lab because stricter R4.4A track-field validation correctly flags its `to.alpha` timeline fields as invalid.
