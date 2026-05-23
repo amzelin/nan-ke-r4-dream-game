@@ -118,8 +118,10 @@ Allowed layers:
 background, far, world, actor, effect, foreground, ui
 
 Supported visual types:
-rect, circle, line, player, none, window
-You may use rect/circle/line with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
+rect, circle, line, player, none, window,
+sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam,
+busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
+Use semantic visual types when they match the dream object; use rect/circle/line only for simple parts or details. Do not invent custom visual types for this test.
 
 Supported body:
 { "type": "solid", "enabled": true }

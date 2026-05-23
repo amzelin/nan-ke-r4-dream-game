@@ -19,6 +19,7 @@ Samples:
 ```text
 http://localhost:4184/?sample=music
 http://localhost:4184/?sample=protocol
+http://localhost:4184/?sample=rain-bus-expression-reference
 http://localhost:4184/?sample=corridor-window
 http://localhost:4184/?sample=r4q1-rain-bus-umbrella-platform
 http://localhost:4184/?sample=r4q1-giant-broom-courtyard
@@ -48,6 +49,10 @@ R4.2 protocol smoke target:
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
+
+R4.4A expression-layer development:
+
+- `?sample=rain-bus-expression-reference` is a handmade reference for semantic visual primitives, sustained atmosphere, and multi-scene scene completeness. It is not a scoring sample.
 
 R4.4 round 1 failed diagnostics:
 

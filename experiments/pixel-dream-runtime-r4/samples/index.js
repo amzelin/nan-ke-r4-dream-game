@@ -1,4 +1,5 @@
 import { musicClassroomSpec } from "./music-classroom-handmade/spec.js";
+import { rainBusExpressionReferenceSpec } from "./rain-bus-expression-reference/spec.js";
 import { protocolSmokeSpec } from "./protocol-smoke/spec.js";
 import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
 import { generatedR4Spec as r4q1GiantBroomCourtyardSpec } from "../generated/r4q1-giant-broom-courtyard/spec.js";
@@ -21,6 +22,14 @@ export const R4_SAMPLE_RECORDS = [
     stage: "R4.2",
     role: "protocol reference",
     spec: protocolSmokeSpec,
+  },
+  {
+    key: "rain-bus-expression-reference",
+    label: "Rain bus expression reference",
+    source: "handmade",
+    stage: "R4.4A",
+    role: "expression-layer reference, not for scoring",
+    spec: rainBusExpressionReferenceSpec,
   },
   {
     key: "corridor-window",

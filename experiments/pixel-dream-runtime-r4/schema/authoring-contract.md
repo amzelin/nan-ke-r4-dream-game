@@ -26,7 +26,7 @@ The LLM owns:
 - dream scenes
 - entities
 - transforms
-- visual intent using supported `VisualSpec` (`rect`, `circle`, `line`, `window`, `player`, `none`)
+- visual intent using supported `VisualSpec`
 - body type attached to an entity transform
 - trigger action attached to an entity transform
 - timelines that mutate entity transforms or flags
@@ -71,3 +71,13 @@ Scene switching:
 - The target scene must include its own player entity and playable floor/body setup.
 
 R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.
+
+R4.4A expression-layer visual types:
+
+```text
+rect, circle, line, window, player, none
+sceneBackdrop, buildingRow, rainField, waterSurface, waterGround, lightBeam
+busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
+```
+
+Use semantic visual types only when they fit the dream object. They are drawing vocabulary, not story templates.

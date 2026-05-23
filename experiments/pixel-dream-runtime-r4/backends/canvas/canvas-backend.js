@@ -36,6 +36,48 @@ export class CanvasBackend {
     }
 
     switch (visual.type) {
+      case "sceneBackdrop":
+        drawSceneBackdrop(this.ctx, rect, visual);
+        break;
+      case "buildingRow":
+        drawBuildingRow(this.ctx, world, entity, visual);
+        break;
+      case "rainField":
+        drawRainField(this.ctx, world, entity, visual);
+        break;
+      case "waterSurface":
+        drawWaterSurface(this.ctx, world, entity, visual);
+        break;
+      case "waterGround":
+        drawWaterGround(this.ctx, rect, visual);
+        break;
+      case "lightBeam":
+        drawLightBeam(this.ctx, rect, visual);
+        break;
+      case "busShelter":
+        drawBusShelter(this.ctx, rect, visual);
+        break;
+      case "busBody":
+        drawBusBody(this.ctx, rect, visual);
+        break;
+      case "busInterior":
+        drawBusInterior(this.ctx, rect, visual);
+        break;
+      case "umbrellaCanopy":
+        drawUmbrellaCanopy(this.ctx, rect, visual);
+        break;
+      case "umbrellaCluster":
+        drawUmbrellaCluster(this.ctx, rect, visual);
+        break;
+      case "signPost":
+        drawSignPost(this.ctx, rect, visual);
+        break;
+      case "ticket":
+        drawTicket(this.ctx, rect, visual);
+        break;
+      case "hangingBell":
+        drawHangingBell(this.ctx, rect, visual);
+        break;
       case "classroomBackground":
         drawClassroom(this.ctx, world);
         break;
@@ -64,7 +106,6 @@ export class CanvasBackend {
         drawPlayer(this.ctx, rect);
         break;
       case "rect":
-      default:
         drawRect(this.ctx, rect, visual.color || "#ffffff", visual.alpha);
         if (visual.stroke) {
           strokeRect(this.ctx, rect, visual.stroke, visual.strokeWidth || 2);
@@ -75,6 +116,12 @@ export class CanvasBackend {
         break;
       case "line":
         drawLine(this.ctx, rect, visual);
+        break;
+      default:
+        drawRect(this.ctx, rect, visual.color || "#ffffff", visual.alpha);
+        if (visual.stroke) {
+          strokeRect(this.ctx, rect, visual.stroke, visual.strokeWidth || 2);
+        }
         break;
     }
   }
@@ -148,6 +195,188 @@ function strokeRect(ctx, rect, color, width) {
   ctx.lineWidth = width;
   ctx.strokeRect(Math.round(rect.x), Math.round(rect.y), Math.round(rect.width), Math.round(rect.height));
   ctx.restore();
+}
+
+function drawSceneBackdrop(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.sky || "#0b1220", visual.alpha);
+  const horizonY = rect.y + rect.height * (visual.horizon ?? 0.68);
+  drawRect(ctx, { x: rect.x, y: horizonY, width: rect.width, height: rect.height - horizonY + rect.y }, visual.ground || "#1f2937", 1);
+  drawRect(ctx, { x: rect.x, y: horizonY - 3, width: rect.width, height: 3 }, visual.horizonColor || "#64748b", 0.55);
+}
+
+function drawBuildingRow(ctx, world, entity, visual) {
+  const rect = toScreen(world, entity.transform);
+  const t = world.time;
+  const count = visual.count || 7;
+  const gap = visual.gap || 12;
+  const buildingWidth = Math.max(42, Math.floor((rect.width - gap * (count - 1)) / count));
+  ctx.save();
+  for (let i = 0; i < count; i += 1) {
+    const x = rect.x + i * (buildingWidth + gap);
+    const heightBias = ((i * 37) % 70) - 20;
+    const h = Math.max(80, rect.height * 0.72 + heightBias);
+    const y = rect.y + rect.height - h;
+    drawRect(ctx, { x, y, width: buildingWidth, height: h }, i % 2 === 0 ? visual.colorA || "#1e293b" : visual.colorB || "#111827", visual.alpha ?? 1);
+    drawRect(ctx, { x: x + 5, y: y + 6, width: buildingWidth - 10, height: 4 }, "#475569", 0.35);
+    const rows = Math.max(2, Math.floor(h / 34));
+    const cols = Math.max(2, Math.floor(buildingWidth / 24));
+    for (let row = 0; row < rows; row += 1) {
+      for (let col = 0; col < cols; col += 1) {
+        const lit = (row + col + i) % 4 === 0;
+        const flicker = lit ? 0.25 + Math.sin(t * 1.3 + i + row) * 0.05 : 0.08;
+        drawRect(ctx, { x: x + 10 + col * 22, y: y + 22 + row * 30, width: 9, height: 12 }, lit ? visual.windowColor || "#fde68a" : "#334155", flicker);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function drawRainField(ctx, world, entity, visual) {
+  const rect = toScreen(world, entity.transform);
+  const t = world.time;
+  const count = visual.count || 48;
+  const direction = visual.direction === "up" ? -1 : 1;
+  const slant = visual.slant ?? -16;
+  const length = visual.length || 34;
+  const speed = visual.speed || 130;
+  ctx.save();
+  ctx.strokeStyle = visual.color || "#93c5fd";
+  ctx.lineWidth = visual.strokeWidth || 2;
+  for (let i = 0; i < count; i += 1) {
+    const seedX = (i * 71) % Math.max(1, rect.width);
+    const seedY = (i * 43) % Math.max(1, rect.height);
+    const phase = (seedY + t * speed * direction) % rect.height;
+    const y = rect.y + (phase < 0 ? phase + rect.height : phase);
+    const x = rect.x + seedX;
+    ctx.globalAlpha = (visual.alpha ?? 0.22) * (0.7 + (i % 5) * 0.08);
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x), Math.round(y));
+    ctx.lineTo(Math.round(x + slant), Math.round(y + length * direction));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawWaterSurface(ctx, world, entity, visual) {
+  const rect = toScreen(world, entity.transform);
+  const t = world.time;
+  drawRect(ctx, rect, visual.color || "#0f4f67", visual.alpha ?? 0.88);
+  ctx.save();
+  ctx.fillStyle = visual.foam || "#93e7f2";
+  for (let i = 0; i < 9; i += 1) {
+    const x = rect.x + ((i * 89 + t * 32) % Math.max(1, rect.width + 80)) - 40;
+    const y = rect.y + 7 + Math.sin(t * 2 + i) * 7;
+    ctx.globalAlpha = 0.16 + (i % 3) * 0.06;
+    ctx.fillRect(Math.round(x), Math.round(y), 58, 3);
+  }
+  ctx.restore();
+}
+
+function drawWaterGround(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.color || "#1f2937", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: 5 }, visual.highlight || "#94a3b8", 0.36);
+  for (let i = 0; i < 7; i += 1) {
+    drawRect(ctx, { x: rect.x + 24 + i * 92, y: rect.y + 15 + (i % 3) * 9, width: 54, height: 3 }, visual.reflection || "#67e8f9", 0.12);
+  }
+}
+
+function drawLightBeam(ctx, rect, visual) {
+  ctx.save();
+  ctx.globalAlpha = visual.alpha ?? 0.2;
+  ctx.fillStyle = visual.color || "#fde68a";
+  ctx.beginPath();
+  ctx.moveTo(rect.x, rect.y);
+  ctx.lineTo(rect.x + rect.width, rect.y + rect.height * 0.25);
+  ctx.lineTo(rect.x + rect.width, rect.y + rect.height);
+  ctx.lineTo(rect.x, rect.y + rect.height * 0.55);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBusShelter(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.18, width: rect.width, height: 10 }, visual.trim || "#64748b", 1);
+  drawRect(ctx, { x: rect.x + 12, y: rect.y + 10, width: rect.width - 24, height: rect.height * 0.22 }, visual.roof || "#111827", 1);
+  drawRect(ctx, { x: rect.x + 18, y: rect.y + rect.height * 0.4, width: 6, height: rect.height * 0.52 }, visual.trim || "#64748b", 1);
+  drawRect(ctx, { x: rect.x + rect.width - 24, y: rect.y + rect.height * 0.4, width: 6, height: rect.height * 0.52 }, visual.trim || "#64748b", 1);
+  drawRect(ctx, { x: rect.x + 34, y: rect.y + rect.height * 0.52, width: rect.width - 68, height: rect.height * 0.28 }, visual.glass || "#7dd3fc", 0.12);
+}
+
+function drawBusBody(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.2, width: rect.width, height: rect.height * 0.58 }, visual.color || "#1d4ed8", 1);
+  drawRect(ctx, { x: rect.x + 20, y: rect.y + rect.height * 0.3, width: rect.width * 0.58, height: rect.height * 0.22 }, visual.window || "#0f172a", 1);
+  drawRect(ctx, { x: rect.x + rect.width * 0.7, y: rect.y + rect.height * 0.3, width: rect.width * 0.18, height: rect.height * 0.42 }, visual.door || "#0f172a", 1);
+  drawRect(ctx, { x: rect.x + rect.width - 32, y: rect.y + rect.height * 0.42, width: 46, height: 12 }, visual.light || "#fde68a", 0.68);
+  drawCircle(ctx, { x: rect.x + 42, y: rect.y + rect.height * 0.68, width: 34, height: 34 }, { color: "#020617", alpha: 1 });
+  drawCircle(ctx, { x: rect.x + rect.width - 86, y: rect.y + rect.height * 0.68, width: 34, height: 34 }, { color: "#020617", alpha: 1 });
+}
+
+function drawBusInterior(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.wall || "#273142", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.28 }, visual.floor || "#111827", 1);
+  for (let i = 0; i < 6; i += 1) {
+    const x = rect.x + 40 + i * 105;
+    drawRect(ctx, { x, y: rect.y + rect.height * 0.62, width: 58, height: 44 }, visual.seat || "#334155", 1);
+    strokeRect(ctx, { x, y: rect.y + rect.height * 0.62, width: 58, height: 44 }, "#64748b", 2);
+  }
+}
+
+function drawUmbrellaCanopy(ctx, rect, visual) {
+  ctx.save();
+  ctx.globalAlpha = visual.alpha ?? 1;
+  ctx.fillStyle = visual.color || "#111827";
+  ctx.beginPath();
+  ctx.ellipse(rect.x + rect.width / 2, rect.y + rect.height * 0.52, rect.width / 2, rect.height * 0.42, Math.PI, 0, Math.PI);
+  ctx.fill();
+  ctx.strokeStyle = visual.rib || "#64748b";
+  ctx.lineWidth = visual.strokeWidth || 2;
+  for (let i = 1; i < 5; i += 1) {
+    const x = rect.x + (rect.width * i) / 5;
+    ctx.beginPath();
+    ctx.moveTo(rect.x + rect.width / 2, rect.y + rect.height * 0.25);
+    ctx.lineTo(x, rect.y + rect.height * 0.54);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawUmbrellaCluster(ctx, rect, visual) {
+  const count = visual.count || 7;
+  for (let i = 0; i < count; i += 1) {
+    const w = rect.width / count + 24;
+    const x = rect.x + (i * rect.width) / count - 10;
+    const y = rect.y + (i % 2) * 10;
+    drawUmbrellaCanopy(ctx, { x, y, width: w, height: rect.height * 0.66 }, {
+      color: i % 2 === 0 ? visual.color || "#172033" : visual.alt || "#1e293b",
+      rib: visual.rib || "#64748b",
+      alpha: visual.alpha ?? 1,
+    });
+    drawRect(ctx, { x: x + w / 2 - 2, y: y + rect.height * 0.34, width: 4, height: rect.height * 0.55 }, visual.rib || "#64748b", 1);
+  }
+}
+
+function drawSignPost(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x + rect.width / 2 - 3, y: rect.y + rect.height * 0.34, width: 6, height: rect.height * 0.66 }, visual.post || "#64748b", 1);
+  drawRect(ctx, { x: rect.x + 4, y: rect.y, width: rect.width - 8, height: rect.height * 0.34 }, visual.face || "#e2e8f0", 1);
+  strokeRect(ctx, { x: rect.x + 4, y: rect.y, width: rect.width - 8, height: rect.height * 0.34 }, visual.stroke || "#334155", 3);
+  drawRect(ctx, { x: rect.x + 14, y: rect.y + 12, width: rect.width - 28, height: 5 }, visual.ink || "#1e40af", 1);
+}
+
+function drawTicket(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.color || "#f5deb3", visual.alpha ?? 1);
+  strokeRect(ctx, rect, visual.stroke || "#7c5c2e", 2);
+  drawRect(ctx, { x: rect.x + 8, y: rect.y + 8, width: rect.width - 16, height: 3 }, visual.ink || "#7c5c2e", 0.6);
+  drawRect(ctx, { x: rect.x + 8, y: rect.y + rect.height - 12, width: rect.width * 0.42, height: 3 }, visual.ink || "#7c5c2e", 0.4);
+}
+
+function drawHangingBell(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x + rect.width / 2 - 2, y: rect.y, width: 4, height: rect.height * 0.48 }, visual.rope || "#8b7355", 1);
+  drawCircle(ctx, { x: rect.x + rect.width * 0.2, y: rect.y + rect.height * 0.42, width: rect.width * 0.6, height: rect.height * 0.46 }, {
+    color: visual.color || "#caa45d",
+    stroke: visual.stroke || "#5f4d2d",
+    strokeWidth: 2,
+  });
+  drawRect(ctx, { x: rect.x + rect.width * 0.28, y: rect.y + rect.height * 0.76, width: rect.width * 0.44, height: 4 }, visual.stroke || "#5f4d2d", 1);
 }
 
 function drawCircle(ctx, rect, visual) {
