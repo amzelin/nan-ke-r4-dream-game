@@ -1,6 +1,6 @@
 # 梦境互动游戏 Runtime R4 开发计划
 
-状态：R4.2 真实 LLM 协议生成已初步跑通，等待试玩确认
+状态：R4.3 app integration gate 收口中；当前选择继续使用独立 R4 lab，不接正式 app
 最后更新：2026-05-23
 
 R4 是一次较大的架构升级，不是继续给 R3 View renderer 打补丁。
@@ -309,6 +309,24 @@ R4.2 的第一轮只看 LLM 能不能写对：
 
 ## 9. 下一步
 
-完成本计划后，先提交并 push 当前状态。
+当前已经完成 R4.1 runtime lab、R4.2 LLM authoring protocol 初验，并进入 R4.3 app integration gate。
 
-push 之后再开始 R4.1：建立隔离 runtime lab，并用手写音乐教室作为第一参照样本，验证 R4 的底层结构是否真的更接近 Phaser。
+R4.3 当前决策：
+
+```text
+暂不接正式 /pixel-dream，也不新增 /pixel-dream-r4。
+继续使用 experiments/pixel-dream-runtime-r4 独立 lab 作为 R4 验证入口。
+```
+
+原因：
+- R4 仍处于 runtime/protocol 验证阶段，画质和可理解度尚未达到可替换主线的水平。
+- 独立 lab 能保护 V2/V3 和正式试玩页，避免实验代码污染主线。
+- R4 lab 已能显示样本来源、阶段、用途和 validator 状态，足够支撑下一轮验证。
+
+R4.3 收口验收：
+- R4 lab 样本可打开。
+- R4 smoke 覆盖所有 lab 样本。
+- UTF-8 检查通过。
+- mobile build 通过，确认 V2/V3/App 壳没有被 R4 实验破坏。
+
+R4.3 通过后，进入 R4.4 quality round：一轮 3 个梦，用用户六项评分和问题归因判断 R4 是否有资格成为新主线。

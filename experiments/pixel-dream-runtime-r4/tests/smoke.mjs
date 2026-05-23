@@ -3,12 +3,26 @@ import { updatePhysics } from "../runtime/physics.js";
 import { startTimeline, updateTimelines } from "../runtime/timeline.js";
 import { createWorld, getEntity } from "../runtime/world.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
-import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
+import { listSamples } from "../samples/index.js";
 import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
 import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
 
 const validation = validateR4Spec(musicClassroomSpec);
 assert.deepEqual(validation.errors, [], "R4 spec must validate");
+
+const sampleKeys = new Set();
+for (const record of listSamples()) {
+  assert.ok(record.key, "R4 sample record must have key");
+  assert.ok(record.label, `${record.key} must have label`);
+  assert.ok(record.stage, `${record.key} must have stage`);
+  assert.ok(record.source, `${record.key} must have source`);
+  assert.ok(record.role, `${record.key} must have role`);
+  assert.ok(record.spec, `${record.key} must have spec`);
+  assert.equal(sampleKeys.has(record.key), false, `duplicate R4 sample key: ${record.key}`);
+  sampleKeys.add(record.key);
+  const sampleValidation = validateR4Spec(record.spec);
+  assert.deepEqual(sampleValidation.errors, [], `${record.key} must not have validation errors`);
+}
 
 const separatedColliderSpec = structuredClone(musicClassroomSpec);
 separatedColliderSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").body.x = 123;
@@ -86,8 +100,6 @@ console.log("R4 runtime smoke test passed.");
 
 const protocolValidation = validateR4Spec(protocolSmokeSpec);
 assert.deepEqual(protocolValidation.errors, [], "R4 protocol smoke spec must validate");
-const corridorWindowValidation = validateR4Spec(corridorWindowSmokeV2Spec);
-assert.deepEqual(corridorWindowValidation.errors, [], "R4 generated corridor-window spec must validate");
 const protocolWorld = createWorld(protocolSmokeSpec);
 assert.equal(startTimeline(protocolWorld, "openDoors"), true, "protocol smoke door timeline starts");
 for (let i = 0; i < 90; i += 1) {
