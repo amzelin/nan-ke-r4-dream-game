@@ -54,6 +54,14 @@ assert.ok(
   "validator must warn when the spec uses a visual type the backend cannot draw",
 );
 
+const weakWalkableVisualSpec = structuredClone(musicClassroomSpec);
+weakWalkableVisualSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").visual.type = "rect";
+const weakWalkableVisualValidation = validateR4Spec(weakWalkableVisualSpec);
+assert.ok(
+  weakWalkableVisualValidation.warnings.some((warning) => warning.includes("walkable body but weak visible surface")),
+  "validator must warn when a non-ground walkable body is only a low-level visual block",
+);
+
 const separatedColliderSpec = structuredClone(musicClassroomSpec);
 separatedColliderSpec.scenes[0].entities.find((entity) => entity.id === "white-key-0").body.x = 123;
 const separatedColliderValidation = validateR4Spec(separatedColliderSpec);

@@ -111,6 +111,7 @@ Runtime goal:
 - Body and trigger are attached to the entity that owns the transform.
 - Timelines move entity transforms or visual numeric fields through the runtime clock.
 - If a visible object becomes walkable, use the same entity for visual and body.
+- Non-ground walkable bodies must read as visible surfaces or source objects. Prefer walkableSurface, whiteKey, framedOpening sill, book/shelf-like semantic source objects, or another supported semantic visual instead of an invisible or plain rectangle collider.
 
 Allowed entity kinds:
 player, solid, platform, trigger, prop, effect, frame

@@ -63,6 +63,7 @@ Interaction readability:
 - A trigger should be a visible dream object, or it should clearly overlap a visible object.
 - Do not create interaction zones that only become understandable through the debug overlay.
 - A timeline that only changes messages is allowed as a quiet ending, but it should be treated as weak for normal dream play. Prefer visible motion, spatial change, light, body enablement, or object transformation.
+- A non-ground walkable body should be visible as a surface or source object. Use the same entity for the visible object and the body, and prefer semantic visuals such as `walkableSurface`, `whiteKey`, or a source object visual instead of a hidden or plain rectangle platform.
 
 Scene switching:
 

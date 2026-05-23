@@ -186,6 +186,14 @@ function validateSceneCompleteness(scene, spec, warnings) {
   if (spec.scenes.length > 1 && isSwitchTarget && triggerEntities.length === 0 && timelines.length === 0) {
     warnings.push(`scene ${sceneLabel} is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival`);
   }
+
+  for (const entity of entities) {
+    if (isNonGroundWalkableBody(entity, spec) && isWeakWalkableVisual(entity)) {
+      warnings.push(
+        `${entity.id} has a walkable body but weak visible surface; use a semantic visual such as walkableSurface or a source object visual so collider and display read as one object`,
+      );
+    }
+  }
 }
 
 function validateTimelineIds(scene, errors) {
@@ -387,6 +395,28 @@ function isSceneSwitchTarget(spec, sceneId) {
     }
   }
   return false;
+}
+
+function isNonGroundWalkableBody(entity, spec) {
+  if (!entity?.body || !["solid", "one_way_platform"].includes(entity.body.type)) {
+    return false;
+  }
+  const transform = entity.transform || {};
+  const viewportWidth = spec.viewport?.width || spec.width || 960;
+  const groundLike =
+    transform.width >= viewportWidth * 0.85 &&
+    transform.height >= 24 &&
+    typeof transform.y === "number" &&
+    transform.y >= (spec.height || 540) * 0.68;
+  if (groundLike) {
+    return false;
+  }
+  return true;
+}
+
+function isWeakWalkableVisual(entity) {
+  const type = entity.visual?.type || "none";
+  return type === "none" || LOW_LEVEL_VISUAL_TYPES.has(type);
 }
 
 function findEntity(spec, id) {
