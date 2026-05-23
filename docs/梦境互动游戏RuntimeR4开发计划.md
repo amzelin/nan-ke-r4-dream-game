@@ -48,7 +48,133 @@ Renderer Backend
 
 R4 的关键不是先决定最终用不用 Phaser，而是先确保我们有自己的 runtime core 语义。Renderer backend 可以变，但 LLM 面向的游戏协议不能乱。
 
-## 2. 选择性继承
+## 2. R4 具体结构草图
+
+R4 的结构要具体到“开发时不会误回 View 拼装”，但不要提前锁死最终 backend。建议先按下面的中层结构实现。
+
+### 2.1 最小目录边界
+
+```text
+experiments/pixel-dream-runtime-r4/
+  runtime/
+    world.ts          # world state, fixed coordinate, entity store
+    loop.ts           # game loop, fixed/update/render tick
+    input.ts          # keyboard/touch input -> action state
+    physics.ts        # gravity, body integration, collision, one-way platform
+    timeline.ts       # tween/timeline/flag age, all time-based changes
+    render-graph.ts   # layer/depth/display list abstraction
+    camera.ts         # camera follow, viewport, world-to-screen
+    debug.ts          # entity/collider/trigger/layer/timeline overlay data
+  schema/
+    r4-game-schema.ts # LLM-facing game protocol
+    validate-r4.ts    # static checks before runtime
+  backends/
+    canvas/           # first likely lab backend
+    phaser-lab/       # optional comparison backend, not product default
+  samples/
+    music-classroom-handmade/
+```
+
+这先放在 `experiments/`，目的是保护 V2/V3，不让 R4 早期实验污染主线。
+
+### 2.2 Runtime Core 对象
+
+LLM 不直接写 View，也不直接写 Phaser object。它描述的是 runtime entity。
+
+```ts
+World {
+  width: number
+  height: number
+  gravity: number
+  scenes: Scene[]
+  activeSceneId: string
+}
+
+Scene {
+  id: string
+  entities: Entity[]
+  timelines: Timeline[]
+  camera: CameraHint
+}
+
+Entity {
+  id: string
+  kind: "player" | "solid" | "platform" | "trigger" | "prop" | "effect" | "frame"
+  transform: { x: number; y: number; width: number; height: number; rotation?: number }
+  visual?: VisualSpec
+  body?: ColliderSpec
+  trigger?: TriggerSpec
+  layer: RenderLayer
+  children?: Entity[]
+}
+```
+
+最重要的原则：
+
+```text
+visual、collider、trigger、debug 都从同一个 entity / transform 派生。
+```
+
+如果一个琴键变成台阶，不能有一个“画面琴键”和另一个“隐形平台”各自独立摆放。正确结构是：
+
+```text
+white-key-03 entity
+  transform: 当前琴键位置
+  visual: 白键像素块
+  body: one_way_platform
+  timeline: key_stair_raise 同时更新 transform 和 collider
+```
+
+### 2.3 每帧数据流
+
+R4 每帧只走一条主流程：
+
+```text
+read input
+-> update timelines / flags
+-> update physics bodies
+-> resolve collisions and triggers
+-> update camera
+-> build render graph
+-> draw backend
+-> draw debug overlay when enabled
+```
+
+这条链路必须由 runtime 拥有。单个梦的 custom code 可以提供视觉样式和 dream-specific timeline，但不能自己另起一套坐标、碰撞或时钟。
+
+### 2.4 LLM 生成物边界
+
+R4 期望 LLM 输出的是：
+
+```text
+R4GameSpec
++ 可选 dream-specific visual/timeline helpers
+```
+
+而不是：
+
+```text
+React View tree
+Phaser project
+CSS layout
+任意 setInterval 动画
+```
+
+LLM 可以表达特殊梦境，例如巨物、门缝、窗外世界、物体变形、循环空间、非现实运动；但这些表达必须落到 R4 的 entity / timeline / collider / layer 结构里。
+
+### 2.5 Backend 关系
+
+Renderer backend 只负责把 runtime 结果画出来：
+
+```text
+Runtime Core 计算世界
+Renderer Backend 画 display list
+UI/App 壳管理页面、选择梦、评分、描述
+```
+
+R4 可以先用 canvas backend，因为它更接近游戏画布，也更容易控制像素、camera 和 draw order。Phaser backend 可以作为对照实验，但不要让产品协议依赖 Phaser 私有 API。
+
+## 3. 选择性继承
 
 继承：
 
@@ -69,7 +195,7 @@ R4 的关键不是先决定最终用不用 Phaser，而是先确保我们有自�
 | 旧 V3 的能力清单式 prompt | 容易模板化，导致梦境变成能力展示 |
 | 固定右侧出口、无源平台、通用粒子 | 已被用户反馈为偏离目标 |
 
-## 3. LLM 写作边界
+## 4. LLM 写作边界
 
 R4 不能要求 LLM 直接写完整 Phaser 工程，也不能让 LLM 随便写网页组件。
 
@@ -100,19 +226,19 @@ DreamAction
 
 LLM 可以决定梦境表达，但 runtime 决定这些表达如何稳定运行。
 
-## 4. 开发计划表
+## 5. 开发计划表
 
 | 步骤 | 目标 | 产物 | 验证方式 | 是否进入下一步 |
 |---|---|---|---|---|
 | R4.0 checkpoint | 保存 R3/R3.2 当前成果，避免大改后回不去 | 本计划、工作日志、一次干净 commit/push | `git status`、UTF-8 检查、mobile build、push 成功 | 通过后才写 R4 代码 |
-| R4.1 runtime lab | 在隔离目录做 Phaser 级 runtime core 最小闭环 | world/entity/collider/timeline/layer/debug/camera 的最小实现；手写音乐教室参考样本 | 能看到统一 debug overlay；琴键视觉与 collider 同源；动作走统一 clock | 手感和结构明显优于 View 拼装才继续 |
-| R4.2 LLM authoring protocol | 证明 LLM 能按 R4 协议写游戏，而不是写散乱 UI | R4 schema、短 prompt、validator、1-2 个 LLM 生成样本 | 生成内容不直接写 DOM/View；能通过 schema/运行检查；可试玩 | LLM 写不稳则先收窄协议，不扩功能 |
+| R4.1 runtime lab | 在隔离目录做 Phaser 级 runtime core 最小闭环 | world/entity/collider/timeline/layer/debug/camera 的最小实现；默认 canvas backend；手写音乐教室参考样本 | 能看到统一 debug overlay；琴键视觉与 collider 同源；动作走统一 clock | 手感和结构明显优于 View 拼装才继续 |
+| R4.2 LLM authoring protocol | 证明 LLM 能按 R4 协议写游戏，而不是写散乱 UI | R4 schema、短 prompt、validator、1-2 个 LLM 生成样本；第一版先不开放任意 code helper | 生成内容不直接写 DOM/View；能通过 schema/运行检查；可试玩 | LLM 写不稳则先收窄协议，不扩功能 |
 | R4.3 app integration gate | 决定如何接回产品试玩页 | `/pixel-dream-r4` 或独立 R4 lab 页面；不破坏 V2/V3 | V2/V3 旧样本仍可打开；R4 样本可打开；构建通过 | 通过后再进入评分数据集流程 |
 | R4.4 quality round | 用用户评分判断 R4 是否成为新主线 | 一轮 3 个梦，包含多场景、强主体动作、空间变形各一类 | 用户六项评分 + 问题归因；对比音乐教室、照相馆、夜车海窗 | 只有达到或接近优秀样本，才存档为 R4 baseline |
 
 每一步只做当前目标，不提前塞复杂能力。若验证失败，先修当前层，不继续堆 prompt 补丁。
 
-## 5. R4 第一轮验收标准
+## 6. R4 第一轮验收标准
 
 R4.1 的第一轮只看底层，不看大规模生成：
 
@@ -130,7 +256,7 @@ R4.2 的第一轮只看 LLM 能不能写对：
 - validator 能发现缺 collider、trigger 不可达、layer 缺失、timeline 没绑定 entity 等问题。
 - 失败时能定位是协议、runtime、prompt 还是单个样本问题。
 
-## 6. 当前不做
+## 7. 当前不做
 
 - 不立刻把 Phaser 接进正式 app。
 - 不直接替换 V2/V3 旧样本。
@@ -139,7 +265,20 @@ R4.2 的第一轮只看 LLM 能不能写对：
 - 不为了继承旧文件而保留 View 拼装式游戏结构。
 - 不让 LLM 直接写完整 Phaser 项目作为产品主路径。
 
-## 7. 下一步
+## 8. 执行风险与修正
+
+这份计划执行时最大的风险不是方向错误，而是自由度太大后又滑回旧问题。开工前按以下修正执行。
+
+| 风险 | 修正 |
+|---|---|
+| backend 选择太早发散 | R4.1 默认 canvas backend。Phaser 只作为对照实验，不作为产品协议依赖。 |
+| R4 schema 一开始过大，LLM 写不稳 | 第一版只开放 `World / Scene / Entity / Transform / Collider / Trigger / Timeline / RenderLayer / VisualSpec`。新能力必须等一个样本跑稳后再加。 |
+| “可选 helper”变成 LLM 自由写代码 | R4.2 第一版不开放任意 code helper。先让 LLM 写声明式 spec；确实需要特殊视觉时，再设计受限 helper 接口。 |
+| “明显优于 View 拼装”太主观 | R4.1 先用硬指标验收：同源 visual/collider、统一 clock、debug overlay、one-way platform 手感、camera/layer 可解释。 |
+| 为了不继承旧结构而丢掉有效经验 | 继承经验和样本，不继承 View renderer 作为游戏世界底层。照相馆、音乐教室、夜车海窗继续作为质量参照。 |
+| 代码一大改就难回退 | R4 每完成一个小阶段先检查并提交；不要把 R4.1、R4.2、接入页面混在一次改动里。 |
+
+## 9. 下一步
 
 完成本计划后，先提交并 push 当前状态。
 
