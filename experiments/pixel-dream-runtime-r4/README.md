@@ -19,7 +19,10 @@ Samples:
 ```text
 http://localhost:4184/?sample=music
 http://localhost:4184/?sample=protocol
+http://localhost:4184/?sample=corridor-window
 ```
+
+The lab page shows each sample's stage, source, role, and validator status. This keeps R4 engineering samples separate from quality references.
 
 Controls:
 
@@ -41,3 +44,4 @@ R4.2 protocol smoke target:
 
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
+- `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.

@@ -25,6 +25,47 @@
         width: min(100vw, 1120px);
       }
 
+      .lab-header {
+        align-items: end;
+        display: flex;
+        gap: 18px;
+        justify-content: space-between;
+        margin: 0 2px 12px;
+      }
+
+      .lab-title {
+        color: #eff6ff;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .lab-meta {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      .sample-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .sample-link {
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        color: #cbd5e1;
+        font-size: 12px;
+        padding: 6px 8px;
+        text-decoration: none;
+      }
+
+      .sample-link.active {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
       .stage {
         aspect-ratio: 16 / 9;
         background: #08101d;
@@ -49,18 +90,51 @@
         line-height: 1.6;
         margin: 12px 2px 0;
       }
+
+      .validation {
+        color: #94a3b8;
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 12px;
+        gap: 8px;
+        line-height: 1.5;
+        margin: 8px 2px 0;
+      }
+
+      .ok {
+        color: #86efac;
+      }
+
+      .warn {
+        color: #fde68a;
+      }
+
+      .bad {
+        color: #fecaca;
+      }
+
+      .warning-item {
+        color: #cbd5e1;
+      }
     </style>
   </head>
   <body>
     <main>
+      <div class="lab-header">
+        <div>
+          <div class="lab-title" id="sample-title">PixelDream Runtime R4 Lab</div>
+          <div class="lab-meta" id="sample-meta"></div>
+        </div>
+        <nav class="sample-links" id="sample-links" aria-label="R4 samples"></nav>
+      </div>
       <div class="stage">
         <canvas id="game" width="960" height="540"></canvas>
       </div>
       <p class="caption">
         PixelDream Runtime R4 isolated lab. A/D move, W/Space jump, S/Down drop, E interact, C/G debug.
       </p>
+      <div class="validation" id="sample-validation"></div>
     </main>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
-
