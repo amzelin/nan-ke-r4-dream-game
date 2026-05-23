@@ -1,0 +1,10 @@
+{
+  "errors": [
+    "bus_entry_glow.transform.width must be positive",
+    "rear_exit_glow.transform.width must be positive"
+  ],
+  "warnings": [
+    "scene umbrella_terminal has no trigger",
+    "scene umbrella_terminal has no timelines"
+  ]
+}

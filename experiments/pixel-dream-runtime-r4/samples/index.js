@@ -1,6 +1,9 @@
 import { musicClassroomSpec } from "./music-classroom-handmade/spec.js";
 import { protocolSmokeSpec } from "./protocol-smoke/spec.js";
 import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
+import { generatedR4Spec as r4q1GiantBroomCourtyardSpec } from "../generated/r4q1-giant-broom-courtyard/spec.js";
+import { generatedR4Spec as r4q1LibraryFoldingShelvesSpec } from "../generated/r4q1-library-folding-shelves/spec.js";
+import { generatedR4Spec as r4q1RainBusUmbrellaPlatformSpec } from "../generated/r4q1-rain-bus-umbrella-platform-retry1/spec.js";
 
 export const R4_SAMPLE_RECORDS = [
   {
@@ -26,6 +29,30 @@ export const R4_SAMPLE_RECORDS = [
     stage: "R4.2",
     role: "engineering smoke, not quality reference",
     spec: corridorWindowSmokeV2Spec,
+  },
+  {
+    key: "r4q1-rain-bus-umbrella-platform",
+    label: "R4Q1 Rain bus umbrella platform",
+    source: "real LLM",
+    stage: "R4.4",
+    role: "quality round 1: multi-scene",
+    spec: r4q1RainBusUmbrellaPlatformSpec,
+  },
+  {
+    key: "r4q1-giant-broom-courtyard",
+    label: "R4Q1 Giant broom courtyard",
+    source: "real LLM",
+    stage: "R4.4",
+    role: "quality round 1: strong subject action",
+    spec: r4q1GiantBroomCourtyardSpec,
+  },
+  {
+    key: "r4q1-library-folding-shelves",
+    label: "R4Q1 Library folding shelves",
+    source: "real LLM",
+    stage: "R4.4",
+    role: "quality round 1: spatial transformation",
+    spec: r4q1LibraryFoldingShelvesSpec,
   },
 ];
 

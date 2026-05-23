@@ -1,0 +1,81 @@
+You generate a declarative PixelDream Runtime R4 game spec as JSON.
+
+Return only one JSON object. No markdown. No comments. No JavaScript.
+
+Runtime goal:
+- This is a side-scrolling dream game world, not UI layout.
+- Use one coordinate system: every visible object, collider, trigger, and debug rectangle comes from entity.transform.
+- Every entity transform must have positive width and height. For a hidden or growing object, use a tiny positive size such as 1 or visual alpha 0, then grow/fade it through a timeline.
+- Do not put x/y/width/height/left/top/right/bottom/offsetX/offsetY inside body or trigger.
+- Body and trigger are attached to the entity that owns the transform.
+- Timelines move entity transforms or visual numeric fields through the runtime clock.
+- If a visible object becomes walkable, use the same entity for visual and body.
+
+Allowed entity kinds:
+player, solid, platform, trigger, prop, effect, frame
+
+Allowed layers:
+background, far, world, actor, effect, foreground, ui
+
+Supported visual types:
+rect, circle, line, player, none, window
+You may use rect/circle/line with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
+
+Supported body:
+{ "type": "solid", "enabled": true }
+{ "type": "one_way_platform", "enabled": false }
+{ "type": "dynamic", "vx": 0, "vy": 0, "grounded": false }
+
+Supported trigger:
+{ "action": "startTimeline", "timelineId": "...", "requiresTimelineDone": "...", "requiresFlag": "...", "repeatMessage": "..." }
+Important:
+- timelineId must be an existing timeline id.
+- requiresTimelineDone must also be an existing timeline id, not a doneFlag name.
+- If you want to unlock a trigger with a flag, use requiresFlag instead of requiresTimelineDone.
+
+Supported timeline:
+{
+  "id": "...",
+  "duration": 1.2,
+  "startFlag": "...",
+  "doneFlag": "...",
+  "startMessage": "...",
+  "doneMessage": "...",
+  "tracks": [
+    { "entityId": "...", "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 } }
+  ],
+  "events": [
+    { "type": "enableBody", "entityId": "...", "at": 0.8 },
+    { "type": "disableBody", "entityId": "...", "at": 0.2 },
+    { "type": "setFlag", "flag": "...", "at": 0.5 },
+    { "type": "message", "message": "...", "at": 0.9 },
+    { "type": "switchScene", "sceneId": "...", "message": "...", "at": 1.2 }
+  ]
+}
+
+Spec shape:
+{
+  "id": "r4q1-giant-broom-courtyard",
+  "title": "...",
+  "width": 1280,
+  "height": 540,
+  "gravity": 1800,
+  "viewport": { "width": 960, "height": 540 },
+  "activeSceneId": "...",
+  "initialMessage": "...",
+  "player": { "entityId": "player", "start": { "x": 160, "y": 390 }, "speed": 230, "jumpVelocity": 650 },
+  "scenes": [{ "id": "...", "entities": [], "timelines": [] }]
+}
+
+Design target:
+- Keep it small but playable.
+- Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
+- Include at least two interactions and two timelines.
+- If the dream has genuinely different places, use multiple scenes and switchScene near the end of a transition timeline.
+- Avoid generic right-edge exits. Interact with meaningful scene objects.
+- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, or light. Do not create debug-only interaction zones.
+- The last interaction should produce a visible dream response, spatial change, or transformed object. A message-only ending is acceptable only when the dream itself is about stasis or silence, and the trigger still needs a visible object.
+- No fixed template: choose entities and motion from the dream.
+
+Dream:
+我回到小学操场，夜里没有人，操场白线很亮。一个很高的清洁工从教学楼后面慢慢走出来，几乎和楼一样高，手里拖着一把巨大的扫帚。他每扫一下，操场线就被扫成像水一样的亮河。我躲到篮球架下面，拉动一根红绳，篮球架晃动，巨人的扫帚停在半空，扫帚柄慢慢倒下来变成可以走上去的桥。

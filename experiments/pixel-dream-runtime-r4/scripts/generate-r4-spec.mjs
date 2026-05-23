@@ -38,7 +38,10 @@ async function main() {
   fs.writeFileSync(path.join(outputDir, "dream.txt"), dream, "utf8");
 
   const started = Date.now();
-  const response = await callText({ config, maxTokens, model, prompt, timeoutMs });
+  const response = await callWithTransientRetry(
+    () => callText({ config, maxTokens, model, prompt, timeoutMs }),
+    { stage: slug },
+  );
   const rawPath = path.join(rawDir, "response.raw.txt");
   fs.writeFileSync(rawPath, response.rawText, "utf8");
   if (!response.ok) {
@@ -102,6 +105,7 @@ Return only one JSON object. No markdown. No comments. No JavaScript.
 Runtime goal:
 - This is a side-scrolling dream game world, not UI layout.
 - Use one coordinate system: every visible object, collider, trigger, and debug rectangle comes from entity.transform.
+- Every entity transform must have positive width and height. For a hidden or growing object, use a tiny positive size such as 1 or visual alpha 0, then grow/fade it through a timeline.
 - Do not put x/y/width/height/left/top/right/bottom/offsetX/offsetY inside body or trigger.
 - Body and trigger are attached to the entity that owns the transform.
 - Timelines move entity transforms or visual numeric fields through the runtime clock.
@@ -333,6 +337,34 @@ function parseGeneratedJson(text) {
   const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const source = fenced ? fenced[1].trim() : trimmed;
   return JSON.parse(source);
+}
+
+async function callWithTransientRetry(operation, { stage }) {
+  const delaysMs = [15000, 30000];
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt >= delaysMs.length || !isTransientRequestError(error)) {
+        throw error;
+      }
+      const delayMs = delaysMs[attempt];
+      console.warn(`r4-generation: ${stage} transient request error (${error.message}); retrying in ${delayMs}ms`);
+      await sleep(delayMs);
+    }
+  }
+}
+
+function isTransientRequestError(error) {
+  const message = String(error?.message ?? error);
+  const causeMessage = String(error?.cause?.message ?? error?.cause?.code ?? "");
+  return /fetch failed|network|ECONNRESET|ECONNREFUSED|ETIMEDOUT|ENOTFOUND|UND_ERR|aborted|connect timeout/i.test(
+    `${message} ${causeMessage}`,
+  );
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function parseArgs(rawArgs) {

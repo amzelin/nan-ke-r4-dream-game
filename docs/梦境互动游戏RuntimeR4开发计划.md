@@ -1,6 +1,6 @@
 # 梦境互动游戏 Runtime R4 开发计划
 
-状态：R4.3 app integration gate 收口中；当前选择继续使用独立 R4 lab，不接正式 app
+状态：R4.4 quality round 1 已生成，等待用户试玩评分
 最后更新：2026-05-23
 
 R4 是一次较大的架构升级，不是继续给 R3 View renderer 打补丁。

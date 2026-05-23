@@ -1,0 +1,7 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene umbrella_platform has no trigger",
+    "scene umbrella_platform has no timelines"
+  ]
+}

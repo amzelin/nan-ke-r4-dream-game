@@ -20,6 +20,9 @@ Samples:
 http://localhost:4184/?sample=music
 http://localhost:4184/?sample=protocol
 http://localhost:4184/?sample=corridor-window
+http://localhost:4184/?sample=r4q1-rain-bus-umbrella-platform
+http://localhost:4184/?sample=r4q1-giant-broom-courtyard
+http://localhost:4184/?sample=r4q1-library-folding-shelves
 ```
 
 The lab page shows each sample's stage, source, role, and validator status. This keeps R4 engineering samples separate from quality references.
@@ -45,3 +48,9 @@ R4.2 protocol smoke target:
 - `?sample=protocol` uses only declarative entities and timelines.
 - It does not use React Views, CSS layout, Phaser scenes, or free-form helper code.
 - `?sample=corridor-window` is a real LLM-generated engineering smoke. It validates the R4 authoring path, but it is not a visual-quality reference.
+
+R4.4 quality round 1:
+
+- `?sample=r4q1-rain-bus-umbrella-platform` tests multi-scene flow.
+- `?sample=r4q1-giant-broom-courtyard` tests strong subject action and object-to-platform transformation.
+- `?sample=r4q1-library-folding-shelves` tests spatial transformation.
