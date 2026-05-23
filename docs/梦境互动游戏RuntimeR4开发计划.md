@@ -355,6 +355,14 @@ R4Q1 已证明 R4 还不能进入正式评分。下一步进入 R4.4A expression
 再决定是否重跑 R4.4B quality round。
 ```
 
+R4.4A reference 的验收不能只看“能跑通”。手作 reference 必须至少证明：
+
+- 每个核心物体一眼可读，位置关系不靠 debug 才能理解。
+- 场景有足够停留内容和空间层次，不只是能力演示色块。
+- 可走/可交互区域和视觉对象保持同源。
+- 互动后有可见动作过程和场景后果。
+- 代码层 validator clean，smoke 覆盖 reference 主链路。
+
 R4.4A 的 scene completeness gate 只作为开发期诊断，不作为评分，也不作为硬模板。它只提醒以下风险：
 
 - 场景虽然实体很多，但主要由 `rect/circle/line` 低级图元堆砌，缺少可命名的梦中物体。

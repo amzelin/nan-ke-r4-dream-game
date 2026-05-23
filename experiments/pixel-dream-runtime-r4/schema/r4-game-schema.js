@@ -18,6 +18,8 @@ export const R4_SEMANTIC_VISUAL_TYPES = [
   "window",
   "framedOpening",
   "walkableSurface",
+  "streetLamp",
+  "personCluster",
   "player",
   "piano",
   "whiteKey",

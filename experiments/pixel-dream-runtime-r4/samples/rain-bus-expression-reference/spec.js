@@ -6,7 +6,7 @@ export const rainBusExpressionReferenceSpec = {
   gravity: 1800,
   viewport: { width: 960, height: 540 },
   activeSceneId: "rain-stop",
-  initialMessage: "Approach the bus stop sign and press E. This is a handmade R4 expression-layer reference.",
+  initialMessage: "Approach the lit bus stop sign and press E. The rain, door, step, and cabin all run through R4.",
   player: {
     entityId: "player",
     start: { x: 165, y: 398 },
@@ -54,11 +54,32 @@ export const rainBusExpressionReferenceSpec = {
           layer: "world",
         },
         {
+          id: "shelter-route-board",
+          kind: "prop",
+          transform: { x: 126, y: 286, width: 98, height: 86 },
+          visual: { type: "framedOpening", frame: "#1e293b", inner: "#e2e8f0", trim: "#64748b", glow: "#38bdf8", glowAlpha: 0.03, crossbars: 1 },
+          layer: "world",
+        },
+        {
+          id: "waiting-figures",
+          kind: "prop",
+          transform: { x: 236, y: 338, width: 128, height: 92 },
+          visual: { type: "personCluster", count: 3, coat: "#0f172a", accent: "#334155", head: "#cbd5e1", alpha: 0.92 },
+          layer: "world",
+        },
+        {
           id: "large-umbrella",
           kind: "prop",
           transform: { x: 198, y: 172, width: 260, height: 150 },
           visual: { type: "umbrellaCanopy", color: "#090d16", rib: "#64748b" },
           layer: "foreground",
+        },
+        {
+          id: "stop-street-lamp",
+          kind: "prop",
+          transform: { x: 512, y: 190, width: 72, height: 245 },
+          visual: { type: "streetLamp", pole: "#64748b", light: "#fde68a", glowAlpha: 0.08 },
+          layer: "far",
         },
         {
           id: "bus-stop-sign",
@@ -77,6 +98,13 @@ export const rainBusExpressionReferenceSpec = {
           kind: "effect",
           transform: { x: 1008, y: 335, width: 270, height: 78 },
           visual: { type: "lightBeam", color: "#fde68a", alpha: 0.05 },
+          layer: "effect",
+        },
+        {
+          id: "road-splash-specks",
+          kind: "effect",
+          transform: { x: 260, y: 410, width: 520, height: 34 },
+          visual: { type: "particleField", count: 32, colors: ["#7dd3fc", "#fde68a"], alpha: 0.12, driftX: 0.7, driftY: -0.08, speed: 28, size: 2, shape: "line", blend: "normal" },
           layer: "effect",
         },
         {
@@ -129,6 +157,8 @@ export const rainBusExpressionReferenceSpec = {
             { entityId: "bus-door-trigger", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 942, y: 318, width: 82, height: 122 } },
             { entityId: "bus-boarding-step", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 934, y: 424, width: 98, height: 16 } },
             { entityId: "bus-headlight-beam", delay: 0, duration: 1.4, ease: "outCubic", visualTo: { alpha: 0.26 } },
+            { entityId: "stop-street-lamp", delay: 0.2, duration: 1.1, ease: "inOutSine", visualTo: { glowAlpha: 0.18 } },
+            { entityId: "road-splash-specks", delay: 0.3, duration: 1.2, ease: "outCubic", visualTo: { alpha: 0.3 } },
           ],
           events: [
             { type: "message", message: "The bus is close enough that rain flashes yellow.", at: 1.05 },
@@ -165,9 +195,16 @@ export const rainBusExpressionReferenceSpec = {
         {
           id: "cabin-shell",
           kind: "prop",
-          transform: { x: 80, y: 92, width: 1180, height: 360 },
+          transform: { x: 62, y: 86, width: 1230, height: 366 },
           visual: { type: "busInterior", wall: "#273142", floor: "#111827", seat: "#334155" },
           layer: "world",
+        },
+        {
+          id: "cabin-ceiling-glow",
+          kind: "effect",
+          transform: { x: 130, y: 106, width: 1060, height: 76 },
+          visual: { type: "lightBeam", color: "#93c5fd", alpha: 0.05 },
+          layer: "effect",
         },
         {
           id: "cabin-floor",
@@ -180,23 +217,30 @@ export const rainBusExpressionReferenceSpec = {
         {
           id: "cabin-window",
           kind: "frame",
-          transform: { x: 350, y: 126, width: 650, height: 172 },
+          transform: { x: 316, y: 126, width: 710, height: 176 },
           visual: { type: "framedOpening", frame: "#475569", inner: "#06121f", trim: "#94a3b8", glow: "#38bdf8", glowAlpha: 0.06, crossbars: 2 },
           layer: "foreground",
         },
         {
           id: "upward-rain-window",
           kind: "effect",
-          transform: { x: 358, y: 132, width: 634, height: 160 },
+          transform: { x: 328, y: 134, width: 686, height: 160 },
           visual: { type: "rainField", count: 60, color: "#93c5fd", alpha: 0.22, length: 30, speed: 120, slant: 9, direction: "up" },
           layer: "effect",
         },
         {
           id: "window-water",
           kind: "effect",
-          transform: { x: 358, y: 242, width: 634, height: 48 },
+          transform: { x: 328, y: 242, width: 686, height: 48 },
           visual: { type: "waterSurface", color: "#0e526b", foam: "#93e7f2", alpha: 0.74 },
           layer: "effect",
+        },
+        {
+          id: "passenger-shadows",
+          kind: "prop",
+          transform: { x: 210, y: 348, width: 238, height: 82 },
+          visual: { type: "personCluster", count: 4, coat: "#172033", accent: "#263449", head: "#64748b", alpha: 0.62 },
+          layer: "foreground",
         },
         {
           id: "wet-ticket",
@@ -235,9 +279,11 @@ export const rainBusExpressionReferenceSpec = {
           startMessage: "The ticket softens, then clicks like a punch card.",
           doneMessage: "A roof of umbrellas opens where the route should end.",
           tracks: [
-            { entityId: "window-water", delay: 0, duration: 1.25, ease: "inOutSine", to: { x: 358, y: 198, width: 634, height: 92 } },
+            { entityId: "window-water", delay: 0, duration: 1.25, ease: "inOutSine", to: { x: 328, y: 198, width: 686, height: 92 } },
             { entityId: "wet-ticket", delay: 0.15, duration: 0.55, ease: "outCubic", to: { x: 1058, y: 354, width: 82, height: 44 } },
             { entityId: "ticket-water-specks", delay: 0.1, duration: 0.7, ease: "outCubic", visualTo: { alpha: 0.5 } },
+            { entityId: "cabin-window", delay: 0.15, duration: 0.9, ease: "inOutSine", visualTo: { glowAlpha: 0.2 } },
+            { entityId: "cabin-ceiling-glow", delay: 0.2, duration: 0.9, ease: "inOutSine", visualTo: { alpha: 0.16 } },
           ],
           events: [
             { type: "message", message: "Water rises in the window, but the seats stay dry.", at: 0.75 },
@@ -291,6 +337,27 @@ export const rainBusExpressionReferenceSpec = {
           layer: "world",
         },
         {
+          id: "platform-sign",
+          kind: "prop",
+          transform: { x: 610, y: 288, width: 90, height: 132 },
+          visual: { type: "signPost", face: "#fef3c7", post: "#94a3b8", ink: "#854d0e" },
+          layer: "world",
+        },
+        {
+          id: "quiet-platform-figures",
+          kind: "prop",
+          transform: { x: 310, y: 344, width: 170, height: 88 },
+          visual: { type: "personCluster", count: 4, coat: "#0f172a", accent: "#1e293b", head: "#94a3b8", alpha: 0.7 },
+          layer: "world",
+        },
+        {
+          id: "far-route-frame",
+          kind: "prop",
+          transform: { x: 1085, y: 266, width: 122, height: 162 },
+          visual: { type: "framedOpening", frame: "#334155", inner: "#020617", trim: "#94a3b8", glow: "#fde68a", glowAlpha: 0.05, crossbars: 1 },
+          layer: "world",
+        },
+        {
           id: "platform-glow",
           kind: "effect",
           transform: { x: 520, y: 302, width: 420, height: 82 },
@@ -325,6 +392,7 @@ export const rainBusExpressionReferenceSpec = {
             { entityId: "platform-glow", delay: 0, duration: 1.2, ease: "inOutSine", visualTo: { alpha: 0.24 } },
             { entityId: "umbrella-roof", delay: 0, duration: 1.0, ease: "inOutSine", to: { x: 126, y: 96, width: 850, height: 195 } },
             { entityId: "bell-paused-drops", delay: 0.25, duration: 0.85, ease: "inOutSine", visualTo: { alpha: 0.42 } },
+            { entityId: "far-route-frame", delay: 0.2, duration: 0.9, ease: "inOutSine", visualTo: { glowAlpha: 0.22 } },
           ],
           events: [
             { type: "message", message: "Every umbrella holds one small yellow reflection.", at: 0.65 },

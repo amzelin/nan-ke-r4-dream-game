@@ -66,6 +66,12 @@ export class CanvasBackend {
       case "walkableSurface":
         drawWalkableSurface(this.ctx, rect, visual);
         break;
+      case "streetLamp":
+        drawStreetLamp(this.ctx, rect, visual);
+        break;
+      case "personCluster":
+        drawPersonCluster(this.ctx, rect, visual);
+        break;
       case "busShelter":
         drawBusShelter(this.ctx, rect, visual);
         break;
@@ -382,10 +388,13 @@ function drawFramedOpening(ctx, rect, visual) {
       drawRect(ctx, { x, y: innerRect.y, width: 3, height: innerRect.height }, trim, 0.65);
     }
   }
-  if (openAmount > 0) {
+  if (visual.panel) {
     const panelWidth = (innerRect.width / 2) * (1 - openAmount);
-    drawRect(ctx, { x: innerRect.x, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel || "#111827", 0.92);
-    drawRect(ctx, { x: innerRect.x + innerRect.width - panelWidth, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel || "#111827", 0.92);
+    if (panelWidth > 1) {
+      drawRect(ctx, { x: innerRect.x, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel, 0.92);
+      drawRect(ctx, { x: innerRect.x + innerRect.width - panelWidth, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel, 0.92);
+      drawRect(ctx, { x: innerRect.x + innerRect.width / 2 - 1, y: innerRect.y, width: 2, height: innerRect.height }, trim, 0.72);
+    }
   }
   drawRect(ctx, { x: rect.x, y: rect.y + rect.height - inset, width: rect.width, height: inset }, trim, 0.8);
   strokeRect(ctx, rect, visual.stroke || "#0f172a", visual.strokeWidth || 2);
@@ -405,19 +414,56 @@ function drawWalkableSurface(ctx, rect, visual) {
   }
 }
 
+function drawStreetLamp(ctx, rect, visual) {
+  const pole = visual.pole || "#64748b";
+  const light = visual.light || "#fde68a";
+  drawRect(ctx, { x: rect.x + rect.width * 0.46, y: rect.y + rect.height * 0.2, width: rect.width * 0.08, height: rect.height * 0.78 }, pole, 1);
+  drawRect(ctx, { x: rect.x + rect.width * 0.28, y: rect.y + rect.height * 0.16, width: rect.width * 0.44, height: rect.height * 0.08 }, pole, 1);
+  drawRect(ctx, { x: rect.x + rect.width * 0.33, y: rect.y + rect.height * 0.02, width: rect.width * 0.34, height: rect.height * 0.18 }, light, 0.85);
+  drawLightBeam(ctx, { x: rect.x - rect.width * 0.55, y: rect.y + rect.height * 0.12, width: rect.width * 2.1, height: rect.height * 0.56 }, {
+    color: light,
+    alpha: visual.glowAlpha ?? 0.1,
+  });
+}
+
+function drawPersonCluster(ctx, rect, visual) {
+  const count = visual.count || 3;
+  const coat = visual.coat || "#111827";
+  const accent = visual.accent || "#64748b";
+  const gap = rect.width / Math.max(1, count);
+  for (let i = 0; i < count; i += 1) {
+    const w = Math.max(14, gap * 0.42);
+    const h = rect.height * (0.72 + (i % 2) * 0.1);
+    const x = rect.x + gap * i + gap * 0.25;
+    const y = rect.y + rect.height - h;
+    drawCircle(ctx, { x: x + w * 0.22, y: y, width: w * 0.56, height: w * 0.56 }, { color: visual.head || "#cbd5e1", alpha: visual.alpha ?? 1 });
+    drawRect(ctx, { x, y: y + w * 0.48, width: w, height: h - w * 0.48 }, i % 2 === 0 ? coat : accent, visual.alpha ?? 1);
+    drawRect(ctx, { x: x + w * 0.2, y: y + h - 6, width: w * 0.22, height: 7 }, "#020617", 0.8);
+    drawRect(ctx, { x: x + w * 0.58, y: y + h - 6, width: w * 0.22, height: 7 }, "#020617", 0.8);
+  }
+}
+
 function drawBusShelter(ctx, rect, visual) {
   drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.18, width: rect.width, height: 10 }, visual.trim || "#64748b", 1);
   drawRect(ctx, { x: rect.x + 12, y: rect.y + 10, width: rect.width - 24, height: rect.height * 0.22 }, visual.roof || "#111827", 1);
   drawRect(ctx, { x: rect.x + 18, y: rect.y + rect.height * 0.4, width: 6, height: rect.height * 0.52 }, visual.trim || "#64748b", 1);
   drawRect(ctx, { x: rect.x + rect.width - 24, y: rect.y + rect.height * 0.4, width: 6, height: rect.height * 0.52 }, visual.trim || "#64748b", 1);
   drawRect(ctx, { x: rect.x + 34, y: rect.y + rect.height * 0.52, width: rect.width - 68, height: rect.height * 0.28 }, visual.glass || "#7dd3fc", 0.12);
+  drawRect(ctx, { x: rect.x + 48, y: rect.y + rect.height * 0.78, width: rect.width - 96, height: 10 }, visual.bench || "#475569", 1);
+  drawRect(ctx, { x: rect.x + 62, y: rect.y + rect.height * 0.82, width: 7, height: 26 }, visual.trim || "#64748b", 1);
+  drawRect(ctx, { x: rect.x + rect.width - 72, y: rect.y + rect.height * 0.82, width: 7, height: 26 }, visual.trim || "#64748b", 1);
 }
 
 function drawBusBody(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x + 12, y: rect.y + rect.height * 0.12, width: rect.width - 30, height: rect.height * 0.08 }, visual.roof || "#172554", 1);
   drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.2, width: rect.width, height: rect.height * 0.58 }, visual.color || "#1d4ed8", 1);
   drawRect(ctx, { x: rect.x + 20, y: rect.y + rect.height * 0.3, width: rect.width * 0.58, height: rect.height * 0.22 }, visual.window || "#0f172a", 1);
+  for (let i = 1; i < 4; i += 1) {
+    drawRect(ctx, { x: rect.x + 20 + rect.width * 0.58 * i / 4, y: rect.y + rect.height * 0.3, width: 3, height: rect.height * 0.22 }, "#475569", 0.8);
+  }
   drawRect(ctx, { x: rect.x + rect.width * 0.7, y: rect.y + rect.height * 0.3, width: rect.width * 0.18, height: rect.height * 0.42 }, visual.door || "#0f172a", 1);
   drawRect(ctx, { x: rect.x + rect.width - 32, y: rect.y + rect.height * 0.42, width: 46, height: 12 }, visual.light || "#fde68a", 0.68);
+  drawRect(ctx, { x: rect.x + 16, y: rect.y + rect.height * 0.66, width: rect.width - 40, height: 5 }, "#93c5fd", 0.22);
   drawCircle(ctx, { x: rect.x + 42, y: rect.y + rect.height * 0.68, width: 34, height: 34 }, { color: "#020617", alpha: 1 });
   drawCircle(ctx, { x: rect.x + rect.width - 86, y: rect.y + rect.height * 0.68, width: 34, height: 34 }, { color: "#020617", alpha: 1 });
 }
@@ -429,6 +475,12 @@ function drawBusInterior(ctx, rect, visual) {
     const x = rect.x + 40 + i * 105;
     drawRect(ctx, { x, y: rect.y + rect.height * 0.62, width: 58, height: 44 }, visual.seat || "#334155", 1);
     strokeRect(ctx, { x, y: rect.y + rect.height * 0.62, width: 58, height: 44 }, "#64748b", 2);
+  }
+  drawRect(ctx, { x: rect.x + 34, y: rect.y + 36, width: rect.width - 68, height: 5 }, visual.rail || "#94a3b8", 0.8);
+  for (let i = 0; i < 7; i += 1) {
+    const x = rect.x + 96 + i * 126;
+    drawRect(ctx, { x, y: rect.y + 41, width: 3, height: 26 }, visual.rail || "#94a3b8", 0.6);
+    strokeRect(ctx, { x: x - 9, y: rect.y + 66, width: 22, height: 14 }, visual.rail || "#94a3b8", 2);
   }
 }
 

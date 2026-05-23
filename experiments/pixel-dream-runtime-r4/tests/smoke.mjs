@@ -6,6 +6,7 @@ import { validateR4Spec } from "../schema/validate-r4.js";
 import { listSamples } from "../samples/index.js";
 import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
 import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
+import { rainBusExpressionReferenceSpec } from "../samples/rain-bus-expression-reference/spec.js";
 
 const validation = validateR4Spec(musicClassroomSpec);
 assert.deepEqual(validation.errors, [], "R4 spec must validate");
@@ -175,3 +176,40 @@ assert.equal(sceneSwitchWorld.scene.id, "warm-room", "switchScene event changes 
 assert.equal(getEntity(sceneSwitchWorld, "player").transform.x, 150, "switchScene loads target scene entities");
 
 console.log("R4 authoring protocol smoke test passed.");
+
+const rainBusWorld = createWorld(rainBusExpressionReferenceSpec);
+assert.equal(startTimeline(rainBusWorld, "busArrives"), true, "rain bus arrival timeline starts");
+for (let i = 0; i < 140; i += 1) {
+  rainBusWorld.time += 1 / 60;
+  updateTimelines(rainBusWorld);
+}
+const boardingStep = getEntity(rainBusWorld, "bus-boarding-step");
+assert.ok(Math.abs(boardingStep.transform.x - 934) < 0.001, "visible boarding step moves with arriving bus");
+assert.equal(boardingStep.body.enabled, true, "visible boarding step collider enables after arrival");
+assert.equal(
+  getEntity(rainBusWorld, "bus-door-trigger").visual.type,
+  "framedOpening",
+  "bus door interaction remains attached to a visible framed opening",
+);
+
+assert.equal(startTimeline(rainBusWorld, "boardBus"), true, "visible bus door starts boarding transition");
+for (let i = 0; i < 65; i += 1) {
+  rainBusWorld.time += 1 / 60;
+  updateTimelines(rainBusWorld);
+}
+assert.equal(rainBusWorld.scene.id, "bus-interior", "boarding transition switches into bus interior");
+assert.equal(
+  getEntity(rainBusWorld, "cabin-window").visual.type,
+  "framedOpening",
+  "bus interior window is represented as a framed spatial opening",
+);
+
+assert.equal(startTimeline(rainBusWorld, "ticketOpensPlatform"), true, "wet ticket transition starts in bus interior");
+for (let i = 0; i < 110; i += 1) {
+  rainBusWorld.time += 1 / 60;
+  updateTimelines(rainBusWorld);
+}
+assert.equal(rainBusWorld.scene.id, "umbrella-platform", "wet ticket transition reaches umbrella platform");
+assert.equal(startTimeline(rainBusWorld, "bellGlow"), true, "umbrella platform retains a visible final response");
+
+console.log("R4 expression reference flow smoke test passed.");
