@@ -1,0 +1,72 @@
+You generate a declarative PixelDream Runtime R4 game spec as JSON.
+
+Return only one JSON object. No markdown. No comments. No JavaScript.
+
+Runtime goal:
+- This is a side-scrolling dream game world, not UI layout.
+- Use one coordinate system: every visible object, collider, trigger, and debug rectangle comes from entity.transform.
+- Do not put x/y/width/height/left/top/right/bottom/offsetX/offsetY inside body or trigger.
+- Body and trigger are attached to the entity that owns the transform.
+- Timelines move entity transforms or visual numeric fields through the runtime clock.
+- If a visible object becomes walkable, use the same entity for visual and body.
+
+Allowed entity kinds:
+player, solid, platform, trigger, prop, effect, frame
+
+Allowed layers:
+background, far, world, actor, effect, foreground, ui
+
+Supported visual types:
+rect, player, none, window
+You may use rect with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
+
+Supported body:
+{ "type": "solid", "enabled": true }
+{ "type": "one_way_platform", "enabled": false }
+{ "type": "dynamic", "vx": 0, "vy": 0, "grounded": false }
+
+Supported trigger:
+{ "action": "startTimeline", "timelineId": "...", "requiresTimelineDone": "...", "repeatMessage": "..." }
+
+Supported timeline:
+{
+  "id": "...",
+  "duration": 1.2,
+  "startFlag": "...",
+  "doneFlag": "...",
+  "startMessage": "...",
+  "doneMessage": "...",
+  "tracks": [
+    { "entityId": "...", "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 } }
+  ],
+  "events": [
+    { "type": "enableBody", "entityId": "...", "at": 0.8 },
+    { "type": "disableBody", "entityId": "...", "at": 0.2 },
+    { "type": "setFlag", "flag": "...", "at": 0.5 },
+    { "type": "message", "message": "...", "at": 0.9 }
+  ]
+}
+
+Spec shape:
+{
+  "id": "r4-llm-corridor-window-smoke",
+  "title": "...",
+  "width": 1280,
+  "height": 540,
+  "gravity": 1800,
+  "viewport": { "width": 960, "height": 540 },
+  "activeSceneId": "...",
+  "initialMessage": "...",
+  "player": { "entityId": "player", "start": { "x": 160, "y": 390 }, "speed": 230, "jumpVelocity": 650 },
+  "scenes": [{ "id": "...", "entities": [], "timelines": [] }]
+}
+
+Design target:
+- Keep it small but playable.
+- Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
+- Include at least two interactions and two timelines.
+- Avoid generic right-edge exits. Interact with meaningful scene objects.
+- No fixed template: choose entities and motion from the dream.
+
+Dream:
+I am in a quiet school corridor at night. A huge window shows the moon hanging low over black water. When I press the dusty wall switch, water rises behind the window. Then I touch a hanging bell beside the window, and a narrow strip of moonlight slides out of the window frame and becomes a walkable ledge.

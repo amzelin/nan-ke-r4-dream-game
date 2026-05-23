@@ -22,6 +22,7 @@ export function startTimeline(world, timelineId) {
     if (entity) {
       trackState.set(track, {
         from: { ...entity.transform },
+        visualFrom: entity.visual ? { ...entity.visual } : {},
       });
     }
   }
@@ -123,4 +124,3 @@ function fireEvent(world, event) {
     setMessage(world, event.message);
   }
 }
-

@@ -1,0 +1,6 @@
+{
+  "errors": [
+    "hanging_bell.trigger.requiresTimelineDone points to missing timeline waterRaised"
+  ],
+  "warnings": []
+}

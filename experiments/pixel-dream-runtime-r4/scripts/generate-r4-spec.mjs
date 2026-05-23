@@ -1,0 +1,361 @@
+import dotenv from "dotenv";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateR4Spec } from "../schema/validate-r4.js";
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const labRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(labRoot, "..", "..");
+
+const args = parseArgs(process.argv.slice(2));
+
+if (args.help) {
+  printUsage();
+  process.exit(0);
+}
+
+const slug = args.slug || "r4-llm-protocol-smoke";
+const dream = args.dream || "I ride an elevator at night. The doors open onto a black hallway, then a warm room appears behind the door frame.";
+const model = args.model || process.env.DREAM_GAME_R4_MODEL || process.env.TEXT_MODEL || "gpt-5.4-medium";
+const maxTokens = Number(args["max-tokens"] || process.env.DREAM_GAME_R4_MAX_TOKENS || 7000);
+const timeoutMs = Number(args["timeout-ms"] || process.env.DREAM_GAME_R4_TIMEOUT_MS || 300000);
+const outputDir = path.join(labRoot, "generated", slug);
+const rawDir = path.join(repoRoot, ".tmp", "r4-generation", slug);
+
+await main();
+
+async function main() {
+  const config = readTextApiConfig(args["api-mode"]);
+  fs.mkdirSync(outputDir, { recursive: true });
+  fs.mkdirSync(rawDir, { recursive: true });
+
+  const prompt = buildPrompt({ dream, slug });
+  fs.writeFileSync(path.join(outputDir, "prompt.txt"), prompt, "utf8");
+  fs.writeFileSync(path.join(outputDir, "dream.txt"), dream, "utf8");
+
+  const started = Date.now();
+  const response = await callText({ config, maxTokens, model, prompt, timeoutMs });
+  const rawPath = path.join(rawDir, "response.raw.txt");
+  fs.writeFileSync(rawPath, response.rawText, "utf8");
+  if (!response.ok) {
+    throw new Error(`R4 generation failed: HTTP ${response.status}; raw=${path.relative(repoRoot, rawPath)}`);
+  }
+
+  const text = config.apiMode === "responses" ? response.text : extractChatCompletionText(response.rawText);
+  fs.writeFileSync(path.join(outputDir, "response.txt"), text, "utf8");
+
+  const spec = parseGeneratedJson(text);
+  const validation = validateR4Spec(spec);
+  fs.writeFileSync(path.join(outputDir, "spec.json"), JSON.stringify(spec, null, 2), "utf8");
+  fs.writeFileSync(path.join(outputDir, "validation.json"), JSON.stringify(validation, null, 2), "utf8");
+  fs.writeFileSync(
+    path.join(outputDir, "spec.js"),
+    `export const generatedR4Spec = ${JSON.stringify(spec, null, 2)};\n`,
+    "utf8",
+  );
+  fs.writeFileSync(
+    path.join(outputDir, "README.md"),
+    [
+      `# ${slug}`,
+      "",
+      `Generated: ${new Date().toISOString()}`,
+      `Model: ${model}`,
+      `Transport: ${config.apiMode}`,
+      `Validation errors: ${validation.errors.length}`,
+      `Validation warnings: ${validation.warnings.length}`,
+      "",
+      "## Dream",
+      "",
+      dream,
+      "",
+    ].join("\n"),
+    "utf8",
+  );
+
+  console.log(`R4 spec generated in ${Date.now() - started}ms via ${config.apiMode}`);
+  console.log(`output: ${path.relative(repoRoot, outputDir)}`);
+  if (validation.errors.length > 0) {
+    console.log("validation errors:");
+    for (const error of validation.errors) {
+      console.log(`- ${error}`);
+    }
+    process.exitCode = 1;
+    return;
+  }
+  if (validation.warnings.length > 0) {
+    console.log("validation warnings:");
+    for (const warning of validation.warnings) {
+      console.log(`- ${warning}`);
+    }
+  }
+}
+
+function buildPrompt({ dream, slug }) {
+  return `You generate a declarative PixelDream Runtime R4 game spec as JSON.
+
+Return only one JSON object. No markdown. No comments. No JavaScript.
+
+Runtime goal:
+- This is a side-scrolling dream game world, not UI layout.
+- Use one coordinate system: every visible object, collider, trigger, and debug rectangle comes from entity.transform.
+- Do not put x/y/width/height/left/top/right/bottom/offsetX/offsetY inside body or trigger.
+- Body and trigger are attached to the entity that owns the transform.
+- Timelines move entity transforms or visual numeric fields through the runtime clock.
+- If a visible object becomes walkable, use the same entity for visual and body.
+
+Allowed entity kinds:
+player, solid, platform, trigger, prop, effect, frame
+
+Allowed layers:
+background, far, world, actor, effect, foreground, ui
+
+Supported visual types:
+rect, player, none, window
+You may use rect with color, alpha, stroke, strokeWidth to build readable objects. Do not invent custom visual types for this test.
+
+Supported body:
+{ "type": "solid", "enabled": true }
+{ "type": "one_way_platform", "enabled": false }
+{ "type": "dynamic", "vx": 0, "vy": 0, "grounded": false }
+
+Supported trigger:
+{ "action": "startTimeline", "timelineId": "...", "requiresTimelineDone": "...", "requiresFlag": "...", "repeatMessage": "..." }
+Important:
+- timelineId must be an existing timeline id.
+- requiresTimelineDone must also be an existing timeline id, not a doneFlag name.
+- If you want to unlock a trigger with a flag, use requiresFlag instead of requiresTimelineDone.
+
+Supported timeline:
+{
+  "id": "...",
+  "duration": 1.2,
+  "startFlag": "...",
+  "doneFlag": "...",
+  "startMessage": "...",
+  "doneMessage": "...",
+  "tracks": [
+    { "entityId": "...", "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 } }
+  ],
+  "events": [
+    { "type": "enableBody", "entityId": "...", "at": 0.8 },
+    { "type": "disableBody", "entityId": "...", "at": 0.2 },
+    { "type": "setFlag", "flag": "...", "at": 0.5 },
+    { "type": "message", "message": "...", "at": 0.9 }
+  ]
+}
+
+Spec shape:
+{
+  "id": "${slug}",
+  "title": "...",
+  "width": 1280,
+  "height": 540,
+  "gravity": 1800,
+  "viewport": { "width": 960, "height": 540 },
+  "activeSceneId": "...",
+  "initialMessage": "...",
+  "player": { "entityId": "player", "start": { "x": 160, "y": 390 }, "speed": 230, "jumpVelocity": 650 },
+  "scenes": [{ "id": "...", "entities": [], "timelines": [] }]
+}
+
+Design target:
+- Keep it small but playable.
+- Make the dream readable: big objects should look big, door/window/frame should be spatial systems made from multiple entities, not one icon.
+- Include at least two interactions and two timelines.
+- Avoid generic right-edge exits. Interact with meaningful scene objects.
+- No fixed template: choose entities and motion from the dream.
+
+Dream:
+${dream}`;
+}
+
+function readTextApiConfig(apiModeArg) {
+  const baseUrl = process.env.TEXT_BASE_URL?.trim() || process.env.OPENAI_BASE_URL?.trim();
+  const apiKey = process.env.TEXT_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim();
+  if (!baseUrl || !apiKey) {
+    throw new Error("Missing TEXT_BASE_URL/TEXT_API_KEY or OPENAI_BASE_URL/OPENAI_API_KEY in environment.");
+  }
+  const normalizedBaseUrl = baseUrl.replace(/\/+$/u, "");
+  const requested = String(apiModeArg || process.env.DREAM_GAME_R4_API_MODE || process.env.TEXT_API_MODE || "auto").trim().toLowerCase();
+  if (!["auto", "responses", "chat"].includes(requested)) {
+    throw new Error("--api-mode must be auto, responses, or chat");
+  }
+  const apiMode = requested === "auto" ? (/(^|\/)codex\/v1$/i.test(normalizedBaseUrl) ? "responses" : "chat") : requested;
+  return { apiKey, apiMode, baseUrl: normalizedBaseUrl };
+}
+
+async function callText({ config, maxTokens, model, prompt, timeoutMs }) {
+  return config.apiMode === "responses"
+    ? fetchResponsesCompletion({
+        body: {
+          input: [{ role: "user", content: [{ type: "input_text", text: prompt }] }],
+          instructions: "Return only the requested JSON object. Do not include commentary, markdown, code fences, or tool calls.",
+          max_output_tokens: maxTokens,
+          model,
+          stream: true,
+        },
+        config,
+        timeoutMs,
+      })
+    : fetchChatCompletion({
+        body: {
+          model,
+          messages: [
+            { role: "system", content: "Return only the requested JSON object. No commentary or markdown." },
+            { role: "user", content: prompt },
+          ],
+          temperature: 0.12,
+          max_tokens: maxTokens,
+        },
+        config,
+        timeoutMs,
+      });
+}
+
+async function fetchChatCompletion({ body, config, timeoutMs }) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(`${config.baseUrl}/chat/completions`, {
+      body: JSON.stringify(body),
+      headers: {
+        authorization: `Bearer ${config.apiKey}`,
+        "content-type": "application/json; charset=utf-8",
+      },
+      method: "POST",
+      signal: controller.signal,
+    });
+    return { ok: response.ok, rawText: await response.text(), status: response.status };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchResponsesCompletion({ body, config, timeoutMs }) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(`${config.baseUrl}/responses`, {
+      body: JSON.stringify(body),
+      headers: {
+        authorization: `Bearer ${config.apiKey}`,
+        "content-type": "application/json; charset=utf-8",
+      },
+      method: "POST",
+      signal: controller.signal,
+    });
+    if (!response.ok || !response.body) {
+      return { ok: false, rawText: await response.text(), status: response.status, text: "" };
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    const state = { buffer: "", completedText: "", rawText: "", text: "", errors: [] };
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      const chunk = decoder.decode(value, { stream: true });
+      state.rawText += chunk;
+      state.buffer += chunk;
+      consumeResponsesSseBuffer(state, false);
+    }
+    state.buffer += decoder.decode();
+    consumeResponsesSseBuffer(state, true);
+    if (state.errors.length > 0) {
+      return { ok: false, rawText: state.rawText, status: response.status, text: state.text };
+    }
+    return { ok: true, rawText: state.rawText, status: response.status, text: state.text || state.completedText };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function consumeResponsesSseBuffer(state, flush) {
+  while (true) {
+    const newlineIndex = state.buffer.search(/\r?\n/u);
+    if (newlineIndex < 0) {
+      if (flush && state.buffer.trim()) {
+        processResponsesSseLine(state.buffer, state);
+        state.buffer = "";
+      }
+      return;
+    }
+    const line = state.buffer.slice(0, newlineIndex);
+    state.buffer = state.buffer.slice(state.buffer[newlineIndex] === "\r" && state.buffer[newlineIndex + 1] === "\n" ? newlineIndex + 2 : newlineIndex + 1);
+    processResponsesSseLine(line, state);
+  }
+}
+
+function processResponsesSseLine(line, state) {
+  if (!line.startsWith("data:")) {
+    return;
+  }
+  const data = line.slice(5).trim();
+  if (!data || data === "[DONE]") {
+    return;
+  }
+  let event;
+  try {
+    event = JSON.parse(data);
+  } catch {
+    return;
+  }
+  if (event.type === "response.output_text.delta" && typeof event.delta === "string") {
+    state.text += event.delta;
+  }
+  if (event.type === "response.completed" && typeof event.response?.output_text === "string") {
+    state.completedText = event.response.output_text;
+  }
+  if (event.type === "response.failed" || event.type === "response.error") {
+    state.errors.push(event.response?.error?.message ?? event.error?.message ?? JSON.stringify(event));
+  }
+}
+
+function extractChatCompletionText(rawText) {
+  const parsed = JSON.parse(rawText);
+  const content = parsed.choices?.[0]?.message?.content;
+  return Array.isArray(content)
+    ? content.map((block) => (typeof block === "string" ? block : block?.text ?? "")).join("\n")
+    : String(content ?? "");
+}
+
+function parseGeneratedJson(text) {
+  const trimmed = String(text || "").trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const source = fenced ? fenced[1].trim() : trimmed;
+  return JSON.parse(source);
+}
+
+function parseArgs(rawArgs) {
+  const parsed = {};
+  for (let index = 0; index < rawArgs.length; index += 1) {
+    const item = rawArgs[index];
+    if (!item.startsWith("--")) {
+      continue;
+    }
+    const key = item.slice(2);
+    if (key === "help") {
+      parsed.help = true;
+      continue;
+    }
+    parsed[key] = rawArgs[index + 1];
+    index += 1;
+  }
+  return parsed;
+}
+
+function printUsage() {
+  console.log("Usage:");
+  console.log("  node experiments/pixel-dream-runtime-r4/scripts/generate-r4-spec.mjs --slug r4-test --dream \"...\"");
+  console.log("");
+  console.log("Options:");
+  console.log("  --api-mode auto|responses|chat");
+  console.log("  --model MODEL");
+  console.log("  --max-tokens N");
+  console.log("  --timeout-ms N");
+}

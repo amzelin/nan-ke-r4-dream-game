@@ -3,6 +3,7 @@ import { updatePhysics } from "../runtime/physics.js";
 import { startTimeline, updateTimelines } from "../runtime/timeline.js";
 import { createWorld, getEntity } from "../runtime/world.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
+import { generatedR4Spec as corridorWindowSmokeV2Spec } from "../generated/r4-llm-corridor-window-smoke-v2/spec.js";
 import { musicClassroomSpec } from "../samples/music-classroom-handmade/spec.js";
 import { protocolSmokeSpec } from "../samples/protocol-smoke/spec.js";
 
@@ -15,6 +16,30 @@ const separatedColliderValidation = validateR4Spec(separatedColliderSpec);
 assert.ok(
   separatedColliderValidation.errors.some((error) => error.includes("body.x is not allowed")),
   "validator must reject body-local geometry because collider derives from entity transform",
+);
+
+const missingTimelineSpec = structuredClone(protocolSmokeSpec);
+missingTimelineSpec.scenes[0].entities.find((entity) => entity.id === "panel").trigger.timelineId = "missingTimeline";
+const missingTimelineValidation = validateR4Spec(missingTimelineSpec);
+assert.ok(
+  missingTimelineValidation.errors.some((error) => error.includes("trigger.timelineId points to missing timeline")),
+  "validator must reject trigger timeline references that cannot start",
+);
+
+const duplicateTimelineSpec = structuredClone(protocolSmokeSpec);
+duplicateTimelineSpec.scenes[0].timelines.push(structuredClone(duplicateTimelineSpec.scenes[0].timelines[0]));
+const duplicateTimelineValidation = validateR4Spec(duplicateTimelineSpec);
+assert.ok(
+  duplicateTimelineValidation.errors.some((error) => error.includes("duplicate timeline id")),
+  "validator must reject duplicate timeline ids",
+);
+
+const invalidEventSpec = structuredClone(protocolSmokeSpec);
+invalidEventSpec.scenes[0].timelines[0].events.push({ type: "enableBody", at: 0.2 });
+const invalidEventValidation = validateR4Spec(invalidEventSpec);
+assert.ok(
+  invalidEventValidation.errors.some((error) => error.includes("event enableBody requires entityId")),
+  "validator must reject runtime events that cannot resolve an entity",
 );
 
 const world = createWorld(musicClassroomSpec);
@@ -61,6 +86,8 @@ console.log("R4 runtime smoke test passed.");
 
 const protocolValidation = validateR4Spec(protocolSmokeSpec);
 assert.deepEqual(protocolValidation.errors, [], "R4 protocol smoke spec must validate");
+const corridorWindowValidation = validateR4Spec(corridorWindowSmokeV2Spec);
+assert.deepEqual(corridorWindowValidation.errors, [], "R4 generated corridor-window spec must validate");
 const protocolWorld = createWorld(protocolSmokeSpec);
 assert.equal(startTimeline(protocolWorld, "openDoors"), true, "protocol smoke door timeline starts");
 for (let i = 0; i < 90; i += 1) {
