@@ -89,14 +89,22 @@ export const rainBusExpressionReferenceSpec = {
         {
           id: "bus-door-trigger",
           kind: "trigger",
-          transform: { x: 1422, y: 322, width: 82, height: 122 },
-          visual: { type: "none" },
+          transform: { x: 1462, y: 318, width: 82, height: 122 },
+          visual: { type: "framedOpening", frame: "#1e3a8a", inner: "#020617", trim: "#94a3b8", glow: "#fde68a", glowAlpha: 0.08, openAmount: 0, panel: "#0f172a" },
           trigger: {
             action: "startTimeline",
             timelineId: "boardBus",
             requiresTimelineDone: "busArrives",
             repeatMessage: "You have already stepped into the wet bus interior.",
           },
+          layer: "world",
+        },
+        {
+          id: "bus-boarding-step",
+          kind: "platform",
+          transform: { x: 1454, y: 424, width: 98, height: 16 },
+          visual: { type: "walkableSurface", top: "#cbd5e1", face: "#475569", seam: "#1e293b", shine: "#fde68a", segments: 3 },
+          body: { type: "one_way_platform", enabled: false },
           layer: "world",
         },
         {
@@ -118,11 +126,13 @@ export const rainBusExpressionReferenceSpec = {
           doneMessage: "The bus sighs open beside the shelter.",
           tracks: [
             { entityId: "arriving-bus", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 640, y: 296, width: 440, height: 154 } },
-            { entityId: "bus-door-trigger", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 902, y: 322, width: 82, height: 122 } },
+            { entityId: "bus-door-trigger", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 942, y: 318, width: 82, height: 122 } },
+            { entityId: "bus-boarding-step", delay: 0, duration: 2.0, ease: "inOutSine", to: { x: 934, y: 424, width: 98, height: 16 } },
             { entityId: "bus-headlight-beam", delay: 0, duration: 1.4, ease: "outCubic", visualTo: { alpha: 0.26 } },
           ],
           events: [
             { type: "message", message: "The bus is close enough that rain flashes yellow.", at: 1.05 },
+            { type: "enableBody", entityId: "bus-boarding-step", at: 2.05 },
           ],
         },
         {
@@ -134,6 +144,7 @@ export const rainBusExpressionReferenceSpec = {
           doneMessage: "The station vanishes behind the glass.",
           tracks: [
             { entityId: "bus-headlight-beam", delay: 0, duration: 0.55, ease: "inOutSine", visualTo: { alpha: 0.02 } },
+            { entityId: "bus-door-trigger", delay: 0, duration: 0.65, ease: "outCubic", visualTo: { openAmount: 0.82, glowAlpha: 0.28 } },
           ],
           events: [
             { type: "switchScene", sceneId: "bus-interior", message: "Inside, the floor is shallow water and the rain outside runs upward.", at: 0.85 },
@@ -170,7 +181,7 @@ export const rainBusExpressionReferenceSpec = {
           id: "cabin-window",
           kind: "frame",
           transform: { x: 350, y: 126, width: 650, height: 172 },
-          visual: { type: "window" },
+          visual: { type: "framedOpening", frame: "#475569", inner: "#06121f", trim: "#94a3b8", glow: "#38bdf8", glowAlpha: 0.06, crossbars: 2 },
           layer: "foreground",
         },
         {

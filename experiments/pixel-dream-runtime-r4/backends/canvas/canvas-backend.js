@@ -57,6 +57,15 @@ export class CanvasBackend {
       case "lightBeam":
         drawLightBeam(this.ctx, rect, visual);
         break;
+      case "roomInterior":
+        drawRoomInterior(this.ctx, rect, visual);
+        break;
+      case "framedOpening":
+        drawFramedOpening(this.ctx, rect, visual);
+        break;
+      case "walkableSurface":
+        drawWalkableSurface(this.ctx, rect, visual);
+        break;
       case "busShelter":
         drawBusShelter(this.ctx, rect, visual);
         break;
@@ -333,6 +342,67 @@ function drawLightBeam(ctx, rect, visual) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+function drawRoomInterior(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.wall || "#1f2937", visual.alpha ?? 1);
+  const floorHeight = rect.height * (visual.floorRatio ?? 0.24);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight, width: rect.width, height: floorHeight }, visual.floor || "#111827", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight - 4, width: rect.width, height: 4 }, visual.baseboard || "#64748b", 0.55);
+  const panelCount = visual.panels || 6;
+  const panelWidth = rect.width / panelCount;
+  for (let i = 1; i < panelCount; i += 1) {
+    drawRect(ctx, { x: rect.x + i * panelWidth, y: rect.y + 12, width: 2, height: rect.height - floorHeight - 24 }, visual.panel || "#334155", 0.35);
+  }
+}
+
+function drawFramedOpening(ctx, rect, visual) {
+  const frame = visual.frame || "#64748b";
+  const inner = visual.inner || "#020617";
+  const trim = visual.trim || "#94a3b8";
+  const glow = visual.glow;
+  const openAmount = Math.max(0, Math.min(1, visual.openAmount || 0));
+  const inset = Math.max(4, visual.inset || Math.round(Math.min(rect.width, rect.height) * 0.08));
+  drawRect(ctx, { x: rect.x + 4, y: rect.y + 4, width: rect.width, height: rect.height }, "#020617", visual.shadowAlpha ?? 0.28);
+  drawRect(ctx, rect, frame, visual.alpha ?? 1);
+  const innerRect = {
+    x: rect.x + inset,
+    y: rect.y + inset,
+    width: Math.max(1, rect.width - inset * 2),
+    height: Math.max(1, rect.height - inset * 2),
+  };
+  drawRect(ctx, innerRect, inner, visual.innerAlpha ?? 1);
+  if (glow) {
+    drawRect(ctx, innerRect, glow, visual.glowAlpha ?? 0.16);
+  }
+  if (visual.crossbars) {
+    const bars = Math.max(1, visual.crossbars);
+    for (let i = 1; i <= bars; i += 1) {
+      const x = innerRect.x + (innerRect.width * i) / (bars + 1);
+      drawRect(ctx, { x, y: innerRect.y, width: 3, height: innerRect.height }, trim, 0.65);
+    }
+  }
+  if (openAmount > 0) {
+    const panelWidth = (innerRect.width / 2) * (1 - openAmount);
+    drawRect(ctx, { x: innerRect.x, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel || "#111827", 0.92);
+    drawRect(ctx, { x: innerRect.x + innerRect.width - panelWidth, y: innerRect.y, width: panelWidth, height: innerRect.height }, visual.panel || "#111827", 0.92);
+  }
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - inset, width: rect.width, height: inset }, trim, 0.8);
+  strokeRect(ctx, rect, visual.stroke || "#0f172a", visual.strokeWidth || 2);
+}
+
+function drawWalkableSurface(ctx, rect, visual) {
+  drawRect(ctx, rect, visual.face || "#334155", visual.alpha ?? 1);
+  drawRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: Math.max(4, rect.height * 0.24) }, visual.top || "#94a3b8", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - 3, width: rect.width, height: 3 }, visual.shadow || "#020617", 0.28);
+  const segments = visual.segments || 5;
+  for (let i = 1; i < segments; i += 1) {
+    const x = rect.x + (rect.width * i) / segments;
+    drawRect(ctx, { x, y: rect.y + 3, width: 2, height: rect.height - 6 }, visual.seam || "#0f172a", 0.24);
+  }
+  if (visual.shine) {
+    drawRect(ctx, { x: rect.x + 6, y: rect.y + 4, width: rect.width * 0.42, height: 2 }, visual.shine, 0.55);
+  }
 }
 
 function drawBusShelter(ctx, rect, visual) {

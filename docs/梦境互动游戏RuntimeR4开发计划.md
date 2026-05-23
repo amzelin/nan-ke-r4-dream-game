@@ -379,3 +379,4 @@ schema/r4-game-schema.js
 - semantic visual type 是绘画词汇，不是梦境模板；例如 `piano/whiteKey` 只在梦里需要钢琴或键盘空间时使用。
 - 如果 LLM 生成了 backend 不支持的 visual type，validator 只给 warning，不硬卡；但该 warning 表示画面可能会退化成矩形，不能作为高质量样本。
 - 粒子类表达使用可参数化 primitive，例如 `particleField`；方向、颜色、速度和形态必须服务于梦境物体本身，不能变成统一的“通用闪光特效”。
+- 空间类表达优先使用 `framedOpening`、`roomInterior`、`walkableSurface` 这类组合 primitive，让门、窗、房间、画框、可站立表面成为空间系统，而不是单个图标或隐形碰撞块。
