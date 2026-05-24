@@ -1,0 +1,616 @@
+{
+  "id": "r4-quality-saturn-highway-baseline",
+  "title": "土星压着公交站",
+  "initialMessage": "你站在空旷公路旁的公交站，天幕上悬着近得不合常理的巨大土星，站牌被照得发白。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "roadside",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#202a38",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "roadside_saturn",
+          "rect": {
+            "x": 260,
+            "y": -116,
+            "width": 830,
+            "height": 360
+          },
+          "visual": {
+            "type": "giantSaturn",
+            "alpha": 1,
+            "glowAlpha": 0.7
+          },
+          "layer": "far",
+          "parallax": 0.06
+        },
+        {
+          "id": "roadside_road",
+          "rect": {
+            "x": 0,
+            "y": 392,
+            "width": 1280,
+            "height": 56
+          },
+          "visual": {
+            "type": "roadSurface",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "roadside_stripe",
+          "rect": {
+            "x": 0,
+            "y": 418,
+            "width": 1280,
+            "height": 8
+          },
+          "visual": {
+            "type": "roadStripe",
+            "alpha": 0.9
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "stop_sign",
+          "rect": {
+            "x": 244,
+            "y": 244,
+            "width": 62,
+            "height": 176
+          },
+          "visual": {
+            "type": "stopSign",
+            "alpha": 1,
+            "glowAlpha": 0.45
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "arrival_bus",
+          "rect": {
+            "x": 1110,
+            "y": 322,
+            "width": 228,
+            "height": 98
+          },
+          "visual": {
+            "type": "busExterior",
+            "alpha": 0.12,
+            "glowAlpha": 0.55,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "bus_interior",
+      "playerStart": {
+        "x": 150,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#09111b",
+          "ground": "#1e293b",
+          "horizon": 0.74
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#222b35",
+          "highlight": "#64748b"
+        }
+      },
+      "entities": [
+        {
+          "id": "interior_window_view",
+          "rect": {
+            "x": 220,
+            "y": 108,
+            "width": 760,
+            "height": 174
+          },
+          "visual": {
+            "type": "busWindowView",
+            "alpha": 1,
+            "density": 0.35
+          },
+          "layer": "far",
+          "parallax": 0.18
+        },
+        {
+          "id": "interior_upper_panel",
+          "rect": {
+            "x": 180,
+            "y": 34,
+            "width": 860,
+            "height": 82
+          },
+          "visual": {
+            "type": "interiorPanel",
+            "alpha": 1,
+            "glowAlpha": 0.08
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "interior_lower_panel",
+          "rect": {
+            "x": 180,
+            "y": 282,
+            "width": 860,
+            "height": 82
+          },
+          "visual": {
+            "type": "interiorPanel",
+            "alpha": 1,
+            "glowAlpha": 0.02
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "interior_window_rail",
+          "rect": {
+            "x": 240,
+            "y": 286,
+            "width": 720,
+            "height": 32
+          },
+          "visual": {
+            "type": "windowSillRail",
+            "alpha": 1,
+            "glowAlpha": 0.08
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "interior_seat_left",
+          "rect": {
+            "x": 128,
+            "y": 320,
+            "width": 274,
+            "height": 110
+          },
+          "visual": {
+            "type": "busSeat",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "interior_seat_mid",
+          "rect": {
+            "x": 492,
+            "y": 320,
+            "width": 244,
+            "height": 110
+          },
+          "visual": {
+            "type": "busSeat",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "interior_exit_door",
+          "rect": {
+            "x": 1010,
+            "y": 152,
+            "width": 140,
+            "height": 244
+          },
+          "visual": {
+            "type": "busDoorInterior",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "pillar_left",
+          "rect": {
+            "x": 220,
+            "y": 108,
+            "width": 22,
+            "height": 174
+          },
+          "visual": {
+            "type": "pillar",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        },
+        {
+          "id": "pillar_mid_a",
+          "rect": {
+            "x": 470,
+            "y": 108,
+            "width": 20,
+            "height": 174
+          },
+          "visual": {
+            "type": "pillar",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        },
+        {
+          "id": "pillar_mid_b",
+          "rect": {
+            "x": 720,
+            "y": 108,
+            "width": 20,
+            "height": 174
+          },
+          "visual": {
+            "type": "pillar",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        },
+        {
+          "id": "pillar_right",
+          "rect": {
+            "x": 958,
+            "y": 108,
+            "width": 22,
+            "height": 174
+          },
+          "visual": {
+            "type": "pillar",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "wilderness",
+      "playerStart": {
+        "x": 262,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0b1220",
+          "ground": "#24303a",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#24303a",
+          "highlight": "#64748b"
+        }
+      },
+      "entities": [
+        {
+          "id": "far_saturn",
+          "rect": {
+            "x": 930,
+            "y": 132,
+            "width": 228,
+            "height": 108
+          },
+          "visual": {
+            "type": "giantSaturn",
+            "alpha": 0.82,
+            "glowAlpha": 0.18
+          },
+          "layer": "far",
+          "parallax": 0.08
+        },
+        {
+          "id": "wild_road",
+          "rect": {
+            "x": 0,
+            "y": 392,
+            "width": 438,
+            "height": 56
+          },
+          "visual": {
+            "type": "roadSurface",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "wild_bus",
+          "rect": {
+            "x": 34,
+            "y": 314,
+            "width": 258,
+            "height": 108
+          },
+          "visual": {
+            "type": "busExterior",
+            "alpha": 0.95,
+            "glowAlpha": 0.1,
+            "openAmount": 0.32
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "wild_grass",
+          "rect": {
+            "x": 300,
+            "y": 398,
+            "width": 980,
+            "height": 40
+          },
+          "visual": {
+            "type": "grassField",
+            "alpha": 1,
+            "density": 0.8
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "touch-stop-sign",
+      "spaceId": "roadside",
+      "triggerId": "stop_sign",
+      "duration": 3.2,
+      "startMessage": "你伸手碰了碰被土星照白的站牌。",
+      "doneMessage": "远处有一辆公交车，从土星的白光里慢慢开来。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "stop_sign",
+          "to": {
+            "glowAlpha": 0.9
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "arrival_bus",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.2
+          },
+          "delay": 0.2,
+          "duration": 2.2
+        },
+        {
+          "type": "move",
+          "entityId": "arrival_bus",
+          "to": {
+            "x": 758,
+            "y": 322,
+            "width": 228,
+            "height": 98,
+            "rotation": 0
+          },
+          "delay": 0.2,
+          "duration": 2.8,
+          "ease": "outCubic"
+        },
+        {
+          "type": "message",
+          "message": "车头像是先从光里显出轮廓，再有了重量。",
+          "at": 1.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "bus_arrived",
+          "at": 2.9
+        }
+      ]
+    },
+    {
+      "id": "board-bus",
+      "spaceId": "roadside",
+      "triggerId": "arrival_bus",
+      "requiresBeatId": "touch-stop-sign",
+      "duration": 1.4,
+      "startMessage": "你走近车身，车门像从亮光里切开一道缝。",
+      "doneMessage": "你上了车。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "arrival_bus",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.08
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "setFlag",
+          "flag": "bus_departed",
+          "at": 0.4
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "bus_interior",
+          "message": "视角一下变成了车厢内部，只能透过车窗看外面。",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "look-through-window",
+      "spaceId": "bus_interior",
+      "triggerId": "interior_window_rail",
+      "duration": 1.4,
+      "startMessage": "你把手扶在窗下的护栏上，朝窗外望去。",
+      "doneMessage": "巨大的土星仍压在窗外，公路却已经开始向后退去。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "interior_window_rail",
+          "to": {
+            "glowAlpha": 0.35
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "interior_window_view",
+          "to": {
+            "density": 0.9
+          },
+          "delay": 0,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "looked_window",
+          "at": 0.2
+        },
+        {
+          "type": "message",
+          "message": "土星起初还是大得几乎要贴到玻璃上。",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "leave-bus",
+      "spaceId": "bus_interior",
+      "triggerId": "interior_exit_door",
+      "requiresBeatId": "look-through-window",
+      "duration": 1.6,
+      "startMessage": "车在荒野边慢慢停下。",
+      "doneMessage": "你下了车。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "interior_exit_door",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.9
+        },
+        {
+          "type": "setFlag",
+          "flag": "disembark",
+          "at": 0.8
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "wilderness",
+          "message": "风吹过路边的草，土星已经远了很多，但仍挂在天边。",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "stand-in-wind",
+      "spaceId": "wilderness",
+      "triggerId": "wild_grass",
+      "requiresBeatId": "leave-bus",
+      "duration": 2.2,
+      "startMessage": "你朝路边的草走近，风贴着地面吹过去。",
+      "doneMessage": "公交车停在你身后，荒野把声音拉开，远处的土星只剩天边的一枚沉静轮廓。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "wild_grass",
+          "to": {
+            "density": 1
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "wild_bus",
+          "to": {
+            "openAmount": 0,
+            "glowAlpha": 0.03
+          },
+          "delay": 0.3,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "far_saturn",
+          "to": {
+            "alpha": 0.9,
+            "glowAlpha": 0.12
+          },
+          "delay": 0.2,
+          "duration": 1.5
+        },
+        {
+          "type": "message",
+          "message": "草梢一阵阵倾倒又立起，车门在你身后轻轻合拢。",
+          "at": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "dream_settled",
+          "at": 1.8
+        }
+      ]
+    }
+  ]
+}

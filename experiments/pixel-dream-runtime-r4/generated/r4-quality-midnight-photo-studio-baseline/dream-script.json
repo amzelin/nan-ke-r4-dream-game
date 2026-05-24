@@ -1,0 +1,425 @@
+{
+  "id": "r4-quality-midnight-photo-studio-baseline",
+  "title": "午夜旧照相馆",
+  "initialMessage": "你误入一间午夜旧照相馆。窗外无声落雨，墙上的黑白照片全都低着头。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "studio",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "studio-interior",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "studioInterior",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0
+        },
+        {
+          "id": "silent-window",
+          "rect": {
+            "x": 900,
+            "y": 78,
+            "width": 250,
+            "height": 210
+          },
+          "visual": {
+            "type": "studioWindow",
+            "alpha": 1,
+            "speed": 1,
+            "density": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        },
+        {
+          "id": "photo-wall",
+          "rect": {
+            "x": 120,
+            "y": 70,
+            "width": 620,
+            "height": 200
+          },
+          "visual": {
+            "type": "photoWall",
+            "alpha": 1,
+            "openAmount": 0,
+            "driftY": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "counter",
+          "rect": {
+            "x": 80,
+            "y": 332,
+            "width": 360,
+            "height": 88
+          },
+          "visual": {
+            "type": "counterCabinet",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "old-camera",
+          "rect": {
+            "x": 222,
+            "y": 258,
+            "width": 92,
+            "height": 70
+          },
+          "visual": {
+            "type": "oldCamera",
+            "alpha": 1,
+            "glowAlpha": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "photo-runoff",
+          "rect": {
+            "x": 118,
+            "y": 412,
+            "width": 642,
+            "height": 30
+          },
+          "visual": {
+            "type": "photoRunoff",
+            "alpha": 0,
+            "density": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "red-door",
+          "rect": {
+            "x": 1010,
+            "y": 138,
+            "width": 150,
+            "height": 290
+          },
+          "visual": {
+            "type": "redDoor",
+            "alpha": 0,
+            "glowAlpha": 0,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "darkroom",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#12070a",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#22181b",
+          "highlight": "#7f1d1d"
+        }
+      },
+      "entities": [
+        {
+          "id": "darkroom-interior",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "darkroomInterior",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0
+        },
+        {
+          "id": "work-bench",
+          "rect": {
+            "x": 120,
+            "y": 334,
+            "width": 404,
+            "height": 74
+          },
+          "visual": {
+            "type": "workBench",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "developing-sheets",
+          "rect": {
+            "x": 168,
+            "y": 78,
+            "width": 710,
+            "height": 210
+          },
+          "visual": {
+            "type": "darkroomSheets",
+            "alpha": 1,
+            "openAmount": 0,
+            "density": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "photo-door",
+          "rect": {
+            "x": 780,
+            "y": 108,
+            "width": 250,
+            "height": 300
+          },
+          "visual": {
+            "type": "photoDoor",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "darkroom-red-haze",
+          "rect": {
+            "x": 720,
+            "y": 80,
+            "width": 360,
+            "height": 340
+          },
+          "visual": {
+            "type": "redHaze",
+            "alpha": 1,
+            "glowAlpha": 0.35
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "shutter-awakens",
+      "spaceId": "studio",
+      "triggerId": "old-camera",
+      "duration": 2.8,
+      "startMessage": "你按下老式相机的快门。",
+      "doneMessage": "满墙照片同时抬头看向你，雨从相纸边缘淌到地板上，照相馆尽头亮起一扇暗红的门。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "shutter_pressed",
+          "at": 0.05
+        },
+        {
+          "type": "visual",
+          "entityId": "old-camera",
+          "to": {
+            "glowAlpha": 1
+          },
+          "delay": 0,
+          "duration": 0.25
+        },
+        {
+          "type": "visual",
+          "entityId": "photo-wall",
+          "to": {
+            "openAmount": 1,
+            "driftY": 1
+          },
+          "delay": 0.2,
+          "duration": 1.4
+        },
+        {
+          "type": "visual",
+          "entityId": "photo-runoff",
+          "to": {
+            "alpha": 1,
+            "density": 1
+          },
+          "delay": 0.9,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "red-door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.9,
+            "openAmount": 1
+          },
+          "delay": 1.45,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "red_door_shown",
+          "at": 1.7
+        },
+        {
+          "type": "message",
+          "message": "那些照片像刚醒来的人，齐齐把脸转向你。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "enter-darkroom",
+      "spaceId": "studio",
+      "triggerId": "red-door",
+      "requiresBeatId": "shutter-awakens",
+      "duration": 1.5,
+      "startMessage": "你走近红光里的门。",
+      "doneMessage": "你进了暗房，空气里有潮湿药水的气味。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "entered_darkroom",
+          "at": 0.1
+        },
+        {
+          "type": "visual",
+          "entityId": "red-door",
+          "to": {
+            "glowAlpha": 1,
+            "alpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "message",
+          "message": "门后的红光像从底片里漏出来。",
+          "at": 0.5
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "darkroom",
+          "message": "你穿过红光，来到暗房。",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "develop-image",
+      "spaceId": "darkroom",
+      "triggerId": "photo-door",
+      "requiresBeatId": "enter-darkroom",
+      "duration": 2.6,
+      "startMessage": "你靠近那张最大的空白相纸。",
+      "doneMessage": "空白终于显影，照片深处变成了一扇可以走近的门。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "photo_develop_start",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "developing-sheets",
+          "to": {
+            "openAmount": 1,
+            "density": 1
+          },
+          "delay": 0,
+          "duration": 2
+        },
+        {
+          "type": "visual",
+          "entityId": "photo-door",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.55
+          },
+          "delay": 0.2,
+          "duration": 2.2
+        },
+        {
+          "type": "message",
+          "message": "灰影先浮上来，像有人在药水里慢慢站起。",
+          "at": 1.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "photo_door_ready",
+          "at": 2.1
+        }
+      ]
+    }
+  ]
+}

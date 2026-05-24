@@ -1,0 +1,591 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-quality-saturn-highway-baseline", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- Dream Script warning: beat look-through-window trigger interior_window_view sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- R4 spec warning: scene wilderness is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+梦见自己站在一条空旷公路旁的公交站等车，地平线上有一个巨大到几乎占满天幕的土星，近得像要压到站牌后面。公交站牌被土星的光照得发白。我触摸站牌后，远处的公交车从土星光里慢慢开来。上车以后，视角变成公交车厢内部，只能透过车窗看见土星和后退的公路，土星一开始仍然巨大，随后在行驶中慢慢远离。最后我下车来到荒野，公交车停在我身后，风吹过路边的草，土星已经变得很远，但还挂在天边。
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "Dream Script warning: beat look-through-window trigger interior_window_view sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "R4 spec warning: scene wilderness is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-quality-saturn-highway-baseline",
+    "title": "土星压着公交站",
+    "initialMessage": "你站在空旷公路旁的公交站，天幕上悬着近得不合常理的巨大土星，站牌被照得发白。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "roadside",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#202a38",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "roadside_saturn",
+            "rect": {
+              "x": 260,
+              "y": -116,
+              "width": 830,
+              "height": 360
+            },
+            "visual": {
+              "type": "giantSaturn",
+              "alpha": 1,
+              "glowAlpha": 0.7
+            },
+            "layer": "far",
+            "parallax": 0.06
+          },
+          {
+            "id": "roadside_road",
+            "rect": {
+              "x": 0,
+              "y": 392,
+              "width": 1280,
+              "height": 56
+            },
+            "visual": {
+              "type": "roadSurface",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "roadside_stripe",
+            "rect": {
+              "x": 0,
+              "y": 418,
+              "width": 1280,
+              "height": 8
+            },
+            "visual": {
+              "type": "roadStripe",
+              "alpha": 0.9
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "stop_sign",
+            "rect": {
+              "x": 244,
+              "y": 244,
+              "width": 62,
+              "height": 176
+            },
+            "visual": {
+              "type": "stopSign",
+              "alpha": 1,
+              "glowAlpha": 0.45
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "arrival_bus",
+            "rect": {
+              "x": 1110,
+              "y": 322,
+              "width": 228,
+              "height": 98
+            },
+            "visual": {
+              "type": "busExterior",
+              "alpha": 0.12,
+              "glowAlpha": 0.55,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "bus_interior",
+        "playerStart": {
+          "x": 150,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#09111b",
+            "ground": "#1e293b",
+            "horizon": 0.74
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#222b35",
+            "highlight": "#64748b"
+          }
+        },
+        "entities": [
+          {
+            "id": "interior_window_view",
+            "rect": {
+              "x": 220,
+              "y": 108,
+              "width": 760,
+              "height": 174
+            },
+            "visual": {
+              "type": "busWindowView",
+              "alpha": 1,
+              "density": 0.35
+            },
+            "layer": "far",
+            "parallax": 0.18
+          },
+          {
+            "id": "interior_upper_panel",
+            "rect": {
+              "x": 180,
+              "y": 34,
+              "width": 860,
+              "height": 82
+            },
+            "visual": {
+              "type": "interiorPanel",
+              "alpha": 1,
+              "glowAlpha": 0.08
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "interior_lower_panel",
+            "rect": {
+              "x": 180,
+              "y": 282,
+              "width": 860,
+              "height": 82
+            },
+            "visual": {
+              "type": "interiorPanel",
+              "alpha": 1,
+              "glowAlpha": 0.02
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "interior_seat_left",
+            "rect": {
+              "x": 128,
+              "y": 320,
+              "width": 274,
+              "height": 110
+            },
+            "visual": {
+              "type": "busSeat",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "interior_seat_mid",
+            "rect": {
+              "x": 492,
+              "y": 320,
+              "width": 244,
+              "height": 110
+            },
+            "visual": {
+              "type": "busSeat",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "interior_exit_door",
+            "rect": {
+              "x": 1010,
+              "y": 152,
+              "width": 140,
+              "height": 244
+            },
+            "visual": {
+              "type": "busDoorInterior",
+              "alpha": 1,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "pillar_left",
+            "rect": {
+              "x": 220,
+              "y": 108,
+              "width": 22,
+              "height": 174
+            },
+            "visual": {
+              "type": "pillar",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "pillar_mid_a",
+            "rect": {
+              "x": 470,
+              "y": 108,
+              "width": 20,
+              "height": 174
+            },
+            "visual": {
+              "type": "pillar",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "pillar_mid_b",
+            "rect": {
+              "x": 720,
+              "y": 108,
+              "width": 20,
+              "height": 174
+            },
+            "visual": {
+              "type": "pillar",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "pillar_right",
+            "rect": {
+              "x": 958,
+              "y": 108,
+              "width": 22,
+              "height": 174
+            },
+            "visual": {
+              "type": "pillar",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "wilderness",
+        "playerStart": {
+          "x": 262,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#0b1220",
+            "ground": "#24303a",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#24303a",
+            "highlight": "#64748b"
+          }
+        },
+        "entities": [
+          {
+            "id": "far_saturn",
+            "rect": {
+              "x": 930,
+              "y": 132,
+              "width": 228,
+              "height": 108
+            },
+            "visual": {
+              "type": "giantSaturn",
+              "alpha": 0.82,
+              "glowAlpha": 0.18
+            },
+            "layer": "far",
+            "parallax": 0.08
+          },
+          {
+            "id": "wild_road",
+            "rect": {
+              "x": 0,
+              "y": 392,
+              "width": 438,
+              "height": 56
+            },
+            "visual": {
+              "type": "roadSurface",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wild_bus",
+            "rect": {
+              "x": 34,
+              "y": 314,
+              "width": 258,
+              "height": 108
+            },
+            "visual": {
+              "type": "busExterior",
+              "alpha": 0.95,
+              "glowAlpha": 0.1,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wild_grass",
+            "rect": {
+              "x": 300,
+              "y": 398,
+              "width": 980,
+              "height": 40
+            },
+            "visual": {
+              "type": "grassField",
+              "alpha": 1,
+              "density": 0.8
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "touch-stop-sign",
+        "spaceId": "roadside",
+        "triggerId": "stop_sign",
+        "duration": 3.2,
+        "startMessage": "你伸手碰了碰被土星照白的站牌。",
+        "doneMessage": "远处有一辆公交车，从土星的白光里慢慢开来。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "stop_sign",
+            "to": {
+              "glowAlpha": 0.9
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "arrival_bus",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.2
+            },
+            "delay": 0.2,
+            "duration": 2.2
+          },
+          {
+            "type": "move",
+            "entityId": "arrival_bus",
+            "to": {
+              "x": 758,
+              "y": 322,
+              "width": 228,
+              "height": 98,
+              "rotation": 0
+            },
+            "delay": 0.2,
+            "duration": 2.8,
+            "ease": "outCubic"
+          },
+          {
+            "type": "message",
+            "message": "车头像是先从光里显出轮廓，再有了重量。",
+            "at": 1.5
+          },
+          {
+            "type": "setFlag",
+            "flag": "bus_arrived",
+            "at": 2.9
+          }
+        ]
+      },
+      {
+        "id": "board-bus",
+        "spaceId": "roadside",
+        "triggerId": "arrival_bus",
+        "requiresBeatId": "touch-stop-sign",
+        "duration": 1.4,
+        "startMessage": "你走近车身，车门像从亮光里切开一道缝。",
+        "doneMessage": "你上了车。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "arrival_bus",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.08
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "setFlag",
+            "flag": "bus_departed",
+            "at": 0.4
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "bus_interior",
+            "message": "视角一下变成了车厢内部，只能透过车窗看外面。",
+            "at": 1
+          }
+        ]
+      },
+      {
+        "id": "look-through-window",
+        "spaceId": "bus_interior",
+        "triggerId": "interior_window_view",
+        "duration": 1.4,
+        "startMessage": "你靠近车窗。",
+        "doneMessage": "巨大的土星仍压在窗外，公路却已经开始向后退去。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "interior_window_view",
+            "to": {
+              "density": 0.9
+            },
+            "delay": 0,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "looked_window",
+            "at": 0.2
+          },
+          {
+            "type": "message",
+            "message": "土星起初还是大得几乎要贴到玻璃上。",
+            "at": 0.6
+          }
+        ]
+      },
+      {
+        "id": "leave-bus",
+        "spaceId": "bus_interior",
+        "triggerId": "interior_exit_door",
+        "requiresBeatId": "look-through-window",
+        "duration": 1.6,
+        "startMessage": "车在荒野边慢慢停下。",
+        "doneMessage": "你下了车。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "interior_exit_door",
+            "to": {
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.9
+          },
+          {
+            "type": "setFlag",
+            "flag": "disembark",
+            "at": 0.8
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "wilderness",
+            "message": "风吹过路边的草，土星已经远了很多，但仍挂在天边。",
+            "at": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-quality-saturn-highway-baseline-extension\",\n  visualDrawers: {\n    giantSaturn: ({ ctx, rect, visual }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const glow = visual.glowAlpha == null ? 0.2 : visual.glowAlpha;\n      const cx = rect.x + rect.width * 0.56;\n      const cy = rect.y + rect.height * 0.46;\n      const rx = rect.width * 0.34;\n      const ry = rect.height * 0.29;\n      ctx.save();\n      ctx.globalAlpha = a;\n      ctx.beginPath();\n      ctx.ellipse(cx, cy, rx * 1.22, ry * 0.5, -0.22, 0, Math.PI * 2);\n      ctx.strokeStyle = \"rgba(242,232,204,\" + (0.55 + glow * 0.35) + \")\";\n      ctx.lineWidth = Math.max(6, rect.height * 0.05);\n      ctx.stroke();\n      ctx.beginPath();\n      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(222,206,168,\" + a + \")\";\n      ctx.fill();\n      ctx.beginPath();\n      ctx.ellipse(cx - rx * 0.12, cy - ry * 0.12, rx * 0.98, ry * 0.92, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(234,220,182,\" + (0.42 * a) + \")\";\n      ctx.fill();\n      ctx.beginPath();\n      ctx.ellipse(cx + rx * 0.14, cy + ry * 0.04, rx * 0.82, ry * 0.72, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(184,162,126,\" + (0.32 * a) + \")\";\n      ctx.fill();\n      ctx.restore();\n      return true;\n    },\n    stopSign: ({ ctx, rect, visual, helpers }) => {\n      const glow = visual.glowAlpha == null ? 0 : visual.glowAlpha;\n      const post = { x: rect.x + rect.width * 0.44, y: rect.y + rect.height * 0.18, width: rect.width * 0.12, height: rect.height * 0.82 };\n      const plate = { x: rect.x + rect.width * 0.18, y: rect.y, width: rect.width * 0.64, height: rect.height * 0.32 };\n      helpers.fillRect(ctx, post, \"#cbd5e1\", 0.9);\n      helpers.fillRect(ctx, plate, \"#f8fafc\", 1);\n      helpers.strokeRect(ctx, plate, \"#e5e7eb\", 2);\n      if (glow > 0) {\n        helpers.fillRect(ctx, { x: plate.x - 6, y: plate.y - 6, width: plate.width + 12, height: plate.height + 12 }, \"#fff7d6\", glow * 0.35);\n      }\n      helpers.line(ctx, plate.x + plate.width * 0.18, plate.y + plate.height * 0.46, plate.x + plate.width * 0.82, plate.y + plate.height * 0.46, \"#d6dee8\", 2, 0.95);\n      helpers.line(ctx, plate.x + plate.width * 0.28, plate.y + plate.height * 0.68, plate.x + plate.width * 0.72, plate.y + plate.height * 0.68, \"#d6dee8\", 2, 0.95);\n      return true;\n    },\n    roadSurface: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#2a3442\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.14 }, \"#64748b\", 0.35);\n      return true;\n    },\n    roadStripe: ({ ctx, rect, helpers }) => {\n      const seg = rect.width / 9;\n      helpers.fillRect(ctx, { x: rect.x + seg * 0.3, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 1.45, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 2.6, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 3.75, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 4.9, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 6.05, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + seg * 7.2, y: rect.y, width: seg * 0.5, height: rect.height }, \"#e2e8f0\", 0.9);\n      return true;\n    },\n    busExterior: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const open = visual.openAmount == null ? 0 : visual.openAmount;\n      const glow = visual.glowAlpha == null ? 0 : visual.glowAlpha;\n      ctx.save();\n      ctx.globalAlpha = a;\n      if (glow > 0) {\n        helpers.fillRect(ctx, { x: rect.x - 10, y: rect.y - 10, width: rect.width + 20, height: rect.height + 20 }, \"#fff1bf\", glow * 0.25);\n      }\n      helpers.fillRect(ctx, rect, \"#d8dde6\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.06, y: rect.y + rect.height * 0.18, width: rect.width * 0.58, height: rect.height * 0.3 }, \"#97b5d6\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.68, y: rect.y + rect.height * 0.16, width: rect.width * 0.17, height: rect.height * 0.54 }, \"#eef4fb\", 0.9);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.86, y: rect.y + rect.height * 0.3, width: rect.width * 0.08, height: rect.height * 0.14 }, \"#97b5d6\", 0.9);\n      const doorLeftW = rect.width * 0.075 * (1 - open * 0.55);\n      const doorRightW = rect.width * 0.075 * (1 - open * 0.55);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.69, y: rect.y + rect.height * 0.18, width: doorLeftW, height: rect.height * 0.48 }, \"#dfe7ef\", 0.95);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.78 + rect.width * 0.03 * open, y: rect.y + rect.height * 0.18, width: doorRightW, height: rect.height * 0.48 }, \"#dfe7ef\", 0.95);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.24, rect.y + rect.height * 0.98, rect.height * 0.15, \"#111827\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.98, rect.height * 0.15, \"#111827\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.24, rect.y + rect.height * 0.98, rect.height * 0.07, \"#94a3b8\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.98, rect.height * 0.07, \"#94a3b8\", 1);\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 2);\n      ctx.restore();\n      return true;\n    },\n    busWindowView: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const p = helpers.progress(flags, time, \"bus_departed\", 10, 0);\n      const watched = helpers.progress(flags, time, \"looked_window\", 1.4, 0);\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(rect.x, rect.y, rect.width, rect.height);\n      ctx.clip();\n      helpers.fillRect(ctx, rect, \"#0c1628\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.58, width: rect.width, height: rect.height * 0.42 }, \"#243244\", 1);\n      const satW = rect.width * (0.9 - p * 0.62);\n      const satH = rect.height * (1.2 - p * 0.78);\n      const satX = rect.x + rect.width * (0.42 + p * 0.28) - satW * 0.5;\n      const satY = rect.y - rect.height * 0.28 + p * rect.height * 0.18;\n      const satRect = { x: satX, y: satY, width: satW, height: satH };\n      const ringCx = satRect.x + satRect.width * 0.56;\n      const ringCy = satRect.y + satRect.height * 0.46;\n      ctx.beginPath();\n      ctx.ellipse(ringCx, ringCy, satRect.width * 0.42, satRect.height * 0.17, -0.22, 0, Math.PI * 2);\n      ctx.strokeStyle = \"rgba(246,233,200,\" + (0.55 + watched * 0.2) + \")\";\n      ctx.lineWidth = Math.max(5, rect.height * 0.025);\n      ctx.stroke();\n      ctx.beginPath();\n      ctx.ellipse(ringCx, ringCy, satRect.width * 0.34, satRect.height * 0.29, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(223,207,171,0.95)\";\n      ctx.fill();\n      ctx.beginPath();\n      ctx.ellipse(ringCx - satRect.width * 0.04, ringCy - satRect.height * 0.04, satRect.width * 0.28, satRect.height * 0.22, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(238,223,186,0.35)\";\n      ctx.fill();\n      const shift = ((time * 180) + p * 260) % (rect.width * 0.5);\n      const roadY = rect.y + rect.height * 0.72;\n      helpers.line(ctx, rect.x - shift, roadY, rect.x + rect.width * 0.44 - shift, rect.y + rect.height, \"#cbd5e1\", 4, 0.85);\n      helpers.line(ctx, rect.x + rect.width * 0.26 - shift, roadY, rect.x + rect.width * 0.7 - shift, rect.y + rect.height, \"#cbd5e1\", 4, 0.85);\n      helpers.line(ctx, rect.x + rect.width * 0.52 - shift, roadY, rect.x + rect.width * 0.96 - shift, rect.y + rect.height, \"#cbd5e1\", 4, 0.85);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, \"#ffffff\", watched * 0.04);\n      ctx.restore();\n      return true;\n    },\n    interiorPanel: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#495664\", 1);\n      if ((visual.glowAlpha || 0) > 0) {\n        helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.2 }, \"#cbd5e1\", visual.glowAlpha);\n      }\n      return true;\n    },\n    pillar: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#9aa7b5\", 1);\n      helpers.strokeRect(ctx, rect, \"#cbd5e1\", 1);\n      return true;\n    },\n    busSeat: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.24, width: rect.width, height: rect.height * 0.76 }, \"#2d4358\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y, width: rect.width * 0.84, height: rect.height * 0.42 }, \"#38566f\", 1);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y, width: rect.width * 0.84, height: rect.height * 0.42 }, \"#93c5fd\", 1);\n      return true;\n    },\n    busDoorInterior: ({ ctx, rect, visual, helpers }) => {\n      const open = visual.openAmount == null ? 0 : visual.openAmount;\n      helpers.fillRect(ctx, rect, \"#dce3ea\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.12, width: rect.width * 0.3 * (1 - open * 0.7), height: rect.height * 0.54 }, \"#a8c2db\", 0.95);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.58 + rect.width * 0.12 * open, y: rect.y + rect.height * 0.12, width: rect.width * 0.3 * (1 - open * 0.7), height: rect.height * 0.54 }, \"#a8c2db\", 0.95);\n      if (open > 0) {\n        helpers.fillRect(ctx, { x: rect.x + rect.width * 0.44, y: rect.y + rect.height * 0.08, width: rect.width * 0.12, height: rect.height * 0.78 }, \"#fff7d6\", 0.5 * open);\n      }\n      helpers.strokeRect(ctx, rect, \"#9ca3af\", 2);\n      return true;\n    },\n    grassField: ({ ctx, rect, visual, time, helpers }) => {\n      const sway = Math.sin(time * 2.2) * 0.5 + 0.5;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.45, width: rect.width, height: rect.height * 0.55 }, \"#556b3f\", 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.06, rect.y + rect.height, rect.x + rect.width * 0.07 + sway * 6, rect.y + rect.height * 0.18, \"#9dbb6a\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.16, rect.y + rect.height, rect.x + rect.width * 0.17 + sway * 8, rect.y + rect.height * 0.1, \"#a7c46c\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.31, rect.y + rect.height, rect.x + rect.width * 0.305 + sway * 5, rect.y + rect.height * 0.22, \"#88a95a\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.48, rect.y + rect.height, rect.x + rect.width * 0.485 + sway * 9, rect.y + rect.height * 0.08, \"#b1cd79\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.63, rect.y + rect.height, rect.x + rect.width * 0.628 + sway * 7, rect.y + rect.height * 0.16, \"#9dbb6a\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.79, rect.y + rect.height, rect.x + rect.width * 0.8 + sway * 6, rect.y + rect.height * 0.14, \"#a7c46c\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.92, rect.y + rect.height, rect.x + rect.width * 0.918 + sway * 8, rect.y + rect.height * 0.2, \"#88a95a\", 2, 0.9);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

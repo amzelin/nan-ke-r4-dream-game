@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "bus-window-compositor uses unsupported visual type busWindowSea; canvas backend will fall back to a rectangle",
+    "bus-floor uses unsupported visual type busFloor; canvas backend will fall back to a rectangle",
+    "rear-seat-left uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "rear-seat-center uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "rear-seat-right uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "aisle-pole-mid uses unsupported visual type aislePole; canvas backend will fall back to a rectangle",
+    "aisle-pole-front uses unsupported visual type aislePole; canvas backend will fall back to a rectangle",
+    "announcer-panel uses unsupported visual type announcerPanel; canvas backend will fall back to a rectangle",
+    "driver-silhouette uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "bell-button uses unsupported visual type busBell; canvas backend will fall back to a rectangle",
+    "stop-cord uses unsupported visual type stopCord; canvas backend will fall back to a rectangle",
+    "darkness-veil uses unsupported visual type darknessVeil; canvas backend will fall back to a rectangle",
+    "scene night-bus has weak layer spread; expected readable background/world plus depth/effect/foreground layers",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

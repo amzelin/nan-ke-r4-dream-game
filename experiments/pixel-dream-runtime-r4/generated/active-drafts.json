@@ -1,5 +1,17 @@
 [
   {
+    "key": "r4-quality-midnight-photo-studio-baseline",
+    "label": "R4 Quality / 午夜照相馆 baseline"
+  },
+  {
+    "key": "r4-quality-night-bus-sea-window-baseline",
+    "label": "R4 Quality / 夜车海窗 baseline"
+  },
+  {
+    "key": "r4-quality-saturn-highway-baseline",
+    "label": "R4 Quality / 公路土星 baseline"
+  },
+  {
     "key": "r4-bundle-night-bus-sea-window-aperturetest",
     "label": "R4 Test / 夜车海窗 Aperture Composition"
   },

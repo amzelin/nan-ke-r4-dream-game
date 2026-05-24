@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "warnings": [
+    "roadside_saturn uses unsupported visual type giantSaturn; canvas backend will fall back to a rectangle",
+    "roadside_road uses unsupported visual type roadSurface; canvas backend will fall back to a rectangle",
+    "roadside_stripe uses unsupported visual type roadStripe; canvas backend will fall back to a rectangle",
+    "stop_sign uses unsupported visual type stopSign; canvas backend will fall back to a rectangle",
+    "arrival_bus uses unsupported visual type busExterior; canvas backend will fall back to a rectangle",
+    "interior_window_view uses unsupported visual type busWindowView; canvas backend will fall back to a rectangle",
+    "interior_upper_panel uses unsupported visual type interiorPanel; canvas backend will fall back to a rectangle",
+    "interior_lower_panel uses unsupported visual type interiorPanel; canvas backend will fall back to a rectangle",
+    "interior_window_rail uses unsupported visual type windowSillRail; canvas backend will fall back to a rectangle",
+    "interior_seat_left uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "interior_seat_mid uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "interior_exit_door uses unsupported visual type busDoorInterior; canvas backend will fall back to a rectangle",
+    "pillar_left uses unsupported visual type pillar; canvas backend will fall back to a rectangle",
+    "pillar_mid_a uses unsupported visual type pillar; canvas backend will fall back to a rectangle",
+    "pillar_mid_b uses unsupported visual type pillar; canvas backend will fall back to a rectangle",
+    "pillar_right uses unsupported visual type pillar; canvas backend will fall back to a rectangle",
+    "far_saturn uses unsupported visual type giantSaturn; canvas backend will fall back to a rectangle",
+    "wild_road uses unsupported visual type roadSurface; canvas backend will fall back to a rectangle",
+    "wild_bus uses unsupported visual type busExterior; canvas backend will fall back to a rectangle",
+    "wild_grass uses unsupported visual type grassField; canvas backend will fall back to a rectangle"
+  ]
+}

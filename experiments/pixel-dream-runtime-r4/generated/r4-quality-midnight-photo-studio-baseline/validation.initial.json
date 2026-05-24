@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "warnings": [
+    "studio-interior uses unsupported visual type studioInterior; canvas backend will fall back to a rectangle",
+    "silent-window uses unsupported visual type studioWindow; canvas backend will fall back to a rectangle",
+    "counter uses unsupported visual type counterCabinet; canvas backend will fall back to a rectangle",
+    "photo-runoff uses unsupported visual type photoRunoff; canvas backend will fall back to a rectangle",
+    "red-door uses unsupported visual type redDoor; canvas backend will fall back to a rectangle",
+    "darkroom-interior uses unsupported visual type darkroomInterior; canvas backend will fall back to a rectangle",
+    "work-bench uses unsupported visual type workBench; canvas backend will fall back to a rectangle",
+    "developing-sheets uses unsupported visual type darkroomSheets; canvas backend will fall back to a rectangle",
+    "darkroom-red-haze uses unsupported visual type redHaze; canvas backend will fall back to a rectangle"
+  ]
+}
