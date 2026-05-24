@@ -1,0 +1,4 @@
+[
+  "Dream Script error: beat reach_shadow_top visual.to.rippleAlpha is not a supported visual field",
+  "Authoring blocker: beat reach_shadow_top uses playground_night.shadow_step_4 as a hidden/debug-like trigger; bind the beat to the visible source object or a visibly attached meaningful part"
+]

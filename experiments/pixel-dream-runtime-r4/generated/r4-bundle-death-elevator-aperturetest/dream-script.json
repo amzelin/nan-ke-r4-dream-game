@@ -1,0 +1,294 @@
+{
+  "id": "r4-bundle-death-elevator-aperturetest",
+  "title": "临终前的老电梯",
+  "initialMessage": "你一直在这部狭窄的老电梯里。四周几乎全黑，只有门缝偶尔露出别的世界。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 320,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "elevator-cabin",
+      "playerStart": {
+        "x": 320,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#020409",
+          "ground": "#111827",
+          "horizon": 0.9
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#161b22",
+          "highlight": "#6b7280"
+        }
+      },
+      "entities": [
+        {
+          "id": "left-cab-wall",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 250,
+            "height": 448
+          },
+          "visual": {
+            "type": "cabWall",
+            "alpha": 1,
+            "side": "left"
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "right-cab-wall",
+          "rect": {
+            "x": 1030,
+            "y": 0,
+            "width": 250,
+            "height": 448
+          },
+          "visual": {
+            "type": "cabWall",
+            "alpha": 1,
+            "side": "right"
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "elevator-doors",
+          "rect": {
+            "x": 420,
+            "y": 72,
+            "width": 440,
+            "height": 336
+          },
+          "visual": {
+            "type": "elevatorPortal",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "desired-place",
+      "playerStart": {
+        "x": 170,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#2a1e18",
+          "ground": "#3a2d22",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#4b3a2a",
+          "highlight": "#f1d19a"
+        }
+      },
+      "entities": [
+        {
+          "id": "arrival-panorama",
+          "rect": {
+            "x": 0,
+            "y": 30,
+            "width": 1280,
+            "height": 390
+          },
+          "visual": {
+            "type": "desiredPlace",
+            "alpha": 1
+          },
+          "layer": "far",
+          "parallax": 0.22
+        },
+        {
+          "id": "arrival-landing",
+          "rect": {
+            "x": 0,
+            "y": 340,
+            "width": 1280,
+            "height": 108
+          },
+          "visual": {
+            "type": "arrivalLanding",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "elevator-echo",
+          "rect": {
+            "x": 40,
+            "y": 120,
+            "width": 250,
+            "height": 250
+          },
+          "visual": {
+            "type": "elevatorEcho",
+            "alpha": 0.9
+          },
+          "layer": "foreground",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "first-opening",
+      "spaceId": "elevator-cabin",
+      "triggerId": "elevator-doors",
+      "duration": 2.4,
+      "startMessage": "第一次停下时，门缝里先亮起一条冷白的线。",
+      "doneMessage": "外卖小哥没有说话，只把塑料袋递进来，门又慢慢合上。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "beat1_started",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "门外站着一位外卖小哥。",
+          "at": 0.45
+        },
+        {
+          "type": "setFlag",
+          "flag": "beat1_closing",
+          "at": 1.25
+        },
+        {
+          "type": "setFlag",
+          "flag": "beat1_done",
+          "at": 2.35
+        }
+      ]
+    },
+    {
+      "id": "second-opening",
+      "spaceId": "elevator-cabin",
+      "triggerId": "elevator-doors",
+      "requiresBeatId": "first-opening",
+      "duration": 2.8,
+      "startMessage": "第二次门开时，光比刚才更暖一点。",
+      "doneMessage": "老奶奶像是一直站在那里等你回家。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "beat2_started",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "她不催你，只是安静地看着你。",
+          "at": 0.8
+        },
+        {
+          "type": "setFlag",
+          "flag": "beat2_closing",
+          "at": 1.7
+        },
+        {
+          "type": "setFlag",
+          "flag": "beat2_done",
+          "at": 2.75
+        }
+      ]
+    },
+    {
+      "id": "final-opening",
+      "spaceId": "elevator-cabin",
+      "triggerId": "elevator-doors",
+      "requiresBeatId": "second-opening",
+      "duration": 3.4,
+      "startMessage": "最后一次停下时，门外不再像走廊。",
+      "doneMessage": "暖光铺进轿厢地面，像终于轮到你抵达。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "beat3_started",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "那就是你一直想去的地方。",
+          "at": 1
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "desired-place",
+          "message": "你从电梯里走出来。",
+          "at": 3
+        }
+      ]
+    },
+    {
+      "id": "arrival-settle",
+      "spaceId": "desired-place",
+      "triggerId": "elevator-echo",
+      "requiresBeatId": "final-opening",
+      "duration": 2.4,
+      "startMessage": "你回头看时，身后的电梯还留在原地，像一枚黑色的壳。",
+      "doneMessage": "电梯里的黑慢慢退下去，暖光留在你脚边，前方终于像可以走进去。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "arrival_started",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "门框里的光安静地铺开，没有人再催你。",
+          "at": 0.6
+        },
+        {
+          "type": "setFlag",
+          "flag": "arrival_soften",
+          "at": 1.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "arrival_done",
+          "at": 2.3
+        }
+      ]
+    }
+  ]
+}

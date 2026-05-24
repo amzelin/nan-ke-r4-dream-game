@@ -1,0 +1,607 @@
+Repair this PixelDream R4 Dream Script.
+
+Return only one corrected JSON object. No markdown. No comments. No JavaScript.
+
+Do not redesign the runtime and do not output R4GameSpec. Keep the same Dream Script boundary.
+Preserve the user's dream, major spaces, and main dream objects unless changing a small object is required to fix playability.
+
+Fix these authoring blockers:
+- Dream Script warning: beat sea-rises-at-window trigger rain-window-view sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat ring-the-still-bell trigger still-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+
+Supported visual types:
+rect, circle, line, none, classroomBackground, moteField, staffLines, sceneBackdrop,
+buildingRow, rainField, particleField, waterSurface, waterGround, lightBeam, roomInterior, window,
+framedOpening, walkableSurface, streetLamp, personCluster, player, piano, whiteKey, blackKey,
+yard, busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket,
+hangingBell, rainWindow, photoWall, studioCounter, oldCamera, darkroomDoor, darkroomBackdrop, chemicalTrays,
+hangingPhotoStrips, developingRope, photoPaper, photoDoor, filmEdges
+
+Repair priorities:
+- Every required interaction must be naturally reachable through ordinary side-scroller movement, or through a source-connected part that belongs to the dream object.
+- Do not add arbitrary platforms, portals, or right-edge exits.
+- Every interaction beat must produce visible/spatial/physical change, not only messages or flags.
+- If a beat switches to a new space, the arrival space must have either a visible closure response, a readable loop/stasis signal, or a next visible interaction. It must not feel empty after arrival.
+- Keep trigger objects attached to visible dream objects: camera, door, handle, window frame, rope, machine, paper edge, floor threshold, reflection, or another source object.
+- Use only the supported visual types above. If a source object has no exact semantic visual, compose it from rect/circle/line/framedOpening/walkableSurface/lightBeam/particleField or another supported primitive.
+- Keep move.to for transform fields only and visual.to for visual numeric fields only.
+
+Original validation report:
+{
+  "scriptValidation": {
+    "errors": [],
+    "warnings": [
+      "beat sea-rises-at-window trigger rain-window-view sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+      "beat ring-the-still-bell trigger still-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+    ]
+  },
+  "specValidation": {
+    "errors": [],
+    "warnings": []
+  }
+}
+
+User dream:
+我在夜里等一辆公交车，雨下得很密，站牌上的字像被水泡开。公交车终于从黑暗里开来，车灯把雨丝照得很亮。我上车后坐在靠窗的位置，车厢里很安静，窗外先是路灯和湿路面，后来窗外的海水慢慢升到车窗边，像整辆车正在海底行驶。月亮贴在窗外的水面上，随着海水靠近变得越来越大。最后车停在一个没有人的月台，伞棚下面有一只铃，雨停在半空，铃响了但没有摆动。
+
+Current Dream Script JSON:
+{
+  "id": "proof-night-bus-sea-window-r4",
+  "title": "夜车与海窗",
+  "initialMessage": "夜里你在雨中等车。字被水泡开，远处的黑暗里有灯正慢慢靠近。",
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-stop",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111b",
+          "ground": "#18222c",
+          "horizon": 0.74
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#202a33",
+          "highlight": "#4d5f6e"
+        }
+      },
+      "entities": [
+        {
+          "id": "dense-rain",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 448
+          },
+          "visual": {
+            "type": "rainField",
+            "alpha": 0.95,
+            "color": "#b8c7d8",
+            "density": 0.95
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "wet-road-glow",
+          "rect": {
+            "x": 0,
+            "y": 360,
+            "width": 960,
+            "height": 88
+          },
+          "visual": {
+            "type": "waterSurface",
+            "alpha": 0.28,
+            "color": "#73879a"
+          },
+          "layer": "far"
+        },
+        {
+          "id": "stop-shelter",
+          "rect": {
+            "x": 120,
+            "y": 238,
+            "width": 250,
+            "height": 170
+          },
+          "visual": {
+            "type": "busShelter",
+            "alpha": 0.85
+          },
+          "layer": "world"
+        },
+        {
+          "id": "soaked-stop-sign",
+          "rect": {
+            "x": 300,
+            "y": 214,
+            "width": 70,
+            "height": 150
+          },
+          "visual": {
+            "type": "signPost",
+            "alpha": 0.92,
+            "blurAmount": 0.7
+          },
+          "layer": "world"
+        },
+        {
+          "id": "road-lamp",
+          "rect": {
+            "x": 700,
+            "y": 126,
+            "width": 70,
+            "height": 260
+          },
+          "visual": {
+            "type": "streetLamp",
+            "alpha": 0.75
+          },
+          "layer": "far"
+        },
+        {
+          "id": "headlight-beam",
+          "rect": {
+            "x": 760,
+            "y": 260,
+            "width": 180,
+            "height": 120
+          },
+          "visual": {
+            "type": "lightBeam",
+            "alpha": 0.08,
+            "color": "#fff2c8"
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "night-bus",
+          "rect": {
+            "x": 860,
+            "y": 262,
+            "width": 340,
+            "height": 150
+          },
+          "visual": {
+            "type": "busBody",
+            "alpha": 0.2,
+            "openAmount": 0
+          },
+          "layer": "actor"
+        }
+      ]
+    },
+    {
+      "id": "bus-window",
+      "playerStart": {
+        "x": 150,
+        "y": 364
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#101821",
+          "ground": "#1d2730",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 432,
+        "height": 108,
+        "visual": {
+          "color": "#2a3138",
+          "highlight": "#58626c"
+        }
+      },
+      "entities": [
+        {
+          "id": "quiet-bus-interior",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 960,
+            "height": 392
+          },
+          "visual": {
+            "type": "busInterior",
+            "alpha": 0.96
+          },
+          "layer": "world"
+        },
+        {
+          "id": "window-frame",
+          "rect": {
+            "x": 520,
+            "y": 96,
+            "width": 286,
+            "height": 214
+          },
+          "visual": {
+            "type": "window",
+            "alpha": 1
+          },
+          "layer": "world"
+        },
+        {
+          "id": "rain-window-view",
+          "rect": {
+            "x": 534,
+            "y": 108,
+            "width": 258,
+            "height": 188
+          },
+          "visual": {
+            "type": "rainWindow",
+            "alpha": 1
+          },
+          "layer": "far"
+        },
+        {
+          "id": "road-lights-outside",
+          "rect": {
+            "x": 534,
+            "y": 150,
+            "width": 258,
+            "height": 120
+          },
+          "visual": {
+            "type": "buildingRow",
+            "alpha": 0.24
+          },
+          "layer": "far"
+        },
+        {
+          "id": "sea-surface",
+          "rect": {
+            "x": 534,
+            "y": 286,
+            "width": 258,
+            "height": 18
+          },
+          "visual": {
+            "type": "waterSurface",
+            "alpha": 0.18,
+            "color": "#9bb7c9"
+          },
+          "layer": "far"
+        },
+        {
+          "id": "sea-mass",
+          "rect": {
+            "x": 534,
+            "y": 304,
+            "width": 258,
+            "height": 2
+          },
+          "visual": {
+            "type": "waterGround",
+            "alpha": 0.14,
+            "color": "#183244"
+          },
+          "layer": "far"
+        },
+        {
+          "id": "moon-on-water",
+          "rect": {
+            "x": 662,
+            "y": 154,
+            "width": 74,
+            "height": 74
+          },
+          "visual": {
+            "type": "circle",
+            "color": "#f2f0da",
+            "alpha": 0.78
+          },
+          "layer": "far"
+        }
+      ]
+    },
+    {
+      "id": "empty-platform",
+      "playerStart": {
+        "x": 180,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0b1016",
+          "ground": "#1f2730",
+          "horizon": 0.76
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#26303a",
+          "highlight": "#596976"
+        }
+      },
+      "entities": [
+        {
+          "id": "platform-shelter",
+          "rect": {
+            "x": 250,
+            "y": 220,
+            "width": 360,
+            "height": 170
+          },
+          "visual": {
+            "type": "busShelter",
+            "alpha": 0.88
+          },
+          "layer": "world"
+        },
+        {
+          "id": "suspended-rain",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 420
+          },
+          "visual": {
+            "type": "rainField",
+            "alpha": 0.82,
+            "color": "#c1ccd6",
+            "density": 0.8,
+            "speed": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "empty-platform-sign",
+          "rect": {
+            "x": 700,
+            "y": 220,
+            "width": 70,
+            "height": 150
+          },
+          "visual": {
+            "type": "signPost",
+            "alpha": 0.65
+          },
+          "layer": "far"
+        },
+        {
+          "id": "still-bell",
+          "rect": {
+            "x": 448,
+            "y": 236,
+            "width": 44,
+            "height": 90
+          },
+          "visual": {
+            "type": "hangingBell",
+            "alpha": 0.96
+          },
+          "layer": "actor"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "bus-arrives",
+      "spaceId": "night-stop",
+      "triggerId": "soaked-stop-sign",
+      "duration": 2.6,
+      "startMessage": "站牌上的字像被水泡开，几乎认不清了。",
+      "doneMessage": "公交车终于从黑暗里开来。",
+      "changes": [
+        {
+          "type": "move",
+          "entityId": "night-bus",
+          "to": {
+            "x": 470,
+            "y": 262,
+            "width": 340,
+            "height": 150,
+            "rotation": 0
+          },
+          "delay": 0.1,
+          "duration": 2,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "night-bus",
+          "to": {
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "delay": 0.2,
+          "duration": 1.8
+        },
+        {
+          "type": "visual",
+          "entityId": "headlight-beam",
+          "to": {
+            "alpha": 0.92,
+            "glowAlpha": 0.7
+          },
+          "delay": 0.3,
+          "duration": 1.5
+        },
+        {
+          "type": "message",
+          "message": "车灯把雨丝照得很亮。",
+          "at": 1.5
+        }
+      ]
+    },
+    {
+      "id": "board-the-bus",
+      "spaceId": "night-stop",
+      "triggerId": "night-bus",
+      "requiresBeatId": "bus-arrives",
+      "duration": 1.1,
+      "startMessage": "车门没有声音地开了。",
+      "doneMessage": "你上车，坐到靠窗的位置。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "night-bus",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.5
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "bus-window",
+          "message": "车厢里很安静。",
+          "at": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sea-rises-at-window",
+      "spaceId": "bus-window",
+      "triggerId": "rain-window-view",
+      "duration": 4.4,
+      "startMessage": "窗外先是路灯和湿路面。",
+      "doneMessage": "海水升到窗边，像整辆车正在海底行驶。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "road-lights-outside",
+          "to": {
+            "alpha": 0.08
+          },
+          "delay": 0.2,
+          "duration": 1.2
+        },
+        {
+          "type": "move",
+          "entityId": "sea-surface",
+          "to": {
+            "x": 534,
+            "y": 214,
+            "width": 258,
+            "height": 20,
+            "rotation": 0
+          },
+          "delay": 0.8,
+          "duration": 2.3,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-surface",
+          "to": {
+            "alpha": 0.96,
+            "glowAlpha": 0.2
+          },
+          "delay": 0.8,
+          "duration": 2
+        },
+        {
+          "type": "move",
+          "entityId": "sea-mass",
+          "to": {
+            "x": 534,
+            "y": 234,
+            "width": 258,
+            "height": 72,
+            "rotation": 0
+          },
+          "delay": 1,
+          "duration": 2.2,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-mass",
+          "to": {
+            "alpha": 0.88
+          },
+          "delay": 1,
+          "duration": 2
+        },
+        {
+          "type": "move",
+          "entityId": "moon-on-water",
+          "to": {
+            "x": 622,
+            "y": 120,
+            "width": 150,
+            "height": 150,
+            "rotation": 0
+          },
+          "delay": 1.6,
+          "duration": 1.8,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "moon-on-water",
+          "to": {
+            "alpha": 0.95,
+            "glowAlpha": 0.35
+          },
+          "delay": 1.6,
+          "duration": 1.6
+        },
+        {
+          "type": "message",
+          "message": "月亮贴在窗外的水面上，随着海水靠近变得越来越大。",
+          "at": 2.8
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "empty-platform",
+          "message": "车停下时，外面已经没有人了。",
+          "at": 4
+        }
+      ]
+    },
+    {
+      "id": "ring-the-still-bell",
+      "spaceId": "empty-platform",
+      "triggerId": "still-bell",
+      "duration": 1.5,
+      "startMessage": "伞棚下面挂着一只铃。雨停在半空。",
+      "doneMessage": "铃响了，但没有摆动。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "still-bell",
+          "to": {
+            "glowAlpha": 0.45,
+            "alpha": 1
+          },
+          "delay": 0.1,
+          "duration": 0.5
+        },
+        {
+          "type": "message",
+          "message": "四周没有人，连雨也没有落下。",
+          "at": 0.9
+        },
+        {
+          "type": "setFlag",
+          "flag": "bell_rang_without_motion",
+          "at": 1.1
+        }
+      ]
+    }
+  ]
+}

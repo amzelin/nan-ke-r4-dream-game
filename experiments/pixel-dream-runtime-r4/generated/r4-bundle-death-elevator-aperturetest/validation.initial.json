@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "left-cab-wall uses unsupported visual type cabWall; canvas backend will fall back to a rectangle",
+    "right-cab-wall uses unsupported visual type cabWall; canvas backend will fall back to a rectangle",
+    "elevator-doors uses unsupported visual type elevatorPortal; canvas backend will fall back to a rectangle",
+    "timeline first-opening has events but no visible or physical track",
+    "timeline second-opening has events but no visible or physical track",
+    "timeline final-opening has events but no visible or physical track",
+    "scene elevator-cabin has trigger timelines but no visible/physical motion tracks",
+    "scene elevator-cabin has very little motion for its interaction count",
+    "arrival-panorama uses unsupported visual type desiredPlace; canvas backend will fall back to a rectangle",
+    "arrival-landing uses unsupported visual type arrivalLanding; canvas backend will fall back to a rectangle",
+    "elevator-echo uses unsupported visual type elevatorEcho; canvas backend will fall back to a rectangle",
+    "scene desired-place has no trigger",
+    "scene desired-place has no timelines",
+    "scene desired-place is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

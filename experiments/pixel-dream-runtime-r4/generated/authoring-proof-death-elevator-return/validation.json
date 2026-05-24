@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene warm-room has no trigger",
+    "scene warm-room has no timelines",
+    "scene warm-room is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

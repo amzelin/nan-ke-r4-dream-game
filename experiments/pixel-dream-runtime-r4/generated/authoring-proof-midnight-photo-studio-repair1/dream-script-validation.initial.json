@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat press_camera_shutter trigger old_camera sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat develop_paper_door trigger blank_photo_paper sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat touch_paper_door trigger paper_door sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

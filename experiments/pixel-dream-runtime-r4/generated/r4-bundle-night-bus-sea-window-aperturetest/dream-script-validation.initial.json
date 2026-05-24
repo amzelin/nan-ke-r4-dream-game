@@ -1,0 +1,15 @@
+{
+  "errors": [
+    "beat ring-once visual.to.pressedAmount is not a supported visual field",
+    "beat ring-once visual.to.pressedAmount is not a supported visual field",
+    "beat ring-twice visual.to.pressedAmount is not a supported visual field",
+    "beat ring-twice visual.to.pressedAmount is not a supported visual field",
+    "beat ring-thrice visual.to.pressedAmount is not a supported visual field",
+    "beat ring-thrice visual.to.pressedAmount is not a supported visual field"
+  ],
+  "warnings": [
+    "beat ring-once trigger bell-button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat ring-twice trigger bell-button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat ring-thrice trigger bell-button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

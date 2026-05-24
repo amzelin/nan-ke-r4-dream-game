@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "warnings": [
+    "school_building uses unsupported visual type schoolBuildingSilhouette; canvas backend will fall back to a rectangle",
+    "track_field uses unsupported visual type trackField; canvas backend will fall back to a rectangle",
+    "swing_moon uses unsupported visual type swingMoonRig; canvas backend will fall back to a rectangle",
+    "shadow_step_1 uses unsupported visual type shadowStep; canvas backend will fall back to a rectangle",
+    "shadow_step_2 uses unsupported visual type shadowStep; canvas backend will fall back to a rectangle",
+    "shadow_step_3 uses unsupported visual type shadowStep; canvas backend will fall back to a rectangle",
+    "high_shadow_crest uses unsupported visual type shadowStep; canvas backend will fall back to a rectangle",
+    "gym_far uses unsupported visual type gymFacadeDoor; canvas backend will fall back to a rectangle"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "errors": [],
+  "warnings": [
+    "quiet-building-hall.elevator-doorway has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

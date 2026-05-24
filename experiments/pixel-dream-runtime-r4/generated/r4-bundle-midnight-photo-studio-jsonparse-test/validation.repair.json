@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "warnings": [
+    "lobby-flash uses unsupported visual type roomFlash; canvas backend will fall back to a rectangle",
+    "lobby-photo-wall uses unsupported visual type oldPhotoWall; canvas backend will fall back to a rectangle",
+    "lobby-counter uses unsupported visual type counterDesk; canvas backend will fall back to a rectangle",
+    "lobby-counter-gate uses unsupported visual type counterGate; canvas backend will fall back to a rectangle",
+    "lobby-camera uses unsupported visual type cameraRig; canvas backend will fall back to a rectangle",
+    "darkroom-shell uses unsupported visual type darkroomShell; canvas backend will fall back to a rectangle",
+    "darkroom-safelight uses unsupported visual type safelight; canvas backend will fall back to a rectangle",
+    "darkroom-line uses unsupported visual type dryingLine; canvas backend will fall back to a rectangle",
+    "darkroom-rope uses unsupported visual type pullRope; canvas backend will fall back to a rectangle",
+    "darkroom-paper-door uses unsupported visual type photoPaperDoor; canvas backend will fall back to a rectangle",
+    "darkroom-wash uses unsupported visual type whiteWash; canvas backend will fall back to a rectangle"
+  ]
+}

@@ -8,6 +8,16 @@ export const LAYER_ORDER = {
   ui: 100,
 };
 
+export const LAYER_PARALLAX = {
+  background: 0,
+  far: 0.28,
+  world: 1,
+  actor: 1,
+  effect: 1,
+  foreground: 1,
+  ui: 0,
+};
+
 export function createWorld(spec) {
   const scene = spec.scenes.find((item) => item.id === spec.activeSceneId) || spec.scenes[0];
   const entities = createEntityMap(scene);
@@ -53,6 +63,7 @@ function createEntityMap(scene) {
   for (const entity of scene.entities) {
     const copy = clone(entity);
     copy.baseTransform = clone(entity.transform);
+    copy.baseVisual = clone(entity.visual || {});
     copy.runtime = {};
     entities.set(copy.id, copy);
   }

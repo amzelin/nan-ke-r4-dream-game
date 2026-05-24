@@ -1,0 +1,501 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-bundle-night-bus-sea-window-rootfix", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- Dream Script error: beat bell-first visual.to.pressAmount is not a supported visual field
+- Dream Script error: beat bell-first visual.to.seaLevel is not a supported visual field
+- Dream Script error: beat bell-first visual.to.platformAlpha is not a supported visual field
+- Dream Script error: beat bell-first visual.to.glassGlow is not a supported visual field
+- Dream Script error: beat bell-second visual.to.pressAmount is not a supported visual field
+- Dream Script error: beat bell-second visual.to.seaLevel is not a supported visual field
+- Dream Script error: beat bell-second visual.to.platformAlpha is not a supported visual field
+- Dream Script error: beat bell-second visual.to.glassGlow is not a supported visual field
+- Dream Script error: beat bell-second visual.to.dimness is not a supported visual field
+- Dream Script error: beat bell-second visual.to.forgetfulness is not a supported visual field
+- Dream Script error: beat bell-third visual.to.pressAmount is not a supported visual field
+- Dream Script error: beat bell-third visual.to.seaLevel is not a supported visual field
+- Dream Script error: beat bell-third visual.to.platformAlpha is not a supported visual field
+- Dream Script error: beat bell-third visual.to.glassGlow is not a supported visual field
+- Dream Script error: beat bell-third visual.to.dimness is not a supported visual field
+- Dream Script error: beat bell-third visual.to.forgetfulness is not a supported visual field
+- Dream Script error: beat bell-last visual.to.pressAmount is not a supported visual field
+- Dream Script error: beat bell-last visual.to.seaLevel is not a supported visual field
+- Dream Script error: beat bell-last visual.to.platformAlpha is not a supported visual field
+- Dream Script error: beat bell-last visual.to.glassGlow is not a supported visual field
+- Dream Script error: beat bell-last visual.to.dimness is not a supported visual field
+- Dream Script error: beat bell-last visual.to.forgetfulness is not a supported visual field
+- Dream Script warning: beat bell-first trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat bell-second trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat bell-third trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat bell-last trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+梦见我坐在一辆深夜行驶的公交车最后一排，车里几乎没有人。窗外不是城市，而是一片缓慢移动的海，路灯像浮标一样从车窗外倒退。司机一直没有回头，报站器只报我已经忘记的名字。每次我按下停车铃，窗外的海面就升高一点，水光贴近玻璃。最后车厢灯熄灭，海水几乎贴住整面车窗，远处只有一个小站台还亮着。
+
+Current validation:
+{
+  "dreamScriptValidation": {
+    "errors": [
+      "beat bell-first visual.to.pressAmount is not a supported visual field",
+      "beat bell-first visual.to.pressAmount is not a supported visual field",
+      "beat bell-first visual.to.seaLevel is not a supported visual field",
+      "beat bell-first visual.to.platformAlpha is not a supported visual field",
+      "beat bell-first visual.to.glassGlow is not a supported visual field",
+      "beat bell-second visual.to.pressAmount is not a supported visual field",
+      "beat bell-second visual.to.pressAmount is not a supported visual field",
+      "beat bell-second visual.to.seaLevel is not a supported visual field",
+      "beat bell-second visual.to.platformAlpha is not a supported visual field",
+      "beat bell-second visual.to.glassGlow is not a supported visual field",
+      "beat bell-second visual.to.dimness is not a supported visual field",
+      "beat bell-second visual.to.forgetfulness is not a supported visual field",
+      "beat bell-third visual.to.pressAmount is not a supported visual field",
+      "beat bell-third visual.to.pressAmount is not a supported visual field",
+      "beat bell-third visual.to.seaLevel is not a supported visual field",
+      "beat bell-third visual.to.platformAlpha is not a supported visual field",
+      "beat bell-third visual.to.glassGlow is not a supported visual field",
+      "beat bell-third visual.to.dimness is not a supported visual field",
+      "beat bell-third visual.to.forgetfulness is not a supported visual field",
+      "beat bell-last visual.to.pressAmount is not a supported visual field",
+      "beat bell-last visual.to.pressAmount is not a supported visual field",
+      "beat bell-last visual.to.seaLevel is not a supported visual field",
+      "beat bell-last visual.to.platformAlpha is not a supported visual field",
+      "beat bell-last visual.to.glassGlow is not a supported visual field",
+      "beat bell-last visual.to.dimness is not a supported visual field",
+      "beat bell-last visual.to.forgetfulness is not a supported visual field"
+    ],
+    "warnings": [
+      "beat bell-first trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+      "beat bell-second trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+      "beat bell-third trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+      "beat bell-last trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+    ]
+  },
+  "r4SpecValidation": null,
+  "extensionValidation": {
+    "errors": [],
+    "warnings": []
+  }
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-bundle-night-bus-sea-window-rootfix",
+    "title": "夜班公交的海窗",
+    "initialMessage": "你坐在深夜公交的最后一排。车里几乎没有人，窗外不是城市，而是一片缓慢倒退的海。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "night-bus",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "outside-window-band",
+            "rect": {
+              "x": 188,
+              "y": 88,
+              "width": 888,
+              "height": 226
+            },
+            "visual": {
+              "type": "seaWindowBand",
+              "alpha": 1,
+              "seaLevel": 0.18,
+              "platformAlpha": 0,
+              "glassGlow": 0.18
+            },
+            "layer": "far"
+          },
+          {
+            "id": "driver-silhouette",
+            "rect": {
+              "x": 1048,
+              "y": 134,
+              "width": 72,
+              "height": 178
+            },
+            "visual": {
+              "type": "driverSilhouette",
+              "alpha": 1
+            },
+            "layer": "world"
+          },
+          {
+            "id": "station-display",
+            "rect": {
+              "x": 810,
+              "y": 74,
+              "width": 196,
+              "height": 34
+            },
+            "visual": {
+              "type": "stationDisplay",
+              "alpha": 1,
+              "dimness": 0.08,
+              "forgetfulness": 0.2
+            },
+            "layer": "world"
+          },
+          {
+            "id": "stop-bell",
+            "rect": {
+              "x": 300,
+              "y": 68,
+              "width": 76,
+              "height": 36
+            },
+            "visual": {
+              "type": "stopBell",
+              "alpha": 1,
+              "glowAlpha": 0.12,
+              "pressAmount": 0
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "bus-interior",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 540
+            },
+            "visual": {
+              "type": "busInterior",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          },
+          {
+            "id": "cabin-darkness",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 540
+            },
+            "visual": {
+              "type": "cabinDarkness",
+              "alpha": 0
+            },
+            "layer": "ui"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "bell-first",
+        "spaceId": "night-bus",
+        "triggerId": "stop-bell",
+        "duration": 1.2,
+        "startMessage": "你按下停车铃。",
+        "doneMessage": "窗外的海面抬高了一点。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bell_first",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.42,
+              "pressAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.18
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.22,
+              "pressAmount": 0.2
+            },
+            "delay": 0.22,
+            "duration": 0.42
+          },
+          {
+            "type": "visual",
+            "entityId": "outside-window-band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.34,
+              "platformAlpha": 0,
+              "glassGlow": 0.28
+            },
+            "delay": 0.08,
+            "duration": 0.92
+          },
+          {
+            "type": "message",
+            "message": "报站器吐出一个你已经忘记的名字。",
+            "at": 0.6
+          }
+        ]
+      },
+      {
+        "id": "bell-second",
+        "spaceId": "night-bus",
+        "triggerId": "stop-bell",
+        "requiresBeatId": "bell-first",
+        "duration": 1.2,
+        "startMessage": "你又按了一次。",
+        "doneMessage": "水光贴近了玻璃。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bell_second",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.56,
+              "pressAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.16
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.28,
+              "pressAmount": 0.24
+            },
+            "delay": 0.2,
+            "duration": 0.44
+          },
+          {
+            "type": "visual",
+            "entityId": "outside-window-band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.52,
+              "platformAlpha": 0,
+              "glassGlow": 0.42
+            },
+            "delay": 0.06,
+            "duration": 0.96
+          },
+          {
+            "type": "visual",
+            "entityId": "station-display",
+            "to": {
+              "alpha": 1,
+              "dimness": 0.24,
+              "forgetfulness": 0.46
+            },
+            "delay": 0.24,
+            "duration": 0.7
+          }
+        ]
+      },
+      {
+        "id": "bell-third",
+        "spaceId": "night-bus",
+        "triggerId": "stop-bell",
+        "requiresBeatId": "bell-second",
+        "duration": 1.35,
+        "startMessage": "铃声在空车厢里显得很远。",
+        "doneMessage": "海水几乎与窗沿齐平了。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bell_third",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.68,
+              "pressAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.16
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.34,
+              "pressAmount": 0.28
+            },
+            "delay": 0.18,
+            "duration": 0.5
+          },
+          {
+            "type": "visual",
+            "entityId": "outside-window-band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.73,
+              "platformAlpha": 0.18,
+              "glassGlow": 0.58
+            },
+            "delay": 0.08,
+            "duration": 1.02
+          },
+          {
+            "type": "visual",
+            "entityId": "station-display",
+            "to": {
+              "alpha": 1,
+              "dimness": 0.42,
+              "forgetfulness": 0.72
+            },
+            "delay": 0.26,
+            "duration": 0.72
+          },
+          {
+            "type": "message",
+            "message": "司机一直没有回头。",
+            "at": 0.76
+          }
+        ]
+      },
+      {
+        "id": "bell-last",
+        "spaceId": "night-bus",
+        "triggerId": "stop-bell",
+        "requiresBeatId": "bell-third",
+        "duration": 1.8,
+        "startMessage": "你最后一次按下停车铃。",
+        "doneMessage": "车厢灯熄灭了，远处只剩一个小站台还亮着。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bell_last",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.82,
+              "pressAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.14
+          },
+          {
+            "type": "visual",
+            "entityId": "stop-bell",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.2,
+              "pressAmount": 0.18
+            },
+            "delay": 0.18,
+            "duration": 0.52
+          },
+          {
+            "type": "visual",
+            "entityId": "outside-window-band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.92,
+              "platformAlpha": 1,
+              "glassGlow": 0.86
+            },
+            "delay": 0.04,
+            "duration": 1.28
+          },
+          {
+            "type": "visual",
+            "entityId": "station-display",
+            "to": {
+              "alpha": 0.38,
+              "dimness": 0.8,
+              "forgetfulness": 1
+            },
+            "delay": 0.24,
+            "duration": 0.7
+          },
+          {
+            "type": "visual",
+            "entityId": "cabin-darkness",
+            "to": {
+              "alpha": 0.78
+            },
+            "delay": 0.38,
+            "duration": 0.82
+          },
+          {
+            "type": "message",
+            "message": "水光已经贴住整面车窗。",
+            "at": 1.1
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-bundle-night-bus-sea-window-rootfix-extension\",\n  visualDrawers: {\n    busInterior: ({ ctx, rect, visual, helpers }) => {\n      const x = rect.x;\n      const y = rect.y;\n      const w = rect.width;\n      const h = rect.height;\n      helpers.fillRect(ctx, rect, \"#0f172a\", visual.alpha ?? 1);\n      helpers.fillRect(ctx, { x: x, y: y + 314, width: w, height: 146 }, \"#111827\", 0.96);\n      helpers.fillRect(ctx, { x: x, y: y + 460, width: w, height: 80 }, \"#1f2937\", 1);\n      helpers.fillRect(ctx, { x: x + 72, y: y + 64, width: w - 144, height: 12 }, \"#334155\", 0.95);\n      helpers.fillRect(ctx, { x: x + 84, y: y + 74, width: w - 168, height: 10 }, \"#64748b\", 0.28);\n      helpers.fillRect(ctx, { x: x + 156, y: y + 86, width: 10, height: 228 }, \"#475569\", 0.95);\n      helpers.fillRect(ctx, { x: x + 624, y: y + 86, width: 10, height: 228 }, \"#475569\", 0.95);\n      helpers.fillRect(ctx, { x: x + 1086, y: y + 86, width: 10, height: 228 }, \"#475569\", 0.95);\n      helpers.fillRect(ctx, { x: x + 1024, y: y + 96, width: 56, height: 218 }, \"#0b1220\", 0.92);\n      helpers.strokeRect(ctx, { x: x + 1024, y: y + 96, width: 56, height: 218 }, \"#64748b\", 2);\n      helpers.fillRect(ctx, { x: x + 64, y: y + 330, width: 136, height: 58 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 64, y: y + 388, width: 136, height: 26 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 232, y: y + 336, width: 92, height: 46 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 232, y: y + 382, width: 92, height: 22 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 384, y: y + 336, width: 92, height: 46 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 384, y: y + 382, width: 92, height: 22 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 536, y: y + 336, width: 92, height: 46 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 536, y: y + 382, width: 92, height: 22 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 688, y: y + 336, width: 92, height: 46 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 688, y: y + 382, width: 92, height: 22 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 840, y: y + 336, width: 92, height: 46 }, \"#1e293b\", 1);\n      helpers.fillRect(ctx, { x: x + 840, y: y + 382, width: 92, height: 22 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: x + 188, y: y + 88, width: 888, height: 226 }, \"#93c5fd\", 0.04);\n      helpers.strokeRect(ctx, { x: x + 188, y: y + 88, width: 888, height: 226 }, \"#64748b\", 4);\n      helpers.line(ctx, x + 484, y + 88, x + 484, y + 314, \"#94a3b8\", 3, 0.45);\n      helpers.line(ctx, x + 778, y + 88, x + 778, y + 314, \"#94a3b8\", 3, 0.45);\n      helpers.line(ctx, x + 84, y + 448, x + 1198, y + 448, \"#64748b\", 2, 0.45);\n      return true;\n    },\n    seaWindowBand: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha ?? 1;\n      const seaLevel = visual.seaLevel ?? 0.18;\n      const glassGlow = visual.glassGlow ?? 0.18;\n      const platformAlpha = visual.platformAlpha ?? 0;\n      const wave = Math.sin(time * 0.7) * 4;\n      const seaTop = rect.y + rect.height * (1 - seaLevel) + wave;\n      helpers.fillRect(ctx, rect, \"#020617\", a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, \"#0f172a\", 0.35 * a);\n      helpers.fillRect(ctx, { x: rect.x, y: seaTop, width: rect.width, height: rect.y + rect.height - seaTop }, \"#0f3a5d\", 0.82 * a);\n      helpers.fillRect(ctx, { x: rect.x, y: seaTop + 10, width: rect.width, height: rect.y + rect.height - seaTop - 10 }, \"#164e63\", 0.46 * a);\n      helpers.line(ctx, rect.x, seaTop, rect.x + rect.width, seaTop, \"#9bd6ff\", 3, 0.55 * a);\n      helpers.line(ctx, rect.x, seaTop + 18, rect.x + rect.width, seaTop + 24, \"#7dd3fc\", 2, 0.24 * a);\n      helpers.line(ctx, rect.x, seaTop + 44, rect.x + rect.width, seaTop + 36, \"#7dd3fc\", 2, 0.16 * a);\n      const drift1 = ((time * 46) % (rect.width + 120)) - 120;\n      const drift2 = ((time * 46 + 280) % (rect.width + 120)) - 120;\n      const drift3 = ((time * 46 + 560) % (rect.width + 120)) - 120;\n      const buoyY1 = rect.y + rect.height * 0.42 + Math.sin(time * 0.9) * 3;\n      const buoyY2 = rect.y + rect.height * 0.48 + Math.sin(time * 0.9 + 1.2) * 4;\n      const buoyY3 = rect.y + rect.height * 0.38 + Math.sin(time * 0.9 + 2.3) * 2;\n      helpers.line(ctx, rect.x + rect.width - drift1, buoyY1 - 18, rect.x + rect.width - drift1, buoyY1 + 26, \"#f8fafc\", 2, 0.38 * a);\n      helpers.fillCircle(ctx, rect.x + rect.width - drift1, buoyY1 - 20, 6, \"#fde68a\", 0.7 * a);\n      helpers.line(ctx, rect.x + rect.width - drift2, buoyY2 - 22, rect.x + rect.width - drift2, buoyY2 + 28, \"#f8fafc\", 2, 0.34 * a);\n      helpers.fillCircle(ctx, rect.x + rect.width - drift2, buoyY2 - 24, 5, \"#fde68a\", 0.64 * a);\n      helpers.line(ctx, rect.x + rect.width - drift3, buoyY3 - 16, rect.x + rect.width - drift3, buoyY3 + 24, \"#f8fafc\", 2, 0.28 * a);\n      helpers.fillCircle(ctx, rect.x + rect.width - drift3, buoyY3 - 18, 4, \"#fde68a\", 0.56 * a);\n      const platX = rect.x + rect.width * 0.82;\n      const platY = rect.y + rect.height * 0.62;\n      helpers.fillRect(ctx, { x: platX, y: platY, width: 128, height: 8 }, \"#94a3b8\", 0.12 * platformAlpha);\n      helpers.fillRect(ctx, { x: platX + 46, y: platY - 54, width: 8, height: 54 }, \"#e2e8f0\", 0.72 * platformAlpha);\n      helpers.fillRect(ctx, { x: platX + 34, y: platY - 64, width: 32, height: 12 }, \"#f8fafc\", 0.92 * platformAlpha);\n      helpers.fillRect(ctx, { x: platX + 28, y: platY - 58, width: 44, height: 4 }, \"#fef08a\", 0.85 * platformAlpha);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, \"#c4f1ff\", glassGlow * 0.18);\n      helpers.line(ctx, rect.x, rect.y + 20, rect.x + rect.width, rect.y + 8, \"#dbeafe\", 2, 0.12 + glassGlow * 0.18);\n      helpers.line(ctx, rect.x, rect.y + rect.height - 28, rect.x + rect.width, rect.y + rect.height - 12, \"#dbeafe\", 2, 0.08 + glassGlow * 0.12);\n      return true;\n    },\n    stopBell: ({ ctx, rect, visual, time, helpers }) => {\n      const glow = visual.glowAlpha ?? 0.12;\n      const press = visual.pressAmount ?? 0;\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y - 24, rect.x + rect.width * 0.5, rect.y + 8, \"#94a3b8\", 3, 0.9);\n      helpers.fillRect(ctx, { x: rect.x + 8, y: rect.y + 10 + press * 3, width: rect.width - 16, height: rect.height - 12 }, \"#7c2d12\", 1);\n      helpers.strokeRect(ctx, { x: rect.x + 8, y: rect.y + 10 + press * 3, width: rect.width - 16, height: rect.height - 12 }, \"#fdba74\", 2);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5 + 6 + press * 3, 8, \"#fb7185\", 0.9);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5 + 6 + press * 3, 18 + Math.sin(time * 6) * 1.5, \"#fca5a5\", glow);\n      return true;\n    },\n    stationDisplay: ({ ctx, rect, visual, time, helpers }) => {\n      const dim = visual.dimness ?? 0.1;\n      const forget = visual.forgetfulness ?? 0.2;\n      const alpha = visual.alpha ?? 1;\n      helpers.fillRect(ctx, rect, \"#111827\", alpha);\n      helpers.strokeRect(ctx, rect, \"#475569\", 2);\n      helpers.fillRect(ctx, { x: rect.x + 8, y: rect.y + 8, width: rect.width - 16, height: rect.height - 16 }, \"#052e16\", 0.9 * alpha);\n      const flicker = 0.72 + Math.sin(time * 7.5) * 0.08;\n      helpers.fillRect(ctx, { x: rect.x + 16, y: rect.y + 13, width: 22, height: 8 }, \"#86efac\", (1 - dim) * flicker * 0.9 * alpha);\n      helpers.fillRect(ctx, { x: rect.x + 44, y: rect.y + 13, width: 12 + forget * 12, height: 8 }, \"#86efac\", (0.88 - dim * 0.5) * alpha);\n      helpers.fillRect(ctx, { x: rect.x + 62, y: rect.y + 13, width: 18 - forget * 10, height: 8 }, \"#86efac\", Math.max(0.08, 0.82 - forget) * alpha);\n      helpers.fillRect(ctx, { x: rect.x + 92, y: rect.y + 13, width: 28, height: 8 }, \"#86efac\", (0.76 - dim * 0.5) * alpha);\n      helpers.fillRect(ctx, { x: rect.x + 126, y: rect.y + 13, width: 10 + Math.sin(time * 3.2) * 2, height: 8 }, \"#86efac\", (0.68 - dim * 0.4) * alpha);\n      helpers.fillRect(ctx, { x: rect.x + 146, y: rect.y + 13, width: 24 - forget * 12, height: 8 }, \"#86efac\", Math.max(0.06, 0.62 - forget * 0.5) * alpha);\n      return true;\n    },\n    driverSilhouette: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + 28, 18, \"#0f172a\", visual.alpha ?? 1);\n      helpers.fillRect(ctx, { x: rect.x + 20, y: rect.y + 46, width: rect.width - 30, height: rect.height - 46 }, \"#0f172a\", visual.alpha ?? 1);\n      helpers.line(ctx, rect.x + rect.width * 0.4, rect.y + 74, rect.x - 12, rect.y + 98, \"#0f172a\", 5, 1);\n      return true;\n    },\n    cabinDarkness: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#020617\", visual.alpha ?? 0);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

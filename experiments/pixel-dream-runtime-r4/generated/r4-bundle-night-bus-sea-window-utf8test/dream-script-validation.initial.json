@@ -1,0 +1,33 @@
+{
+  "errors": [
+    "beat ring-once visual.to.ringStage is not a supported visual field",
+    "beat ring-once visual.to.seaLevel is not a supported visual field",
+    "beat ring-once visual.to.darkness is not a supported visual field",
+    "beat ring-once visual.to.platformAlpha is not a supported visual field",
+    "beat ring-once visual.to.buoyGlow is not a supported visual field",
+    "beat ring-twice visual.to.ringStage is not a supported visual field",
+    "beat ring-twice visual.to.seaLevel is not a supported visual field",
+    "beat ring-twice visual.to.darkness is not a supported visual field",
+    "beat ring-twice visual.to.platformAlpha is not a supported visual field",
+    "beat ring-twice visual.to.buoyGlow is not a supported visual field",
+    "beat ring-thrice visual.to.ringStage is not a supported visual field",
+    "beat ring-thrice visual.to.brightness is not a supported visual field",
+    "beat ring-thrice visual.to.seaLevel is not a supported visual field",
+    "beat ring-thrice visual.to.darkness is not a supported visual field",
+    "beat ring-thrice visual.to.platformAlpha is not a supported visual field",
+    "beat ring-thrice visual.to.buoyGlow is not a supported visual field"
+  ],
+  "warnings": [
+    "beat ring-once trigger bell_button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat ring-twice trigger bell_button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat ring-thrice trigger bell_button sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "night-bus-cabin.bus_window_band has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.ceiling_lamp_strip has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.overhead_rail has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.pole_left has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.pole_mid has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.driver_figure has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.bell_button has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.front_glass_edge has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "id": "r4-bundle-school-moon-swing-aperturetest",
+  "title": "操场中央的月亮秋千",
+  "initialMessage": "夜里回到小学操场。教学楼一片漆黑，只有中央的秋千还在慢慢晃，月亮像一盏圆灯吊在上面。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 180,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-playground",
+      "playerStart": {
+        "x": 180,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "school_building",
+          "rect": {
+            "x": 40,
+            "y": 142,
+            "width": 430,
+            "height": 170
+          },
+          "visual": {
+            "type": "schoolBlock",
+            "alpha": 1
+          },
+          "layer": "far",
+          "parallax": 0.22
+        },
+        {
+          "id": "gym_front",
+          "rect": {
+            "x": 962,
+            "y": 146,
+            "width": 250,
+            "height": 220
+          },
+          "visual": {
+            "type": "gymFrontComposite",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0
+          },
+          "layer": "far",
+          "parallax": 0.3
+        },
+        {
+          "id": "track_base",
+          "rect": {
+            "x": 140,
+            "y": 296,
+            "width": 980,
+            "height": 146
+          },
+          "visual": {
+            "type": "trackBase",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "swing_moon",
+          "rect": {
+            "x": 500,
+            "y": 102,
+            "width": 250,
+            "height": 290
+          },
+          "visual": {
+            "type": "swingMoonRig",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "track_ripple",
+          "rect": {
+            "x": 118,
+            "y": 276,
+            "width": 1020,
+            "height": 180
+          },
+          "visual": {
+            "type": "trackRippleField",
+            "alpha": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_1",
+          "rect": {
+            "x": 650,
+            "y": 424,
+            "width": 126,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_2",
+          "rect": {
+            "x": 760,
+            "y": 384,
+            "width": 126,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_3",
+          "rect": {
+            "x": 872,
+            "y": 344,
+            "width": 126,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_4",
+          "rect": {
+            "x": 986,
+            "y": 304,
+            "width": 126,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "high_shadow_landing",
+          "rect": {
+            "x": 974,
+            "y": 276,
+            "width": 150,
+            "height": 30
+          },
+          "visual": {
+            "type": "highShadowLanding",
+            "alpha": 0,
+            "activeGlow": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "push-the-moon-swing",
+      "spaceId": "night-playground",
+      "triggerId": "swing_moon",
+      "duration": 2.2,
+      "startMessage": "你伸手推了秋千一下，吊着的月亮灯向前荡去。",
+      "doneMessage": "月亮越摆越高，地上的影子被拉长成可以踩上的黑色台阶。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "swing_pushed",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_1",
+          "to": {
+            "alpha": 0.96
+          },
+          "delay": 0.22,
+          "duration": 0.32
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_1",
+          "at": 0.46
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_2",
+          "to": {
+            "alpha": 0.96
+          },
+          "delay": 0.42,
+          "duration": 0.32
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_2",
+          "at": 0.66
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_3",
+          "to": {
+            "alpha": 0.96
+          },
+          "delay": 0.62,
+          "duration": 0.32
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_3",
+          "at": 0.86
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_4",
+          "to": {
+            "alpha": 0.96
+          },
+          "delay": 0.82,
+          "duration": 0.34
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_4",
+          "at": 1.08
+        },
+        {
+          "type": "visual",
+          "entityId": "high_shadow_landing",
+          "to": {
+            "alpha": 0.98,
+            "activeGlow": 0.35
+          },
+          "delay": 0.96,
+          "duration": 0.36
+        },
+        {
+          "type": "message",
+          "message": "黑影一级一级抬起，像从地上长出来。",
+          "at": 1.18
+        }
+      ]
+    },
+    {
+      "id": "reach-the-high-shadow",
+      "spaceId": "night-playground",
+      "triggerId": "high_shadow_landing",
+      "requiresBeatId": "push-the-moon-swing",
+      "duration": 2,
+      "startMessage": "你走到高处，脚下的操场忽然像水面一样轻轻转动。",
+      "doneMessage": "远处体育馆的门自己打开，里面照出一片像白天一样的光。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "track_awake",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "high_shadow_landing",
+          "to": {
+            "alpha": 1,
+            "activeGlow": 1
+          },
+          "delay": 0,
+          "duration": 0.35
+        },
+        {
+          "type": "visual",
+          "entityId": "track_ripple",
+          "to": {
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "setFlag",
+          "flag": "gym_open",
+          "at": 0.18
+        },
+        {
+          "type": "visual",
+          "entityId": "gym_front",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0.18,
+          "duration": 1.2
+        },
+        {
+          "type": "message",
+          "message": "跑道线绕着你缓缓旋开，像把夜色搅成了白天。",
+          "at": 0.86
+        }
+      ]
+    }
+  ]
+}

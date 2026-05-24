@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "warnings": [
+    "classroom-rear-wall uses unsupported visual type classroomInterior; canvas backend will fall back to a rectangle",
+    "blackboard uses unsupported visual type chalkboardMusic; canvas backend will fall back to a rectangle",
+    "stacked-chairs uses unsupported visual type stackedChairs; canvas backend will fall back to a rectangle",
+    "windows uses unsupported visual type tallWindows; canvas backend will fall back to a rectangle",
+    "playground-stage-up uses unsupported visual type playgroundStage; canvas backend will fall back to a rectangle",
+    "piano uses unsupported visual type uprightPiano; canvas backend will fall back to a rectangle",
+    "piano-listen-zone uses unsupported visual type invisibleTrigger; canvas backend will fall back to a rectangle",
+    "piano-touch-zone uses unsupported visual type invisibleTrigger; canvas backend will fall back to a rectangle",
+    "key-1 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "key-2 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "key-3 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "key-4 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "key-5 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "key-6 uses unsupported visual type pianoKeyStep; canvas backend will fall back to a rectangle",
+    "top-step-trigger uses unsupported visual type invisibleTrigger; canvas backend will fall back to a rectangle",
+    "timeline through-the-window-view has events but no visible or physical track",
+    "scene music-classroom has triggers but no visible trigger object",
+    "piano-listen-zone is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay",
+    "night-sky uses unsupported visual type outsideNight; canvas backend will fall back to a rectangle",
+    "quiet-stage-platform uses unsupported visual type quietStagePlatform; canvas backend will fall back to a rectangle",
+    "school-exterior uses unsupported visual type schoolExterior; canvas backend will fall back to a rectangle",
+    "scene playground-stage has no trigger",
+    "scene playground-stage has no timelines",
+    "scene playground-stage is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

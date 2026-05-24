@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "warnings": [
+    "bus_window_band uses unsupported visual type busWindowSeaScene; canvas backend will fall back to a rectangle",
+    "ceiling_lamp_strip uses unsupported visual type ceilingLampStrip; canvas backend will fall back to a rectangle",
+    "overhead_rail uses unsupported visual type handrailBar; canvas backend will fall back to a rectangle",
+    "pole_left uses unsupported visual type verticalPole; canvas backend will fall back to a rectangle",
+    "pole_mid uses unsupported visual type verticalPole; canvas backend will fall back to a rectangle",
+    "rear_seat uses unsupported visual type busSeatBench; canvas backend will fall back to a rectangle",
+    "side_seat uses unsupported visual type busSeatBench; canvas backend will fall back to a rectangle",
+    "driver_figure uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "bell_button uses unsupported visual type busBell; canvas backend will fall back to a rectangle",
+    "bell_cord uses unsupported visual type hangingBellCord; canvas backend will fall back to a rectangle",
+    "front_glass_edge uses unsupported visual type foregroundEdge; canvas backend will fall back to a rectangle",
+    "timeline ring-once has events but no visible or physical track",
+    "timeline ring-twice has events but no visible or physical track",
+    "timeline ring-thrice has events but no visible or physical track",
+    "scene night-bus-cabin has trigger timelines but no visible/physical motion tracks",
+    "scene night-bus-cabin has very little motion for its interaction count",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

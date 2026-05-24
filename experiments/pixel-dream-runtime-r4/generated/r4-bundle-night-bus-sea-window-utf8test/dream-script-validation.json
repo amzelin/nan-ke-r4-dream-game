@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "warnings": [
+    "night-bus-cabin.bus_window_band has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.ceiling_lamp_strip has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.overhead_rail has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.pole_left has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.pole_mid has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.driver_figure has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.bell_button has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.bell_cord has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.front_glass_edge has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

@@ -20,6 +20,9 @@ storage/local/**
 
 *.log
 
+# R4 local LLM draft outputs. Promote selected drafts explicitly with git add -f.
+experiments/pixel-dream-runtime-r4/generated/r4-dream-script-*/
+
 # Local reference binaries are not needed in source control and may exceed GitHub limits.
 reference/**/*.zip
 即梦参考文件/**/*.docx

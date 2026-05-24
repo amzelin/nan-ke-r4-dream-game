@@ -1,0 +1,7 @@
+{
+  "errors": [],
+  "warnings": [
+    "studio.camera-shutter-handle is a small low-level object; avoid using it as the only interaction anchor",
+    "darkroom.paper-tail-tab is a small low-level object; avoid using it as the only interaction anchor"
+  ]
+}

@@ -81,7 +81,7 @@ function resolveVerticalCollision(world, player, previous, solid) {
     }
   }
 
-  if (falling && previousBottom <= top + 10) {
+  if (falling && (previousBottom <= top + 10 || previous.y < top)) {
     player.transform.y = top - player.transform.height;
     body.vy = 0;
     body.grounded = true;

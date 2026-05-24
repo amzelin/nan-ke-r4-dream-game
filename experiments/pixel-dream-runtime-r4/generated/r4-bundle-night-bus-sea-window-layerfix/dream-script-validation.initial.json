@@ -1,0 +1,9 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat bell-first trigger stop_bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat bell-second trigger stop_bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat bell-final trigger stop_bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "night-bus.driver has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

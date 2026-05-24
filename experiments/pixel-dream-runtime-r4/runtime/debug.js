@@ -8,14 +8,16 @@ export function buildDebugPrimitives(world) {
         type: "body",
         id: entity.id,
         rect: entity.transform,
+        entity,
         color: entity.body.type === "one_way_platform" ? "#22c55e" : "#facc15",
       });
     }
-    if (entity.trigger) {
+    if (entity.trigger || Array.isArray(entity.triggers)) {
       primitives.push({
         type: "trigger",
         id: entity.id,
         rect: entity.transform,
+        entity,
         color: "#38bdf8",
       });
     }
@@ -31,4 +33,3 @@ export function buildDebugPrimitives(world) {
   }
   return primitives;
 }
-

@@ -1,0 +1,13 @@
+{
+  "errors": [
+    "beat reach_shadow_top visual.to.rippleAlpha is not a supported visual field"
+  ],
+  "warnings": [
+    "playground_night.school_building has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "playground_night.track_field has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "playground_night.swing_rig has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "playground_night.gym_facade has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "gym_threshold.gym_threshold_view has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "gym_threshold.threshold_floor has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

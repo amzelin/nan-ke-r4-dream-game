@@ -1,0 +1,20 @@
+{
+  "errors": [],
+  "warnings": [
+    "studio-window uses unsupported visual type silentRainWindow; canvas backend will fall back to a rectangle",
+    "photo-wall uses unsupported visual type bowedPhotoWall; canvas backend will fall back to a rectangle",
+    "camera uses unsupported visual type counterCamera; canvas backend will fall back to a rectangle",
+    "camera-trigger uses unsupported visual type triggerGlyph; canvas backend will fall back to a rectangle",
+    "rain-spill uses unsupported visual type rainSpill; canvas backend will fall back to a rectangle",
+    "red-door uses unsupported visual type redLightDoor; canvas backend will fall back to a rectangle",
+    "red-door-trigger uses unsupported visual type triggerGlyph; canvas backend will fall back to a rectangle",
+    "scene midnight-studio has triggers but no visible trigger object",
+    "camera-trigger is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay",
+    "darkroom-glow uses unsupported visual type darkroomGlow; canvas backend will fall back to a rectangle",
+    "sink-counter uses unsupported visual type sinkCounter; canvas backend will fall back to a rectangle",
+    "develop-tray uses unsupported visual type developTray; canvas backend will fall back to a rectangle",
+    "paper-door uses unsupported visual type blankPaperDoor; canvas backend will fall back to a rectangle",
+    "paper-door-trigger uses unsupported visual type triggerGlyph; canvas backend will fall back to a rectangle",
+    "scene darkroom has triggers but no visible trigger object"
+  ]
+}

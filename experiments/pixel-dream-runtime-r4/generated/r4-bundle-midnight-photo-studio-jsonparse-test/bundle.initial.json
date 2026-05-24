@@ -1,0 +1,459 @@
+{
+  "dreamScript": {
+    "id": "r4-bundle-midnight-photo-studio-jsonparse-test",
+    "title": "午夜旧照相馆",
+    "initialMessage": "午夜才开门的旧照相馆里，镜头正对着你，整面旧照片墙却都低着头。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "lobby",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "lobby-flash",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 540
+            },
+            "visual": {
+              "type": "roomFlash",
+              "alpha": 0
+            },
+            "layer": "effect",
+            "parallax": 0
+          },
+          {
+            "id": "lobby-photo-wall",
+            "rect": {
+              "x": 780,
+              "y": 78,
+              "width": 390,
+              "height": 270
+            },
+            "visual": {
+              "type": "oldPhotoWall",
+              "alpha": 1,
+              "headLift": 0,
+              "rainAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "lobby-counter",
+            "rect": {
+              "x": 420,
+              "y": 338,
+              "width": 270,
+              "height": 110
+            },
+            "visual": {
+              "type": "counterDesk",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "lobby-darkroom-door",
+            "rect": {
+              "x": 492,
+              "y": 188,
+              "width": 136,
+              "height": 150
+            },
+            "visual": {
+              "type": "darkroomDoor",
+              "alpha": 0,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "lobby-camera",
+            "rect": {
+              "x": 170,
+              "y": 298,
+              "width": 116,
+              "height": 150
+            },
+            "visual": {
+              "type": "cameraRig",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "darkroom",
+        "playerStart": {
+          "x": 140,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#16070b",
+            "ground": "#24161b",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#24161b",
+            "highlight": "#6b7280"
+          }
+        },
+        "entities": [
+          {
+            "id": "darkroom-shell",
+            "rect": {
+              "x": 70,
+              "y": 58,
+              "width": 1140,
+              "height": 350
+            },
+            "visual": {
+              "type": "darkroomShell",
+              "alpha": 1,
+              "emptyAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "darkroom-safelight",
+            "rect": {
+              "x": 975,
+              "y": 84,
+              "width": 78,
+              "height": 78
+            },
+            "visual": {
+              "type": "safelight",
+              "alpha": 1
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "darkroom-line",
+            "rect": {
+              "x": 248,
+              "y": 118,
+              "width": 520,
+              "height": 26
+            },
+            "visual": {
+              "type": "dryingLine",
+              "alpha": 1
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "darkroom-rope",
+            "rect": {
+              "x": 706,
+              "y": 122,
+              "width": 28,
+              "height": 220
+            },
+            "visual": {
+              "type": "pullRope",
+              "alpha": 1,
+              "pullAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "darkroom-paper-door",
+            "rect": {
+              "x": 382,
+              "y": 148,
+              "width": 188,
+              "height": 246
+            },
+            "visual": {
+              "type": "photoPaperDoor",
+              "alpha": 1,
+              "developAmount": 0,
+              "silhouetteAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "darkroom-wash",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 540
+            },
+            "visual": {
+              "type": "whiteWash",
+              "alpha": 0
+            },
+            "layer": "effect",
+            "parallax": 0
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "camera-flash",
+        "spaceId": "lobby",
+        "triggerId": "lobby-camera",
+        "duration": 2.2,
+        "startMessage": "你按下快门。",
+        "doneMessage": "强光退去后，照片墙里的人慢慢抬起了头，柜台后浮出一扇门。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "camera_flash_started",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "lobby-flash",
+            "to": {
+              "alpha": 1
+            },
+            "delay": 0,
+            "duration": 0.12
+          },
+          {
+            "type": "visual",
+            "entityId": "lobby-flash",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.16,
+            "duration": 0.5
+          },
+          {
+            "type": "visual",
+            "entityId": "lobby-photo-wall",
+            "to": {
+              "headLift": 1,
+              "rainAmount": 1
+            },
+            "delay": 0.18,
+            "duration": 1.6
+          },
+          {
+            "type": "visual",
+            "entityId": "lobby-darkroom-door",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1
+            },
+            "delay": 0.8,
+            "duration": 1
+          },
+          {
+            "type": "message",
+            "message": "旧照片的边缘开始滴下雨水。",
+            "at": 1.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "lobby_revealed",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "id": "enter-darkroom",
+        "spaceId": "lobby",
+        "triggerId": "lobby-darkroom-door",
+        "requiresBeatId": "camera-flash",
+        "duration": 1,
+        "startMessage": "你翻过柜台，推门进去。",
+        "doneMessage": "暗房里只有很低的红灯。",
+        "changes": [
+          {
+            "type": "switchSpace",
+            "spaceId": "darkroom",
+            "message": "门后是一间潮湿发冷的暗房。",
+            "at": 0.6
+          }
+        ]
+      },
+      {
+        "id": "develop-paper",
+        "spaceId": "darkroom",
+        "triggerId": "darkroom-rope",
+        "requiresBeatId": "enter-darkroom",
+        "duration": 2.5,
+        "startMessage": "你拉动显影绳。",
+        "doneMessage": "空白相纸里显出一扇门，门中站着你的剪影。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "paper_develop_started",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-rope",
+            "to": {
+              "pullAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.55
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-paper-door",
+            "to": {
+              "developAmount": 1,
+              "silhouetteAmount": 1
+            },
+            "delay": 0.25,
+            "duration": 1.9
+          },
+          {
+            "type": "message",
+            "message": "像水里的影子一样，门先出现，随后才是你。",
+            "at": 1.6
+          },
+          {
+            "type": "setFlag",
+            "flag": "paper_ready",
+            "at": 2.3
+          }
+        ]
+      },
+      {
+        "id": "touch-paper-door",
+        "spaceId": "darkroom",
+        "triggerId": "darkroom-paper-door",
+        "requiresBeatId": "develop-paper",
+        "duration": 2.4,
+        "startMessage": "你伸手碰那张显影完成的门。",
+        "doneMessage": "白光退尽后，暗房像被冲洗过一样空了。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "wash_started",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-wash",
+            "to": {
+              "alpha": 1
+            },
+            "delay": 0.15,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-shell",
+            "to": {
+              "emptyAmount": 1
+            },
+            "delay": 0.45,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-paper-door",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.55,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-rope",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.65,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-line",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.7,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "darkroom-safelight",
+            "to": {
+              "alpha": 0.2
+            },
+            "delay": 0.6,
+            "duration": 1
+          },
+          {
+            "type": "message",
+            "message": "房间里的器物一件件失去影像。",
+            "at": 1.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "room_emptied",
+            "at": 2.1
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-bundle-midnight-photo-studio-jsonparse-test-extension\",\n  visualDrawers: {\n    roomFlash: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      if (a <= 0.001) return true;\n      helpers.fillRect(ctx, rect, \"#ffffff\", a);\n      return true;\n    },\n    whiteWash: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      if (a <= 0.001) return true;\n      helpers.fillRect(ctx, rect, \"#ffffff\", a);\n      if (a > 0.2) {\n        helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.04, y: rect.y + rect.height * 0.06, width: rect.width * 0.92, height: rect.height * 0.88 }, \"#f3f4f6\", 2);\n      }\n      return true;\n    },\n    cameraRig: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const body = { x: rect.x + rect.width * 0.24, y: rect.y + rect.height * 0.16, width: rect.width * 0.52, height: rect.height * 0.28 };\n      const lensCx = rect.x + rect.width * 0.5;\n      const lensCy = rect.y + rect.height * 0.31;\n      helpers.fillRect(ctx, body, \"#1f2937\", a);\n      helpers.strokeRect(ctx, body, \"#9ca3af\", 2);\n      helpers.fillCircle(ctx, lensCx, lensCy, rect.width * 0.12, \"#0f172a\", a);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.35, y: rect.y + rect.height * 0.06, width: rect.width * 0.08, height: rect.height * 0.08 }, \"#d1d5db\", 2);\n      helpers.line(ctx, rect.x + rect.width * 0.38, rect.y + rect.height * 0.44, rect.x + rect.width * 0.18, rect.y + rect.height * 0.98, \"#6b7280\", 3, a);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.44, rect.x + rect.width * 0.5, rect.y + rect.height * 0.98, \"#6b7280\", 3, a);\n      helpers.line(ctx, rect.x + rect.width * 0.62, rect.y + rect.height * 0.44, rect.x + rect.width * 0.82, rect.y + rect.height * 0.98, \"#6b7280\", 3, a);\n      const glint = helpers.clamp01(helpers.progress({}, 0, \"\", 1, 0));\n      helpers.fillCircle(ctx, lensCx + rect.width * 0.03, lensCy - rect.height * 0.01, rect.width * 0.03, \"#93c5fd\", 0.35 * a + glint * 0);\n      return true;\n    },\n    counterDesk: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, rect, \"#4b3428\", a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.12 }, \"#7c5239\", a);\n      helpers.strokeRect(ctx, rect, \"#2a1a12\", 3);\n      helpers.line(ctx, rect.x + rect.width * 0.34, rect.y + rect.height * 0.12, rect.x + rect.width * 0.34, rect.y + rect.height, \"#2a1a12\", 2, a);\n      helpers.line(ctx, rect.x + rect.width * 0.67, rect.y + rect.height * 0.12, rect.x + rect.width * 0.67, rect.y + rect.height, \"#2a1a12\", 2, a);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.07, y: rect.y + rect.height * 0.28, width: rect.width * 0.18, height: rect.height * 0.22 }, \"#b08968\", 2);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.41, y: rect.y + rect.height * 0.28, width: rect.width * 0.18, height: rect.height * 0.22 }, \"#b08968\", 2);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.74, y: rect.y + rect.height * 0.28, width: rect.width * 0.18, height: rect.height * 0.22 }, \"#b08968\", 2);\n      return true;\n    },\n    darkroomDoor: ({ ctx, rect, visual, helpers }) => {\n      const a = (visual.alpha == null ? 1 : visual.alpha);\n      if (a <= 0.001) return true;\n      const open = visual.openAmount == null ? 0 : visual.openAmount;\n      helpers.fillRect(ctx, rect, \"#2a1a16\", a * 0.95);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.08, width: rect.width * 0.76, height: rect.height * 0.88 }, \"#0b0a0f\", a);\n      helpers.strokeRect(ctx, rect, \"#7f5a46\", 3);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.14, width: rect.width * 0.64, height: rect.height * 0.76 }, \"#12070a\", 0.5 * a + 0.35 * open * a);\n      if (open > 0.01) {\n        helpers.fillRect(ctx, { x: rect.x + rect.width * 0.26, y: rect.y + rect.height * 0.16, width: rect.width * 0.48, height: rect.height * 0.7 }, \"#5b0f16\", 0.45 * open * a);\n      }\n      return true;\n    },\n    oldPhotoWall: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const headLift = visual.headLift == null ? 0 : visual.headLift;\n      const rain = visual.rainAmount == null ? 0 : visual.rainAmount;\n      helpers.fillRect(ctx, rect, \"#2d241f\", a);\n      helpers.strokeRect(ctx, rect, \"#5b4637\", 4);\n      const cols = 4;\n      const rows = 3;\n      const gapX = rect.width * 0.04;\n      const gapY = rect.height * 0.07;\n      const fw = (rect.width - gapX * (cols + 1)) / cols;\n      const fh = (rect.height - gapY * (rows + 1)) / rows;\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const fx = rect.x + gapX + c * (fw + gapX);\n          const fy = rect.y + gapY + r * (fh + gapY);\n          const frame = { x: fx, y: fy, width: fw, height: fh };\n          helpers.fillRect(ctx, frame, \"#d6c2a1\", 0.95 * a);\n          helpers.strokeRect(ctx, frame, \"#4a382d\", 2);\n          const px = fx + fw * 0.18;\n          const py = fy + fh * 0.16;\n          const pw = fw * 0.64;\n          const ph = fh * 0.68;\n          helpers.fillRect(ctx, { x: px, y: py, width: pw, height: ph }, \"#7c7366\", 0.55 * a);\n          const cx = px + pw * 0.5;\n          const torsoTop = py + ph * 0.38;\n          const headBaseY = py + ph * (0.28 - 0.1 * headLift);\n          const headOffsetX = ((r + c) % 2 === 0 ? -1 : 1) * pw * 0.03 * (1 - headLift);\n          helpers.fillCircle(ctx, cx + headOffsetX, headBaseY, Math.min(pw, ph) * 0.12, \"#2b2b2b\", 0.9 * a);\n          helpers.line(ctx, cx, torsoTop, cx, py + ph * 0.75, \"#2b2b2b\", 3, 0.9 * a);\n          helpers.line(ctx, cx, py + ph * 0.52, cx - pw * 0.14, py + ph * 0.68, \"#2b2b2b\", 2, 0.9 * a);\n          helpers.line(ctx, cx, py + ph * 0.52, cx + pw * 0.14, py + ph * 0.68, \"#2b2b2b\", 2, 0.9 * a);\n          if (rain > 0.01) {\n            const drip1 = fh * 0.12 * rain * (0.6 + 0.4 * Math.sin(time * 2 + r + c));\n            const drip2 = fh * 0.09 * rain * (0.6 + 0.4 * Math.sin(time * 2.4 + r * 2 + c));\n            helpers.line(ctx, fx + fw * 0.18, fy + fh, fx + fw * 0.18, fy + fh + drip1, \"#7dd3fc\", 2, 0.55 * rain * a);\n            helpers.line(ctx, fx + fw * 0.82, fy + fh, fx + fw * 0.82, fy + fh + drip2, \"#7dd3fc\", 2, 0.55 * rain * a);\n          }\n        }\n      }\n      return true;\n    },\n    darkroomShell: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const empty = visual.emptyAmount == null ? 0 : visual.emptyAmount;\n      const wallShade = empty > 0.5 ? \"#dadde2\" : \"#2a1116\";\n      const shelfShade = empty > 0.5 ? \"#e5e7eb\" : \"#3b1b21\";\n      helpers.fillRect(ctx, rect, wallShade, a);\n      helpers.strokeRect(ctx, rect, empty > 0.5 ? \"#cbd5e1\" : \"#5c3037\", 3);\n      const table = { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.67, width: rect.width * 0.26, height: rect.height * 0.11 };\n      helpers.fillRect(ctx, table, shelfShade, a * (1 - 0.8 * empty));\n      const tray1 = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.5, width: rect.width * 0.14, height: rect.height * 0.08 };\n      const tray2 = { x: rect.x + rect.width * 0.29, y: rect.y + rect.height * 0.5, width: rect.width * 0.14, height: rect.height * 0.08 };\n      helpers.strokeRect(ctx, tray1, empty > 0.5 ? \"#d1d5db\" : \"#8b5a62\", 2);\n      helpers.strokeRect(ctx, tray2, empty > 0.5 ? \"#d1d5db\" : \"#8b5a62\", 2);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.74, y: rect.y + rect.height * 0.18, width: rect.width * 0.16, height: rect.height * 0.05 }, shelfShade, a * (1 - empty));\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.76, y: rect.y + rect.height * 0.1, width: rect.width * 0.03, height: rect.height * 0.08 }, shelfShade, a * (1 - empty));\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.84, y: rect.y + rect.height * 0.08, width: rect.width * 0.03, height: rect.height * 0.1 }, shelfShade, a * (1 - empty));\n      if (empty > 0.01) {\n        helpers.fillRect(ctx, { x: rect.x + rect.width * 0.04, y: rect.y + rect.height * 0.08, width: rect.width * 0.92, height: rect.height * 0.78 }, \"#ffffff\", 0.18 * empty * a);\n      }\n      return true;\n    },\n    safelight: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const cx = rect.x + rect.width * 0.5;\n      const cy = rect.y + rect.height * 0.5;\n      const pulse = 0.85 + 0.15 * Math.sin(time * 1.5);\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.22, \"#f87171\", a);\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.46, \"#ef4444\", 0.18 * pulse * a);\n      helpers.strokeRect(ctx, rect, \"#7f1d1d\", 2);\n      return true;\n    },\n    dryingLine: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.5, rect.x + rect.width, rect.y + rect.height * 0.38, \"#a8a29e\", 2, a);\n      helpers.line(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * 0.38, rect.x + rect.width * 0.18, rect.y + rect.height * 0.8, \"#a8a29e\", 2, a * 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.52, rect.y + rect.height * 0.41, rect.x + rect.width * 0.52, rect.y + rect.height * 0.78, \"#a8a29e\", 2, a * 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.82, rect.y + rect.height * 0.35, rect.x + rect.width * 0.82, rect.y + rect.height * 0.72, \"#a8a29e\", 2, a * 0.55);\n      return true;\n    },\n    pullRope: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const pull = visual.pullAmount == null ? 0 : visual.pullAmount;\n      const topX = rect.x + rect.width * 0.5;\n      const topY = rect.y;\n      const bottomY = rect.y + rect.height * (0.78 + 0.16 * pull);\n      helpers.line(ctx, topX, topY, topX, bottomY, \"#d6d3d1\", 3, a);\n      helpers.fillCircle(ctx, topX, bottomY + rect.width * 0.2, rect.width * 0.42, \"#6b3f2a\", a);\n      return true;\n    },\n    photoPaperDoor: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const dev = visual.developAmount == null ? 0 : visual.developAmount;\n      const sil = visual.silhouetteAmount == null ? 0 : visual.silhouetteAmount;\n      const sway = 0.01 * Math.sin(time * 1.6);\n      const paper = { x: rect.x + rect.width * sway, y: rect.y, width: rect.width, height: rect.height };\n      helpers.fillRect(ctx, paper, dev > 0.7 ? \"#efe9dc\" : \"#f7f7f3\", a);\n      helpers.strokeRect(ctx, paper, \"#d6d3d1\", 2);\n      if (dev > 0.01) {\n        const stainAlpha = 0.25 * dev * a;\n        helpers.fillRect(ctx, { x: paper.x + paper.width * 0.14, y: paper.y + paper.height * 0.12, width: paper.width * 0.72, height: paper.height * 0.76 }, \"#d6cbb7\", stainAlpha);\n        const door = { x: paper.x + paper.width * 0.34, y: paper.y + paper.height * 0.22, width: paper.width * 0.32, height: paper.height * 0.58 };\n        helpers.strokeRect(ctx, door, \"#4b5563\", 2);\n        helpers.fillRect(ctx, { x: door.x + door.width * 0.08, y: door.y + door.height * 0.06, width: door.width * 0.84, height: door.height * 0.88 }, \"#9ca3af\", 0.18 * dev * a);\n        if (sil > 0.01) {\n          const sx = door.x + door.width * 0.5;\n          const sy = door.y + door.height * 0.36;\n          helpers.fillCircle(ctx, sx, sy, door.width * 0.12, \"#111827\", 0.75 * sil * a);\n          helpers.line(ctx, sx, sy + door.height * 0.08, sx, door.y + door.height * 0.78, \"#111827\", 4, 0.75 * sil * a);\n          helpers.line(ctx, sx, door.y + door.height * 0.54, sx - door.width * 0.16, door.y + door.height * 0.68, \"#111827\", 3, 0.75 * sil * a);\n          helpers.line(ctx, sx, door.y + door.height * 0.54, sx + door.width * 0.16, door.y + door.height * 0.68, \"#111827\", 3, 0.75 * sil * a);\n        }\n      }\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

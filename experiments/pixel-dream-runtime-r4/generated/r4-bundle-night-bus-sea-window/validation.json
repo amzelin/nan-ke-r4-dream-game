@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "bus-frame uses unsupported visual type busInteriorFrame; canvas backend will fall back to a rectangle",
+    "rear-seat uses unsupported visual type rearSeatBench; canvas backend will fall back to a rectangle",
+    "sea-window uses unsupported visual type busSeaWindow; canvas backend will fall back to a rectangle",
+    "driver uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "route-display uses unsupported visual type routeDisplay; canvas backend will fall back to a rectangle",
+    "stop-bell uses unsupported visual type stopBell; canvas backend will fall back to a rectangle",
+    "cabin-light-1 uses unsupported visual type cabinLight; canvas backend will fall back to a rectangle",
+    "cabin-light-2 uses unsupported visual type cabinLight; canvas backend will fall back to a rectangle",
+    "cabin-light-3 uses unsupported visual type cabinLight; canvas backend will fall back to a rectangle",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "id": "r4-bundle-night-bus-sea-window-aperturetest",
+  "title": "夜班公交，海面升高",
+  "initialMessage": "你坐在深夜公交车最后一排。车里几乎没人。右侧长窗外不是城市，而是一片缓慢移动的海。头顶侧边那枚旧停车铃按钮下，垂着一段磨旧的拉绳和把手。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-bus-rear",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "bus-ceiling-strip",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 92
+          },
+          "visual": {
+            "type": "busCeilingStrip",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bus-left-wall",
+          "rect": {
+            "x": 0,
+            "y": 92,
+            "width": 120,
+            "height": 356
+          },
+          "visual": {
+            "type": "busLeftWall",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bus-window",
+          "rect": {
+            "x": 254,
+            "y": 96,
+            "width": 836,
+            "height": 198
+          },
+          "visual": {
+            "type": "busWindowAperture",
+            "alpha": 1
+          },
+          "layer": "far",
+          "parallax": 0.92
+        },
+        {
+          "id": "bus-lower-wall",
+          "rect": {
+            "x": 218,
+            "y": 294,
+            "width": 914,
+            "height": 154
+          },
+          "visual": {
+            "type": "busLowerWall",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "rear-bench",
+          "rect": {
+            "x": 34,
+            "y": 322,
+            "width": 238,
+            "height": 90
+          },
+          "visual": {
+            "type": "busRearBench",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "pole-near",
+          "rect": {
+            "x": 300,
+            "y": 90,
+            "width": 18,
+            "height": 358
+          },
+          "visual": {
+            "type": "busPole",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "pole-mid",
+          "rect": {
+            "x": 620,
+            "y": 90,
+            "width": 18,
+            "height": 358
+          },
+          "visual": {
+            "type": "busPole",
+            "alpha": 0.92
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "front-seats",
+          "rect": {
+            "x": 748,
+            "y": 246,
+            "width": 250,
+            "height": 150
+          },
+          "visual": {
+            "type": "frontSeats",
+            "alpha": 0.9
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "driver-silhouette",
+          "rect": {
+            "x": 1080,
+            "y": 138,
+            "width": 94,
+            "height": 226
+          },
+          "visual": {
+            "type": "busDriver",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bell-button",
+          "rect": {
+            "x": 212,
+            "y": 128,
+            "width": 44,
+            "height": 30
+          },
+          "visual": {
+            "type": "stopBellButton",
+            "alpha": 1,
+            "glowAlpha": 0.28
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bell-cord-handle",
+          "rect": {
+            "x": 220,
+            "y": 128,
+            "width": 28,
+            "height": 260
+          },
+          "visual": {
+            "type": "stopBellCordHandle",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "cabin-light",
+          "rect": {
+            "x": 92,
+            "y": 56,
+            "width": 1032,
+            "height": 30
+          },
+          "visual": {
+            "type": "cabinLight",
+            "alpha": 0.82
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "ring-once",
+      "spaceId": "night-bus-rear",
+      "triggerId": "bell-cord-handle",
+      "duration": 1.6,
+      "startMessage": "你第一次拉下停车铃。",
+      "doneMessage": "报站器吐出一个你已经忘记的站名。窗外海面悄悄高了一点。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "ring1",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "报站器说出一个站名，但你已经想不起它了。",
+          "at": 0.28
+        }
+      ]
+    },
+    {
+      "id": "ring-twice",
+      "spaceId": "night-bus-rear",
+      "triggerId": "bell-cord-handle",
+      "requiresBeatId": "ring-once",
+      "duration": 1.7,
+      "startMessage": "你第二次拉铃。",
+      "doneMessage": "水光已经贴近车窗中部，路灯像浮标一样从玻璃外倒退。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "ring2",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "司机始终没有回头。",
+          "at": 0.62
+        }
+      ]
+    },
+    {
+      "id": "ring-thrice",
+      "spaceId": "night-bus-rear",
+      "triggerId": "bell-cord-handle",
+      "requiresBeatId": "ring-twice",
+      "duration": 2.2,
+      "startMessage": "你第三次拉铃。",
+      "doneMessage": "车厢灯熄灭了。海水几乎贴住整面车窗，远处只剩一个小站台还亮着。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "ring3",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "cabin-light",
+          "to": {
+            "alpha": 0.06
+          },
+          "delay": 0.18,
+          "duration": 1.4
+        },
+        {
+          "type": "message",
+          "message": "前方很远的地方，只剩一个小站台还亮着。",
+          "at": 1.24
+        }
+      ]
+    }
+  ]
+}

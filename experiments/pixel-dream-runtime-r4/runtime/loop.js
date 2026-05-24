@@ -1,9 +1,9 @@
 import { updateCamera } from "./camera.js";
 import { updatePhysics } from "./physics.js";
 import { startTimeline, updateTimelines } from "./timeline.js";
-import { allEntities, getEntity, inflate, intersects, rectOf, setMessage } from "./world.js";
+import { allEntities, getEntity, intersects, rectOf, setMessage } from "./world.js";
 
-export function createGameLoop({ world, input, backend }) {
+export function createGameLoop({ world, input, backend, systems = [] }) {
   let raf = 0;
   let last = performance.now();
   let stopped = false;
@@ -28,6 +28,9 @@ export function createGameLoop({ world, input, backend }) {
 
     updateTimelines(world);
     updatePhysics(world, dt);
+    for (const system of systems) {
+      system(world, dt);
+    }
     updateCamera(world, dt);
     backend.render(world);
 
@@ -46,31 +49,43 @@ export function createGameLoop({ world, input, backend }) {
   };
 }
 
-function handleInteract(world) {
+export function handleInteract(world) {
   const player = getEntity(world, world.spec.player.entityId);
   if (!player) {
     return;
   }
 
-  const playerReach = inflate(rectOf(player), 12);
-  const triggers = allEntities(world).filter((entity) => entity.trigger);
+  const playerReach = interactionReachOf(rectOf(player));
+  const triggers = allEntities(world).filter((entity) => getEntityTriggers(entity).length > 0);
   for (const triggerEntity of triggers) {
-    const trigger = triggerEntity.trigger;
-    if (trigger.requiresTimelineDone && !world.completedTimelines.has(trigger.requiresTimelineDone)) {
-      continue;
-    }
-    if (trigger.requiresFlag && typeof world.flags[trigger.requiresFlag] !== "number") {
-      continue;
-    }
     if (!intersects(playerReach, rectOf(triggerEntity))) {
       continue;
     }
 
-    if (trigger.action === "startTimeline") {
-      const started = startTimeline(world, trigger.timelineId);
-      if (!started && trigger.repeatMessage) {
-        setMessage(world, trigger.repeatMessage);
+    let repeatMessage = "";
+    for (const trigger of getEntityTriggers(triggerEntity)) {
+      if (trigger.requiresTimelineDone && !world.completedTimelines.has(trigger.requiresTimelineDone)) {
+        continue;
       }
+      if (trigger.requiresFlag && typeof world.flags[trigger.requiresFlag] !== "number") {
+        continue;
+      }
+
+      if (trigger.action === "startTimeline") {
+        if (world.activeTimelines.has(trigger.timelineId) || world.completedTimelines.has(trigger.timelineId)) {
+          repeatMessage = trigger.repeatMessage || repeatMessage;
+          continue;
+        }
+        const started = startTimeline(world, trigger.timelineId);
+        if (!started && trigger.repeatMessage) {
+          setMessage(world, trigger.repeatMessage);
+        }
+        return;
+      }
+    }
+
+    if (repeatMessage) {
+      setMessage(world, repeatMessage);
       return;
     }
   }
@@ -78,3 +93,18 @@ function handleInteract(world) {
   setMessage(world, "No runtime trigger here. Debug shows trigger boxes and body boxes.");
 }
 
+function getEntityTriggers(entity) {
+  if (Array.isArray(entity.triggers)) {
+    return entity.triggers;
+  }
+  return entity.trigger ? [entity.trigger] : [];
+}
+
+function interactionReachOf(rect) {
+  return {
+    x: rect.x - 18,
+    y: rect.y - 60,
+    width: rect.width + 36,
+    height: rect.height + 74,
+  };
+}

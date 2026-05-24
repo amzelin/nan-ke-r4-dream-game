@@ -1,0 +1,605 @@
+Repair this PixelDream R4 Dream Script.
+
+Return only one corrected JSON object. No markdown. No comments. No JavaScript.
+
+Do not redesign the runtime and do not output R4GameSpec. Keep the same Dream Script boundary.
+Preserve the user's dream, major spaces, and main dream objects unless changing a small object is required to fix playability.
+
+Fix these authoring blockers:
+- Dream Script error: beat press-shutter visual.to.faceUp is not a supported visual field
+- Dream Script error: beat press-shutter visual.to.rainAlpha is not a supported visual field
+- Dream Script warning: beat press-shutter trigger old-camera sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+
+Supported visual types:
+rect, circle, line, none, classroomBackground, moteField, staffLines, sceneBackdrop,
+buildingRow, rainField, particleField, waterSurface, waterGround, lightBeam, roomInterior, window,
+framedOpening, walkableSurface, streetLamp, personCluster, player, piano, whiteKey, blackKey,
+yard, busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket,
+hangingBell, rainWindow, photoWall, studioCounter, oldCamera, darkroomDoor, darkroomBackdrop, chemicalTrays,
+hangingPhotoStrips, developingRope, photoPaper, photoDoor, filmEdges
+
+Repair priorities:
+- Every required interaction must be naturally reachable through ordinary side-scroller movement, or through a source-connected part that belongs to the dream object.
+- Do not add arbitrary platforms, portals, or right-edge exits.
+- Every interaction beat must produce visible/spatial/physical change, not only messages or flags.
+- If a beat switches to a new space, the arrival space must have either a visible closure response, a readable loop/stasis signal, or a next visible interaction. It must not feel empty after arrival.
+- Keep trigger objects attached to visible dream objects: camera, door, handle, window frame, rope, machine, paper edge, floor threshold, reflection, or another source object.
+- Use only the supported visual types above. If a source object has no exact semantic visual, compose it from rect/circle/line/framedOpening/walkableSurface/lightBeam/particleField or another supported primitive.
+- Keep move.to for transform fields only and visual.to for visual numeric fields only.
+
+Original validation report:
+{
+  "scriptValidation": {
+    "errors": [
+      "beat press-shutter visual.to.faceUp is not a supported visual field",
+      "beat press-shutter visual.to.rainAlpha is not a supported visual field",
+      "beat press-shutter visual.to.rainAlpha is not a supported visual field"
+    ],
+    "warnings": [
+      "beat press-shutter trigger old-camera sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+    ]
+  },
+  "specValidation": null
+}
+
+User dream:
+梦见半夜误入一家旧照相馆。店里没有店员，窗外下着没有声音的雨，墙上挂满老照片。照片里的人一开始都低着头，看不清脸。我走到柜台前，看到一台很旧的相机，镜头正对着我。按下快门时，整个房间闪了一下白光，照片墙里的人全都慢慢抬头看向我，照片边缘开始往地板滴雨，雨水从相纸里流出来。
+
+照相馆右侧出现了一扇暗房门，门缝里透出红光。我走进暗房，里面挂着一排排正在显影的相纸，红光像水一样在地上流。房间尽头有一张空白相纸，我靠近后，相纸慢慢显影成一扇门，门里面还有另一个我把手贴在纸门背后。最后我触碰这扇照片门，门里的白光把暗房、照片和雨一起冲掉。
+
+Current Dream Script JSON:
+{
+  "id": "authoring-proof-midnight-photo-studio-repair3",
+  "title": "Midnight Photo Studio",
+  "initialMessage": "Near midnight, you step into an old photo studio with no clerk, only silent rain beyond the window.",
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "silent-studio",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#14161d",
+          "ground": "#2b2624",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#3a302d",
+          "highlight": "#5a4a44"
+        }
+      },
+      "entities": [
+        {
+          "id": "studio-shell",
+          "rect": {
+            "x": 0,
+            "y": 70,
+            "width": 960,
+            "height": 378
+          },
+          "visual": {
+            "type": "roomInterior",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "silent-rain-window",
+          "rect": {
+            "x": 70,
+            "y": 110,
+            "width": 220,
+            "height": 180
+          },
+          "visual": {
+            "type": "rainWindow",
+            "alpha": 0.9,
+            "rainAlpha": 0.7,
+            "tint": "#8fa3b8"
+          },
+          "layer": "far"
+        },
+        {
+          "id": "photo-wall",
+          "rect": {
+            "x": 315,
+            "y": 95,
+            "width": 350,
+            "height": 210
+          },
+          "visual": {
+            "type": "photoWall",
+            "alpha": 1,
+            "faceUp": 0,
+            "rainAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "studio-counter",
+          "rect": {
+            "x": 380,
+            "y": 338,
+            "width": 220,
+            "height": 110
+          },
+          "visual": {
+            "type": "studioCounter",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "old-camera",
+          "rect": {
+            "x": 455,
+            "y": 278,
+            "width": 86,
+            "height": 60
+          },
+          "visual": {
+            "type": "oldCamera",
+            "alpha": 1,
+            "glowAlpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "darkroom-door",
+          "rect": {
+            "x": 760,
+            "y": 238,
+            "width": 120,
+            "height": 210
+          },
+          "visual": {
+            "type": "darkroomDoor",
+            "alpha": 0.08,
+            "glowAlpha": 0,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "studio-film-edge",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 540
+          },
+          "visual": {
+            "type": "filmEdges",
+            "alpha": 0.2
+          },
+          "layer": "foreground"
+        }
+      ]
+    },
+    {
+      "id": "red-darkroom",
+      "playerStart": {
+        "x": 96,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#120709",
+          "ground": "#2b1115",
+          "horizon": 0.76
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#34161b",
+          "highlight": "#6f2a31"
+        }
+      },
+      "entities": [
+        {
+          "id": "darkroom-shell",
+          "rect": {
+            "x": 0,
+            "y": 70,
+            "width": 960,
+            "height": 378
+          },
+          "visual": {
+            "type": "darkroomBackdrop",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "red-flow",
+          "rect": {
+            "x": 0,
+            "y": 406,
+            "width": 960,
+            "height": 42
+          },
+          "visual": {
+            "type": "waterSurface",
+            "alpha": 0.7,
+            "tint": "#9e2330",
+            "glowAlpha": 0.35
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "developer-trays",
+          "rect": {
+            "x": 110,
+            "y": 360,
+            "width": 190,
+            "height": 56
+          },
+          "visual": {
+            "type": "chemicalTrays",
+            "alpha": 0.9
+          },
+          "layer": "world"
+        },
+        {
+          "id": "developing-rope",
+          "rect": {
+            "x": 120,
+            "y": 130,
+            "width": 650,
+            "height": 28
+          },
+          "visual": {
+            "type": "developingRope",
+            "alpha": 1
+          },
+          "layer": "far"
+        },
+        {
+          "id": "hanging-strips",
+          "rect": {
+            "x": 130,
+            "y": 150,
+            "width": 620,
+            "height": 170
+          },
+          "visual": {
+            "type": "hangingPhotoStrips",
+            "alpha": 1
+          },
+          "layer": "world"
+        },
+        {
+          "id": "paper-door",
+          "rect": {
+            "x": 690,
+            "y": 168,
+            "width": 150,
+            "height": 230
+          },
+          "visual": {
+            "type": "photoDoor",
+            "alpha": 0.35,
+            "openAmount": 0,
+            "glowAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "other-self",
+          "rect": {
+            "x": 718,
+            "y": 195,
+            "width": 94,
+            "height": 170
+          },
+          "visual": {
+            "type": "personCluster",
+            "alpha": 0,
+            "glowAlpha": 0.12
+          },
+          "layer": "far"
+        },
+        {
+          "id": "darkroom-film-edge",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 540
+          },
+          "visual": {
+            "type": "filmEdges",
+            "alpha": 0.18
+          },
+          "layer": "foreground"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "press-shutter",
+      "spaceId": "silent-studio",
+      "triggerId": "old-camera",
+      "duration": 1.8,
+      "startMessage": "The lens is already aimed at you.",
+      "doneMessage": "White light snaps through the studio. Faces on the wall slowly lift toward you as rain begins to seep from the paper edges.",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "old-camera",
+          "to": {
+            "glowAlpha": 0.7
+          },
+          "delay": 0,
+          "duration": 0.15
+        },
+        {
+          "type": "message",
+          "message": "You press the shutter.",
+          "at": 0.05
+        },
+        {
+          "type": "visual",
+          "entityId": "studio-shell",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.95
+          },
+          "delay": 0.08,
+          "duration": 0.18
+        },
+        {
+          "type": "visual",
+          "entityId": "studio-shell",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0
+          },
+          "delay": 0.34,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "photo-wall",
+          "to": {
+            "faceUp": 1,
+            "rainAlpha": 1,
+            "glowAlpha": 0.18
+          },
+          "delay": 0.35,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "silent-rain-window",
+          "to": {
+            "rainAlpha": 0.9
+          },
+          "delay": 0.35,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom-door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.45
+          },
+          "delay": 0.9,
+          "duration": 0.75
+        },
+        {
+          "type": "setFlag",
+          "flag": "shutter_pressed",
+          "at": 1.4
+        },
+        {
+          "type": "message",
+          "message": "A door has appeared on the right, leaking red light through its seam.",
+          "at": 1.45
+        }
+      ]
+    },
+    {
+      "id": "enter-darkroom",
+      "spaceId": "silent-studio",
+      "triggerId": "darkroom-door",
+      "requiresBeatId": "press-shutter",
+      "duration": 1.2,
+      "startMessage": "Red light leaks across the floor from the newly appeared door.",
+      "doneMessage": "You step into the darkroom.",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "darkroom-door",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.7
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "message",
+          "message": "The seam opens just enough to swallow the room behind you.",
+          "at": 0.5
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "red-darkroom",
+          "message": "Rows of wet photographs hang in the red dark.",
+          "at": 0.95
+        }
+      ]
+    },
+    {
+      "id": "develop-paper-door",
+      "spaceId": "red-darkroom",
+      "triggerId": "paper-door",
+      "duration": 2,
+      "startMessage": "At the far end hangs a blank sheet of photo paper.",
+      "doneMessage": "An image develops into a door. Behind its paper skin, another you presses a hand against it.",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "paper-door",
+          "to": {
+            "alpha": 1,
+            "openAmount": 0.55,
+            "glowAlpha": 0.25
+          },
+          "delay": 0.15,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "other-self",
+          "to": {
+            "alpha": 0.9
+          },
+          "delay": 0.8,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "red-flow",
+          "to": {
+            "alpha": 0.85,
+            "glowAlpha": 0.5
+          },
+          "delay": 0.3,
+          "duration": 1.2
+        },
+        {
+          "type": "message",
+          "message": "The red light pools like liquid around your shoes.",
+          "at": 0.65
+        },
+        {
+          "type": "setFlag",
+          "flag": "paper_door_developed",
+          "at": 1.6
+        }
+      ]
+    },
+    {
+      "id": "touch-paper-door",
+      "spaceId": "red-darkroom",
+      "triggerId": "paper-door",
+      "requiresBeatId": "develop-paper-door",
+      "duration": 1.8,
+      "startMessage": "The hand beyond the paper meets yours through the brightening grain.",
+      "doneMessage": "White light washes out the darkroom, the photographs, and the rain.",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "paper-door",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 1
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "visual",
+          "entityId": "other-self",
+          "to": {
+            "alpha": 0.2,
+            "glowAlpha": 0.9
+          },
+          "delay": 0.15,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging-strips",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.55,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "developing-rope",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.6,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "developer-trays",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.65,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "red-flow",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.55,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom-shell",
+          "to": {
+            "alpha": 0.08,
+            "glowAlpha": 1
+          },
+          "delay": 0.45,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom-film-edge",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.7,
+          "duration": 0.6
+        },
+        {
+          "type": "message",
+          "message": "The white inside the paper surges outward.",
+          "at": 0.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "washed_by_white",
+          "at": 1.5
+        }
+      ]
+    }
+  ]
+}

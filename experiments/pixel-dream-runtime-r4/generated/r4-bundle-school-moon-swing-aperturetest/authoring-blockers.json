@@ -1,0 +1,5 @@
+[
+  "Dream Script error: beat push-the-moon-swing visual.to.activeGlow is not a supported visual field",
+  "Dream Script error: beat reach-the-high-shadow visual.to.activeGlow is not a supported visual field",
+  "Authoring blocker: beat reach-the-high-shadow uses night-playground.high_shadow_landing as a hidden/debug-like trigger; bind the beat to the visible source object or a visibly attached meaningful part"
+]

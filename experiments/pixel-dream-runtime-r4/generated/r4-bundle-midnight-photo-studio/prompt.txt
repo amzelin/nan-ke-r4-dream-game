@@ -1,0 +1,106 @@
+You generate one PixelDream Runtime R4 bundle as strict JSON.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Output shape:
+{
+  "dreamScript": {
+    "id": "r4-bundle-midnight-photo-studio",
+    "title": "...",
+    "initialMessage": "...",
+    "world": { "width": 1280, "height": 540, "gravity": 1800, "viewport": { "width": 960, "height": 540 } },
+    "player": { "entityId": "player", "start": { "x": 120, "y": 380 }, "speed": 230, "jumpVelocity": 650 },
+    "spaces": [
+      {
+        "id": "space-id",
+        "playerStart": { "x": 120, "y": 380 },
+        "backdrop": { "visual": { "sky": "#08111f", "ground": "#1f2937", "horizon": 0.72 } },
+        "ground": { "y": 448, "height": 92, "visual": { "color": "#1f2937", "highlight": "#94a3b8" } },
+        "entities": [
+          {
+            "id": "dream-object-id",
+            "rect": { "x": 100, "y": 100, "width": 160, "height": 120 },
+            "visual": { "type": "customVisualTypeOrBasePrimitive", "alpha": 1 },
+            "body": { "type": "solid|one_way_platform", "enabled": true },
+            "layer": "background|far|world|actor|effect|foreground|ui"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat-id",
+        "spaceId": "space-id",
+        "triggerId": "dream-object-id",
+        "requiresBeatId": "previous-beat-id",
+        "duration": 1.4,
+        "startMessage": "...",
+        "doneMessage": "...",
+        "changes": [
+          { "type": "move", "entityId": "dream-object-id", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 }, "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine" },
+          { "type": "visual", "entityId": "dream-object-id", "to": { "alpha": 1, "glowAlpha": 0.4, "openAmount": 1 }, "delay": 0, "duration": 1 },
+          { "type": "enableBody", "entityId": "dream-object-id", "at": 0.8 },
+          { "type": "disableBody", "entityId": "dream-object-id", "at": 0.2 },
+          { "type": "setFlag", "flag": "flag_name", "at": 0.4 },
+          { "type": "message", "message": "...", "at": 0.9 },
+          { "type": "switchSpace", "spaceId": "another-space-id", "message": "...", "at": 1.2 }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Boundary:
+- dreamScript owns spaces, entity transforms, physics bodies, trigger ids, beat timelines, flags, and scene switches.
+- extensionSource owns this dream's drawing, material details, local animation, and dream-specific effects.
+- The runtime already provides one world coordinate system, physics, camera, timeline clock, layer order, debug overlay, and canvas backend.
+- Do not write React, DOM, CSS, Phaser code, new loops, timers, imports, network calls, random numbers, or global state.
+- The extension can use ctx, rect, entity, visual, time, flags, camera, and helpers from the provided context.
+
+Extension API:
+export const dreamCanvasExtension = {
+  id: "r4-bundle-midnight-photo-studio-extension",
+  entityDrawers: {
+    "entity-id": ({ ctx, rect, visual, time, flags, helpers }) => {
+      helpers.fillRect(ctx, rect, "#111827", 1);
+      return true;
+    }
+  },
+  visualDrawers: {
+    "customVisualType": (context) => {
+      const { ctx, rect, helpers } = context;
+      helpers.strokeRect(ctx, rect, "#e5e7eb", 2);
+      return true;
+    }
+  },
+  drawEntity(context) {
+    return false;
+  }
+};
+export default dreamCanvasExtension;
+
+Available helpers:
+- helpers.fillRect(ctx, rect, color, alpha)
+- helpers.strokeRect(ctx, rect, color, width)
+- helpers.fillCircle(ctx, cx, cy, radius, color, alpha)
+- helpers.line(ctx, x1, y1, x2, y2, color, width, alpha)
+- helpers.progress(flags, time, flag, duration, delay)
+- helpers.yoyo(value)
+- helpers.clamp01(value)
+
+Design target:
+- Source fidelity first. Express the dream's literal anchors, sequence, scale, emotion, and ambiguity.
+- Do not add a normal game plot, quest, tutorial, portal, or right-edge exit unless the dream supports it.
+- Choose spaces from true place/viewpoint changes. Do not split one continuous space into fake scenes.
+- Interactions should come from source objects named or strongly implied by the dream.
+- Avoid generic control substitutes. If a dream object changes, the visible object, collider, trigger, and animation should stay tied to that same entity.
+- If an object becomes walkable or blocking, first move/draw the same visible object into place, then enable its body after visual alignment.
+- Do not rotate playable collision surfaces; use flat or stepped visible surfaces if the player must stand on them.
+- Base visual primitives such as rect, circle, line, sceneBackdrop, roomInterior, framedOpening, walkableSurface, waterSurface, particleField, and lightBeam are material vocabulary, not story templates.
+- You may create custom visual.type strings for dream-specific objects, but extensionSource must draw them through visualDrawers, entityDrawers, or drawEntity.
+- Avoid fixed story presets. Compose the dream's object shapes, details, and effects in extensionSource.
+- Use time and flags for animation. For a beat-specific animation, use helpers.progress(flags, time, "beat_done_or_started_flag", duration, delay) or test flags created by the beat.
+
+User dream:
+【重建摘要，不是原始输入】梦见自己误入一间午夜旧照相馆，窗外下着无声的雨，墙上的黑白照片都低着头。柜台上有一台老式相机，按下快门后，满墙照片同时转头看向自己，照片里的雨从相纸边缘流到地板上。随后出现通往暗房的红光门，暗房里空白相纸逐渐显影，最后照片变成一扇可以走近的门。

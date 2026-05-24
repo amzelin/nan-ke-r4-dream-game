@@ -1,0 +1,9 @@
+{
+  "errors": [],
+  "warnings": [
+    "camera_shutter_cord uses unsupported visual type shutterCord; canvas backend will fall back to a rectangle",
+    "darkroom_light_spill uses unsupported visual type lightSpill; canvas backend will fall back to a rectangle",
+    "blank_photo_pull_tab uses unsupported visual type paperPullTab; canvas backend will fall back to a rectangle",
+    "paper_door_flap uses unsupported visual type paperDoorEdge; canvas backend will fall back to a rectangle"
+  ]
+}

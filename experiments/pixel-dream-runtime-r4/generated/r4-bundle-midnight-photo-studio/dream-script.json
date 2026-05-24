@@ -1,0 +1,426 @@
+{
+  "id": "r4-bundle-midnight-photo-studio",
+  "title": "午夜旧照相馆",
+  "initialMessage": "你误入一间午夜旧照相馆。窗外无声落雨，墙上的黑白照片都低着头。柜台上一台老式相机像在等你。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "midnight-studio",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "studio-window",
+          "rect": {
+            "x": 70,
+            "y": 78,
+            "width": 220,
+            "height": 170
+          },
+          "visual": {
+            "type": "silentRainWindow",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "photo-wall",
+          "rect": {
+            "x": 370,
+            "y": 68,
+            "width": 500,
+            "height": 190
+          },
+          "visual": {
+            "type": "bowedPhotoWall",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "counter",
+          "rect": {
+            "x": 140,
+            "y": 332,
+            "width": 420,
+            "height": 86
+          },
+          "visual": {
+            "type": "studioCounter",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "camera",
+          "rect": {
+            "x": 320,
+            "y": 268,
+            "width": 96,
+            "height": 64
+          },
+          "visual": {
+            "type": "counterCamera",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "camera-trigger",
+          "rect": {
+            "x": 300,
+            "y": 242,
+            "width": 136,
+            "height": 108
+          },
+          "visual": {
+            "type": "triggerGlyph",
+            "alpha": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "rain-spill",
+          "rect": {
+            "x": 350,
+            "y": 258,
+            "width": 540,
+            "height": 190
+          },
+          "visual": {
+            "type": "rainSpill",
+            "alpha": 0,
+            "openAmount": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "red-door",
+          "rect": {
+            "x": 1000,
+            "y": 232,
+            "width": 118,
+            "height": 216
+          },
+          "visual": {
+            "type": "redLightDoor",
+            "alpha": 0,
+            "glowAlpha": 0,
+            "openAmount": 0
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "red-door-trigger",
+          "rect": {
+            "x": 990,
+            "y": 220,
+            "width": 138,
+            "height": 228
+          },
+          "visual": {
+            "type": "triggerGlyph",
+            "alpha": 0
+          },
+          "layer": "effect"
+        }
+      ]
+    },
+    {
+      "id": "darkroom",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#10060b",
+          "ground": "#201016",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#201016",
+          "highlight": "#6b7280"
+        }
+      },
+      "entities": [
+        {
+          "id": "darkroom-glow",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "darkroomGlow",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "sink-counter",
+          "rect": {
+            "x": 160,
+            "y": 344,
+            "width": 340,
+            "height": 74
+          },
+          "visual": {
+            "type": "sinkCounter",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "develop-tray",
+          "rect": {
+            "x": 226,
+            "y": 304,
+            "width": 144,
+            "height": 32
+          },
+          "visual": {
+            "type": "developTray",
+            "alpha": 1
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "paper-door",
+          "rect": {
+            "x": 724,
+            "y": 104,
+            "width": 132,
+            "height": 176
+          },
+          "visual": {
+            "type": "blankPaperDoor",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "paper-door-trigger",
+          "rect": {
+            "x": 666,
+            "y": 88,
+            "width": 248,
+            "height": 300
+          },
+          "visual": {
+            "type": "triggerGlyph",
+            "alpha": 0
+          },
+          "layer": "effect"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "press-the-camera",
+      "spaceId": "midnight-studio",
+      "triggerId": "camera-trigger",
+      "duration": 2.2,
+      "startMessage": "你按下快门。没有闪光，只有一声像从湿纸里传出的轻响。",
+      "doneMessage": "满墙照片同时抬头看向你。雨从相纸边缘流下，在地板上汇开，一扇通往暗房的红光门亮了起来。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "camera_pressed",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "camera",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0
+          },
+          "delay": 0,
+          "duration": 0.35
+        },
+        {
+          "type": "visual",
+          "entityId": "photo-wall",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.22
+          },
+          "delay": 0.18,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "rain-spill",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0
+          },
+          "delay": 0.45,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "red-door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.75,
+            "openAmount": 1
+          },
+          "delay": 1.05,
+          "duration": 0.8
+        },
+        {
+          "type": "message",
+          "message": "那些原本低着头的黑白照片，一齐把脸转向了你。",
+          "at": 0.82
+        },
+        {
+          "type": "message",
+          "message": "照片里的雨正沿着纸边滴到地上。",
+          "at": 1.18
+        }
+      ]
+    },
+    {
+      "id": "enter-the-red-door",
+      "spaceId": "midnight-studio",
+      "triggerId": "red-door-trigger",
+      "requiresBeatId": "press-the-camera",
+      "duration": 0.8,
+      "startMessage": "你走近红光门，像靠近一间还在呼吸的暗房。",
+      "doneMessage": "你进入暗房。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "entered_darkroom",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "red-door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.45
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "darkroom",
+          "message": "红光吞没了照相馆的墙面。",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "develop-the-paper",
+      "spaceId": "darkroom",
+      "triggerId": "paper-door-trigger",
+      "requiresBeatId": "enter-the-red-door",
+      "duration": 2.6,
+      "startMessage": "空白相纸在红光里慢慢显影。",
+      "doneMessage": "最后，那张照片变成了一扇门，静静立在你面前。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "paper_developing",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "先出现的是模糊的灰影，像有人从水里站起。",
+          "at": 0.72
+        },
+        {
+          "type": "move",
+          "entityId": "paper-door",
+          "to": {
+            "x": 678,
+            "y": 92,
+            "width": 220,
+            "height": 320,
+            "rotation": 0
+          },
+          "delay": 1.05,
+          "duration": 1.2,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "paper-door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.48,
+            "openAmount": 1
+          },
+          "delay": 0.15,
+          "duration": 2.15
+        },
+        {
+          "type": "message",
+          "message": "显影完成后，相纸不再像纸，更像一扇可以走近的门。",
+          "at": 2.15
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "id": "r4-bundle-school-moon-swing-flexfields-test",
+  "title": "月亮吊在秋千上",
+  "initialMessage": "夜里回到小学操场。教学楼一片漆黑，只有操场中央的秋千还在慢慢晃，月亮像一盏巨大的圆灯挂在秋千架上。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-playground",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "school_building",
+          "rect": {
+            "x": 40,
+            "y": 126,
+            "width": 760,
+            "height": 156
+          },
+          "visual": {
+            "type": "schoolBuildingSilhouette",
+            "alpha": 1
+          },
+          "layer": "far",
+          "parallax": 0.18
+        },
+        {
+          "id": "track_field",
+          "rect": {
+            "x": 36,
+            "y": 252,
+            "width": 1208,
+            "height": 196
+          },
+          "visual": {
+            "type": "trackField",
+            "alpha": 1,
+            "ripple": 0,
+            "orbit": 0,
+            "speed": 0.15
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "swing_moon",
+          "rect": {
+            "x": 500,
+            "y": 132,
+            "width": 190,
+            "height": 246
+          },
+          "visual": {
+            "type": "swingMoonRig",
+            "alpha": 1,
+            "swingAmp": 0.18,
+            "glowAlpha": 0.34,
+            "shadowPull": 0.2
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_1",
+          "rect": {
+            "x": 648,
+            "y": 428,
+            "width": 132,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0,
+            "openAmount": 0.1,
+            "edgeGlow": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_2",
+          "rect": {
+            "x": 790,
+            "y": 430,
+            "width": 132,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0,
+            "openAmount": 0.1,
+            "edgeGlow": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "shadow_step_3",
+          "rect": {
+            "x": 932,
+            "y": 432,
+            "width": 132,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0,
+            "openAmount": 0.1,
+            "edgeGlow": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "high_shadow_crest",
+          "rect": {
+            "x": 1068,
+            "y": 434,
+            "width": 124,
+            "height": 18
+          },
+          "visual": {
+            "type": "shadowStep",
+            "alpha": 0,
+            "openAmount": 0.1,
+            "edgeGlow": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "gym_far",
+          "rect": {
+            "x": 976,
+            "y": 162,
+            "width": 246,
+            "height": 188
+          },
+          "visual": {
+            "type": "gymFacadeDoor",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.05
+          },
+          "layer": "far",
+          "parallax": 0.28
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "push-the-swing",
+      "spaceId": "night-playground",
+      "triggerId": "swing_moon",
+      "duration": 2.2,
+      "startMessage": "我伸手轻轻推了一下秋千。",
+      "doneMessage": "月亮灯被绳子带着摆得更高，地上的影子慢慢拉长，叠成可以走上去的黑色台阶。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "moon_pushed",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "swing_moon",
+          "to": {
+            "swingAmp": 0.82,
+            "glowAlpha": 0.5,
+            "shadowPull": 1
+          },
+          "delay": 0,
+          "duration": 1.6
+        },
+        {
+          "type": "move",
+          "entityId": "shadow_step_1",
+          "to": {
+            "x": 648,
+            "y": 404,
+            "width": 132,
+            "height": 20,
+            "rotation": 0
+          },
+          "delay": 0.2,
+          "duration": 1.1,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_1",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "edgeGlow": 0.2
+          },
+          "delay": 0.2,
+          "duration": 1.1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_1",
+          "at": 1.35
+        },
+        {
+          "type": "move",
+          "entityId": "shadow_step_2",
+          "to": {
+            "x": 792,
+            "y": 360,
+            "width": 132,
+            "height": 20,
+            "rotation": 0
+          },
+          "delay": 0.35,
+          "duration": 1.1,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_2",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "edgeGlow": 0.22
+          },
+          "delay": 0.35,
+          "duration": 1.1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_2",
+          "at": 1.5
+        },
+        {
+          "type": "move",
+          "entityId": "shadow_step_3",
+          "to": {
+            "x": 936,
+            "y": 316,
+            "width": 132,
+            "height": 20,
+            "rotation": 0
+          },
+          "delay": 0.5,
+          "duration": 1.1,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "shadow_step_3",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "edgeGlow": 0.24
+          },
+          "delay": 0.5,
+          "duration": 1.1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "shadow_step_3",
+          "at": 1.65
+        },
+        {
+          "type": "move",
+          "entityId": "high_shadow_crest",
+          "to": {
+            "x": 1072,
+            "y": 270,
+            "width": 124,
+            "height": 22,
+            "rotation": 0
+          },
+          "delay": 0.7,
+          "duration": 1.1,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "high_shadow_crest",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "edgeGlow": 0.28
+          },
+          "delay": 0.7,
+          "duration": 1.1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "high_shadow_crest",
+          "at": 1.85
+        },
+        {
+          "type": "message",
+          "message": "影子像台阶一样一层层抬起。",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "reach-the-high-shadow",
+      "spaceId": "night-playground",
+      "triggerId": "high_shadow_crest",
+      "requiresBeatId": "push-the-swing",
+      "duration": 2.6,
+      "startMessage": "我沿着影子走到高处。",
+      "doneMessage": "脚下的跑道线像水波一样绕着我旋转，远处体育馆的门自己打开，里面亮得像白天。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "high_reached",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "high_shadow_crest",
+          "to": {
+            "edgeGlow": 0.55,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.55
+        },
+        {
+          "type": "visual",
+          "entityId": "track_field",
+          "to": {
+            "ripple": 1,
+            "orbit": 1,
+            "speed": 1
+          },
+          "delay": 0,
+          "duration": 1.7
+        },
+        {
+          "type": "visual",
+          "entityId": "gym_far",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 1
+          },
+          "delay": 0.5,
+          "duration": 1.6
+        },
+        {
+          "type": "message",
+          "message": "远处的体育馆门缝里，白光一下子涌出来。",
+          "at": 1.4
+        }
+      ]
+    }
+  ]
+}

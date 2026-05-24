@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "warnings": [
+    "outside-window-band uses unsupported visual type seaWindowBand; canvas backend will fall back to a rectangle",
+    "driver-silhouette uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "station-display uses unsupported visual type stationDisplay; canvas backend will fall back to a rectangle",
+    "stop-bell uses unsupported visual type stopBell; canvas backend will fall back to a rectangle",
+    "cabin-darkness uses unsupported visual type cabinDarkness; canvas backend will fall back to a rectangle",
+    "timeline bell-first has events but no visible or physical track",
+    "timeline bell-second has events but no visible or physical track",
+    "timeline bell-third has events but no visible or physical track",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

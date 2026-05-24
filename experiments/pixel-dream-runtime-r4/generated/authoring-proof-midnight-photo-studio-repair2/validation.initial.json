@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene whiteout has no trigger",
+    "scene whiteout has no timelines",
+    "scene whiteout is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

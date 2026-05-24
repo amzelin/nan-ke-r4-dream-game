@@ -1,0 +1,20 @@
+{
+  "errors": [],
+  "warnings": [
+    "bus-ceiling-strip uses unsupported visual type busCeilingStrip; canvas backend will fall back to a rectangle",
+    "bus-left-wall uses unsupported visual type busLeftWall; canvas backend will fall back to a rectangle",
+    "bus-window uses unsupported visual type busWindowAperture; canvas backend will fall back to a rectangle",
+    "bus-lower-wall uses unsupported visual type busLowerWall; canvas backend will fall back to a rectangle",
+    "rear-bench uses unsupported visual type busRearBench; canvas backend will fall back to a rectangle",
+    "pole-near uses unsupported visual type busPole; canvas backend will fall back to a rectangle",
+    "pole-mid uses unsupported visual type busPole; canvas backend will fall back to a rectangle",
+    "front-seats uses unsupported visual type frontSeats; canvas backend will fall back to a rectangle",
+    "driver-silhouette uses unsupported visual type busDriver; canvas backend will fall back to a rectangle",
+    "bell-button uses unsupported visual type stopBellButton; canvas backend will fall back to a rectangle",
+    "bell-cord-handle uses unsupported visual type stopBellCordHandle; canvas backend will fall back to a rectangle",
+    "cabin-light uses unsupported visual type cabinLight; canvas backend will fall back to a rectangle",
+    "timeline ring-once has events but no visible or physical track",
+    "timeline ring-twice has events but no visible or physical track",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

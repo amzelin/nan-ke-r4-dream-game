@@ -1,0 +1,10 @@
+{
+  "errors": [
+    "beat press-shutter visual.to.faceUp is not a supported visual field",
+    "beat press-shutter visual.to.rainAlpha is not a supported visual field",
+    "beat press-shutter visual.to.rainAlpha is not a supported visual field"
+  ],
+  "warnings": [
+    "beat press-shutter trigger old-camera sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

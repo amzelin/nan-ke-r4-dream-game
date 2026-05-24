@@ -1,0 +1,417 @@
+{
+  "id": "r4-bundle-night-bus-sea-window",
+  "title": "深夜公交车最后一排的海",
+  "initialMessage": "你坐在深夜行驶的公交车最后一排。车里几乎没有人，司机始终没有回头。窗外不是城市，而是一片缓慢移动的海。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 130,
+      "y": 330
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-bus-cabin",
+      "playerStart": {
+        "x": 130,
+        "y": 330
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#111827",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "bus-frame",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 540
+          },
+          "visual": {
+            "type": "busInteriorFrame",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "rear-seat",
+          "rect": {
+            "x": 56,
+            "y": 368,
+            "width": 240,
+            "height": 22
+          },
+          "visual": {
+            "type": "rearSeatBench",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "sea-window",
+          "rect": {
+            "x": 336,
+            "y": 86,
+            "width": 784,
+            "height": 268
+          },
+          "visual": {
+            "type": "busSeaWindow",
+            "alpha": 1,
+            "glowAlpha": 0.16
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "far"
+        },
+        {
+          "id": "driver",
+          "rect": {
+            "x": 1088,
+            "y": 170,
+            "width": 92,
+            "height": 182
+          },
+          "visual": {
+            "type": "driverSilhouette",
+            "alpha": 0.9
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world"
+        },
+        {
+          "id": "route-display",
+          "rect": {
+            "x": 520,
+            "y": 40,
+            "width": 260,
+            "height": 30
+          },
+          "visual": {
+            "type": "routeDisplay",
+            "alpha": 1,
+            "glowAlpha": 0.45
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "stop-bell",
+          "rect": {
+            "x": 284,
+            "y": 238,
+            "width": 34,
+            "height": 34
+          },
+          "visual": {
+            "type": "stopBell",
+            "alpha": 1,
+            "glowAlpha": 0.2
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "cabin-light-1",
+          "rect": {
+            "x": 180,
+            "y": 28,
+            "width": 118,
+            "height": 16
+          },
+          "visual": {
+            "type": "cabinLight",
+            "alpha": 0.85,
+            "glowAlpha": 0.55
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "cabin-light-2",
+          "rect": {
+            "x": 510,
+            "y": 28,
+            "width": 118,
+            "height": 16
+          },
+          "visual": {
+            "type": "cabinLight",
+            "alpha": 0.85,
+            "glowAlpha": 0.55
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "cabin-light-3",
+          "rect": {
+            "x": 840,
+            "y": 28,
+            "width": 118,
+            "height": 16
+          },
+          "visual": {
+            "type": "cabinLight",
+            "alpha": 0.85,
+            "glowAlpha": 0.55
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "foreground"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "press-bell-1",
+      "spaceId": "night-bus-cabin",
+      "triggerId": "stop-bell",
+      "duration": 1.4,
+      "startMessage": "你按下停车铃。",
+      "doneMessage": "窗外的海面抬高了一点，水光更靠近玻璃。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_1",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "stop-bell",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.7
+          },
+          "delay": 0,
+          "duration": 0.25
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-window",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.24
+          },
+          "delay": 0.15,
+          "duration": 0.8
+        },
+        {
+          "type": "message",
+          "message": "报站器报出一个你已经忘记的站名。",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "press-bell-2",
+      "spaceId": "night-bus-cabin",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "press-bell-1",
+      "duration": 1.5,
+      "startMessage": "你又按了一次。",
+      "doneMessage": "海面再次升高，像在跟车窗平行地呼吸。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_2",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "stop-bell",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.82
+          },
+          "delay": 0,
+          "duration": 0.25
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-window",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.3
+          },
+          "delay": 0.1,
+          "duration": 0.9
+        },
+        {
+          "type": "message",
+          "message": "路灯像浮标一样从窗外倒退。",
+          "at": 0.75
+        }
+      ]
+    },
+    {
+      "id": "press-bell-3",
+      "spaceId": "night-bus-cabin",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "press-bell-2",
+      "duration": 1.6,
+      "startMessage": "你第三次按下停车铃。",
+      "doneMessage": "水光已经贴近整排车窗的下沿。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_3",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "stop-bell",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.92
+          },
+          "delay": 0,
+          "duration": 0.25
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-window",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.38
+          },
+          "delay": 0.1,
+          "duration": 1
+        },
+        {
+          "type": "message",
+          "message": "司机还是没有回头。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "press-bell-4",
+      "spaceId": "night-bus-cabin",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "press-bell-3",
+      "duration": 2.3,
+      "startMessage": "你最后一次按下停车铃。",
+      "doneMessage": "车厢灯熄灭了。海水几乎贴住整面车窗，远处只有一个小站台还亮着。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_4",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "报站器又报出一个名字，但你已经完全想不起来它属于哪里。",
+          "at": 0.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "blackout",
+          "at": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "cabin-light-1",
+          "to": {
+            "alpha": 0.06,
+            "glowAlpha": 0.04
+          },
+          "delay": 1.1,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "cabin-light-2",
+          "to": {
+            "alpha": 0.06,
+            "glowAlpha": 0.04
+          },
+          "delay": 1.16,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "cabin-light-3",
+          "to": {
+            "alpha": 0.06,
+            "glowAlpha": 0.04
+          },
+          "delay": 1.22,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "route-display",
+          "to": {
+            "alpha": 0.35,
+            "glowAlpha": 0.18
+          },
+          "delay": 1.1,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-window",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.52
+          },
+          "delay": 1.1,
+          "duration": 0.9
+        }
+      ]
+    }
+  ]
+}

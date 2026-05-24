@@ -1,0 +1,585 @@
+{
+  "id": "authoring-proof-death-elevator-return",
+  "title": "将死之前的电梯",
+  "initialMessage": "你只剩下一小段时间。安静的大楼里，几乎什么都没有，只有一台亮着的电梯。",
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "quiet-building-hall",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#14161b",
+          "ground": "#262a31",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#2a2d33",
+          "highlight": "#3b4048"
+        }
+      },
+      "entities": [
+        {
+          "id": "hall-shell",
+          "rect": {
+            "x": 0,
+            "y": 48,
+            "width": 960,
+            "height": 400
+          },
+          "visual": {
+            "type": "roomInterior",
+            "alpha": 0.9
+          },
+          "layer": "background"
+        },
+        {
+          "id": "hall-darkness",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 448
+          },
+          "visual": {
+            "type": "sceneBackdrop",
+            "alpha": 0.35
+          },
+          "layer": "far"
+        },
+        {
+          "id": "elevator-doorway",
+          "rect": {
+            "x": 612,
+            "y": 178,
+            "width": 154,
+            "height": 270
+          },
+          "visual": {
+            "type": "framedOpening",
+            "openAmount": 0.2,
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world"
+        },
+        {
+          "id": "elevator-seam-light",
+          "rect": {
+            "x": 685,
+            "y": 190,
+            "width": 8,
+            "height": 236
+          },
+          "visual": {
+            "type": "lightBeam",
+            "alpha": 0.2,
+            "glowAlpha": 0.28
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "elevator-threshold",
+          "rect": {
+            "x": 604,
+            "y": 434,
+            "width": 170,
+            "height": 14
+          },
+          "visual": {
+            "type": "walkableSurface",
+            "alpha": 0.85
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        }
+      ]
+    },
+    {
+      "id": "elevator-car",
+      "playerStart": {
+        "x": 402,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08090c",
+          "ground": "#1a1c20",
+          "horizon": 0.8
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2126",
+          "highlight": "#343842"
+        }
+      },
+      "entities": [
+        {
+          "id": "car-interior",
+          "rect": {
+            "x": 180,
+            "y": 110,
+            "width": 600,
+            "height": 338
+          },
+          "visual": {
+            "type": "roomInterior",
+            "alpha": 0.92
+          },
+          "layer": "background"
+        },
+        {
+          "id": "shaft-dark",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 448
+          },
+          "visual": {
+            "type": "sceneBackdrop",
+            "alpha": 0.55
+          },
+          "layer": "far"
+        },
+        {
+          "id": "elevator-inner-door",
+          "rect": {
+            "x": 598,
+            "y": 168,
+            "width": 146,
+            "height": 280
+          },
+          "visual": {
+            "type": "framedOpening",
+            "openAmount": 0,
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "door-slit",
+          "rect": {
+            "x": 668,
+            "y": 180,
+            "width": 6,
+            "height": 244
+          },
+          "visual": {
+            "type": "lightBeam",
+            "alpha": 0.14,
+            "glowAlpha": 0.22
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "long-shadow",
+          "rect": {
+            "x": 500,
+            "y": 362,
+            "width": 188,
+            "height": 24
+          },
+          "visual": {
+            "type": "rect",
+            "alpha": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "courier-figure",
+          "rect": {
+            "x": 724,
+            "y": 244,
+            "width": 68,
+            "height": 176
+          },
+          "visual": {
+            "type": "personCluster",
+            "alpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "grandmother-figure",
+          "rect": {
+            "x": 706,
+            "y": 222,
+            "width": 86,
+            "height": 198
+          },
+          "visual": {
+            "type": "personCluster",
+            "alpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "return-light",
+          "rect": {
+            "x": 594,
+            "y": 156,
+            "width": 160,
+            "height": 292
+          },
+          "visual": {
+            "type": "lightBeam",
+            "alpha": 0,
+            "glowAlpha": 0
+          },
+          "layer": "effect"
+        }
+      ]
+    },
+    {
+      "id": "warm-room",
+      "playerStart": {
+        "x": 160,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#2d231d",
+          "ground": "#5b4738",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#6a5140",
+          "highlight": "#9a7b63"
+        }
+      },
+      "entities": [
+        {
+          "id": "warm-room-shell",
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 960,
+            "height": 390
+          },
+          "visual": {
+            "type": "roomInterior",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "room-glow",
+          "rect": {
+            "x": 80,
+            "y": 120,
+            "width": 760,
+            "height": 250
+          },
+          "visual": {
+            "type": "lightBeam",
+            "alpha": 0.28,
+            "glowAlpha": 0.36
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "dark-left-behind",
+          "rect": {
+            "x": 760,
+            "y": 120,
+            "width": 120,
+            "height": 328
+          },
+          "visual": {
+            "type": "framedOpening",
+            "openAmount": 1,
+            "alpha": 0.55
+          },
+          "layer": "world"
+        },
+        {
+          "id": "outside-black",
+          "rect": {
+            "x": 770,
+            "y": 132,
+            "width": 100,
+            "height": 304
+          },
+          "visual": {
+            "type": "sceneBackdrop",
+            "alpha": 0.7
+          },
+          "layer": "far"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "enter-elevator",
+      "spaceId": "quiet-building-hall",
+      "triggerId": "elevator-doorway",
+      "duration": 1.6,
+      "startMessage": "金属门缝里透出很暗的光。你走近时，电梯像在等你。",
+      "doneMessage": "门收拢，外面的安静被切断了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "elevator-doorway",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.5
+        },
+        {
+          "type": "visual",
+          "entityId": "elevator-seam-light",
+          "to": {
+            "alpha": 0.3,
+            "glowAlpha": 0.34
+          },
+          "delay": 0,
+          "duration": 0.4
+        },
+        {
+          "type": "message",
+          "message": "里面没有别的东西，只有停住的光。",
+          "at": 0.7
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "elevator-car",
+          "message": "你走了进去。",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "slow-death-glide",
+      "spaceId": "elevator-car",
+      "triggerId": "elevator-inner-door",
+      "duration": 1.8,
+      "startMessage": "门关上以后，电梯没有正常上升。",
+      "doneMessage": "它像在一段将死的时间里，缓慢滑动。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "door-slit",
+          "to": {
+            "alpha": 0.08,
+            "glowAlpha": 0.16
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "message",
+          "message": "没有楼层，没有到达，只有很慢很慢的位移感。",
+          "at": 0.9
+        },
+        {
+          "type": "setFlag",
+          "flag": "elevator_is_gliding",
+          "at": 1.4
+        }
+      ]
+    },
+    {
+      "id": "first-door-peek-courier",
+      "spaceId": "elevator-car",
+      "triggerId": "door-slit",
+      "requiresBeatId": "slow-death-glide",
+      "duration": 2.4,
+      "startMessage": "门第一次只打开一点。",
+      "doneMessage": "他像只是路过，但影子被电梯的光拉得很长。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "elevator-inner-door",
+          "to": {
+            "openAmount": 0.18
+          },
+          "delay": 0,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "courier-figure",
+          "to": {
+            "alpha": 0.95
+          },
+          "delay": 0.2,
+          "duration": 0.35
+        },
+        {
+          "type": "visual",
+          "entityId": "long-shadow",
+          "to": {
+            "alpha": 0.28
+          },
+          "delay": 0.25,
+          "duration": 0.35
+        },
+        {
+          "type": "message",
+          "message": "门缝外是一位外卖小哥，戴着头盔，手里提着保温袋。",
+          "at": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "courier-figure",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 1.55,
+          "duration": 0.3
+        },
+        {
+          "type": "visual",
+          "entityId": "long-shadow",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 1.55,
+          "duration": 0.3
+        },
+        {
+          "type": "visual",
+          "entityId": "elevator-inner-door",
+          "to": {
+            "openAmount": 0
+          },
+          "delay": 1.7,
+          "duration": 0.45
+        }
+      ]
+    },
+    {
+      "id": "second-door-peek-grandmother",
+      "spaceId": "elevator-car",
+      "triggerId": "door-slit",
+      "requiresBeatId": "first-door-peek-courier",
+      "duration": 2.5,
+      "startMessage": "又过了一阵，门第二次打开一点。",
+      "doneMessage": "她站得很近，像已经知道你快要走了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "elevator-inner-door",
+          "to": {
+            "openAmount": 0.16
+          },
+          "delay": 0,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "grandmother-figure",
+          "to": {
+            "alpha": 0.98
+          },
+          "delay": 0.18,
+          "duration": 0.35
+        },
+        {
+          "type": "message",
+          "message": "这一次是一位老奶奶。她近得几乎就在门外，只是看着你。",
+          "at": 0.85
+        },
+        {
+          "type": "visual",
+          "entityId": "grandmother-figure",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 1.65,
+          "duration": 0.3
+        },
+        {
+          "type": "visual",
+          "entityId": "elevator-inner-door",
+          "to": {
+            "openAmount": 0
+          },
+          "delay": 1.82,
+          "duration": 0.45
+        }
+      ]
+    },
+    {
+      "id": "final-open-return",
+      "spaceId": "elevator-car",
+      "triggerId": "elevator-inner-door",
+      "requiresBeatId": "second-door-peek-grandmother",
+      "duration": 2.2,
+      "startMessage": "最后一次，门终于真正打开。",
+      "doneMessage": "你回到了真正想去的地方。",
+      "changes": [
+        {
+          "type": "disableBody",
+          "entityId": "elevator-inner-door",
+          "at": 0.2
+        },
+        {
+          "type": "visual",
+          "entityId": "elevator-inner-door",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "return-light",
+          "to": {
+            "alpha": 0.42,
+            "glowAlpha": 0.46
+          },
+          "delay": 0.15,
+          "duration": 0.8
+        },
+        {
+          "type": "message",
+          "message": "那不一定是现实里的家，更像一个暖光的房间。",
+          "at": 1.0
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "warm-room",
+          "message": "电梯井里的黑暗被留在了身后。",
+          "at": 1.5
+        }
+      ]
+    }
+  ]
+}

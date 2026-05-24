@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "warnings": [
+    "sea_window uses unsupported visual type busWindowSea; canvas backend will fall back to a rectangle",
+    "distant_platform uses unsupported visual type distantPlatform; canvas backend will fall back to a rectangle",
+    "bus_interior uses unsupported visual type nightBusInterior; canvas backend will fall back to a rectangle",
+    "driver uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "rear_seat uses unsupported visual type rearBusSeat; canvas backend will fall back to a rectangle",
+    "seat_row_1 uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "seat_row_2 uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "seat_row_3 uses unsupported visual type busSeat; canvas backend will fall back to a rectangle",
+    "announcer uses unsupported visual type announcementBox; canvas backend will fall back to a rectangle",
+    "stop_bell uses unsupported visual type stopBell; canvas backend will fall back to a rectangle",
+    "bell_rope uses unsupported visual type stopBellRope; canvas backend will fall back to a rectangle",
+    "window_frame_top uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "window_frame_bottom uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "window_frame_left uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "window_frame_right uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "window_mullion_1 uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "window_mullion_2 uses unsupported visual type busWindowFrameEdge; canvas backend will fall back to a rectangle",
+    "cabin_lights uses unsupported visual type cabinLightBand; canvas backend will fall back to a rectangle",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

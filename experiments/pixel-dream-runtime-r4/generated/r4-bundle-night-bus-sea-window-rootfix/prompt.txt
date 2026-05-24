@@ -1,0 +1,120 @@
+You generate one PixelDream Runtime R4 bundle as strict JSON.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Output shape:
+{
+  "dreamScript": {
+    "id": "r4-bundle-night-bus-sea-window-rootfix",
+    "title": "...",
+    "initialMessage": "...",
+    "world": { "width": 1280, "height": 540, "gravity": 1800, "viewport": { "width": 960, "height": 540 } },
+    "player": { "entityId": "player", "start": { "x": 120, "y": 380 }, "speed": 230, "jumpVelocity": 650 },
+    "spaces": [
+      {
+        "id": "space-id",
+        "playerStart": { "x": 120, "y": 380 },
+        "backdrop": { "visual": { "sky": "#08111f", "ground": "#1f2937", "horizon": 0.72 } },
+        "ground": { "y": 448, "height": 92, "visual": { "color": "#1f2937", "highlight": "#94a3b8" } },
+        "entities": [
+          {
+            "id": "dream-object-id",
+            "rect": { "x": 100, "y": 100, "width": 160, "height": 120 },
+            "visual": { "type": "customVisualTypeOrBasePrimitive", "alpha": 1 },
+            "body": { "type": "solid|one_way_platform", "enabled": true },
+            "layer": "background|far|world|actor|effect|foreground|ui"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat-id",
+        "spaceId": "space-id",
+        "triggerId": "dream-object-id",
+        "requiresBeatId": "previous-beat-id",
+        "duration": 1.4,
+        "startMessage": "...",
+        "doneMessage": "...",
+        "changes": [
+          { "type": "move", "entityId": "dream-object-id", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 }, "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine" },
+          { "type": "visual", "entityId": "dream-object-id", "to": { "alpha": 1, "glowAlpha": 0.4, "openAmount": 1 }, "delay": 0, "duration": 1 },
+          { "type": "enableBody", "entityId": "dream-object-id", "at": 0.8 },
+          { "type": "disableBody", "entityId": "dream-object-id", "at": 0.2 },
+          { "type": "setFlag", "flag": "flag_name", "at": 0.4 },
+          { "type": "message", "message": "...", "at": 0.9 },
+          { "type": "switchSpace", "spaceId": "another-space-id", "message": "...", "at": 1.2 }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Boundary:
+- dreamScript owns spaces, entity transforms, physics bodies, trigger ids, beat timelines, flags, and scene switches.
+- extensionSource owns this dream's drawing, material details, local animation, and dream-specific effects.
+- The runtime already provides one world coordinate system, physics, camera, timeline clock, layer order, debug overlay, and canvas backend.
+- Do not write React, DOM, CSS, Phaser code, new loops, timers, imports, network calls, random numbers, or global state.
+- The extension can use ctx, rect, entity, visual, time, flags, camera, and helpers from the provided context.
+
+Extension API:
+export const dreamCanvasExtension = {
+  id: "r4-bundle-night-bus-sea-window-rootfix-extension",
+  entityDrawers: {
+    "entity-id": ({ ctx, rect, visual, time, flags, helpers }) => {
+      helpers.fillRect(ctx, rect, "#111827", 1);
+      return true;
+    }
+  },
+  visualDrawers: {
+    "customVisualType": (context) => {
+      const { ctx, rect, helpers } = context;
+      helpers.strokeRect(ctx, rect, "#e5e7eb", 2);
+      return true;
+    }
+  },
+  drawEntity(context) {
+    return false;
+  }
+};
+export default dreamCanvasExtension;
+
+Available helpers:
+- helpers.fillRect(ctx, rect, color, alpha)
+- helpers.strokeRect(ctx, rect, color, width)
+- helpers.fillCircle(ctx, cx, cy, radius, color, alpha)
+- helpers.line(ctx, x1, y1, x2, y2, color, width, alpha)
+- helpers.progress(flags, time, flag, duration, delay)
+- helpers.yoyo(value)
+- helpers.clamp01(value)
+
+Design target:
+- Source fidelity first. Express the dream's literal anchors, sequence, scale, emotion, and ambiguity.
+- Do not add a normal game plot, quest, tutorial, portal, or right-edge exit unless the dream supports it.
+- Choose spaces from true place/viewpoint changes. Do not split one continuous space into fake scenes.
+- Before writing JSON, privately make a compact visual beat sheet: for each space decide the dominant visible anchor, the source action, the visible world response, and the next readable path or closure. Do not output this sheet.
+- Interactions should come from source objects named or strongly implied by the dream.
+- The triggerId for an important beat should usually be the visible source object itself. Use a separate small part only when that part is visibly attached, meaningful in the dream image, and drawn as part of the same object system.
+- Do not create invisible triggers, debug-only zones, generic buttons, generic ropes, generic signs, or right-edge exits for required progression unless the user dream literally makes that object important.
+- Avoid generic control substitutes. If a dream object changes, the visible object, collider, trigger, and animation should stay tied to that same entity.
+- If an object becomes walkable or blocking, first move/draw the same visible object into place, then enable its body after visual alignment.
+- Do not rotate playable collision surfaces; use flat or stepped visible surfaces if the player must stand on them.
+- Base visual primitives such as rect, circle, line, sceneBackdrop, roomInterior, framedOpening, walkableSurface, waterSurface, particleField, and lightBeam are material vocabulary, not story templates.
+- You may create custom visual.type strings for dream-specific objects, but extensionSource must draw them through visualDrawers, entityDrawers, or drawEntity.
+- Avoid fixed story presets. Compose the dream's object shapes, details, and effects in extensionSource.
+- Use time and flags for animation. For a beat-specific animation, use helpers.progress(flags, time, "beat_done_or_started_flag", duration, delay) or test flags created by the beat.
+- Main response quality:
+  - Every required beat needs a visible/spatial/physical response tied to the source object or its containing space, not only a message or flag.
+  - Establish the carrier before it changes: a frame must read as a frame before showing what is beyond it; a surface must read as the original object before becoming walkable; a huge object must have scale references.
+  - Dynamic background is allowed, but it must be bounded by a readable spatial system when the dream describes viewing through a boundary.
+  - Extra details are welcome only when anchored to already readable objects, materials, foreground/background layers, or scale references.
+- Final self-check before returning JSON:
+  1. Can the player discover each required interaction from the picture without debug overlay?
+  2. Does each beat visibly change the same source object, its containing space, or a clearly attached part?
+  3. Do visible object, trigger, body, and debug rectangle share the same entity transform whenever possible?
+  4. If a new space appears, does the arrival space have its own readable response or closure?
+  5. Does extensionSource draw every custom visual type used by dreamScript?
+
+User dream:
+梦见我坐在一辆深夜行驶的公交车最后一排，车里几乎没有人。窗外不是城市，而是一片缓慢移动的海，路灯像浮标一样从车窗外倒退。司机一直没有回头，报站器只报我已经忘记的名字。每次我按下停车铃，窗外的海面就升高一点，水光贴近玻璃。最后车厢灯熄灭，海水几乎贴住整面车窗，远处只有一个小站台还亮着。

@@ -1,0 +1,6 @@
+{
+  "errors": [],
+  "warnings": [
+    "camera-cord is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay"
+  ]
+}

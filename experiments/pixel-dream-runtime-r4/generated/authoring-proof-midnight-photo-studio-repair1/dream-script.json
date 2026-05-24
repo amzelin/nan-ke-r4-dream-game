@@ -1,0 +1,656 @@
+{
+  "id": "authoring-proof-midnight-photo-studio-repair1",
+  "title": "午夜旧照相馆",
+  "initialMessage": "半夜误入一间旧照相馆。没有店员，窗外的雨无声地下着。",
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "studio",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0f1016",
+          "ground": "#2a2525",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#362c2b",
+          "highlight": "#4a3c3a"
+        }
+      },
+      "entities": [
+        {
+          "id": "studio_room",
+          "rect": {
+            "x": 20,
+            "y": 70,
+            "width": 920,
+            "height": 340
+          },
+          "visual": {
+            "type": "roomInterior"
+          },
+          "layer": "background"
+        },
+        {
+          "id": "silent_rain_window",
+          "rect": {
+            "x": 90,
+            "y": 90,
+            "width": 220,
+            "height": 170
+          },
+          "visual": {
+            "type": "rainWindow",
+            "alpha": 0.9
+          },
+          "layer": "far"
+        },
+        {
+          "id": "photo_wall_main",
+          "rect": {
+            "x": 360,
+            "y": 78,
+            "width": 450,
+            "height": 210
+          },
+          "visual": {
+            "type": "photoWall",
+            "alpha": 0.92,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "photo_wall_rain",
+          "rect": {
+            "x": 390,
+            "y": 250,
+            "width": 390,
+            "height": 160
+          },
+          "visual": {
+            "type": "rainField",
+            "alpha": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "studio_counter",
+          "rect": {
+            "x": 180,
+            "y": 320,
+            "width": 300,
+            "height": 70
+          },
+          "visual": {
+            "type": "studioCounter"
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "old_camera",
+          "rect": {
+            "x": 285,
+            "y": 252,
+            "width": 92,
+            "height": 68
+          },
+          "visual": {
+            "type": "oldCamera",
+            "glowAlpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "camera_shutter_cord",
+          "rect": {
+            "x": 326,
+            "y": 286,
+            "width": 12,
+            "height": 128
+          },
+          "visual": {
+            "type": "shutterCord",
+            "alpha": 0.96
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "flash_white",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 540
+          },
+          "visual": {
+            "type": "rect",
+            "alpha": 0
+          },
+          "layer": "ui"
+        },
+        {
+          "id": "darkroom_door",
+          "rect": {
+            "x": 780,
+            "y": 248,
+            "width": 94,
+            "height": 160
+          },
+          "visual": {
+            "type": "darkroomDoor",
+            "alpha": 0,
+            "glowAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "darkroom_light_spill",
+          "rect": {
+            "x": 752,
+            "y": 360,
+            "width": 148,
+            "height": 48
+          },
+          "visual": {
+            "type": "lightSpill",
+            "alpha": 0,
+            "glowAlpha": 0
+          },
+          "layer": "effect"
+        }
+      ]
+    },
+    {
+      "id": "darkroom",
+      "playerStart": {
+        "x": 100,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#170b0e",
+          "ground": "#29191d",
+          "horizon": 0.74
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#231417",
+          "highlight": "#4b232b"
+        }
+      },
+      "entities": [
+        {
+          "id": "darkroom_backdrop",
+          "rect": {
+            "x": 20,
+            "y": 60,
+            "width": 920,
+            "height": 360
+          },
+          "visual": {
+            "type": "darkroomBackdrop",
+            "alpha": 1
+          },
+          "layer": "background"
+        },
+        {
+          "id": "developing_rope",
+          "rect": {
+            "x": 90,
+            "y": 102,
+            "width": 740,
+            "height": 34
+          },
+          "visual": {
+            "type": "developingRope"
+          },
+          "layer": "far"
+        },
+        {
+          "id": "hanging_strips_left",
+          "rect": {
+            "x": 120,
+            "y": 126,
+            "width": 220,
+            "height": 170
+          },
+          "visual": {
+            "type": "hangingPhotoStrips",
+            "alpha": 0.9
+          },
+          "layer": "world"
+        },
+        {
+          "id": "hanging_strips_right",
+          "rect": {
+            "x": 410,
+            "y": 126,
+            "width": 250,
+            "height": 170
+          },
+          "visual": {
+            "type": "hangingPhotoStrips",
+            "alpha": 0.9
+          },
+          "layer": "world"
+        },
+        {
+          "id": "red_flow",
+          "rect": {
+            "x": 70,
+            "y": 395,
+            "width": 790,
+            "height": 42
+          },
+          "visual": {
+            "type": "waterSurface",
+            "alpha": 0.7,
+            "glowAlpha": 0.35
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "chemical_trays",
+          "rect": {
+            "x": 155,
+            "y": 334,
+            "width": 220,
+            "height": 56
+          },
+          "visual": {
+            "type": "chemicalTrays"
+          },
+          "layer": "world"
+        },
+        {
+          "id": "blank_photo_paper",
+          "rect": {
+            "x": 760,
+            "y": 160,
+            "width": 110,
+            "height": 160
+          },
+          "visual": {
+            "type": "photoPaper",
+            "alpha": 0.98
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "blank_photo_pull_tab",
+          "rect": {
+            "x": 804,
+            "y": 320,
+            "width": 22,
+            "height": 96
+          },
+          "visual": {
+            "type": "paperPullTab",
+            "alpha": 0.98
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "paper_door",
+          "rect": {
+            "x": 748,
+            "y": 142,
+            "width": 136,
+            "height": 206
+          },
+          "visual": {
+            "type": "photoDoor",
+            "alpha": 0,
+            "glowAlpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "paper_door_flap",
+          "rect": {
+            "x": 790,
+            "y": 348,
+            "width": 52,
+            "height": 68
+          },
+          "visual": {
+            "type": "paperDoorEdge",
+            "alpha": 0,
+            "glowAlpha": 0
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "paper_figure",
+          "rect": {
+            "x": 790,
+            "y": 180,
+            "width": 56,
+            "height": 118
+          },
+          "visual": {
+            "type": "personCluster",
+            "alpha": 0
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "white_wash",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 960,
+            "height": 540
+          },
+          "visual": {
+            "type": "rect",
+            "alpha": 0
+          },
+          "layer": "ui"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "press_camera_shutter",
+      "spaceId": "studio",
+      "triggerId": "camera_shutter_cord",
+      "duration": 1.8,
+      "startMessage": "镜头正对着你，垂下来的快门线像在等你轻轻一拉。",
+      "doneMessage": "白光退去后，墙上的人全都慢慢抬起头看向你。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "old_camera",
+          "to": {
+            "glowAlpha": 0.5
+          },
+          "delay": 0,
+          "duration": 0.2
+        },
+        {
+          "type": "visual",
+          "entityId": "camera_shutter_cord",
+          "to": {
+            "alpha": 0.7
+          },
+          "delay": 0,
+          "duration": 0.12
+        },
+        {
+          "type": "visual",
+          "entityId": "flash_white",
+          "to": {
+            "alpha": 1
+          },
+          "delay": 0.1,
+          "duration": 0.18
+        },
+        {
+          "type": "visual",
+          "entityId": "flash_white",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.32,
+          "duration": 0.42
+        },
+        {
+          "type": "visual",
+          "entityId": "photo_wall_main",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.18
+          },
+          "delay": 0.45,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "photo_wall_rain",
+          "to": {
+            "alpha": 0.72
+          },
+          "delay": 0.8,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom_door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.45
+          },
+          "delay": 1,
+          "duration": 0.7
+        },
+        {
+          "type": "message",
+          "message": "照片边缘开始往地板滴雨，像有水正从相纸里流出来。",
+          "at": 1.15
+        },
+        {
+          "type": "setFlag",
+          "flag": "darkroom_revealed",
+          "at": 1.4
+        }
+      ]
+    },
+    {
+      "id": "enter_darkroom",
+      "spaceId": "studio",
+      "triggerId": "darkroom_door",
+      "requiresBeatId": "press_camera_shutter",
+      "duration": 0.8,
+      "startMessage": "右侧不知何时出现了一扇暗房门，门缝里透出红光。",
+      "doneMessage": "你走进暗房，红光像水一样在地上流。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "darkroom_light_spill",
+          "to": {
+            "alpha": 0.82,
+            "glowAlpha": 0.5
+          },
+          "delay": 0,
+          "duration": 0.24
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom_door",
+          "to": {
+            "glowAlpha": 0.85
+          },
+          "delay": 0.08,
+          "duration": 0.26
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "darkroom",
+          "message": "暗房里挂着一排排正在显影的相纸。",
+          "at": 0.45
+        }
+      ]
+    },
+    {
+      "id": "develop_paper_door",
+      "spaceId": "darkroom",
+      "triggerId": "blank_photo_pull_tab",
+      "duration": 2.2,
+      "startMessage": "房间尽头那张空白相纸垂下一截湿软的纸尾，像在等你靠近。",
+      "doneMessage": "空白相纸慢慢显影成一扇门，门里有另一个你把手贴在纸门背后。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "blank_photo_pull_tab",
+          "to": {
+            "alpha": 0.35
+          },
+          "delay": 0.05,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "blank_photo_paper",
+          "to": {
+            "alpha": 0.3
+          },
+          "delay": 0.1,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "paper_door",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.4
+          },
+          "delay": 0.4,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "paper_door_flap",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.2
+          },
+          "delay": 0.8,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "paper_figure",
+          "to": {
+            "alpha": 0.82
+          },
+          "delay": 1.1,
+          "duration": 0.7
+        },
+        {
+          "type": "message",
+          "message": "纸门背后那只手掌正贴在你的方向，像隔着一层湿亮的相纸回应你。",
+          "at": 1.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "paper_door_formed",
+          "at": 1.8
+        }
+      ]
+    },
+    {
+      "id": "touch_paper_door",
+      "spaceId": "darkroom",
+      "triggerId": "paper_door_flap",
+      "requiresBeatId": "develop_paper_door",
+      "duration": 1.8,
+      "startMessage": "你伸手去碰那扇照片门垂落到面前的纸边。",
+      "doneMessage": "门里的白光把暗房、照片和雨一起冲掉了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "paper_door",
+          "to": {
+            "glowAlpha": 1
+          },
+          "delay": 0,
+          "duration": 0.35
+        },
+        {
+          "type": "visual",
+          "entityId": "paper_door_flap",
+          "to": {
+            "glowAlpha": 0.9
+          },
+          "delay": 0,
+          "duration": 0.35
+        },
+        {
+          "type": "visual",
+          "entityId": "white_wash",
+          "to": {
+            "alpha": 1
+          },
+          "delay": 0.2,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "darkroom_backdrop",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.45,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging_strips_left",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.5,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging_strips_right",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.55,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "red_flow",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.55,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "paper_figure",
+          "to": {
+            "alpha": 0
+          },
+          "delay": 0.75,
+          "duration": 0.45
+        },
+        {
+          "type": "message",
+          "message": "白光没有声音，像一整张底片从近处翻过去。",
+          "at": 1.1
+        }
+      ]
+    }
+  ]
+}

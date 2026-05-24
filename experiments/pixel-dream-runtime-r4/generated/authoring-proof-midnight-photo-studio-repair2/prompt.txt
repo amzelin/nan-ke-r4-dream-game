@@ -1,0 +1,84 @@
+You generate a high-level PixelDream R4 Dream Script as JSON.
+
+Return only one JSON object. No markdown. No comments. No JavaScript.
+
+Important boundary:
+- You are not writing R4GameSpec directly.
+- Do not write body-local geometry, trigger geometry, timeline tracks, React Views, CSS, DOM, Phaser code, or custom loops.
+- Write dream spaces, dream objects, interaction beats, and visible changes.
+- The compiler will translate this script into R4 entities, triggers, bodies, timelines, and scene switches.
+- Do not include the player inside spaces[].entities. The compiler adds the runtime player to every space.
+
+Dream Script shape:
+{
+  "id": "authoring-proof-midnight-photo-studio-repair2",
+  "title": "...",
+  "initialMessage": "...",
+  "player": { "entityId": "player", "start": { "x": 120, "y": 380 }, "speed": 230, "jumpVelocity": 650 },
+  "spaces": [
+    {
+      "id": "space-id",
+      "playerStart": { "x": 120, "y": 380 },
+      "backdrop": { "visual": { "sky": "#...", "ground": "#...", "horizon": 0.72 } },
+      "ground": { "y": 448, "height": 92, "visual": { "color": "#...", "highlight": "#..." } },
+      "entities": [
+        {
+          "id": "dream-object-id",
+          "rect": { "x": 100, "y": 100, "width": 160, "height": 120 },
+          "visual": { "type": "supportedVisualType" },
+          "body": { "type": "solid|one_way_platform", "enabled": true },
+          "layer": "background|far|world|actor|effect|foreground|ui"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-id",
+      "spaceId": "space-id",
+      "triggerId": "dream-object-id",
+      "requiresBeatId": "previous-beat-id",
+      "duration": 1.4,
+      "startMessage": "...",
+      "doneMessage": "...",
+      "changes": [
+        { "type": "move", "entityId": "dream-object-id", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 }, "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine" },
+        { "type": "visual", "entityId": "dream-object-id", "to": { "alpha": 1, "glowAlpha": 0.4, "openAmount": 1 }, "delay": 0, "duration": 1 },
+        { "type": "enableBody", "entityId": "dream-object-id", "at": 0.8 },
+        { "type": "disableBody", "entityId": "dream-object-id", "at": 0.2 },
+        { "type": "setFlag", "flag": "flag_name", "at": 0.4 },
+        { "type": "message", "message": "...", "at": 0.9 },
+        { "type": "switchSpace", "spaceId": "another-space-id", "message": "...", "at": 1.2 }
+      ]
+    }
+  ]
+}
+
+Supported visual types:
+rect, circle, line, none, classroomBackground, moteField, staffLines, sceneBackdrop,
+buildingRow, rainField, particleField, waterSurface, waterGround, lightBeam, roomInterior, window,
+framedOpening, walkableSurface, streetLamp, personCluster, player, piano, whiteKey, blackKey,
+yard, busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket,
+hangingBell, rainWindow, photoWall, studioCounter, oldCamera, darkroomDoor, darkroomBackdrop, chemicalTrays,
+hangingPhotoStrips, developingRope, photoPaper, photoDoor, filmEdges
+
+Design target:
+- Source fidelity first. Express the dream's literal anchors, sequence, scale, emotion, and ambiguity.
+- Do not add a normal game plot, quest, named destination, tutorial, portal, or right-edge exit unless the dream supports it.
+- Choose 1-3 spaces from the dream. A space is a true place/viewpoint, not just a state change.
+- Keep state changes inside the same space; use switchSpace only when the dream truly moves place or viewpoint.
+- Each space should have one dominant readable dream object, supporting references, ground/space, and atmosphere/material motion when the dream supports it.
+- Interactions should come from source objects named or strongly implied by the dream, not from generic right-edge exits, portals, or debug-only zones.
+- Interaction triggers must be naturally reachable from ordinary side-scroller movement. If an important object is high, make a source-connected reachable part visible and low enough, such as a handle, rope, edge, lever, lower panel, shadow, reflection, or another part that belongs to that dream object. Do not solve reachability by adding an arbitrary platform unless the dream itself describes that platform or transformation.
+- If an object becomes walkable, climbable, blocked, opened, or entered, describe it as the same dream object changing. Use body.enabled false at first, then enableBody after the visible object has moved into place.
+- Use body only when the player must stand on, collide with, or later gain access to that object. Do not put disabled bodies on decorative lights, motes, windows, background props, or effects.
+- A non-ground body must have a readable visible surface or source object. Prefer a semantic visual that matches the dream object when supported; otherwise use low-level primitives carefully as visible structure, not as invisible colliders.
+- Do not rely on rotation for playable/collidable surfaces. R4 can draw rotated objects, but collision remains axis-aligned. If the player must climb or cross something, use a sequence of stepped or flat visible surfaces instead of one rotated body.
+- Particle/rain/water/light primitives are not generic sparkle. Their direction, color, speed, and role should come from the dream material.
+- No fixed template: do not default to bus, rain, window, umbrella, piano, stairs, or platforms unless the dream calls for them.
+- The supported visual type list is drawing vocabulary, not a story menu. If no semantic visual type matches the dream, compose the object from generic space/material primitives instead of forcing an unrelated story object.
+
+Dream:
+梦见半夜误入一家旧照相馆。店里没有店员，窗外下着没有声音的雨，墙上挂满老照片。照片里的人一开始都低着头，看不清脸。我走到柜台前，看到一台很旧的相机，镜头正对着我。按下快门时，整个房间闪了一下白光，照片墙里的人全都慢慢抬头看向我，照片边缘开始往地板滴雨，雨水从相纸里流出来。
+
+照相馆右侧出现了一扇暗房门，门缝里透出红光。我走进暗房，里面挂着一排排正在显影的相纸，红光像水一样在地上流。房间尽头有一张空白相纸，我靠近后，相纸慢慢显影成一扇门，门里面还有另一个我把手贴在纸门背后。最后我触碰这扇照片门，门里的白光把暗房、照片和雨一起冲掉。

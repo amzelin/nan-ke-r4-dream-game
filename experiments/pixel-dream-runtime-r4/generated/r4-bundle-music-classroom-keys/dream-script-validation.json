@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "warnings": [
+    "music-classroom.classroom-rear-wall has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.blackboard has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.windows has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.playground-stage-up has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.piano-listen-zone has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.piano-touch-zone has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "music-classroom.top-step-trigger has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "playground-stage.night-sky has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "playground-stage.school-exterior has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

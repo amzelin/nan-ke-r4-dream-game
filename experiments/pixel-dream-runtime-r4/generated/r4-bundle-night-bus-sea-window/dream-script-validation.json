@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat press-bell-1 trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat press-bell-2 trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat press-bell-3 trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat press-bell-4 trigger stop-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "night-bus-cabin.bus-frame has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.sea-window has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.driver has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.route-display has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.stop-bell has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.cabin-light-1 has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.cabin-light-2 has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it",
+    "night-bus-cabin.cabin-light-3 has a disabled body that is never enabled or disabled by a beat; omit body unless the player must later collide with it"
+  ]
+}

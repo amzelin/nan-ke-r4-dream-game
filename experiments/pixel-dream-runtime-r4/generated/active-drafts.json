@@ -1,0 +1,30 @@
+[
+  {
+    "key": "r4-bundle-night-bus-sea-window-aperturetest",
+    "label": "R4 Test / 夜车海窗 Aperture Composition"
+  },
+  {
+    "key": "r4-bundle-death-elevator-aperturetest",
+    "label": "R4 Test / 临终电梯 Aperture Composition"
+  },
+  {
+    "key": "r4-bundle-night-bus-sea-window-layerfix",
+    "label": "R4 Bundle / Night Bus Sea Window Layerfix"
+  },
+  {
+    "key": "r4-bundle-midnight-photo-studio",
+    "label": "R4 Bundle / 午夜照相馆"
+  },
+  {
+    "key": "r4-bundle-night-bus-sea-window",
+    "label": "R4 Bundle / 夜车海窗"
+  },
+  {
+    "key": "r4-bundle-night-bus-sea-window-occlusionfix",
+    "label": "R4 Bundle / 夜车海窗遮挡修正"
+  },
+  {
+    "key": "r4-bundle-music-classroom-keys",
+    "label": "R4 Bundle / 音乐教室琴键"
+  }
+]

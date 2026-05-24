@@ -1,5 +1,6 @@
 import {
   R4_AMBIENT_VISUAL_TYPES,
+  R4_EASINGS,
   R4_ENTITY_KINDS,
   R4_LAYERS,
   R4_LOW_LEVEL_VISUAL_TYPES,
@@ -7,27 +8,9 @@ import {
 } from "./r4-game-schema.js";
 
 const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
-const R4_EASINGS = ["linear", "outCubic", "inOutSine"];
+const R4_REACTION_TYPES = ["playerProximityVisual"];
+const R4_REACTION_AXES = ["x", "y", "center"];
 const R4_TRACK_TRANSFORM_KEYS = new Set(["x", "y", "width", "height", "rotation"]);
-const R4_TRACK_VISUAL_KEYS = new Set([
-  "alpha",
-  "innerAlpha",
-  "glowAlpha",
-  "openAmount",
-  "count",
-  "density",
-  "driftX",
-  "driftY",
-  "speed",
-  "size",
-  "length",
-  "slant",
-  "strokeWidth",
-  "horizon",
-  "floorRatio",
-  "panels",
-  "segments",
-]);
 const LOW_LEVEL_VISUAL_TYPES = new Set(R4_LOW_LEVEL_VISUAL_TYPES);
 const AMBIENT_VISUAL_TYPES = new Set(R4_AMBIENT_VISUAL_TYPES);
 const SUPPORTED_VISUAL_TYPES = new Set(R4_SUPPORTED_VISUAL_TYPES);
@@ -64,6 +47,7 @@ export function validateR4Spec(spec) {
   for (const scene of spec.scenes) {
     const sceneLabel = scene.id || "(missing scene id)";
     const ids = new Set();
+    const entitiesById = new Map();
     if (!Array.isArray(scene.entities)) {
       errors.push(`scene ${sceneLabel} must have entities`);
       continue;
@@ -77,6 +61,7 @@ export function validateR4Spec(spec) {
         errors.push(`duplicate entity id: ${entity.id}`);
       }
       ids.add(entity.id);
+      entitiesById.set(entity.id, entity);
       if (!R4_ENTITY_KINDS.includes(entity.kind)) {
         errors.push(`${entity.id} has invalid kind ${entity.kind}`);
       }
@@ -84,11 +69,13 @@ export function validateR4Spec(spec) {
         errors.push(`${entity.id} has invalid layer ${entity.layer}`);
       }
       validateTransform(entity, errors);
+      validateParallax(entity, errors);
       validateAttachedRuntimeShape(entity, errors);
+      validateEntityReactions(entity, errors);
       if (entity.body && entity.visual?.separateCollider === true) {
         errors.push(`${entity.id} body must derive from entity transform, not a separate collider`);
       }
-      if (entity.trigger && entity.visual?.separateTrigger === true) {
+      if (getEntityTriggers(entity).length > 0 && entity.visual?.separateTrigger === true) {
         errors.push(`${entity.id} trigger must derive from entity transform, not a separate trigger`);
       }
       if (entity.visual?.type && !SUPPORTED_VISUAL_TYPES.has(entity.visual.type)) {
@@ -101,7 +88,7 @@ export function validateR4Spec(spec) {
 
     const timelines = Array.isArray(scene.timelines) ? scene.timelines : [];
     for (const timeline of timelines) {
-      validateTimeline(timeline, ids, sceneIds, errors, warnings);
+      validateTimeline(timeline, ids, sceneIds, entitiesById, errors, warnings);
     }
 
     if (!scene.entities.some((entity) => entity.id === spec.player?.entityId && entity.kind === "player")) {
@@ -110,7 +97,7 @@ export function validateR4Spec(spec) {
     if (!scene.entities.some((entity) => entity.body?.type === "solid" || entity.body?.type === "one_way_platform")) {
       warnings.push(`scene ${sceneLabel} has no solid or one-way platform body`);
     }
-    if (!scene.entities.some((entity) => entity.trigger)) {
+    if (!scene.entities.some((entity) => getEntityTriggers(entity).length > 0)) {
       warnings.push(`scene ${sceneLabel} has no trigger`);
     }
     if (!Array.isArray(scene.timelines) || scene.timelines.length === 0) {
@@ -130,6 +117,44 @@ export function validateR4Spec(spec) {
   return { errors, warnings };
 }
 
+function validateEntityReactions(entity, errors) {
+  if (!("reactions" in entity)) {
+    return;
+  }
+  if (!Array.isArray(entity.reactions)) {
+    errors.push(`${entity.id}.reactions must be an array`);
+    return;
+  }
+  for (const reaction of entity.reactions) {
+    if (!R4_REACTION_TYPES.includes(reaction.type)) {
+      errors.push(`${entity.id}.reactions has unsupported type ${reaction.type}`);
+      continue;
+    }
+    if (reaction.type === "playerProximityVisual") {
+      if ("axis" in reaction && !R4_REACTION_AXES.includes(reaction.axis)) {
+        errors.push(`${entity.id}.reactions playerProximityVisual axis must be x, y, or center`);
+      }
+      if ("range" in reaction && (typeof reaction.range !== "number" || reaction.range <= 0)) {
+        errors.push(`${entity.id}.reactions playerProximityVisual range must be a positive number`);
+      }
+      if ("near" in reaction && (typeof reaction.near !== "number" || reaction.near < 0)) {
+        errors.push(`${entity.id}.reactions playerProximityVisual near must be a non-negative number`);
+      }
+      if (reaction.ease && !R4_EASINGS.includes(reaction.ease)) {
+        errors.push(`${entity.id}.reactions playerProximityVisual uses unsupported ease ${reaction.ease}`);
+      }
+      const to = reaction.to || reaction.visualTo;
+      if (!to) {
+        errors.push(`${entity.id}.reactions playerProximityVisual requires to or visualTo`);
+      }
+      validateNumericObject(reaction.from, `${entity.id}.reactions playerProximityVisual.from`, errors);
+      validateNumericObject(to, `${entity.id}.reactions playerProximityVisual.to`, errors);
+      validateNoTransformKeys(reaction.from, `${entity.id}.reactions playerProximityVisual.from`, errors);
+      validateNoTransformKeys(to, `${entity.id}.reactions playerProximityVisual.to`, errors);
+    }
+  }
+}
+
 function validateSceneCompleteness(scene, spec, warnings) {
   const sceneLabel = scene.id || "(missing scene id)";
   const entities = Array.isArray(scene.entities) ? scene.entities : [];
@@ -142,7 +167,7 @@ function validateSceneCompleteness(scene, spec, warnings) {
   );
   const lowLevelVisibleCount = visibleEntities.filter((entity) => LOW_LEVEL_VISUAL_TYPES.has(entity.visual?.type)).length;
   const layerSet = new Set(visibleEntities.map((entity) => entity.layer).filter(Boolean));
-  const triggerEntities = entities.filter((entity) => entity.trigger);
+  const triggerEntities = entities.filter((entity) => getEntityTriggers(entity).length > 0);
   const visibleTriggerEntities = triggerEntities.filter(isVisibleEntity);
   const trackCount = timelines.reduce((count, timeline) => count + (timeline.tracks || []).length, 0);
   const visibleOrPhysicalTrackCount = timelines.reduce(
@@ -231,6 +256,11 @@ function validateSceneCompleteness(scene, spec, warnings) {
         `${entity.id} has a walkable body but weak visible surface; use a semantic visual such as walkableSurface or a source object visual so collider and display read as one object`,
       );
     }
+    if (isLargeForegroundEntity(entity, spec)) {
+      warnings.push(
+        `${entity.id} is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground`,
+      );
+    }
   }
 }
 
@@ -258,30 +288,33 @@ function validateTimelineIds(scene, errors) {
 
 function validateTriggers(scene, ids, timelineIds, errors) {
   for (const entity of scene.entities) {
-    if (!entity.trigger) {
+    const triggers = getEntityTriggers(entity);
+    if (triggers.length === 0) {
       continue;
     }
-    const trigger = entity.trigger;
-    if (trigger.action !== "startTimeline") {
-      errors.push(`${entity.id}.trigger.action must be startTimeline`);
-    }
-    if (trigger.action === "startTimeline") {
-      if (!trigger.timelineId) {
-        errors.push(`${entity.id}.trigger.timelineId is required`);
-      } else if (!timelineIds.has(trigger.timelineId)) {
-        errors.push(`${entity.id}.trigger.timelineId points to missing timeline ${trigger.timelineId}`);
+    triggers.forEach((trigger, index) => {
+      const label = triggers.length > 1 ? `${entity.id}.triggers[${index}]` : `${entity.id}.trigger`;
+      if (trigger.action !== "startTimeline") {
+        errors.push(`${label}.action must be startTimeline`);
       }
-    }
-    if (trigger.requiresTimelineDone && !timelineIds.has(trigger.requiresTimelineDone)) {
-      errors.push(`${entity.id}.trigger.requiresTimelineDone points to missing timeline ${trigger.requiresTimelineDone}`);
-    }
-    if (trigger.entityId && !ids.has(trigger.entityId)) {
-      errors.push(`${entity.id}.trigger.entityId points to missing entity ${trigger.entityId}`);
-    }
+      if (trigger.action === "startTimeline") {
+        if (!trigger.timelineId) {
+          errors.push(`${label}.timelineId is required`);
+        } else if (!timelineIds.has(trigger.timelineId)) {
+          errors.push(`${label}.timelineId points to missing timeline ${trigger.timelineId}`);
+        }
+      }
+      if (trigger.requiresTimelineDone && !timelineIds.has(trigger.requiresTimelineDone)) {
+        errors.push(`${label}.requiresTimelineDone points to missing timeline ${trigger.requiresTimelineDone}`);
+      }
+      if (trigger.entityId && !ids.has(trigger.entityId)) {
+        errors.push(`${label}.entityId points to missing entity ${trigger.entityId}`);
+      }
+    });
   }
 }
 
-function validateTimeline(timeline, ids, sceneIds, errors, warnings) {
+function validateTimeline(timeline, ids, sceneIds, entitiesById, errors, warnings) {
   if (typeof timeline.duration !== "number" || timeline.duration <= 0) {
     errors.push(`timeline ${timeline.id} duration must be a positive number`);
   }
@@ -293,7 +326,7 @@ function validateTimeline(timeline, ids, sceneIds, errors, warnings) {
   }
 
   for (const track of timeline.tracks || []) {
-    validateTrack(timeline, track, ids, errors);
+    validateTrack(timeline, track, ids, entitiesById, errors, warnings);
   }
   for (const event of timeline.events || []) {
     validateEvent(timeline, event, ids, sceneIds, errors);
@@ -307,7 +340,7 @@ function validateTimeline(timeline, ids, sceneIds, errors, warnings) {
   }
 }
 
-function validateTrack(timeline, track, ids, errors) {
+function validateTrack(timeline, track, ids, entitiesById, errors, warnings) {
   if (!track.entityId) {
     errors.push(`timeline ${timeline.id} has track without entityId`);
   } else if (!ids.has(track.entityId)) {
@@ -334,13 +367,18 @@ function validateTrack(timeline, track, ids, errors) {
     "transform",
     errors,
   );
-  validateAllowedNumericKeys(
-    track.visualTo,
-    R4_TRACK_VISUAL_KEYS,
-    `timeline ${timeline.id} track ${track.entityId}.visualTo`,
-    "visual",
-    errors,
-  );
+  validateNoTransformKeys(track.visualTo, `timeline ${timeline.id} track ${track.entityId}.visualTo`, errors);
+  const entity = entitiesById.get(track.entityId);
+  if (
+    entity?.body &&
+    track.to &&
+    typeof track.to.rotation === "number" &&
+    Math.abs(track.to.rotation) > 0.001
+  ) {
+    warnings.push(
+      `timeline ${timeline.id} rotates ${track.entityId}, but rotated bodies still collide as axis-aligned rectangles; avoid rotation for playable surfaces or split them into stepped/flat bodies`,
+    );
+  }
 }
 
 function validateEvent(timeline, event, ids, sceneIds, errors) {
@@ -397,6 +435,17 @@ function validateAllowedNumericKeys(value, allowedKeys, label, targetName, error
   }
 }
 
+function validateNoTransformKeys(value, label, errors) {
+  if (value === undefined || !value || typeof value !== "object" || Array.isArray(value)) {
+    return;
+  }
+  for (const key of Object.keys(value)) {
+    if (R4_TRACK_TRANSFORM_KEYS.has(key)) {
+      errors.push(`${label}.${key} is a transform field; use track.to instead of visualTo`);
+    }
+  }
+}
+
 function validateTransform(entity, errors) {
   const transform = entity.transform;
   if (!transform) {
@@ -416,6 +465,19 @@ function validateTransform(entity, errors) {
   }
 }
 
+function validateParallax(entity, errors) {
+  if (!("parallax" in entity)) {
+    return;
+  }
+  if (typeof entity.parallax !== "number" || !Number.isFinite(entity.parallax)) {
+    errors.push(`${entity.id}.parallax must be a finite number`);
+    return;
+  }
+  if (entity.parallax < 0 || entity.parallax > 1.5) {
+    errors.push(`${entity.id}.parallax must be between 0 and 1.5`);
+  }
+}
+
 function validateAttachedRuntimeShape(entity, errors) {
   const geometryKeys = ["x", "y", "width", "height", "left", "top", "right", "bottom", "offsetX", "offsetY"];
   for (const containerKey of ["body", "trigger"]) {
@@ -428,6 +490,15 @@ function validateAttachedRuntimeShape(entity, errors) {
         errors.push(`${entity.id}.${containerKey}.${key} is not allowed; ${containerKey} must derive from entity.transform`);
       }
     }
+  }
+  if (Array.isArray(entity.triggers)) {
+    entity.triggers.forEach((trigger, index) => {
+      for (const key of geometryKeys) {
+        if (key in trigger) {
+          errors.push(`${entity.id}.triggers[${index}].${key} is not allowed; trigger must derive from entity.transform`);
+        }
+      }
+    });
   }
 }
 
@@ -488,7 +559,9 @@ function isTinyOrWeakTrigger(entity) {
   const height = typeof transform.height === "number" ? transform.height : 0;
   const type = entity.visual?.type || "none";
   const alpha = entity.visual?.alpha;
-  if (alpha === 0) {
+  const triggers = getEntityTriggers(entity);
+  const hasDeferredTrigger = triggers.some((trigger) => trigger.requiresFlag || trigger.requiresTimelineDone);
+  if (alpha === 0 && !hasDeferredTrigger) {
     return true;
   }
   if ((type === "line" || type === "circle") && (width < 48 || height < 32)) {
@@ -498,6 +571,27 @@ function isTinyOrWeakTrigger(entity) {
     return true;
   }
   return false;
+}
+
+function isLargeForegroundEntity(entity, spec) {
+  if (entity?.layer !== "foreground") {
+    return false;
+  }
+  if (entity.visual?.alpha === 0) {
+    return false;
+  }
+  const transform = entity.transform || {};
+  const width = Number(transform.width || 0);
+  const height = Number(transform.height || 0);
+  const viewport = spec.viewport || { width: spec.width || 960, height: spec.height || 540 };
+  return width * height >= viewport.width * viewport.height * 0.32;
+}
+
+function getEntityTriggers(entity) {
+  if (Array.isArray(entity?.triggers)) {
+    return entity.triggers;
+  }
+  return entity?.trigger ? [entity.trigger] : [];
 }
 
 function findEntity(spec, id) {

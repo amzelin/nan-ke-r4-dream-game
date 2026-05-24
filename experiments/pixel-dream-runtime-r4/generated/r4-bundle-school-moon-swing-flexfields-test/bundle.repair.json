@@ -1,0 +1,409 @@
+{
+  "dreamScript": {
+    "id": "r4-bundle-school-moon-swing-flexfields-test",
+    "title": "月亮吊在秋千上",
+    "initialMessage": "夜里回到小学操场。教学楼一片漆黑，只有操场中央的秋千还在慢慢晃，月亮像一盏巨大的圆灯挂在秋千架上。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "night-playground",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "school_building",
+            "rect": {
+              "x": 40,
+              "y": 126,
+              "width": 760,
+              "height": 156
+            },
+            "visual": {
+              "type": "schoolBuildingSilhouette",
+              "alpha": 1
+            },
+            "layer": "far",
+            "parallax": 0.18
+          },
+          {
+            "id": "track_field",
+            "rect": {
+              "x": 36,
+              "y": 252,
+              "width": 1208,
+              "height": 196
+            },
+            "visual": {
+              "type": "trackField",
+              "alpha": 1,
+              "ripple": 0,
+              "orbit": 0,
+              "speed": 0.15
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "swing_moon",
+            "rect": {
+              "x": 500,
+              "y": 132,
+              "width": 190,
+              "height": 246
+            },
+            "visual": {
+              "type": "swingMoonRig",
+              "alpha": 1,
+              "swingAmp": 0.18,
+              "glowAlpha": 0.34,
+              "shadowPull": 0.2
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "shadow_step_1",
+            "rect": {
+              "x": 648,
+              "y": 428,
+              "width": 132,
+              "height": 18
+            },
+            "visual": {
+              "type": "shadowStep",
+              "alpha": 0,
+              "openAmount": 0.1,
+              "edgeGlow": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "shadow_step_2",
+            "rect": {
+              "x": 790,
+              "y": 430,
+              "width": 132,
+              "height": 18
+            },
+            "visual": {
+              "type": "shadowStep",
+              "alpha": 0,
+              "openAmount": 0.1,
+              "edgeGlow": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "shadow_step_3",
+            "rect": {
+              "x": 932,
+              "y": 432,
+              "width": 132,
+              "height": 18
+            },
+            "visual": {
+              "type": "shadowStep",
+              "alpha": 0,
+              "openAmount": 0.1,
+              "edgeGlow": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "high_shadow_crest",
+            "rect": {
+              "x": 1068,
+              "y": 434,
+              "width": 124,
+              "height": 18
+            },
+            "visual": {
+              "type": "shadowStep",
+              "alpha": 0,
+              "openAmount": 0.1,
+              "edgeGlow": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "gym_far",
+            "rect": {
+              "x": 976,
+              "y": 162,
+              "width": 246,
+              "height": 188
+            },
+            "visual": {
+              "type": "gymFacadeDoor",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.05
+            },
+            "layer": "far",
+            "parallax": 0.28
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "push-the-swing",
+        "spaceId": "night-playground",
+        "triggerId": "swing_moon",
+        "duration": 2.2,
+        "startMessage": "我伸手轻轻推了一下秋千。",
+        "doneMessage": "月亮灯被绳子带着摆得更高，地上的影子慢慢拉长，叠成可以走上去的黑色台阶。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "moon_pushed",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "swing_moon",
+            "to": {
+              "swingAmp": 0.82,
+              "glowAlpha": 0.5,
+              "shadowPull": 1
+            },
+            "delay": 0,
+            "duration": 1.6
+          },
+          {
+            "type": "move",
+            "entityId": "shadow_step_1",
+            "to": {
+              "x": 648,
+              "y": 404,
+              "width": 132,
+              "height": 20,
+              "rotation": 0
+            },
+            "delay": 0.2,
+            "duration": 1.1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow_step_1",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "edgeGlow": 0.2
+            },
+            "delay": 0.2,
+            "duration": 1.1
+          },
+          {
+            "type": "enableBody",
+            "entityId": "shadow_step_1",
+            "at": 1.35
+          },
+          {
+            "type": "move",
+            "entityId": "shadow_step_2",
+            "to": {
+              "x": 792,
+              "y": 360,
+              "width": 132,
+              "height": 20,
+              "rotation": 0
+            },
+            "delay": 0.35,
+            "duration": 1.1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow_step_2",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "edgeGlow": 0.22
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "enableBody",
+            "entityId": "shadow_step_2",
+            "at": 1.5
+          },
+          {
+            "type": "move",
+            "entityId": "shadow_step_3",
+            "to": {
+              "x": 936,
+              "y": 316,
+              "width": 132,
+              "height": 20,
+              "rotation": 0
+            },
+            "delay": 0.5,
+            "duration": 1.1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow_step_3",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "edgeGlow": 0.24
+            },
+            "delay": 0.5,
+            "duration": 1.1
+          },
+          {
+            "type": "enableBody",
+            "entityId": "shadow_step_3",
+            "at": 1.65
+          },
+          {
+            "type": "move",
+            "entityId": "high_shadow_crest",
+            "to": {
+              "x": 1072,
+              "y": 270,
+              "width": 124,
+              "height": 22,
+              "rotation": 0
+            },
+            "delay": 0.7,
+            "duration": 1.1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "high_shadow_crest",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "edgeGlow": 0.28
+            },
+            "delay": 0.7,
+            "duration": 1.1
+          },
+          {
+            "type": "enableBody",
+            "entityId": "high_shadow_crest",
+            "at": 1.85
+          },
+          {
+            "type": "message",
+            "message": "影子像台阶一样一层层抬起。",
+            "at": 1.2
+          }
+        ]
+      },
+      {
+        "id": "reach-the-high-shadow",
+        "spaceId": "night-playground",
+        "triggerId": "high_shadow_crest",
+        "requiresBeatId": "push-the-swing",
+        "duration": 2.6,
+        "startMessage": "我沿着影子走到高处。",
+        "doneMessage": "脚下的跑道线像水波一样绕着我旋转，远处体育馆的门自己打开，里面亮得像白天。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "high_reached",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "high_shadow_crest",
+            "to": {
+              "edgeGlow": 0.55,
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.55
+          },
+          {
+            "type": "visual",
+            "entityId": "track_field",
+            "to": {
+              "ripple": 1,
+              "orbit": 1,
+              "speed": 1
+            },
+            "delay": 0,
+            "duration": 1.7
+          },
+          {
+            "type": "visual",
+            "entityId": "gym_far",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0.5,
+            "duration": 1.6
+          },
+          {
+            "type": "message",
+            "message": "远处的体育馆门缝里，白光一下子涌出来。",
+            "at": 1.4
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-bundle-school-moon-swing-flexfields-test-extension\",\n  visualDrawers: {\n    schoolBuildingSilhouette: ({ ctx, rect, visual, helpers }) => {\n      const a = Number.isFinite(visual.alpha) ? visual.alpha : 1;\n      helpers.fillRect(ctx, rect, \"#0f172a\", a);\n      const baseY = rect.y + rect.height * 0.22;\n      const left = { x: rect.x + rect.width * 0.04, y: baseY, width: rect.width * 0.42, height: rect.height * 0.78 };\n      const mid = { x: rect.x + rect.width * 0.43, y: rect.y + rect.height * 0.08, width: rect.width * 0.2, height: rect.height * 0.92 };\n      const right = { x: rect.x + rect.width * 0.61, y: rect.y + rect.height * 0.18, width: rect.width * 0.31, height: rect.height * 0.82 };\n      helpers.fillRect(ctx, left, \"#111827\", a);\n      helpers.fillRect(ctx, mid, \"#111827\", a);\n      helpers.fillRect(ctx, right, \"#111827\", a);\n      const rows = 4;\n      const cols = 8;\n      for (let r = 0; r < rows; r += 1) {\n        for (let c = 0; c < cols; c += 1) {\n          const wx = left.x + left.width * 0.08 + c * left.width * 0.1;\n          const wy = left.y + left.height * 0.12 + r * left.height * 0.17;\n          helpers.fillRect(ctx, { x: wx, y: wy, width: left.width * 0.055, height: left.height * 0.08 }, \"#030712\", 0.95 * a);\n        }\n      }\n      for (let r = 0; r < rows + 1; r += 1) {\n        const wx = right.x + right.width * 0.16;\n        const wy = right.y + right.height * 0.1 + r * right.height * 0.15;\n        helpers.fillRect(ctx, { x: wx, y: wy, width: right.width * 0.12, height: right.height * 0.08 }, \"#030712\", 0.95 * a);\n        helpers.fillRect(ctx, { x: wx + right.width * 0.2, y: wy, width: right.width * 0.12, height: right.height * 0.08 }, \"#030712\", 0.95 * a);\n      }\n      return true;\n    },\n    trackField: ({ ctx, rect, visual, time, helpers, flags }) => {\n      const a = Number.isFinite(visual.alpha) ? visual.alpha : 1;\n      const ripple = Number.isFinite(visual.ripple) ? visual.ripple : 0;\n      const orbit = Number.isFinite(visual.orbit) ? visual.orbit : 0;\n      const speed = Number.isFinite(visual.speed) ? visual.speed : 0.15;\n      helpers.fillRect(ctx, rect, \"#1b3b2f\", 0.9 * a);\n      const inner = { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.12, width: rect.width * 0.84, height: rect.height * 0.74 };\n      ctx.save();\n      ctx.strokeStyle = \"rgba(122, 36, 40, 0.9)\";\n      ctx.lineWidth = rect.height * 0.22;\n      ctx.beginPath();\n      ctx.ellipse(inner.x + inner.width * 0.5, inner.y + inner.height * 0.52, inner.width * 0.43, inner.height * 0.36, 0, 0, Math.PI * 2);\n      ctx.stroke();\n      ctx.restore();\n      const sway = Math.sin(time * (0.8 + speed * 0.5)) * ripple * rect.height * 0.018;\n      const focusX = rect.x + rect.width * 0.78;\n      const focusY = rect.y + rect.height * 0.42;\n      for (let i = 0; i < 4; i += 1) {\n        const t = i / 3;\n        const rot = orbit * (time * 0.35 + i * 0.45);\n        ctx.save();\n        ctx.translate(focusX, focusY);\n        ctx.rotate(rot * 0.5);\n        ctx.strokeStyle = \"rgba(245, 245, 244, \" + (0.22 + 0.12 * ripple) + \")\";\n        ctx.lineWidth = 2;\n        ctx.beginPath();\n        ctx.ellipse(0, 0, inner.width * (0.18 + t * 0.14), inner.height * (0.08 + t * 0.07) + sway * (i + 1), 0, 0, Math.PI * 2);\n        ctx.stroke();\n        ctx.restore();\n      }\n      const laneAlpha = flags.high_reached ? 0.6 : 0.35;\n      for (let i = 0; i < 3; i += 1) {\n        const k = 0.31 + i * 0.08;\n        ctx.save();\n        ctx.strokeStyle = \"rgba(255,255,255,\" + laneAlpha + \")\";\n        ctx.lineWidth = 2;\n        ctx.beginPath();\n        ctx.ellipse(inner.x + inner.width * 0.5, inner.y + inner.height * 0.52, inner.width * k, inner.height * (k * 0.82) + sway, orbit * 0.08, 0, Math.PI * 2);\n        ctx.stroke();\n        ctx.restore();\n      }\n      return true;\n    },\n    swingMoonRig: ({ ctx, rect, visual, time, helpers }) => {\n      const a = Number.isFinite(visual.alpha) ? visual.alpha : 1;\n      const amp = Number.isFinite(visual.swingAmp) ? visual.swingAmp : 0.2;\n      const glowAlpha = Number.isFinite(visual.glowAlpha) ? visual.glowAlpha : 0.35;\n      const swing = Math.sin(time * 0.9) * rect.width * 0.15 * amp;\n      const topY = rect.y + rect.height * 0.16;\n      const leftX = rect.x + rect.width * 0.18;\n      const rightX = rect.x + rect.width * 0.82;\n      const beamY = rect.y + rect.height * 0.12;\n      helpers.line(ctx, leftX, rect.y + rect.height * 0.95, leftX + rect.width * 0.12, topY, \"#4b5563\", 5, a);\n      helpers.line(ctx, rightX, rect.y + rect.height * 0.95, rightX - rect.width * 0.12, topY, \"#4b5563\", 5, a);\n      helpers.line(ctx, leftX + rect.width * 0.09, beamY, rightX - rect.width * 0.09, beamY, \"#6b7280\", 6, a);\n      const anchorX = rect.x + rect.width * 0.5;\n      const anchorY = beamY + rect.height * 0.02;\n      const moonX = anchorX + swing;\n      const moonY = rect.y + rect.height * 0.42 + Math.abs(swing) * 0.05;\n      helpers.line(ctx, anchorX - rect.width * 0.05, anchorY, moonX - rect.width * 0.08, moonY, \"#cbd5e1\", 2, a);\n      helpers.line(ctx, anchorX + rect.width * 0.05, anchorY, moonX + rect.width * 0.08, moonY, \"#cbd5e1\", 2, a);\n      helpers.fillCircle(ctx, moonX, moonY, rect.width * 0.19, \"#fef3c7\", 0.96 * a);\n      helpers.fillCircle(ctx, moonX, moonY, rect.width * 0.28, \"#fde68a\", glowAlpha * 0.35 * a);\n      helpers.fillCircle(ctx, moonX + rect.width * 0.035, moonY - rect.width * 0.03, rect.width * 0.02, \"#fff7d6\", 0.9 * a);\n      const seatY = rect.y + rect.height * 0.73;\n      helpers.line(ctx, moonX - rect.width * 0.06, moonY + rect.width * 0.17, moonX - rect.width * 0.05, seatY, \"#9ca3af\", 2, a * 0.75);\n      helpers.line(ctx, moonX + rect.width * 0.06, moonY + rect.width * 0.17, moonX + rect.width * 0.05, seatY, \"#9ca3af\", 2, a * 0.75);\n      helpers.fillRect(ctx, { x: moonX - rect.width * 0.08, y: seatY, width: rect.width * 0.16, height: rect.height * 0.025 }, \"#6b7280\", 0.85 * a);\n      return true;\n    },\n    shadowStep: ({ ctx, rect, visual, helpers }) => {\n      const alpha = Number.isFinite(visual.alpha) ? visual.alpha : 1;\n      const open = Number.isFinite(visual.openAmount) ? visual.openAmount : 1;\n      const edgeGlow = Number.isFinite(visual.edgeGlow) ? visual.edgeGlow : 0;\n      const h = rect.height * (0.5 + open * 0.5);\n      const y = rect.y + rect.height - h;\n      helpers.fillRect(ctx, { x: rect.x, y, width: rect.width, height: h }, \"#020617\", 0.82 * alpha);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.04, y: y + h * 0.18, width: rect.width * 0.92, height: h * 0.18 }, \"#111827\", 0.24 * alpha);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.02, y: y + h * 0.06, width: rect.width * 0.96, height: h * 0.12 }, \"#cbd5e1\", edgeGlow * 0.35 * alpha);\n      helpers.strokeRect(ctx, { x: rect.x, y, width: rect.width, height: h }, \"#0f172a\", 1);\n      return true;\n    },\n    gymFacadeDoor: ({ ctx, rect, visual, helpers }) => {\n      const a = Number.isFinite(visual.alpha) ? visual.alpha : 1;\n      const open = Number.isFinite(visual.openAmount) ? visual.openAmount : 0;\n      const glow = Number.isFinite(visual.glowAlpha) ? visual.glowAlpha : 0.05;\n      const body = { x: rect.x, y: rect.y + rect.height * 0.16, width: rect.width, height: rect.height * 0.84 };\n      helpers.fillRect(ctx, body, \"#111827\", 0.96 * a);\n      const roof = { x: rect.x + rect.width * 0.06, y: rect.y, width: rect.width * 0.88, height: rect.height * 0.22 };\n      helpers.fillRect(ctx, roof, \"#0f172a\", a);\n      const opening = { x: rect.x + rect.width * 0.37, y: rect.y + rect.height * 0.34, width: rect.width * 0.26, height: rect.height * 0.48 };\n      helpers.fillRect(ctx, opening, \"#fefce8\", glow * 0.95 * a);\n      helpers.fillRect(ctx, { x: opening.x - rect.width * 0.03, y: opening.y - rect.height * 0.04, width: opening.width + rect.width * 0.06, height: opening.height + rect.height * 0.06 }, \"#fff7ed\", glow * 0.18 * a);\n      const panelW = opening.width * 0.5 * (1 - open);\n      helpers.fillRect(ctx, { x: opening.x, y: opening.y, width: panelW, height: opening.height }, \"#1f2937\", 0.98 * a);\n      helpers.fillRect(ctx, { x: opening.x + opening.width - panelW, y: opening.y, width: panelW, height: opening.height }, \"#1f2937\", 0.98 * a);\n      helpers.strokeRect(ctx, opening, \"#94a3b8\", 2);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.42, width: rect.width * 0.14, height: rect.height * 0.12 }, \"#030712\", 0.85 * a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.74, y: rect.y + rect.height * 0.42, width: rect.width * 0.14, height: rect.height * 0.12 }, \"#030712\", 0.85 * a);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

@@ -1,0 +1,6 @@
+{
+  "errors": [],
+  "warnings": [
+    "silent-studio.camera-cord is a small low-level object; avoid using it as the only interaction anchor"
+  ]
+}

@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { R4_SUPPORTED_VISUAL_TYPES } from "../schema/r4-game-schema.js";
+import { R4_AUTHORING_VISUAL_TYPES } from "../schema/r4-game-schema.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
 
 dotenv.config();
@@ -20,7 +20,7 @@ if (args.help) {
 }
 
 const slug = args.slug || "r4-llm-protocol-smoke";
-const dream = args.dream || "I ride an elevator at night. The doors open onto a black hallway, then a warm room appears behind the door frame.";
+const dream = args.dream;
 const model = args.model || process.env.DREAM_GAME_R4_MODEL || process.env.TEXT_MODEL || "gpt-5.4-medium";
 const maxTokens = Number(args["max-tokens"] || process.env.DREAM_GAME_R4_MAX_TOKENS || 7000);
 const timeoutMs = Number(args["timeout-ms"] || process.env.DREAM_GAME_R4_TIMEOUT_MS || 300000);
@@ -30,6 +30,13 @@ const rawDir = path.join(repoRoot, ".tmp", "r4-generation", slug);
 await main();
 
 async function main() {
+  if (!args.diagnostic) {
+    throw new Error("generate-r4-spec.mjs is diagnostic-only. Pass --diagnostic, or use generate-r4-dream-script.mjs for the product path.");
+  }
+  if (!dream) {
+    throw new Error("Missing required --dream text. R4 diagnostic generation must start from an explicit user dream.");
+  }
+
   const config = readTextApiConfig(args["api-mode"]);
   fs.mkdirSync(outputDir, { recursive: true });
   fs.mkdirSync(rawDir, { recursive: true });
@@ -111,7 +118,7 @@ Runtime goal:
 - Body and trigger are attached to the entity that owns the transform.
 - Timelines move entity transforms or visual numeric fields through the runtime clock.
 - If a visible object becomes walkable, use the same entity for visual and body.
-- Non-ground walkable bodies must read as visible surfaces or source objects. Prefer walkableSurface, whiteKey, framedOpening sill, book/shelf-like semantic source objects, or another supported semantic visual instead of an invisible or plain rectangle collider.
+- Non-ground walkable bodies must read as visible surfaces or source objects. Use walkableSurface or a visible composed source object instead of an invisible or plain rectangle collider.
 - Every scene must include exactly one player entity with id "player", kind "player", visual type "player", and dynamic body. This includes scenes reached by switchScene.
 
 Allowed entity kinds:
@@ -120,9 +127,20 @@ player, solid, platform, trigger, prop, effect, frame
 Allowed layers:
 background, far, world, actor, effect, foreground, ui
 
-Supported visual types:
-${formatVisualTypeList(R4_SUPPORTED_VISUAL_TYPES)}
-Use semantic visual types only when they match the dream object. They are drawing vocabulary, not story templates.
+Layer/camera meaning:
+- background is fixed or almost fixed backdrop.
+- far is distant scenery with slower camera movement.
+- world is the playable midground.
+- actor is player-scale moving subjects.
+- effect is local material motion.
+- foreground is only local masks, frame edges, glass, posts, branches, or deliberate small occluders. Do not use it as a full opaque blanket over the player path.
+- ui is screen-fixed interface only.
+- Optional entity.parallax can tune depth when needed; smaller means farther away. Do not use parallax as a stock effect.
+- For any bounded view such as a window, door, mirror, frame, screen, vehicle cabin, corridor gap, or picture surface, keep the aperture open. Either split the shell into non-covering pieces around the opening, or draw the shell, outside/inside content, and frame inside one compositor entity in the correct order. Do not put an opaque full-scene interior/shell above content that should be visible through the opening.
+
+Authoring visual types:
+${formatVisualTypeList(R4_AUTHORING_VISUAL_TYPES)}
+Use these as raw drawing, space, and material primitives. Compose source objects yourself instead of choosing story-object presets.
 Use rect/circle/line only for simple parts or details. Do not invent custom visual types for this test because the canvas backend cannot draw them yet.
 
 Supported body:
@@ -159,8 +177,11 @@ Supported timeline:
 
 Track field rules:
 - Use "to" only for transform fields: x, y, width, height, rotation.
-- Use "visualTo" only for visual numeric fields: alpha, innerAlpha, glowAlpha, openAmount, count, density, driftX, driftY, speed, size, length, slant, strokeWidth, horizon, floorRatio, panels, segments.
+- Use "visualTo" only for finite numeric visual fields. Common fields include alpha, innerAlpha, glowAlpha, openAmount, count, density, driftX, driftY, speed, size, length, slant, strokeWidth, horizon, floorRatio, panels, segments.
+- Dream-specific numeric visual fields are allowed if the active drawer/extension reads them.
 - Do not put alpha, glowAlpha, openAmount, density, or other visual fields inside "to"; the runtime will not apply them.
+- Do not put x, y, width, height, or rotation inside "visualTo"; use "to" for transform motion.
+- Do not put strings, enum labels, arrays, or objects inside "visualTo"; use flags or separate visible entities for variants.
 - Correct fade example: { "entityId": "chalk-dust", "duration": 1, "visualTo": { "alpha": 0.8 } }
 - Correct move-and-fade example: { "entityId": "paper-moon", "duration": 1.2, "to": { "x": 900, "y": 120, "width": 64, "height": 48 }, "visualTo": { "alpha": 1 } }
 
@@ -198,12 +219,13 @@ Design target:
 - Do not output a single scene with 3+ sequential interaction timelines for a phase-rich dream. That feels like one screen with state toggles, not a playable dream progression.
 - Include usually 2-3 meaningful interactions/timelines unless the dream is intentionally minimal. The interaction chain should come from dream objects, not generic portals.
 - Avoid generic right-edge exits. Interact with meaningful scene objects.
-- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible object such as a switch, bell, window, door, piano, frame, light, machine, bag, tree, sign, or handle. Do not create debug-only interaction zones.
-- Later interaction anchors must become obvious after the previous change. Do not use tiny lines, small circles, invisible objects, or narrow decorative strokes as the only next trigger. If the visible dream object is small, attach the trigger to a readable frame, sill, handle, doorway, machine, or surface around it.
+- Every trigger must be readable in the scene: either the trigger entity is a visible dream object, or its transform clearly overlaps a visible source object. Do not create debug-only interaction zones or generic control surrogates.
+- Later interaction anchors must become obvious after the previous change. Do not use tiny lines, small circles, invisible objects, or narrow decorative strokes as the only next trigger.
 - If a surface becomes walkable, climbable, blocked, opened, or entered, the visible object and its body/trigger must be the same entity or clearly attached sibling entities. Do not make invisible platforms.
-- Use particleField/rainField/lightBeam/waterSurface only when their direction, color, and motion express the dream object. Do not use the same generic sparkle effect for every dream.
+- If the main dream change is seen through a boundary, the animated object or material must be visible inside that aperture after later layers draw.
+- Use particleField/lightBeam/waterSurface only when their direction, color, and motion express the dream object. Do not use the same generic effect for every dream.
 - The last interaction should produce a visible dream response, spatial change, transformed object, loop signal, or readable stasis. A message-only ending is acceptable only when the dream itself is about silence/stasis, and the trigger still needs a visible object.
-- No fixed template: do not default to buses, rain, windows, umbrellas, pianos, stairs, or platforms unless the dream calls for them. Choose entities and motion from the dream.
+- No fixed template: do not default to any story object, scene genre, transition device, or stock atmosphere. Choose entities and motion from the dream.
 
 Dream:
 ${dream}`;
@@ -372,7 +394,45 @@ function parseGeneratedJson(text) {
   const trimmed = String(text || "").trim();
   const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const source = fenced ? fenced[1].trim() : trimmed;
-  return JSON.parse(source);
+  return JSON.parse(extractFirstJsonObject(source));
+}
+
+function extractFirstJsonObject(source) {
+  const text = String(source || "").trim();
+  const start = text.indexOf("{");
+  if (start < 0) {
+    return text;
+  }
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let index = start; index < text.length; index += 1) {
+    const char = text[index];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (char === "\\") {
+        escaped = true;
+      } else if (char === "\"") {
+        inString = false;
+      }
+      continue;
+    }
+    if (char === "\"") {
+      inString = true;
+      continue;
+    }
+    if (char === "{") {
+      depth += 1;
+    } else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return text.slice(start, index + 1);
+      }
+    }
+  }
+  return text.slice(start);
 }
 
 async function callWithTransientRetry(operation, { stage }) {
@@ -415,6 +475,10 @@ function parseArgs(rawArgs) {
       parsed.help = true;
       continue;
     }
+    if (key === "diagnostic") {
+      parsed.diagnostic = true;
+      continue;
+    }
     parsed[key] = rawArgs[index + 1];
     index += 1;
   }
@@ -423,9 +487,13 @@ function parseArgs(rawArgs) {
 
 function printUsage() {
   console.log("Usage:");
-  console.log("  node experiments/pixel-dream-runtime-r4/scripts/generate-r4-spec.mjs --slug r4-test --dream \"...\"");
+  console.log("  node experiments/pixel-dream-runtime-r4/scripts/generate-r4-spec.mjs --diagnostic --slug r4-test --dream \"...\"");
+  console.log("");
+  console.log("Diagnostic-only: prefer generate-r4-dream-script.mjs for the product path.");
   console.log("");
   console.log("Options:");
+  console.log("  --diagnostic  Required acknowledgement for direct low-level R4GameSpec generation");
+  console.log("  --dream TEXT  Required explicit user dream text");
   console.log("  --api-mode auto|responses|chat");
   console.log("  --model MODEL");
   console.log("  --max-tokens N");

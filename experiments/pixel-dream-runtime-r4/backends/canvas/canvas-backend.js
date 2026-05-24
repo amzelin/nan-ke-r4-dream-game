@@ -1,10 +1,12 @@
 import { buildDebugPrimitives } from "../../runtime/debug.js";
+import { screenRectOf } from "../../runtime/camera.js";
 import { buildRenderGraph } from "../../runtime/render-graph.js";
 
 export class CanvasBackend {
-  constructor(canvas) {
+  constructor(canvas, options = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
+    this.extension = options.extension || null;
     this.ctx.imageSmoothingEnabled = false;
   }
 
@@ -30,8 +32,15 @@ export class CanvasBackend {
     if (visual.type === "none") {
       return;
     }
-    const rect = toScreen(world, entity.transform);
+    const rect = toScreen(world, entity);
     if (rect.x > 1000 || rect.x + rect.width < -80) {
+      return;
+    }
+    const drawLocal = (drawer) => {
+      drawWithEntityRotation(this.ctx, rect, entity.transform.rotation, drawer);
+    };
+
+    if (this.drawExtensionEntity(world, entity, rect, visual)) {
       return;
     }
 
@@ -55,64 +64,100 @@ export class CanvasBackend {
         drawWaterGround(this.ctx, rect, visual);
         break;
       case "lightBeam":
-        drawLightBeam(this.ctx, rect, visual);
+        drawLocal((localRect) => drawLightBeam(this.ctx, localRect, visual));
         break;
       case "roomInterior":
         drawRoomInterior(this.ctx, rect, visual);
         break;
       case "framedOpening":
-        drawFramedOpening(this.ctx, rect, visual);
+        drawLocal((localRect) => drawFramedOpening(this.ctx, localRect, visual));
         break;
       case "walkableSurface":
-        drawWalkableSurface(this.ctx, rect, visual);
+        drawLocal((localRect) => drawWalkableSurface(this.ctx, localRect, visual));
         break;
       case "streetLamp":
-        drawStreetLamp(this.ctx, rect, visual);
+        drawLocal((localRect) => drawStreetLamp(this.ctx, localRect, visual));
         break;
       case "personCluster":
-        drawPersonCluster(this.ctx, rect, visual);
+        drawLocal((localRect) => drawPersonCluster(this.ctx, localRect, visual));
         break;
       case "busShelter":
-        drawBusShelter(this.ctx, rect, visual);
+        drawLocal((localRect) => drawBusShelter(this.ctx, localRect, visual));
         break;
       case "busBody":
-        drawBusBody(this.ctx, rect, visual);
+        drawLocal((localRect) => drawBusBody(this.ctx, localRect, visual));
         break;
       case "busInterior":
         drawBusInterior(this.ctx, rect, visual);
         break;
       case "umbrellaCanopy":
-        drawUmbrellaCanopy(this.ctx, rect, visual);
+        drawLocal((localRect) => drawUmbrellaCanopy(this.ctx, localRect, visual));
         break;
       case "umbrellaCluster":
-        drawUmbrellaCluster(this.ctx, rect, visual);
+        drawLocal((localRect) => drawUmbrellaCluster(this.ctx, localRect, visual));
         break;
       case "signPost":
-        drawSignPost(this.ctx, rect, visual);
+        drawLocal((localRect) => drawSignPost(this.ctx, localRect, visual));
         break;
       case "ticket":
-        drawTicket(this.ctx, rect, visual);
+        drawLocal((localRect) => drawTicket(this.ctx, localRect, visual));
         break;
       case "hangingBell":
-        drawHangingBell(this.ctx, rect, visual);
+        drawLocal((localRect) => drawHangingBell(this.ctx, localRect, visual));
+        break;
+      case "rainWindow":
+        drawLocal((localRect) => drawRainWindow(this.ctx, world, entity, localRect, visual));
+        break;
+      case "photoWall":
+        drawLocal((localRect) => drawPhotoWall(this.ctx, localRect, visual));
+        break;
+      case "studioCounter":
+        drawLocal((localRect) => drawStudioCounter(this.ctx, localRect, visual));
+        break;
+      case "oldCamera":
+        drawLocal((localRect) => drawOldCamera(this.ctx, localRect, visual));
+        break;
+      case "darkroomDoor":
+        drawLocal((localRect) => drawDarkroomDoor(this.ctx, localRect, visual));
+        break;
+      case "darkroomBackdrop":
+        drawDarkroomBackdrop(this.ctx, world, entity, visual);
+        break;
+      case "chemicalTrays":
+        drawLocal((localRect) => drawChemicalTrays(this.ctx, localRect, visual));
+        break;
+      case "hangingPhotoStrips":
+        drawLocal((localRect) => drawHangingPhotoStrips(this.ctx, localRect, visual));
+        break;
+      case "developingRope":
+        drawLocal((localRect) => drawDevelopingRope(this.ctx, localRect, visual));
+        break;
+      case "photoPaper":
+        drawLocal((localRect) => drawPhotoPaper(this.ctx, localRect, visual));
+        break;
+      case "photoDoor":
+        drawLocal((localRect) => drawPhotoDoor(this.ctx, localRect, visual));
+        break;
+      case "filmEdges":
+        drawFilmEdges(this.ctx, rect, visual);
         break;
       case "classroomBackground":
         drawClassroom(this.ctx, world);
         break;
       case "piano":
-        drawPiano(this.ctx, rect, visual);
+        drawLocal((localRect) => drawPiano(this.ctx, localRect, visual));
         break;
       case "whiteKey":
-        drawWhiteKey(this.ctx, rect, visual);
+        drawLocal((localRect) => drawWhiteKey(this.ctx, localRect, visual));
         break;
       case "blackKey":
-        drawRect(this.ctx, rect, visual.color || "#15161a", visual.alpha);
+        drawLocal((localRect) => drawRect(this.ctx, localRect, visual.color || "#15161a", visual.alpha));
         break;
       case "window":
-        drawWindow(this.ctx, rect, visual);
+        drawLocal((localRect) => drawWindow(this.ctx, localRect, visual));
         break;
       case "yard":
-        drawYard(this.ctx, rect, visual);
+        drawLocal((localRect) => drawYard(this.ctx, localRect, visual));
         break;
       case "moteField":
         drawMotes(this.ctx, world, entity);
@@ -121,27 +166,57 @@ export class CanvasBackend {
         drawStaffLines(this.ctx, world, entity);
         break;
       case "player":
-        drawPlayer(this.ctx, rect);
+        drawLocal((localRect) => drawPlayer(this.ctx, localRect));
         break;
       case "rect":
-        drawRect(this.ctx, rect, visual.color || "#ffffff", visual.alpha);
-        if (visual.stroke) {
-          strokeRect(this.ctx, rect, visual.stroke, visual.strokeWidth || 2);
-        }
+        drawLocal((localRect) => {
+          drawRect(this.ctx, localRect, visual.color || "#ffffff", visual.alpha);
+          if (visual.stroke) {
+            strokeRect(this.ctx, localRect, visual.stroke, visual.strokeWidth || 2);
+          }
+        });
         break;
       case "circle":
-        drawCircle(this.ctx, rect, visual);
+        drawLocal((localRect) => drawCircle(this.ctx, localRect, visual));
         break;
       case "line":
-        drawLine(this.ctx, rect, visual);
+        drawLocal((localRect) => drawLine(this.ctx, localRect, visual));
         break;
       default:
-        drawRect(this.ctx, rect, visual.color || "#ffffff", visual.alpha);
-        if (visual.stroke) {
-          strokeRect(this.ctx, rect, visual.stroke, visual.strokeWidth || 2);
-        }
+        drawLocal((localRect) => {
+          drawRect(this.ctx, localRect, visual.color || "#ffffff", visual.alpha);
+          if (visual.stroke) {
+            strokeRect(this.ctx, localRect, visual.stroke, visual.strokeWidth || 2);
+          }
+        });
         break;
     }
+  }
+
+  drawExtensionEntity(world, entity, rect, visual) {
+    const extension = this.extension;
+    if (!extension) {
+      return false;
+    }
+    const drawer = extension.entityDrawers?.[entity.id] || extension.visualDrawers?.[visual.type];
+    if (!drawer && typeof extension.drawEntity !== "function") {
+      return false;
+    }
+    const context = {
+      ctx: this.ctx,
+      world,
+      entity,
+      rect,
+      visual,
+      time: world.time,
+      flags: world.flags,
+      camera: world.camera,
+      helpers: CANVAS_EXTENSION_HELPERS,
+    };
+    this.ctx.save();
+    const handled = drawer ? drawer(context) : extension.drawEntity(context);
+    this.ctx.restore();
+    return handled !== false;
   }
 
   drawHud(world) {
@@ -170,7 +245,7 @@ export class CanvasBackend {
       if (primitive.type === "timeline") {
         continue;
       }
-      const rect = toScreen(world, primitive.rect);
+      const rect = toScreen(world, primitive.entity || primitive.rect);
       ctx.strokeStyle = primitive.color;
       ctx.lineWidth = 2;
       ctx.strokeRect(Math.round(rect.x), Math.round(rect.y), Math.round(rect.width), Math.round(rect.height));
@@ -190,13 +265,78 @@ export class CanvasBackend {
   }
 }
 
+const CANVAS_EXTENSION_HELPERS = {
+  fillRect(ctx, rect, color, alpha = 1) {
+    drawRect(ctx, rect, color, alpha);
+  },
+  strokeRect(ctx, rect, color, width = 1) {
+    strokeRect(ctx, rect, color, width);
+  },
+  fillCircle(ctx, cx, cy, radius, color, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(Math.round(cx), Math.round(cy), Math.max(0, radius), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+  line(ctx, x1, y1, x2, y2, color, width = 1, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x1), Math.round(y1));
+    ctx.lineTo(Math.round(x2), Math.round(y2));
+    ctx.stroke();
+    ctx.restore();
+  },
+  progress(flags, time, flag, duration = 1, delay = 0) {
+    const startedAt = flags?.[flag];
+    if (typeof startedAt !== "number") {
+      return 0;
+    }
+    return clamp01((time - startedAt - delay) / Math.max(0.001, duration));
+  },
+  yoyo(value) {
+    const wrapped = value - Math.floor(value);
+    return wrapped < 0.5 ? wrapped * 2 : (1 - wrapped) * 2;
+  },
+  clamp01,
+};
+
 function toScreen(world, transform) {
-  return {
-    x: Math.round(transform.x - world.camera.x),
-    y: Math.round(transform.y - world.camera.y),
-    width: Math.round(transform.width),
-    height: Math.round(transform.height),
-  };
+  return screenRectOf(world, transform);
+}
+
+function drawWithEntityRotation(ctx, rect, rotationValue, draw) {
+  const rotation = normalizeRotation(rotationValue);
+  if (!rotation) {
+    draw(rect);
+    return;
+  }
+  ctx.save();
+  ctx.translate(Math.round(rect.x + rect.width / 2), Math.round(rect.y + rect.height / 2));
+  ctx.rotate(rotation);
+  draw({
+    x: Math.round(-rect.width / 2),
+    y: Math.round(-rect.height / 2),
+    width: rect.width,
+    height: rect.height,
+  });
+  ctx.restore();
+}
+
+function normalizeRotation(value) {
+  if (typeof value !== "number" || value === 0) {
+    return 0;
+  }
+  return Math.abs(value) > Math.PI * 2 ? (value * Math.PI) / 180 : value;
+}
+
+function clamp01(value) {
+  return Math.max(0, Math.min(1, Number(value) || 0));
 }
 
 function drawRect(ctx, rect, color, alpha = 1) {
@@ -223,7 +363,7 @@ function drawSceneBackdrop(ctx, rect, visual) {
 }
 
 function drawBuildingRow(ctx, world, entity, visual) {
-  const rect = toScreen(world, entity.transform);
+  const rect = toScreen(world, entity);
   const t = world.time;
   const count = visual.count || 7;
   const gap = visual.gap || 12;
@@ -250,7 +390,7 @@ function drawBuildingRow(ctx, world, entity, visual) {
 }
 
 function drawRainField(ctx, world, entity, visual) {
-  const rect = toScreen(world, entity.transform);
+  const rect = toScreen(world, entity);
   const t = world.time;
   const count = visual.count || 48;
   const direction = visual.direction === "up" ? -1 : 1;
@@ -276,7 +416,7 @@ function drawRainField(ctx, world, entity, visual) {
 }
 
 function drawParticleField(ctx, world, entity, visual) {
-  const rect = toScreen(world, entity.transform);
+  const rect = toScreen(world, entity);
   const t = world.time;
   const count = visual.count || 24;
   const speed = visual.speed || 34;
@@ -310,7 +450,7 @@ function drawParticleField(ctx, world, entity, visual) {
 }
 
 function drawWaterSurface(ctx, world, entity, visual) {
-  const rect = toScreen(world, entity.transform);
+  const rect = toScreen(world, entity);
   const t = world.time;
   drawRect(ctx, rect, visual.color || "#0f4f67", visual.alpha ?? 0.88);
   ctx.save();
@@ -351,14 +491,14 @@ function drawLightBeam(ctx, rect, visual) {
 }
 
 function drawRoomInterior(ctx, rect, visual) {
-  drawRect(ctx, rect, visual.wall || "#1f2937", visual.alpha ?? 1);
+  drawRect(ctx, rect, visual.wall || visual.wallColor || "#1f2937", visual.alpha ?? 1);
   const floorHeight = rect.height * (visual.floorRatio ?? 0.24);
-  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight, width: rect.width, height: floorHeight }, visual.floor || "#111827", 1);
-  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight - 4, width: rect.width, height: 4 }, visual.baseboard || "#64748b", 0.55);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight, width: rect.width, height: floorHeight }, visual.floor || visual.floorColor || "#111827", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height - floorHeight - 4, width: rect.width, height: 4 }, visual.baseboard || visual.trimColor || "#64748b", 0.55);
   const panelCount = visual.panels || 6;
   const panelWidth = rect.width / panelCount;
   for (let i = 1; i < panelCount; i += 1) {
-    drawRect(ctx, { x: rect.x + i * panelWidth, y: rect.y + 12, width: 2, height: rect.height - floorHeight - 24 }, visual.panel || "#334155", 0.35);
+    drawRect(ctx, { x: rect.x + i * panelWidth, y: rect.y + 12, width: 2, height: rect.height - floorHeight - 24 }, visual.panel || visual.trimColor || "#334155", 0.35);
   }
 }
 
@@ -417,6 +557,8 @@ function drawWalkableSurface(ctx, rect, visual) {
 function drawStreetLamp(ctx, rect, visual) {
   const pole = visual.pole || "#64748b";
   const light = visual.light || "#fde68a";
+  ctx.save();
+  ctx.globalAlpha = visual.alpha ?? 1;
   drawRect(ctx, { x: rect.x + rect.width * 0.46, y: rect.y + rect.height * 0.2, width: rect.width * 0.08, height: rect.height * 0.78 }, pole, 1);
   drawRect(ctx, { x: rect.x + rect.width * 0.28, y: rect.y + rect.height * 0.16, width: rect.width * 0.44, height: rect.height * 0.08 }, pole, 1);
   drawRect(ctx, { x: rect.x + rect.width * 0.33, y: rect.y + rect.height * 0.02, width: rect.width * 0.34, height: rect.height * 0.18 }, light, 0.85);
@@ -424,6 +566,7 @@ function drawStreetLamp(ctx, rect, visual) {
     color: light,
     alpha: visual.glowAlpha ?? 0.1,
   });
+  ctx.restore();
 }
 
 function drawPersonCluster(ctx, rect, visual) {
@@ -542,6 +685,208 @@ function drawHangingBell(ctx, rect, visual) {
   drawRect(ctx, { x: rect.x + rect.width * 0.28, y: rect.y + rect.height * 0.76, width: rect.width * 0.44, height: 4 }, visual.stroke || "#5f4d2d", 1);
 }
 
+function drawRainWindow(ctx, world, entity, rect, visual) {
+  drawRect(ctx, rect, visual.frame || "#594857", 1);
+  const inner = {
+    x: rect.x + rect.width * 0.08,
+    y: rect.y + rect.height * 0.08,
+    width: rect.width * 0.84,
+    height: rect.height * 0.82,
+  };
+  drawRect(ctx, inner, visual.inner || "#101827", 1);
+  const count = visual.count || 22;
+  const speed = visual.speed || 90;
+  const length = visual.length || 30;
+  const slant = visual.slant ?? -8;
+  ctx.save();
+  ctx.strokeStyle = visual.rain || visual.rainColor || "#9ee7ff";
+  ctx.lineWidth = visual.strokeWidth || 2;
+  for (let i = 0; i < count; i += 1) {
+    const x = inner.x + ((i * 37) % Math.max(1, inner.width));
+    const y = inner.y + ((i * 53 + world.time * speed) % Math.max(1, inner.height));
+    ctx.globalAlpha = (visual.rainAlpha ?? 0.3) * (0.7 + (i % 4) * 0.08);
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x), Math.round(y));
+    ctx.lineTo(Math.round(x + slant), Math.round(y + length));
+    ctx.stroke();
+  }
+  ctx.restore();
+  drawRect(ctx, { x: inner.x + inner.width / 2 - 2, y: inner.y, width: 4, height: inner.height }, visual.trim || "#8d7180", 0.85);
+  drawRect(ctx, { x: inner.x, y: inner.y + inner.height / 2 - 2, width: inner.width, height: 4 }, visual.trim || "#8d7180", 0.85);
+  strokeRect(ctx, rect, visual.stroke || "#1a1018", 3);
+}
+
+function drawPhotoWall(ctx, rect, visual) {
+  const columns = visual.columns || 5;
+  const rows = visual.rows || 3;
+  const headTurn = Math.max(visual.headTurn || 0, visual.gazeAmount || 0);
+  const rainLeak = Math.max(visual.rainLeak || 0, visual.wetEdgeAmount || 0);
+  const awake = visual.awake || visual.openAmount > 0.4 || headTurn > 0.4;
+  const frameW = rect.width / columns;
+  const frameH = rect.height / rows;
+  drawRect(ctx, rect, visual.backing || "#231722", visual.alpha ?? 1);
+  for (let i = 0; i < columns * rows; i += 1) {
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+    const x = rect.x + col * frameW + frameW * 0.08;
+    const y = rect.y + row * frameH + frameH * 0.1;
+    const w = frameW * 0.82;
+    const h = frameH * 0.76;
+    drawRect(ctx, { x, y, width: w, height: h }, awake ? visual.paperAwake || "#f8efe2" : visual.paper || "#c9c1ba", 0.85);
+    strokeRect(ctx, { x, y, width: w, height: h }, awake ? visual.frameAwake || "#d8a85f" : visual.frame || "#59424b", 2);
+    drawRect(ctx, { x: x + w * 0.32, y: y + h * 0.48, width: w * 0.36, height: h * 0.28 }, awake ? "#37212c" : "#59606b", 0.9);
+    drawCircle(ctx, { x: x + w * 0.4, y: y + h * (awake ? 0.22 : 0.3), width: w * 0.18, height: w * 0.18 }, {
+      color: awake ? "#f0c7a6" : "#9ca3af",
+      alpha: 0.95,
+    });
+    if (awake) {
+      drawRect(ctx, { x: x + w * 0.43, y: y + h * 0.3, width: 3, height: 3 }, "#0f172a", 1);
+      drawRect(ctx, { x: x + w * 0.52, y: y + h * 0.3, width: 3, height: 3 }, "#0f172a", 1);
+    }
+    if (rainLeak > 0.05 && i % 2 === 0) {
+      drawRect(ctx, { x: x + w * 0.22, y: y + h, width: 3, height: h * 0.42 * rainLeak }, "#9ee7ff", 0.42);
+      drawRect(ctx, { x: x + w * 0.68, y: y + h * 0.92, width: 2, height: h * 0.34 * rainLeak }, "#f8fafc", 0.32);
+    }
+  }
+}
+
+function drawStudioCounter(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.18 }, visual.top || visual.trim || "#8d6a52", 1);
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.14, width: rect.width, height: rect.height * 0.86 }, visual.face || visual.wood || "#493037", 1);
+  for (let i = 0; i < 3; i += 1) {
+    const drawer = { x: rect.x + rect.width * (0.12 + i * 0.28), y: rect.y + rect.height * 0.42, width: rect.width * 0.18, height: rect.height * 0.34 };
+    strokeRect(ctx, drawer, visual.stroke || "#201820", 2);
+    drawRect(ctx, { x: drawer.x + drawer.width * 0.42, y: drawer.y + drawer.height * 0.46, width: 8, height: 4 }, visual.handle || "#d8a85f", 1);
+  }
+}
+
+function drawOldCamera(ctx, rect, visual) {
+  const lensGlow = Math.max(visual.lensGlow || 0, visual.flashAlpha || 0, visual.glowAlpha || 0);
+  drawRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.26, width: rect.width * 0.62, height: rect.height * 0.44 }, visual.body || "#1d1519", 1);
+  strokeRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.26, width: rect.width * 0.62, height: rect.height * 0.44 }, visual.trim || "#d8a85f", 3);
+  drawRect(ctx, { x: rect.x + rect.width * 0.22, y: rect.y + rect.height * 0.12, width: rect.width * 0.2, height: rect.height * 0.14 }, visual.trim || "#d8a85f", 1);
+  drawCircle(ctx, { x: rect.x + rect.width * 0.52, y: rect.y + rect.height * 0.22, width: rect.width * 0.38, height: rect.width * 0.38 }, {
+    color: visual.lens || "#111827",
+    stroke: visual.glow || "#ff6b7a",
+    strokeWidth: 3,
+  });
+  drawCircle(ctx, { x: rect.x + rect.width * 0.64, y: rect.y + rect.height * 0.34, width: rect.width * 0.12, height: rect.width * 0.12 }, {
+    color: visual.glow || "#ff6b7a",
+    alpha: 0.45 + lensGlow * 0.55,
+  });
+  if (lensGlow > 0.05) {
+    drawLightBeam(ctx, { x: rect.x + rect.width * 0.54, y: rect.y + rect.height * 0.18, width: rect.width * 0.64, height: rect.height * 0.48 }, {
+      color: "#fff7d6",
+      alpha: 0.12 * lensGlow,
+    });
+  }
+  drawRect(ctx, { x: rect.x + rect.width * 0.43, y: rect.y + rect.height * 0.7, width: rect.width * 0.08, height: rect.height * 0.26 }, visual.stand || "#09070d", 1);
+}
+
+function drawDarkroomDoor(ctx, rect, visual) {
+  const redGlowAlpha = Math.max(visual.redGlowAlpha || 0, typeof visual.redGlow === "number" ? visual.redGlow : 0, visual.glowAlpha || 0);
+  drawRect(ctx, rect, visual.frame || "#5b3542", 1);
+  const inner = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.08, width: rect.width * 0.76, height: rect.height * 0.88 };
+  drawRect(ctx, inner, visual.inner || "#13070d", 1);
+  drawRect(ctx, { x: inner.x + inner.width * 0.72, y: inner.y, width: 6, height: inner.height }, visual.glow || (typeof visual.redGlow === "string" ? visual.redGlow : "#ff405a"), redGlowAlpha || 0.75);
+  drawRect(ctx, { x: inner.x + inner.width * 0.24, y: inner.y + inner.height * 0.52, width: 8, height: 8 }, visual.knob || "#f2d27e", 1);
+  strokeRect(ctx, rect, visual.stroke || "#09070d", 3);
+}
+
+function drawDarkroomBackdrop(ctx, world, entity, visual) {
+  const rect = toScreen(world, entity);
+  drawRect(ctx, rect, visual.wall || visual.shadow || "#250711", visual.alpha ?? 1);
+  for (let i = 0; i < 7; i += 1) {
+    const x = rect.x + rect.width * (0.08 + i * 0.13);
+    drawRect(ctx, { x, y: rect.y, width: 5 + i % 3, height: rect.height }, i % 2 === 0 ? "#ff405a" : "#fff1f2", i % 2 === 0 ? 0.16 : 0.06);
+  }
+  drawLightBeam(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.05, width: rect.width * 0.72, height: rect.height * 0.56 }, {
+    color: visual.safeLight || (typeof visual.redGlow === "string" ? visual.redGlow : "#ff405a"),
+    alpha: visual.glowAlpha ?? 0.18,
+  });
+}
+
+function drawChemicalTrays(ctx, rect, visual) {
+  for (let i = 0; i < 3; i += 1) {
+    const tray = { x: rect.x + rect.width * (0.04 + i * 0.32), y: rect.y + rect.height * 0.2, width: rect.width * 0.24, height: rect.height * 0.5 };
+    drawRect(ctx, tray, i === 1 ? visual.developer || visual.liquid || "#7f1d2d" : visual.water || "#1e3a4a", 0.8);
+    strokeRect(ctx, tray, visual.rim || "#8d5c55", 2);
+    drawRect(ctx, { x: tray.x + 5, y: tray.y + tray.height * 0.35, width: tray.width - 10, height: 3 }, visual.shine || "#f8fafc", 0.18);
+  }
+  drawRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.74, width: rect.width, height: rect.height * 0.14 }, visual.table || "#201820", 1);
+}
+
+function drawHangingPhotoStrips(ctx, rect, visual) {
+  drawRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: 4 }, visual.rope || "#8d5c55", 1);
+  const count = visual.count || 9;
+  for (let i = 0; i < count; i += 1) {
+    const x = rect.x + rect.width * (0.04 + i / count * 0.9);
+    const h = rect.height * (0.45 + (i % 3) * 0.12);
+    drawRect(ctx, { x, y: rect.y + 10 + (i % 2) * 12, width: rect.width * 0.055, height: h }, i % 2 === 0 ? "#ffe4e6" : "#fecdd3", visual.alpha ?? 0.62);
+    drawRect(ctx, { x: x + 4, y: rect.y + 32 + (i % 2) * 12, width: rect.width * 0.03, height: 16 }, visual.mark || "#3b2336", 0.8);
+  }
+}
+
+function drawDevelopingRope(ctx, rect, visual) {
+  const wet = Math.max(visual.wet ?? 0, visual.pulledAmount ?? 0);
+  drawRect(ctx, { x: rect.x + rect.width * 0.48, y: rect.y, width: 5, height: rect.height * 0.75 }, visual.rope || "#8d5c55", 1);
+  drawRect(ctx, { x: rect.x + rect.width * 0.26, y: rect.y + rect.height * 0.68, width: rect.width * 0.46, height: rect.height * 0.1 }, visual.pull || "#f2d27e", 1);
+  drawCircle(ctx, { x: rect.x + rect.width * 0.38, y: rect.y + rect.height * 0.78, width: rect.width * 0.24, height: rect.width * 0.24 }, {
+    color: visual.drop || "#ff405a",
+    alpha: visual.dripAlpha ?? (0.35 + wet * 0.4),
+  });
+}
+
+function drawPhotoPaper(ctx, rect, visual) {
+  const developAmount = Math.max(visual.developAmount ?? 0, visual.doorImageAmount ?? 0, visual.openAmount ?? 0);
+  const developed = visual.developed || developAmount > 0.4;
+  const frameDepth = Math.max(visual.frameDepth || 0, visual.frameThickness || 0);
+  drawRect(ctx, rect, developed ? visual.paper || "#fff7ed" : visual.blank || "#e7ded4", visual.alpha ?? 1);
+  strokeRect(ctx, rect, visual.stroke || "#8d5c55", 3 + frameDepth * 3);
+  const inner = { x: rect.x + rect.width * 0.14, y: rect.y + rect.height * 0.12, width: rect.width * 0.72, height: rect.height * 0.72 };
+  drawRect(ctx, inner, developed ? visual.image || "#17101a" : "#fffaf1", 0.45 + developAmount * 0.45);
+  if (developed) {
+    drawFramedOpening(ctx, { x: inner.x + inner.width * 0.28, y: inner.y + inner.height * 0.12, width: inner.width * 0.44, height: inner.height * 0.72 }, {
+      frame: visual.doorFrame || "#f2d27e",
+      inner: "#09070d",
+      glow: "#fff7d6",
+      glowAlpha: visual.glowAlpha ?? 0.18,
+      openAmount: visual.openAmount ?? 0.7,
+      panel: "#2b1720",
+    });
+  }
+}
+
+function drawPhotoDoor(ctx, rect, visual) {
+  const frameDepth = Math.max(visual.frameDepth || 0, visual.frameThickness || 0);
+  const innerSelfAlpha = Math.max(visual.innerSelfAlpha || 0, visual.doorImageAmount || 0);
+  drawRect(ctx, rect, visual.paper || "#fbf0dc", visual.alpha ?? 1);
+  strokeRect(ctx, rect, visual.frame || "#f2d27e", 4 + frameDepth * 5);
+  const inner = { x: rect.x + rect.width * 0.1, y: rect.y + rect.height * 0.1, width: rect.width * 0.8, height: rect.height * 0.78 };
+  drawRect(ctx, inner, visual.inner || "#150f17", 1);
+  const glowAlpha = visual.glowAlpha ?? 0.24;
+  drawRect(ctx, { x: inner.x + inner.width * 0.48, y: inner.y, width: inner.width * 0.08, height: inner.height }, visual.glow || "#fff7d6", glowAlpha);
+  if ((visual.openAmount || innerSelfAlpha) > 0.05) {
+    const selfAlpha = Math.min(0.86, Math.max(visual.openAmount || 0, innerSelfAlpha));
+    drawRect(ctx, { x: inner.x + inner.width * 0.45, y: inner.y + inner.height * 0.2, width: inner.width * 0.18, height: inner.height * 0.56 }, "#f8fafc", selfAlpha);
+    drawCircle(ctx, { x: inner.x + inner.width * 0.48, y: inner.y + inner.height * 0.08, width: inner.width * 0.12, height: inner.width * 0.12 }, {
+      color: "#f8fafc",
+      alpha: selfAlpha,
+    });
+  }
+}
+
+function drawFilmEdges(ctx, rect, visual) {
+  const stripWidth = visual.stripWidth || 42;
+  for (const side of ["left", "right"]) {
+    const x = side === "left" ? rect.x : rect.x + rect.width - stripWidth;
+    drawRect(ctx, { x, y: rect.y, width: stripWidth, height: rect.height }, visual.color || "#09070d", visual.alpha ?? 0.72);
+    for (let i = 0; i < 10; i += 1) {
+      drawRect(ctx, { x: x + stripWidth * 0.28, y: rect.y + 20 + i * 50, width: stripWidth * 0.44, height: 16 }, visual.hole || "#ff6b7a", 0.26);
+    }
+  }
+}
+
 function drawCircle(ctx, rect, visual) {
   ctx.save();
   ctx.globalAlpha = visual.alpha ?? 1;
@@ -638,7 +983,7 @@ function drawPlayer(ctx, rect) {
 
 function drawMotes(ctx, world, entity) {
   const t = world.time;
-  const base = toScreen(world, entity.transform);
+  const base = toScreen(world, entity);
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
   for (let i = 0; i < 22; i += 1) {
@@ -655,7 +1000,7 @@ function drawMotes(ctx, world, entity) {
 
 function drawStaffLines(ctx, world, entity) {
   const t = world.time;
-  const rect = toScreen(world, entity.transform);
+  const rect = toScreen(world, entity);
   ctx.save();
   ctx.globalAlpha = 0.18;
   ctx.fillStyle = "#e9d5ff";

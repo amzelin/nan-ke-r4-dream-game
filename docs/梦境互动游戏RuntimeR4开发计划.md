@@ -1,6 +1,24 @@
 # 梦境互动游戏 Runtime R4 开发计划
 
-状态：R4.4A 表达层开发中；R4Q1 质量门失败，不进入正式评分
+## 2026-05-23 更新：R4 System Gate 完成
+
+当前阶段的 R4 体系收束已完成。后续不再继续为了“收束”而加规则；只有发现破坏 runtime/compiler 边界的真实 bug 时，才回到 System Gate 修复。
+
+本阶段已验收：
+
+```text
+runtime core 固定
+Dream Script -> R4GameSpec 编译链路稳定
+capabilities / custom-effects / effect-packs 边界清楚
+R4 Lab 只展示系统烟测
+system-contract / smoke / UTF-8 / mobile build 通过
+```
+
+当前不进入质量评分轮，不把夜车海窗、照相馆或其他 reference 当作主线继续修。它们只作为隐藏的回归诊断材料。
+
+详见：`docs/梦境互动游戏R4体系状态图.md`
+
+状态：R4 System Gate 完成；下一步进入小规模 Authoring Proof，用 1 个强梦核验证“LLM 生成 Dream Script -> compiler -> R4 Lab 试玩”的完整产品路径
 最后更新：2026-05-23
 
 R4 是一次较大的架构升级，不是继续给 R3 View renderer 打补丁。
@@ -37,7 +55,7 @@ R4 应拆成三层：
 
 ```text
 Dream Authoring Layer
-  LLM 生成梦境结构、实体、动作、交互和场景推进
+  LLM 优先生成 Dream Script：空间、物体、交互节拍、梦境变化
 
 PixelDream Runtime Core
   world coordinate / entity / collider / trigger / timeline / camera / render layer / debug
@@ -47,6 +65,23 @@ Renderer Backend
 ```
 
 R4 的关键不是先决定最终用不用 Phaser，而是先确保我们有自己的 runtime core 语义。Renderer backend 可以变，但 LLM 面向的游戏协议不能乱。
+
+R4.4A 的当前修正判断：
+
+```text
+用户梦境
+-> LLM Dream Script / Director
+-> Dream Script Compiler
+-> R4GameSpec
+-> Runtime Core
+-> Canvas/未来 backend
+```
+
+原因：
+- 之前直接让 LLM 写 `R4GameSpec`，会让模型同时处理实体、碰撞、触发、timeline 字段和场景切换，结果容易变成工程表格，画面空、抽象、模板化。
+- V2/V3 早期效果较好，是因为它们让模型更接近“梦境表达”，底层交互和渲染稳定性由已有系统承担。
+- R4 仍然保留 Phaser 级 runtime 目标，但产品主路径不应要求 LLM 直接写底层 runtime 字段。
+- `R4GameSpec` 仍然存在，作为 compiler 输出和工程诊断格式；但 LLM 面向的第一层应该是更高层的 Dream Script。
 
 ### 1.1 命名边界
 
@@ -83,8 +118,13 @@ experiments/pixel-dream-runtime-r4/
     camera.ts         # camera follow, viewport, world-to-screen
     debug.ts          # entity/collider/trigger/layer/timeline overlay data
   schema/
-    r4-game-schema.ts # LLM-facing game protocol
-    validate-r4.ts    # static checks before runtime
+    r4-game-schema.js # runtime-facing game protocol
+    validate-r4.js    # static checks before runtime
+    dream-script-schema.js # LLM-facing high-level dream script contract
+  compiler/
+    compile-dream-script-to-r4.js # Dream Script -> R4GameSpec
+  scripts/
+    generate-r4-dream-script.mjs # text API -> Dream Script -> compiled R4 spec draft
   backends/
     canvas/           # first likely lab backend
     phaser-lab/       # optional comparison backend, not product default
@@ -161,11 +201,15 @@ read input
 
 ### 2.4 LLM 生成物边界
 
-R4 期望 LLM 输出的是：
+R4 的产品主路径期望 LLM 输出的是：
 
 ```text
-R4GameSpec
-+ 可选 dream-specific visual/timeline helpers
+Dream Script
+  spaces
+  dream objects
+  interaction beats
+  visible changes
+  scene/space switches
 ```
 
 而不是：
@@ -175,9 +219,12 @@ React View tree
 Phaser project
 CSS layout
 任意 setInterval 动画
+底层 R4 body/trigger/timeline 字段表
 ```
 
-LLM 可以表达特殊梦境，例如巨物、门缝、窗外世界、物体变形、循环空间、非现实运动；但这些表达必须落到 R4 的 entity / timeline / collider / layer 结构里。
+Dream Script Compiler 负责把 Dream Script 转成 `R4GameSpec`，并保证 visual/body/trigger/timeline 能落到统一 runtime 结构。直接 LLM 写 `R4GameSpec` 暂时保留为诊断路径，用来测试协议边界，不作为主要产品路线。
+
+LLM 可以表达特殊梦境，例如巨物、门缝、窗外世界、物体变形、循环空间、非现实运动；但这些表达先写成高层梦境动作，再由 compiler 落到 R4 的 entity / timeline / collider / layer 结构里。
 
 ### 2.5 Backend 关系
 
@@ -245,32 +292,57 @@ entity.trigger = 如何触发
 
 R4 不能要求 LLM 直接写完整 Phaser 工程，也不能让 LLM 随便写网页组件。
 
-R4 期望 LLM 生成的是受 runtime 约束的游戏内容：
+R4 期望 LLM 生成的是受 runtime 约束、但不贴近底层实现的 Dream Script：
 
 ```text
-Scene
-Entity
-Transform
-Collider
-Trigger
-Timeline
-RenderLayer
-CameraHint
-DreamAction
+Space
+DreamObject
+InteractionBeat
+VisibleChange
+Movement / visual change / body enable / switch space
 ```
 
 例如音乐教室不是让 LLM 写一堆 `View`：
 
 ```text
-钢琴 entity
--> 键盘子 entity
--> 交互触发 key_stair_timeline
--> 白键 visual transform 和 collider 共同运动
--> 变形完成后成为 one_way_platform
--> 玩家站上去靠近窗户触发下一段
+钢琴是主要物体
+交互后白键从钢琴里伸出
+白键变成可以站立的路
+玩家走上白键靠近高窗
+高窗打开并切到下一个空间
 ```
 
-LLM 可以决定梦境表达，但 runtime 决定这些表达如何稳定运行。
+Compiler 再把这段脚本翻译成具体 `Entity / Transform / Collider / Trigger / Timeline / RenderLayer`。LLM 可以决定梦境表达，但 runtime 和 compiler 决定这些表达如何稳定运行。
+
+### 4.1 局部定制效果边界
+
+R4 允许保留 V2/V3 里“遇到特殊梦境就做天然表达”的优点，但不允许把单梦逻辑混进 core。
+
+当前边界：
+
+```text
+runtime/        固定 core：物理、碰撞、相机、timeline、输入、渲染顺序
+capabilities/  通用机制：例如玩家距离驱动视觉变化
+samples/[dream]/custom-effects.js
+                单梦局部定制：例如照相馆的照片显影和快门闪光
+effect-packs/  被多个梦验证后才提升的共享表达包
+```
+
+`custom-effects.js` 是天然感的保留口，但必须满足：
+
+- 只返回声明式 Dream Script 片段，例如 visual change、setFlag、reaction descriptor。
+- 不直接访问 DOM、canvas、timer、physics、camera、input 或 runtime 内部状态。
+- 不绕过 schema / compiler / validator。
+- 不因为一个梦做得好就立刻放进 `effect-packs/`，避免把经验变成模板。
+
+提升规则：
+
+```text
+单梦 custom effect
+-> 在该梦中验证体验有效
+-> 至少再被其他梦自然复用
+-> 才整理成 effect-pack
+```
 
 ## 5. 开发计划表
 
@@ -280,7 +352,7 @@ LLM 可以决定梦境表达，但 runtime 决定这些表达如何稳定运行�
 | R4.1 runtime lab | 在隔离目录做 Phaser 级 runtime core 最小闭环 | world/entity/collider/timeline/layer/debug/camera 的最小实现；默认 canvas backend；手写音乐教室参考样本 | 能看到统一 debug overlay；琴键视觉与 collider 同源；动作走统一 clock | 手感和结构明显优于 View 拼装才继续 |
 | R4.2 LLM authoring protocol | 证明 LLM 能按 R4 协议写游戏，而不是写散乱 UI | R4 schema、短 prompt、validator、1-2 个 LLM 生成样本；第一版先不开放任意 code helper | 生成内容不直接写 DOM/View；能通过 schema/运行检查；可试玩 | LLM 写不稳则先收窄协议，不扩功能 |
 | R4.3 app integration gate | 决定如何接回产品试玩页 | `/pixel-dream-r4` 或独立 R4 lab 页面；不破坏 V2/V3 | V2/V3 旧样本仍可打开；R4 样本可打开；构建通过 | 通过后再进入评分数据集流程 |
-| R4.4A expression layer | 修复 R4Q1 暴露的空洞单薄问题，先补作品级表达层 | 语义化 visual primitives、持续氛围/粒子、组合物体、一个手写或半手写 reference 样本、场景完整度诊断 gate | reference 样本明显比 R4Q1 更可读、更丰富；R4 smoke/UTF-8/mobile build 通过；失败样本能被 warning 定位薄弱点 | 通过后才重新尝试质量轮 |
+| R4.4A expression/compiler layer | 修复空洞单薄和 LLM 过度承担底层 spec 的问题 | 语义化 visual primitives、Dream Script schema/compiler、一个编译烟测样本、作品级 reference 与诊断 gate | compiler 保证视觉/碰撞/触发同源；reference 明显可读；R4 smoke/UTF-8/mobile build 通过 | 通过后才用 Dream Script 路径尝试质量轮 |
 | R4.4B quality round retry | 用用户评分判断 R4 是否成为新主线 | 一轮 3 个梦，包含多场景、强主体动作、空间变形各一类 | 用户六项评分 + 问题归因；对比音乐教室、照相馆、夜车海窗 | 只有达到或接近优秀样本，才存档为 R4 baseline |
 
 每一步只做当前目标，不提前塞复杂能力。若验证失败，先修当前层，不继续堆 prompt 补丁。
@@ -404,3 +476,66 @@ R4.4A 需要新增 clean one-pass expression reference，
 - 不进入 R4.4B 生成评分。
 - 不替换 V2/V3 主线页面。
 - 不把其中的公交、雨夜、伞棚当模板；它只是检验“整体构图、同源交互、持续氛围、场景后果”能否同时成立。
+
+## 10. 当前下一轮计划：R4.4B-hybrid
+
+目标不是继续堆能力，而是验证新的混合边界是否真正能提升“天然感”：
+
+```text
+固定 runtime
+-> 通用 capabilities
+-> 单梦 custom-effects
+-> Dream Script 编译
+-> R4 Lab 试玩
+```
+
+本轮只做一个参考样本，不连续跑多梦，避免文件继续膨胀。
+
+验收重点：
+
+- 单梦 `custom-effects.js` 能表达梦境独有变化，而不是把梦强行套进公共模板。
+- `custom-effects.js` 只返回声明式 Dream Script 片段，不直接碰 runtime、canvas、DOM、timer、physics。
+- 页面注册表保持干净，只挂当前参考和烟测样本。
+- 如果新样本失败，先记录原因，不立刻把失败补丁沉淀进 `capabilities/` 或 `effect-packs/`。
+- 不碰 V2/V3，不接正式 app 页面。
+
+本轮推荐样本方向：
+
+```text
+选择一个有明确空间、明确主物体、明确“靠近/触发后自然变化”的梦。
+避免平台测试、右侧出口、通用粒子、固定楼梯。
+优先做物体本身的变化：门缝、窗、镜面、照片、灯、纸、影子、水位、文字、人物动作。
+```
+
+样本修正记录：
+
+- `mirror-letter-room-reference` 工程结构成立，但梦核太淡，只能作为结构烟测。
+- R4.4B-hybrid 的质量验证不能使用弱题材；否则即使结构正确，也看不出天然感。
+- 下一轮应使用强梦核样本，至少满足：
+  - 一个一眼可读的主物体或主体，例如巨人、巨型星球、旧照相馆、公交车窗海面、电梯轿厢。
+  - 一个明确动作过程，例如走近、转头、显影、海面上升、门缝打开、车辆驶来、烟进入楼缝。
+  - 一个互动后改变场景关系的结果，例如进入暗房、窗外世界变近、车厢切到荒野、镜面变成通道。
+## 2026-05-24 补充：R4 layer / camera / extension 锚定契约
+
+R4 的目标不是只“画出横板画面”，而是要有接近 Phaser 的游戏世界组织方式。层级现在明确为：
+
+```text
+background  固定或近似固定背景，默认 parallax 0
+far         远景，默认 parallax 0.28
+world       可游玩中景，地面、墙、主物体、主要交互锚点默认在这里
+actor       玩家尺度主体
+effect      局部材质/光/天气/梦境运动
+foreground 近景遮挡、框架边缘、玻璃、柱子、帘子、枝条、局部遮挡
+ui          屏幕固定界面，不放梦境场景
+```
+
+关键边界：
+- `foreground` 不是全屏壳层。它可以遮挡玩家，但必须是梦境需要的局部遮挡，而不是无意盖住人物和中景。
+- 远景如果需要横板游戏式空间感，可以用 `far` 或显式 `entity.parallax < 1`。这不是强制模板，只在梦境有远近关系时使用。
+- `extension.js` 必须从传入的实体 `rect` 推导绘制范围。不能直接用屏幕绝对坐标画梦境场景，否则会退回 UI 游戏：debug 框、相机、视差、触发区和可见图形会分离。
+- 每个梦仍然可以有自己的 custom visual / effect；本次修正限制的是坐标和层级契约，不限制梦境内容。
+
+新增验证：
+- runtime/debug/backend 共用 `screenRectOf`，保证相机和 debug overlay 一致。
+- validator 会提示大面积 foreground 和未使用 `rect` 的 custom drawer。
+- generator prompt 现在要求 layer 语义、rect 锚定和前/中/远景关系，但不列具体梦境物体模板。

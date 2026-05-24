@@ -1,0 +1,236 @@
+{
+  "id": "r4-bundle-night-bus-sea-window-rootfix",
+  "title": "夜班公交的海窗",
+  "initialMessage": "你坐在深夜公交的最后一排。车里几乎没有人，窗外不是城市，而是一片缓慢倒退的海。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-bus",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "outside-window-band",
+          "rect": {
+            "x": 188,
+            "y": 88,
+            "width": 888,
+            "height": 226
+          },
+          "visual": {
+            "type": "seaWindowBand",
+            "alpha": 1,
+            "seaLevel": 0.18,
+            "platformAlpha": 0,
+            "glassGlow": 0.18
+          },
+          "layer": "far"
+        },
+        {
+          "id": "driver-silhouette",
+          "rect": {
+            "x": 1048,
+            "y": 134,
+            "width": 72,
+            "height": 178
+          },
+          "visual": {
+            "type": "driverSilhouette",
+            "alpha": 1
+          },
+          "layer": "world"
+        },
+        {
+          "id": "station-display",
+          "rect": {
+            "x": 810,
+            "y": 74,
+            "width": 196,
+            "height": 34
+          },
+          "visual": {
+            "type": "stationDisplay",
+            "alpha": 1,
+            "dimness": 0.08,
+            "forgetfulness": 0.2
+          },
+          "layer": "world"
+        },
+        {
+          "id": "stop-bell",
+          "rect": {
+            "x": 286,
+            "y": 76,
+            "width": 108,
+            "height": 286
+          },
+          "visual": {
+            "type": "stopBell",
+            "alpha": 1
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "bus-interior",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 540
+          },
+          "visual": {
+            "type": "busInterior",
+            "alpha": 1
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "cabin-darkness",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 540
+          },
+          "visual": {
+            "type": "cabinDarkness",
+            "alpha": 0
+          },
+          "layer": "ui"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "bell-first",
+      "spaceId": "night-bus",
+      "triggerId": "stop-bell",
+      "duration": 1.2,
+      "startMessage": "你按下停车铃。",
+      "doneMessage": "窗外的海面抬高了一点。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_first",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "报站器吐出一个你已经忘记的名字。",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "bell-second",
+      "spaceId": "night-bus",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "bell-first",
+      "duration": 1.2,
+      "startMessage": "你又按了一次。",
+      "doneMessage": "水光贴近了玻璃。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_second",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "id": "bell-third",
+      "spaceId": "night-bus",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "bell-second",
+      "duration": 1.35,
+      "startMessage": "铃声在空车厢里显得很远。",
+      "doneMessage": "海水几乎与窗沿齐平了。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_third",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "司机一直没有回头。",
+          "at": 0.76
+        }
+      ]
+    },
+    {
+      "id": "bell-last",
+      "spaceId": "night-bus",
+      "triggerId": "stop-bell",
+      "requiresBeatId": "bell-third",
+      "duration": 1.8,
+      "startMessage": "你最后一次按下停车铃。",
+      "doneMessage": "车厢灯熄灭了，远处只剩一个小站台还亮着。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bell_last",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "station-display",
+          "to": {
+            "alpha": 0.38
+          },
+          "delay": 0.24,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "cabin-darkness",
+          "to": {
+            "alpha": 0.78
+          },
+          "delay": 0.38,
+          "duration": 0.82
+        },
+        {
+          "type": "message",
+          "message": "水光已经贴住整面车窗。",
+          "at": 1.1
+        }
+      ]
+    }
+  ]
+}

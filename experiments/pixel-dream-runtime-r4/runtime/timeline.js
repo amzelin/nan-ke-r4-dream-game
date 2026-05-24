@@ -44,9 +44,10 @@ export function startTimeline(world, timelineId) {
 }
 
 export function updateTimelines(world) {
-  for (const [timelineId, active] of world.activeTimelines.entries()) {
+  for (const [timelineId, active] of Array.from(world.activeTimelines.entries())) {
     const localTime = world.time - active.startedAt;
     const timeline = active.timeline;
+    let switchedScene = false;
 
     for (const track of timeline.tracks || []) {
       updateTrack(world, active, track, localTime);
@@ -56,19 +57,35 @@ export function updateTimelines(world) {
       if (localTime >= event.at && !active.firedEvents.has(event)) {
         fireEvent(world, event);
         active.firedEvents.add(event);
+        if (event.type === "switchScene") {
+          completeTimeline(world, timelineId, timeline);
+          switchedScene = true;
+          break;
+        }
       }
     }
 
-    if (localTime >= timeline.duration) {
-      world.activeTimelines.delete(timelineId);
-      world.completedTimelines.add(timelineId);
-      if (timeline.doneFlag) {
-        setFlag(world, timeline.doneFlag);
-      }
-      if (timeline.doneMessage) {
-        setMessage(world, timeline.doneMessage);
-      }
+    if (switchedScene) {
+      continue;
     }
+
+    if (localTime >= timeline.duration) {
+      completeTimeline(world, timelineId, timeline);
+    }
+  }
+}
+
+function completeTimeline(world, timelineId, timeline) {
+  world.activeTimelines.delete(timelineId);
+  if (world.completedTimelines.has(timelineId)) {
+    return;
+  }
+  world.completedTimelines.add(timelineId);
+  if (timeline.doneFlag) {
+    setFlag(world, timeline.doneFlag);
+  }
+  if (timeline.doneMessage) {
+    setMessage(world, timeline.doneMessage);
   }
 }
 

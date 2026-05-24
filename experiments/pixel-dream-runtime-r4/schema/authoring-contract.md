@@ -1,6 +1,30 @@
 # R4 LLM Authoring Contract
 
-The LLM writes a declarative `R4GameSpec`.
+Layer/camera contract:
+
+- `background` is fixed or almost fixed backdrop. Default parallax: `0`.
+- `far` is distant scenery. Default parallax: `0.28`.
+- `world` is the playable midground for floors, walls, source objects, and most interaction anchors. Default parallax: `1`.
+- `actor` is player-scale moving subjects. Default parallax: `1`.
+- `effect` is local light/weather/material motion. Default parallax: `1`, unless explicitly authored as distant.
+- `foreground` is near masks, frame edges, glass, posts, curtains, branches, and deliberate local occluders. It must not be used as a blanket layer over the player path.
+- `ui` is screen-fixed interface only. Do not put dream scenery in `ui`.
+- `entity.parallax` may be used when depth matters. Smaller values feel farther away; this is a spatial cue, not a required template.
+
+Dream-local canvas extension contract:
+
+- Custom drawers must derive their drawing coordinates from the provided entity `rect`.
+- Do not draw dream scenery with hard-coded full screen or world coordinates unless those coordinates are derived from `rect`.
+- If a drawer ignores `rect`, camera, parallax, trigger boxes, and debug overlays can drift apart. Treat that as an authoring bug, not a style choice.
+- A custom extension may draw whatever this dream needs, but it still lives inside the fixed R4 world/camera/layer system.
+
+Current boundary:
+
+- Product-facing authoring should prefer `Dream Script -> compiler -> R4GameSpec`.
+- Direct LLM-written `R4GameSpec` remains useful for protocol diagnostics, but it is not the preferred product path.
+- The rules below still define the low-level runtime contract that compiler output and diagnostic specs must obey.
+
+For low-level diagnostics, the LLM writes a declarative `R4GameSpec`.
 
 It must not write:
 
@@ -31,6 +55,15 @@ The LLM owns:
 - trigger action attached to an entity transform
 - timelines that mutate entity transforms or flags
 - scene switches through timeline `switchScene` events when the dream truly changes place
+
+Hybrid custom-effect boundary:
+
+- A generated dream may include `samples/[dream]/custom-effects.js` when the dream needs a one-off expression that would otherwise feel too generic.
+- Local custom effects must return declarative Dream Script fragments only: visual changes, flags, scene switches, or capability descriptors such as `playerProximityVisual`.
+- Local custom effects may emit capability descriptors, but they should not import capability/runtime modules. The product/runtime layer decides which capability systems are installed.
+- Local custom effects must not touch DOM, canvas, timers, input, camera, physics, runtime entities, or global mutable state.
+- Local custom effects must stay deterministic: no random numbers, clocks, network calls, storage, or browser/media globals.
+- Local custom effects are not shared vocabulary. Promote them into `effect-packs/` only after multiple dreams naturally reuse the same expression.
 
 Every scene must include:
 
@@ -70,8 +103,11 @@ Reason: body geometry must derive from `entity.transform`, otherwise visual and 
 Timeline field boundary:
 
 - `track.to` only mutates transform fields: `x`, `y`, `width`, `height`, `rotation`.
-- `track.visualTo` only mutates numeric visual fields such as `alpha`, `glowAlpha`, `openAmount`, `density`, `driftX`, `driftY`, `speed`, `size`, `length`, `slant`, `floorRatio`, `panels`, `segments`.
+- `track.visualTo` mutates finite numeric visual fields. Common shared fields include `alpha`, `glowAlpha`, `openAmount`, `density`, `driftX`, `driftY`, `speed`, `size`, `length`, `slant`, `floorRatio`, `panels`, `segments`.
+- Dream-specific numeric visual fields are allowed when a dream-local extension drawer reads them.
 - Do not put visual fields inside `to`. They will not affect runtime rendering.
+- Do not put transform fields inside `visualTo`. Use `to` for `x`, `y`, `width`, `height`, and `rotation`.
+- Do not put strings or enum labels inside `visualTo`. Use flags, separate visible entities, or numeric progress fields for state variants.
 
 Correct fade:
 
@@ -98,8 +134,18 @@ Interaction readability:
 
 - A trigger should be a visible dream object, or it should clearly overlap a visible object.
 - Do not create interaction zones that only become understandable through the debug overlay.
+- Important progression should usually trigger from the dominant dream object itself, or from a broad readable area of it. Do not hide a major beat in an invented small control part or decorative stroke.
+- Do not invent generic control devices just to make an interaction. Use them only when the user's dream explicitly mentions that object as meaningful. The interaction surface should be part of the source object already present in the dream image.
 - A timeline that only changes messages is allowed as a quiet ending, but it should be treated as weak for normal dream play. Prefer visible motion, spatial change, light, body enablement, or object transformation.
-- A non-ground walkable body should be visible as a surface or source object. Use the same entity for the visible object and the body, and prefer semantic visuals such as `walkableSurface`, `whiteKey`, or a source object visual instead of a hidden or plain rectangle platform.
+- A non-ground walkable body should be visible as a surface or source object. Use the same entity for the visible object and the body; do not use hidden or plain rectangle platforms as stand-ins for dream objects.
+
+Bounded aperture composition:
+
+- A window, door, mirror, frame, screen, vehicle cabin, corridor gap, or picture surface is not just another foreground decoration. It is an inside/outside spatial system.
+- Before authoring such a system, decide which object owns the aperture: either one dream-specific compositor drawer draws shell, outside/inside content, local masks, and frame in order, or separate entities are split into aperture content plus shell pieces around the opening plus narrow foreground edges.
+- Do not place an opaque full-rect room, vehicle, wall, or shell drawer above content that should be visible through the opening. This is still wrong when the shell is on `world`, not only when it is on `foreground`.
+- If the main beat changes something through the aperture, the changing material must remain visible inside the aperture after all later layers draw.
+- This is a spatial composition rule, not a bus/window template. The aperture object, motion, material, and meaning still come from the user's dream.
 
 Scene switching:
 
@@ -114,23 +160,30 @@ R4.4A composition rule:
 
 - Compact does not mean thin. A scene should have one dominant readable dream object, supporting reference objects, ground/space, and atmosphere/material motion when the dream supports it.
 - Scale is part of dream meaning. A giant, moon, elevator, machine, tree, room, field, or corridor should be sized around the dream's emotional logic, with reference objects that make the scale readable.
-- Use semantic visuals as drawing vocabulary, not as story templates. Do not default to buses, rain, windows, umbrellas, pianos, stairs, or platforms unless the dream calls for them.
+- Use authoring visuals as raw drawing, space, and material primitives. Do not default to any story object, scene genre, transition device, or stock atmosphere.
 - Interactions should come from dream objects. Avoid generic right-edge exits and debug-only trigger zones.
 - Later interaction anchors must become obvious after the previous world change. A tiny line, small circle, hidden object, or decorative stroke is usually too weak as the only next trigger.
 - If an object becomes walkable, climbable, blocked, opened, or entered, the visible object and runtime body/trigger must stay same-entity or clearly attached. No invisible platform workaround.
-- Particle, rain, water, and light primitives should express the dream material. Their direction and behavior should change with the dream object instead of becoming a universal sparkle layer.
+- Particle, water, and light primitives should express the dream material. Their direction and behavior should be authored from the dream instead of becoming a universal effect layer.
 
 R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.
 
-R4.4A expression-layer visual types:
+R4.4A opens a narrower path: dream-local `custom-effects.js` is allowed for curated/reference samples, but it is still compiled and validated through Dream Script. It is not permission to write runtime code.
+
+R4 authoring visual types exposed to generated Dream Script:
 
 ```text
 rect, circle, line, none
-classroomBackground, moteField, staffLines, sceneBackdrop, buildingRow, rainField, particleField, waterSurface, waterGround, lightBeam, roomInterior
-window, framedOpening, walkableSurface, streetLamp, personCluster, player, piano, whiteKey, blackKey, yard
-busShelter, busBody, busInterior, umbrellaCanopy, umbrellaCluster, signPost, ticket, hangingBell
+sceneBackdrop, particleField, waterSurface, waterGround, lightBeam, roomInterior
+window, framedOpening, walkableSurface, personCluster
 ```
 
-Use semantic visual types only when they fit the dream object. They are drawing vocabulary, not story templates.
+Generated Dream Script should compose source objects from these generic primitives. A sign, rain curtain, vehicle, lamp, instrument, machine, photo wall, or any other dream object should be authored by the LLM as a composition of primitives, not selected from a story-object preset.
 
-The generator and validator share this list through `schema/r4-game-schema.js`. If the renderer gains a new reusable visual primitive, add it there first; otherwise the LLM may invent an unsupported type and the canvas backend will fall back to a rectangle.
+Renderer-supported reference visual types:
+
+```text
+R4_SUPPORTED_VISUAL_TYPES
+```
+
+The renderer may keep story-specific semantic visual types for old references and curated samples, but the generated authoring prompt must use `R4_AUTHORING_VISUAL_TYPES`. This is the boundary between engine capability and LLM-facing freedom.

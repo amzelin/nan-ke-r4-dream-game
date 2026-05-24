@@ -1,0 +1,643 @@
+{
+  "id": "r4-bundle-music-classroom-keys",
+  "title": "Music Classroom Keys",
+  "initialMessage": "You are alone in an old elementary school music classroom at night. Dust hangs over an upright piano. Beyond the tall windows, the playground is almost invisible.",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "music-classroom",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#2a3342",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "classroom-rear-wall",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "classroomInterior",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "background"
+        },
+        {
+          "id": "blackboard",
+          "rect": {
+            "x": 716,
+            "y": 100,
+            "width": 336,
+            "height": 150
+          },
+          "visual": {
+            "type": "chalkboardMusic",
+            "alpha": 1,
+            "glowAlpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world"
+        },
+        {
+          "id": "stacked-chairs",
+          "rect": {
+            "x": 610,
+            "y": 280,
+            "width": 118,
+            "height": 146
+          },
+          "visual": {
+            "type": "stackedChairs",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "windows",
+          "rect": {
+            "x": 924,
+            "y": 68,
+            "width": 278,
+            "height": 232
+          },
+          "visual": {
+            "type": "tallWindows",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "world"
+        },
+        {
+          "id": "playground-stage-up",
+          "rect": {
+            "x": 948,
+            "y": 302,
+            "width": 226,
+            "height": 116
+          },
+          "visual": {
+            "type": "playgroundStage",
+            "alpha": 0.92,
+            "glowAlpha": 0.1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "far"
+        },
+        {
+          "id": "piano",
+          "rect": {
+            "x": 286,
+            "y": 284,
+            "width": 246,
+            "height": 152
+          },
+          "visual": {
+            "type": "uprightPiano",
+            "alpha": 1,
+            "glowAlpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "piano-listen-zone",
+          "rect": {
+            "x": 232,
+            "y": 264,
+            "width": 356,
+            "height": 188
+          },
+          "visual": {
+            "type": "invisibleTrigger",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "piano-touch-zone",
+          "rect": {
+            "x": 362,
+            "y": 300,
+            "width": 134,
+            "height": 74
+          },
+          "visual": {
+            "type": "invisibleTrigger",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "effect"
+        },
+        {
+          "id": "key-1",
+          "rect": {
+            "x": 374,
+            "y": 352,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "key-2",
+          "rect": {
+            "x": 400,
+            "y": 350,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "key-3",
+          "rect": {
+            "x": 426,
+            "y": 348,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "key-4",
+          "rect": {
+            "x": 452,
+            "y": 346,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "key-5",
+          "rect": {
+            "x": 478,
+            "y": 344,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "key-6",
+          "rect": {
+            "x": 504,
+            "y": 342,
+            "width": 26,
+            "height": 10
+          },
+          "visual": {
+            "type": "pianoKeyStep",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "actor"
+        },
+        {
+          "id": "top-step-trigger",
+          "rect": {
+            "x": 792,
+            "y": 126,
+            "width": 92,
+            "height": 74
+          },
+          "visual": {
+            "type": "invisibleTrigger",
+            "alpha": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "effect"
+        }
+      ]
+    },
+    {
+      "id": "playground-stage",
+      "playerStart": {
+        "x": 236,
+        "y": 320
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#060b14",
+          "ground": "#141b26",
+          "horizon": 0.68
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#141b26",
+          "highlight": "#7c8ca3"
+        }
+      },
+      "entities": [
+        {
+          "id": "night-sky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "outsideNight",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "background"
+        },
+        {
+          "id": "quiet-stage-platform",
+          "rect": {
+            "x": 140,
+            "y": 356,
+            "width": 760,
+            "height": 26
+          },
+          "visual": {
+            "type": "quietStagePlatform",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "school-exterior",
+          "rect": {
+            "x": 780,
+            "y": 88,
+            "width": 360,
+            "height": 250
+          },
+          "visual": {
+            "type": "schoolExterior",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": false
+          },
+          "layer": "far"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "piano-begins",
+      "spaceId": "music-classroom",
+      "triggerId": "piano-listen-zone",
+      "duration": 2.2,
+      "startMessage": "The piano begins to play by itself, one key at a time.",
+      "doneMessage": "The room listens with you.",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "piano_awake",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "piano",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.28
+          },
+          "delay": 0,
+          "duration": 1.6
+        },
+        {
+          "type": "message",
+          "message": "Single notes tap outward into the dark.",
+          "at": 1.1
+        }
+      ]
+    },
+    {
+      "id": "keys-stretch",
+      "spaceId": "music-classroom",
+      "triggerId": "piano-touch-zone",
+      "requiresBeatId": "piano-begins",
+      "duration": 2.6,
+      "startMessage": "When you touch the piano, the white keys begin stretching forward.",
+      "doneMessage": "The keys have become a narrow staircase.",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "key_stair_started",
+          "at": 0
+        },
+        {
+          "type": "setFlag",
+          "flag": "chalk_notes_started",
+          "at": 0.15
+        },
+        {
+          "type": "setFlag",
+          "flag": "playground_rising",
+          "at": 0.3
+        },
+        {
+          "type": "move",
+          "entityId": "key-1",
+          "to": {
+            "x": 468,
+            "y": 332,
+            "width": 54,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0,
+          "duration": 0.9,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-1",
+          "at": 0.92
+        },
+        {
+          "type": "move",
+          "entityId": "key-2",
+          "to": {
+            "x": 534,
+            "y": 302,
+            "width": 54,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0.12,
+          "duration": 0.92,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-2",
+          "at": 1.08
+        },
+        {
+          "type": "move",
+          "entityId": "key-3",
+          "to": {
+            "x": 600,
+            "y": 272,
+            "width": 54,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0.24,
+          "duration": 0.94,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-3",
+          "at": 1.24
+        },
+        {
+          "type": "move",
+          "entityId": "key-4",
+          "to": {
+            "x": 666,
+            "y": 242,
+            "width": 54,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0.36,
+          "duration": 0.96,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-4",
+          "at": 1.4
+        },
+        {
+          "type": "move",
+          "entityId": "key-5",
+          "to": {
+            "x": 732,
+            "y": 212,
+            "width": 54,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0.48,
+          "duration": 0.98,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-5",
+          "at": 1.56
+        },
+        {
+          "type": "move",
+          "entityId": "key-6",
+          "to": {
+            "x": 798,
+            "y": 182,
+            "width": 58,
+            "height": 16,
+            "rotation": 0
+          },
+          "delay": 0.6,
+          "duration": 1,
+          "ease": "outCubic"
+        },
+        {
+          "type": "enableBody",
+          "entityId": "key-6",
+          "at": 1.72
+        },
+        {
+          "type": "move",
+          "entityId": "playground-stage-up",
+          "to": {
+            "x": 948,
+            "y": 220,
+            "width": 226,
+            "height": 158,
+            "rotation": 0
+          },
+          "delay": 0.3,
+          "duration": 1.6,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "visual",
+          "entityId": "blackboard",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.24
+          },
+          "delay": 0.15,
+          "duration": 1.5
+        },
+        {
+          "type": "visual",
+          "entityId": "playground-stage-up",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.18
+          },
+          "delay": 0.4,
+          "duration": 1.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "top_key_ready",
+          "at": 1.8
+        },
+        {
+          "type": "message",
+          "message": "Chalk notes crawl into staff lines and point toward the windows.",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "through-the-window-view",
+      "spaceId": "music-classroom",
+      "triggerId": "top-step-trigger",
+      "requiresBeatId": "keys-stretch",
+      "duration": 1.3,
+      "startMessage": "As you climb, the playground rises like a quiet theater stage. The classroom floor stays behind you.",
+      "doneMessage": "You are no longer in the same place.",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "leaving_classroom",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "The room falls still behind the last white key.",
+          "at": 0.6
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "playground-stage",
+          "message": "You step out onto the lifted playground-stage.",
+          "at": 1
+        }
+      ]
+    }
+  ]
+}

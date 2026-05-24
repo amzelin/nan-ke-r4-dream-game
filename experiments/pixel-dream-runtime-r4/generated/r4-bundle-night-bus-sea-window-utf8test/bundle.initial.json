@@ -1,0 +1,405 @@
+{
+  "dreamScript": {
+    "id": "r4-bundle-night-bus-sea-window-utf8test",
+    "title": "深夜公交，窗外是海",
+    "initialMessage": "你坐在深夜行驶的公交车最后一排。车里几乎没有人，窗外不是城市，而是一片缓慢移动的海。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "night-bus-cabin",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "bus_window_band",
+            "rect": {
+              "x": 430,
+              "y": 44,
+              "width": 770,
+              "height": 310
+            },
+            "visual": {
+              "type": "busWindowSeaScene",
+              "alpha": 1,
+              "seaLevel": 0.24,
+              "darkness": 0.12,
+              "platformAlpha": 0,
+              "buoyGlow": 0.28
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 0.82
+          },
+          {
+            "id": "ceiling_lamp_strip",
+            "rect": {
+              "x": 300,
+              "y": 30,
+              "width": 770,
+              "height": 28
+            },
+            "visual": {
+              "type": "ceilingLampStrip",
+              "alpha": 1,
+              "brightness": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "overhead_rail",
+            "rect": {
+              "x": 220,
+              "y": 82,
+              "width": 910,
+              "height": 36
+            },
+            "visual": {
+              "type": "handrailBar",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "pole_left",
+            "rect": {
+              "x": 250,
+              "y": 118,
+              "width": 16,
+              "height": 330
+            },
+            "visual": {
+              "type": "verticalPole",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "pole_mid",
+            "rect": {
+              "x": 620,
+              "y": 118,
+              "width": 16,
+              "height": 330
+            },
+            "visual": {
+              "type": "verticalPole",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "rear_seat",
+            "rect": {
+              "x": 48,
+              "y": 316,
+              "width": 260,
+              "height": 120
+            },
+            "visual": {
+              "type": "busSeatBench",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "side_seat",
+            "rect": {
+              "x": 360,
+              "y": 338,
+              "width": 160,
+              "height": 98
+            },
+            "visual": {
+              "type": "busSeatBench",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "driver_figure",
+            "rect": {
+              "x": 1080,
+              "y": 152,
+              "width": 88,
+              "height": 182
+            },
+            "visual": {
+              "type": "driverSilhouette",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "bell_button",
+            "rect": {
+              "x": 900,
+              "y": 94,
+              "width": 48,
+              "height": 48
+            },
+            "visual": {
+              "type": "busBell",
+              "alpha": 1,
+              "ringStage": 0,
+              "glowAlpha": 0.18
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "front_glass_edge",
+            "rect": {
+              "x": 1188,
+              "y": 44,
+              "width": 26,
+              "height": 392
+            },
+            "visual": {
+              "type": "foregroundEdge",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": false
+            },
+            "layer": "foreground",
+            "parallax": 1.05
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "ring-once",
+        "spaceId": "night-bus-cabin",
+        "triggerId": "bell_button",
+        "duration": 1.8,
+        "startMessage": "你按下第一次停车铃。",
+        "doneMessage": "报站器吐出一个你已经忘记的站名，窗外海面升高一点。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "ring1",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "bell_button",
+            "to": {
+              "alpha": 1,
+              "ringStage": 1,
+              "glowAlpha": 0.62
+            },
+            "delay": 0,
+            "duration": 0.22
+          },
+          {
+            "type": "message",
+            "message": "报站器沙哑地念出：『栖潮路。』",
+            "at": 0.34
+          },
+          {
+            "type": "visual",
+            "entityId": "bus_window_band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.36,
+              "darkness": 0.18,
+              "platformAlpha": 0,
+              "buoyGlow": 0.34
+            },
+            "delay": 0.18,
+            "duration": 1.18
+          },
+          {
+            "type": "message",
+            "message": "路灯像浮标一样，从玻璃外慢慢倒退。",
+            "at": 0.92
+          }
+        ]
+      },
+      {
+        "id": "ring-twice",
+        "spaceId": "night-bus-cabin",
+        "triggerId": "bell_button",
+        "requiresBeatId": "ring-once",
+        "duration": 1.8,
+        "startMessage": "你又按了一次铃。",
+        "doneMessage": "水光贴近车窗中部，司机始终不回头。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "ring2",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "bell_button",
+            "to": {
+              "alpha": 1,
+              "ringStage": 2,
+              "glowAlpha": 0.82
+            },
+            "delay": 0,
+            "duration": 0.22
+          },
+          {
+            "type": "visual",
+            "entityId": "bus_window_band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.56,
+              "darkness": 0.26,
+              "platformAlpha": 0,
+              "buoyGlow": 0.4
+            },
+            "delay": 0.12,
+            "duration": 1.24
+          },
+          {
+            "type": "message",
+            "message": "司机的肩背一动不动，始终不回头。",
+            "at": 0.62
+          }
+        ]
+      },
+      {
+        "id": "ring-thrice",
+        "spaceId": "night-bus-cabin",
+        "triggerId": "bell_button",
+        "requiresBeatId": "ring-twice",
+        "duration": 2.1,
+        "startMessage": "第三次按铃时，你几乎是对着海发出请求。",
+        "doneMessage": "车厢灯熄灭，海水几乎贴住整面车窗，远处只剩一个小站台还亮着。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "ring3",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "bell_button",
+            "to": {
+              "alpha": 1,
+              "ringStage": 3,
+              "glowAlpha": 1
+            },
+            "delay": 0,
+            "duration": 0.22
+          },
+          {
+            "type": "visual",
+            "entityId": "ceiling_lamp_strip",
+            "to": {
+              "alpha": 1,
+              "brightness": 0.08
+            },
+            "delay": 0.06,
+            "duration": 0.6
+          },
+          {
+            "type": "message",
+            "message": "车厢灯熄灭了。",
+            "at": 0.28
+          },
+          {
+            "type": "visual",
+            "entityId": "bus_window_band",
+            "to": {
+              "alpha": 1,
+              "seaLevel": 0.9,
+              "darkness": 0.86,
+              "platformAlpha": 1,
+              "buoyGlow": 0.14
+            },
+            "delay": 0.18,
+            "duration": 1.42
+          },
+          {
+            "type": "message",
+            "message": "远处只剩下一个小站台，还亮着。",
+            "at": 1.42
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: 'r4-bundle-night-bus-sea-window-utf8test-extension',\n  visualDrawers: {\n    busWindowSeaScene: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const x = rect.x;\n      const y = rect.y;\n      const w = rect.width;\n      const h = rect.height;\n      const alpha = visual.alpha == null ? 1 : visual.alpha;\n      const seaLevel = visual.seaLevel == null ? 0.24 : visual.seaLevel;\n      const darkness = visual.darkness == null ? 0.12 : visual.darkness;\n      const platformAlpha = visual.platformAlpha == null ? 0 : visual.platformAlpha;\n      const buoyGlow = visual.buoyGlow == null ? 0.28 : visual.buoyGlow;\n      helpers.fillRect(ctx, rect, '#111827', 0.92 * alpha);\n      const framePadX = w * 0.04;\n      const framePadY = h * 0.14;\n      const gap = w * 0.025;\n      const apertureW = (w - framePadX * 2 - gap * 2) / 3;\n      const apertureH = h * 0.62;\n      const apertureY = y + h * 0.16;\n      const drawAperture = (ax, index) => {\n        const ar = { x: ax, y: apertureY, width: apertureW, height: apertureH };\n        helpers.fillRect(ctx, ar, '#07101b', alpha);\n        ctx.save();\n        ctx.beginPath();\n        ctx.rect(ar.x, ar.y, ar.width, ar.height);\n        ctx.clip();\n        const skyRect = { x: ar.x, y: ar.y, width: ar.width, height: ar.height };\n        helpers.fillRect(ctx, skyRect, '#08111f', alpha);\n        helpers.fillRect(ctx, { x: ar.x, y: ar.y + ar.height * 0.08, width: ar.width, height: ar.height * 0.18 }, '#0b1730', 0.35 * alpha);\n        const seaTop = ar.y + ar.height * (1 - seaLevel);\n        helpers.fillRect(ctx, { x: ar.x, y: seaTop, width: ar.width, height: ar.y + ar.height - seaTop }, '#0c2940', 0.98 * alpha);\n        const waveShift = ((time * 32) + index * 17) % (ar.width + 60);\n        helpers.line(ctx, ar.x - 30 + waveShift, seaTop + 6, ar.x + 30 + waveShift, seaTop + 2, '#8ad7ff', 2, 0.45 * alpha);\n        helpers.line(ctx, ar.x + ar.width - 80 - waveShift * 0.35, seaTop + 18, ar.x + ar.width - 20 - waveShift * 0.35, seaTop + 14, '#7cc6f2', 2, 0.26 * alpha);\n        helpers.line(ctx, ar.x + 12, seaTop + ar.height * 0.16, ar.x + ar.width - 12, seaTop + ar.height * 0.16, '#5eb4dd', 1, 0.12 * alpha);\n        const drift = ((time * 70) + index * 110) % (ar.width + 120);\n        const b1x = ar.x + ar.width + 40 - drift;\n        const b2x = ar.x + ar.width + 140 - drift;\n        const b3x = ar.x + ar.width + 240 - drift;\n        const buoyY1 = seaTop - 22;\n        const buoyY2 = seaTop - 12;\n        const buoyY3 = seaTop - 28;\n        helpers.line(ctx, b1x, buoyY1, b1x, buoyY1 + 34, '#94a3b8', 2, 0.5 * alpha);\n        helpers.fillCircle(ctx, b1x, buoyY1, 4, '#f8d36a', buoyGlow * alpha);\n        helpers.line(ctx, b2x, buoyY2, b2x, buoyY2 + 26, '#94a3b8', 2, 0.45 * alpha);\n        helpers.fillCircle(ctx, b2x, buoyY2, 3.5, '#f8d36a', buoyGlow * 0.8 * alpha);\n        helpers.line(ctx, b3x, buoyY3, b3x, buoyY3 + 36, '#94a3b8', 2, 0.35 * alpha);\n        helpers.fillCircle(ctx, b3x, buoyY3, 3, '#f8d36a', buoyGlow * 0.65 * alpha);\n        const pAlpha = helpers.clamp01(platformAlpha) * alpha;\n        if (pAlpha > 0.001) {\n          const px = ar.x + ar.width * 0.74;\n          const py = ar.y + ar.height * 0.56;\n          helpers.fillRect(ctx, { x: px, y: py, width: ar.width * 0.16, height: 6 }, '#e5e7eb', 0.75 * pAlpha);\n          helpers.line(ctx, px + ar.width * 0.03, py, px + ar.width * 0.03, py - 22, '#d1d5db', 2, 0.8 * pAlpha);\n          helpers.fillCircle(ctx, px + ar.width * 0.03, py - 24, 4, '#fff4b0', 0.95 * pAlpha);\n          helpers.line(ctx, px + ar.width * 0.11, py, px + ar.width * 0.11, py - 16, '#d1d5db', 2, 0.65 * pAlpha);\n          helpers.fillCircle(ctx, px + ar.width * 0.11, py - 18, 3, '#fff4b0', 0.7 * pAlpha);\n        }\n        helpers.fillRect(ctx, { x: ar.x, y: ar.y, width: ar.width, height: ar.height }, '#02111d', darkness * 0.55 * alpha);\n        ctx.restore();\n        helpers.strokeRect(ctx, ar, '#9ca3af', 4);\n        helpers.fillRect(ctx, { x: ar.x + 2, y: ar.y + 2, width: ar.width - 4, height: 12 }, '#ffffff', 0.04 * alpha);\n      };\n      drawAperture(x + framePadX, 0);\n      drawAperture(x + framePadX + apertureW + gap, 1);\n      drawAperture(x + framePadX + (apertureW + gap) * 2, 2);\n      helpers.fillRect(ctx, { x: x, y: y, width: w, height: h * 0.08 }, '#0f172a', 0.95 * alpha);\n      helpers.fillRect(ctx, { x: x, y: y + h * 0.82, width: w, height: h * 0.18 }, '#0f172a', 0.95 * alpha);\n      helpers.fillRect(ctx, { x: x + w * 0.32, y: y + h * 0.12, width: 12, height: h * 0.64 }, '#374151', 0.95 * alpha);\n      helpers.fillRect(ctx, { x: x + w * 0.655, y: y + h * 0.12, width: 12, height: h * 0.64 }, '#374151', 0.95 * alpha);\n      return true;\n    },\n    ceilingLampStrip: ({ ctx, rect, visual, helpers }) => {\n      const b = visual.brightness == null ? 1 : visual.brightness;\n      helpers.fillRect(ctx, rect, '#1f2937', 0.9);\n      helpers.fillRect(ctx, { x: rect.x + 4, y: rect.y + 4, width: rect.width - 8, height: rect.height - 8 }, '#f8fafc', 0.15 + b * 0.45);\n      helpers.fillRect(ctx, { x: rect.x - 10, y: rect.y + rect.height, width: rect.width + 20, height: rect.height * 2.4 }, '#fff7cc', b * 0.08);\n      return true;\n    },\n    handrailBar: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.42, width: rect.width, height: 8 }, '#9ca3af', 0.95);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.42, width: rect.width, height: 3 }, '#e5e7eb', 0.45);\n      return true;\n    },\n    verticalPole: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, '#9ca3af', 0.95);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y, width: rect.width * 0.22, height: rect.height }, '#e5e7eb', 0.32);\n      return true;\n    },\n    busSeatBench: ({ ctx, rect, helpers }) => {\n      const backH = rect.height * 0.44;\n      const seatH = rect.height * 0.24;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: backH }, '#4b5563', 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + backH - 6, width: rect.width, height: seatH }, '#6b7280', 1);\n      helpers.fillRect(ctx, { x: rect.x + 8, y: rect.y + 8, width: rect.width - 16, height: backH - 18 }, '#7c3aed', 0.16);\n      helpers.line(ctx, rect.x + rect.width * 0.22, rect.y + backH + seatH - 2, rect.x + rect.width * 0.18, rect.y + rect.height, '#9ca3af', 4, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.78, rect.y + backH + seatH - 2, rect.x + rect.width * 0.82, rect.y + rect.height, '#9ca3af', 4, 1);\n      return true;\n    },\n    driverSilhouette: ({ ctx, rect, time, helpers }) => {\n      const sway = Math.sin(time * 1.4) * 2;\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.52, rect.y + rect.height * 0.18, rect.width * 0.18, '#0b0f16', 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.26 + sway * 0.15, y: rect.y + rect.height * 0.3, width: rect.width * 0.46, height: rect.height * 0.46 }, '#0b0f16', 1);\n      helpers.line(ctx, rect.x + rect.width * 0.48, rect.y + rect.height * 0.64, rect.x + rect.width * 0.42, rect.y + rect.height * 0.96, '#0b0f16', 7, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.58, rect.y + rect.height * 0.64, rect.x + rect.width * 0.64, rect.y + rect.height * 0.96, '#0b0f16', 7, 1);\n      return true;\n    },\n    busBell: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const stage = visual.ringStage == null ? 0 : visual.ringStage;\n      const glow = visual.glowAlpha == null ? 0.18 : visual.glowAlpha;\n      const pulse = 0.84 + Math.sin(time * 8) * 0.08;\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5, rect.width * 0.5, '#1f2937', 0.95);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5, rect.width * 0.34, '#f59e0b', 0.95);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5, rect.width * 0.48, '#fde68a', glow * pulse);\n      helpers.line(ctx, rect.x + rect.width * 0.34, rect.y + rect.height * 0.52, rect.x + rect.width * 0.66, rect.y + rect.height * 0.52, '#7c2d12', 2, 0.8);\n      if (stage > 0) {\n        helpers.line(ctx, rect.x + rect.width * 0.22, rect.y + rect.height * 0.26, rect.x + rect.width * 0.1, rect.y + rect.height * 0.14, '#fde68a', 2, 0.55);\n        helpers.line(ctx, rect.x + rect.width * 0.78, rect.y + rect.height * 0.26, rect.x + rect.width * 0.9, rect.y + rect.height * 0.14, '#fde68a', 2, 0.55);\n      }\n      if (stage > 1) {\n        helpers.line(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * 0.5, rect.x + rect.width * 0.02, rect.y + rect.height * 0.5, '#fde68a', 2, 0.5);\n        helpers.line(ctx, rect.x + rect.width * 0.82, rect.y + rect.height * 0.5, rect.x + rect.width * 0.98, rect.y + rect.height * 0.5, '#fde68a', 2, 0.5);\n      }\n      if (stage > 2) {\n        helpers.line(ctx, rect.x + rect.width * 0.28, rect.y + rect.height * 0.82, rect.x + rect.width * 0.16, rect.y + rect.height * 0.94, '#fde68a', 2, 0.45);\n        helpers.line(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.82, rect.x + rect.width * 0.84, rect.y + rect.height * 0.94, '#fde68a', 2, 0.45);\n      }\n      return true;\n    },\n    foregroundEdge: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, '#020617', 0.92);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: 4, height: rect.height }, '#64748b', 0.45);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

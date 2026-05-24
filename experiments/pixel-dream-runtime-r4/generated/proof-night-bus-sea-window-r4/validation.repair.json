@@ -1,0 +1,7 @@
+{
+  "errors": [],
+  "warnings": [
+    "window-handle is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay",
+    "bell-pull is a small or weakly drawn trigger; later interactions may be hard to discover without debug overlay"
+  ]
+}

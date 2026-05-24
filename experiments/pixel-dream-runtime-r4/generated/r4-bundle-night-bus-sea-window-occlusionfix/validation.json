@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "outside-view uses unsupported visual type busWindowView; canvas backend will fall back to a rectangle",
+    "distant-platform uses unsupported visual type distantPlatform; canvas backend will fall back to a rectangle",
+    "rear-seats uses unsupported visual type rearSeatBank; canvas backend will fall back to a rectangle",
+    "mid-seats uses unsupported visual type rearSeatBank; canvas backend will fall back to a rectangle",
+    "front-seats uses unsupported visual type rearSeatBank; canvas backend will fall back to a rectangle",
+    "driver uses unsupported visual type driverSilhouette; canvas backend will fall back to a rectangle",
+    "announcer-panel uses unsupported visual type announcerPanel; canvas backend will fall back to a rectangle",
+    "stop-bell uses unsupported visual type stopBell; canvas backend will fall back to a rectangle",
+    "bus-frame uses unsupported visual type busInteriorFrame; canvas backend will fall back to a rectangle",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}
