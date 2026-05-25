@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "postal-room uses unsupported visual type postOfficeInterior; canvas backend will fall back to a rectangle",
+    "counter uses unsupported visual type counterBlock; canvas backend will fall back to a rectangle",
+    "drawer-wall uses unsupported visual type drawerWall; canvas backend will fall back to a rectangle",
+    "name-drawer uses unsupported visual type namedDrawerAperture; canvas backend will fall back to a rectangle",
+    "name-ribbon uses unsupported visual type drawerPullRibbon; canvas backend will fall back to a rectangle",
+    "drawer-edge-top uses unsupported visual type drawerEdge; canvas backend will fall back to a rectangle",
+    "drawer-edge-bottom uses unsupported visual type drawerEdge; canvas backend will fall back to a rectangle",
+    "drawer-edge-left uses unsupported visual type drawerEdge; canvas backend will fall back to a rectangle",
+    "drawer-edge-right uses unsupported visual type drawerEdge; canvas backend will fall back to a rectangle",
+    "kitchen-room uses unsupported visual type kitchenInterior; canvas backend will fall back to a rectangle",
+    "table-surface uses unsupported visual type kitchenTable; canvas backend will fall back to a rectangle",
+    "blank-letter uses unsupported visual type blankLetter; canvas backend will fall back to a rectangle",
+    "window-glow uses unsupported visual type kitchenWindowGlow; canvas backend will fall back to a rectangle",
+    "scene kitchen has no trigger",
+    "scene kitchen has no timelines",
+    "scene kitchen is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

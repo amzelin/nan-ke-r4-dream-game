@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "warnings": [
+    "building-facade uses unsupported visual type schoolWallCrackRain; canvas backend will fall back to a rectangle",
+    "gate-left uses unsupported visual type schoolGatePost; canvas backend will fall back to a rectangle",
+    "gate-right uses unsupported visual type schoolGatePost; canvas backend will fall back to a rectangle",
+    "bulletin-board uses unsupported visual type bulletinBoard; canvas backend will fall back to a rectangle",
+    "water-line uses unsupported visual type reflectiveWaterLine; canvas backend will fall back to a rectangle",
+    "infirmary-door uses unsupported visual type infirmaryDoor; canvas backend will fall back to a rectangle",
+    "infirmary-room uses unsupported visual type infirmaryInterior; canvas backend will fall back to a rectangle",
+    "infirmary-inner-door uses unsupported visual type infirmaryDoor; canvas backend will fall back to a rectangle",
+    "floor-water-glow uses unsupported visual type floorWaterGlow; canvas backend will fall back to a rectangle",
+    "turning-chair uses unsupported visual type chairTurn; canvas backend will fall back to a rectangle",
+    "stopped-clock uses unsupported visual type stoppedClock; canvas backend will fall back to a rectangle"
+  ]
+}

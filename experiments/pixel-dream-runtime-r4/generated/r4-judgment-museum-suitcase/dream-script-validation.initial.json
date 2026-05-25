@@ -1,0 +1,8 @@
+{
+  "errors": [
+    "space museum-hall must not define player entity player; compiler adds the runtime player"
+  ],
+  "warnings": [
+    "beat beat-lights-dim trigger ceiling-lights sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

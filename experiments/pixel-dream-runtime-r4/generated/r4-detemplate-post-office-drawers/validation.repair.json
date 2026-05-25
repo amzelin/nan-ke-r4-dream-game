@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "post-office-room uses unsupported visual type postOfficeInterior; canvas backend will fall back to a rectangle",
+    "drawer-wall uses unsupported visual type drawerWall; canvas backend will fall back to a rectangle",
+    "counter-block uses unsupported visual type counterMorph; canvas backend will fall back to a rectangle",
+    "name-drawer-self uses unsupported visual type heatedDrawer; canvas backend will fall back to a rectangle",
+    "self-name-pull uses unsupported visual type hangingNamePull; canvas backend will fall back to a rectangle",
+    "scene post-office-night has weak layer spread; expected readable background/world plus depth/effect/foreground layers",
+    "kitchen-room uses unsupported visual type kitchenInterior; canvas backend will fall back to a rectangle",
+    "kitchen-window uses unsupported visual type litKitchenWindow; canvas backend will fall back to a rectangle",
+    "kitchen-table uses unsupported visual type kitchenTable; canvas backend will fall back to a rectangle",
+    "addressless-letter uses unsupported visual type addresslessLetter; canvas backend will fall back to a rectangle"
+  ]
+}

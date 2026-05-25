@@ -1,0 +1,383 @@
+{
+  "id": "r4-detemplate-rain-schoolyard",
+  "title": "裂缝里的细雨",
+  "initialMessage": "傍晚的小学校门口，雨不是从天上落下，而是从教学楼墙上的裂缝里斜着流出来。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "schoolyard",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "building-facade",
+          "rect": {
+            "x": 0,
+            "y": 88,
+            "width": 1280,
+            "height": 278
+          },
+          "visual": {
+            "type": "schoolWallCrackRain",
+            "alpha": 1,
+            "density": 0.9,
+            "length": 26,
+            "slant": 20
+          },
+          "layer": "far",
+          "parallax": 0.3
+        },
+        {
+          "id": "gate-left",
+          "rect": {
+            "x": 56,
+            "y": 178,
+            "width": 68,
+            "height": 270
+          },
+          "visual": {
+            "type": "schoolGatePost",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "gate-right",
+          "rect": {
+            "x": 182,
+            "y": 196,
+            "width": 20,
+            "height": 252
+          },
+          "visual": {
+            "type": "schoolGatePost",
+            "alpha": 0.85
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bulletin-board",
+          "rect": {
+            "x": 700,
+            "y": 238,
+            "width": 248,
+            "height": 164
+          },
+          "visual": {
+            "type": "bulletinBoard",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0,
+            "density": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "water-line",
+          "rect": {
+            "x": 790,
+            "y": 388,
+            "width": 332,
+            "height": 22
+          },
+          "visual": {
+            "type": "reflectiveWaterLine",
+            "alpha": 0,
+            "glowAlpha": 0,
+            "openAmount": 0,
+            "length": 1
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "infirmary-door",
+          "rect": {
+            "x": 1072,
+            "y": 238,
+            "width": 112,
+            "height": 188
+          },
+          "visual": {
+            "type": "infirmaryDoor",
+            "alpha": 1,
+            "openAmount": 0.46,
+            "glowAlpha": 0.08
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "infirmary",
+      "playerStart": {
+        "x": 150,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0a0f18",
+          "ground": "#202833",
+          "horizon": 0.78
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#202833",
+          "highlight": "#7c8b9b"
+        }
+      },
+      "entities": [
+        {
+          "id": "infirmary-room",
+          "rect": {
+            "x": 0,
+            "y": 92,
+            "width": 1280,
+            "height": 326
+          },
+          "visual": {
+            "type": "infirmaryInterior",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "infirmary-inner-door",
+          "rect": {
+            "x": 108,
+            "y": 228,
+            "width": 116,
+            "height": 182
+          },
+          "visual": {
+            "type": "infirmaryDoor",
+            "alpha": 0.9,
+            "openAmount": 0.66,
+            "glowAlpha": 0.05
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "floor-water-glow",
+          "rect": {
+            "x": 366,
+            "y": 378,
+            "width": 380,
+            "height": 40
+          },
+          "visual": {
+            "type": "floorWaterGlow",
+            "alpha": 0.36,
+            "glowAlpha": 0.16,
+            "driftX": 10
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "turning-chair",
+          "rect": {
+            "x": 606,
+            "y": 314,
+            "width": 76,
+            "height": 112
+          },
+          "visual": {
+            "type": "chairTurn",
+            "alpha": 1,
+            "openAmount": 0,
+            "driftX": 0
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "stopped-clock",
+          "rect": {
+            "x": 916,
+            "y": 126,
+            "width": 62,
+            "height": 62
+          },
+          "visual": {
+            "type": "stoppedClock",
+            "alpha": 1,
+            "glowAlpha": 0.04
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "award-breathes",
+      "spaceId": "schoolyard",
+      "triggerId": "bulletin-board",
+      "duration": 2.6,
+      "startMessage": "靠近公告栏时，最中间那张湿透的奖状轻轻鼓起，像纸里有人在呼吸。",
+      "doneMessage": "红章渗出水，沿墙缝爬下去，在地面连成一条很浅的反光线。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "board_awake",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "bulletin-board",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.75,
+            "density": 1
+          },
+          "delay": 0,
+          "duration": 1.8
+        },
+        {
+          "type": "visual",
+          "entityId": "water-line",
+          "to": {
+            "alpha": 0.95,
+            "glowAlpha": 0.5,
+            "openAmount": 1,
+            "length": 1
+          },
+          "delay": 0.6,
+          "duration": 1.4
+        },
+        {
+          "type": "message",
+          "message": "那条水线像是在地上写方向，直直指向半开的保健室门。",
+          "at": 1.8
+        }
+      ]
+    },
+    {
+      "id": "enter-infirmary",
+      "spaceId": "schoolyard",
+      "triggerId": "infirmary-door",
+      "requiresBeatId": "award-breathes",
+      "duration": 1.4,
+      "startMessage": "门缝里没有灯，只有一层冷白的水光。",
+      "doneMessage": "你推开门，雨声像被墙吸进去了一样。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "infirmary-door",
+          "to": {
+            "openAmount": 0.82,
+            "glowAlpha": 0.22
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "setFlag",
+          "flag": "entered_infirmary",
+          "at": 0.4
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "infirmary",
+          "message": "里面没有人。",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "id": "chair-turns",
+      "spaceId": "infirmary",
+      "triggerId": "turning-chair",
+      "duration": 2.2,
+      "startMessage": "房间里空着，只有那把椅子浸在水光里。",
+      "doneMessage": "椅子慢慢转向你，墙上的钟停在放学铃响之前。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "chair_turning",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "turning-chair",
+          "to": {
+            "openAmount": 1,
+            "driftX": 8
+          },
+          "delay": 0,
+          "duration": 1.8
+        },
+        {
+          "type": "visual",
+          "entityId": "floor-water-glow",
+          "to": {
+            "alpha": 0.62,
+            "glowAlpha": 0.34,
+            "driftX": 20
+          },
+          "delay": 0.2,
+          "duration": 1.6
+        },
+        {
+          "type": "visual",
+          "entityId": "stopped-clock",
+          "to": {
+            "glowAlpha": 0.18
+          },
+          "delay": 0.6,
+          "duration": 1
+        },
+        {
+          "type": "message",
+          "message": "秒针没有走，像铃声永远卡在还没响的那一格。",
+          "at": 1.6
+        }
+      ]
+    }
+  ]
+}

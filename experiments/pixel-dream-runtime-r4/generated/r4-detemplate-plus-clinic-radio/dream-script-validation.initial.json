@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "beat radio-step-3.requiresBeatId points to missing beat radio_step_2",
+    "beat wallpaper-listens.requiresBeatId points to missing beat radio_step_3"
+  ],
+  "warnings": []
+}

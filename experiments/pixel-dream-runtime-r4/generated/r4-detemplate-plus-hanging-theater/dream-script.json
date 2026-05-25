@@ -1,0 +1,448 @@
+{
+  "id": "r4-detemplate-plus-hanging-theater",
+  "title": "悬钥旧剧场",
+  "initialMessage": "旧小剧场的后台很安静，空鸟笼里一枚铜钥匙正慢慢晃动。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "backstage-theater",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1b2230",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1b2230",
+          "highlight": "#6b7280"
+        }
+      },
+      "entities": [
+        {
+          "id": "rear-wall",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 1280,
+            "height": 300
+          },
+          "visual": {
+            "type": "theaterWall",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.08
+        },
+        {
+          "id": "seat-wave",
+          "rect": {
+            "x": 760,
+            "y": 270,
+            "width": 430,
+            "height": 150
+          },
+          "visual": {
+            "type": "seatWave",
+            "alpha": 1,
+            "openAmount": 0,
+            "density": 11,
+            "driftX": 0
+          },
+          "layer": "far",
+          "parallax": 0.3
+        },
+        {
+          "id": "stage-platform",
+          "rect": {
+            "x": 140,
+            "y": 360,
+            "width": 980,
+            "height": 88
+          },
+          "visual": {
+            "type": "stageFloor",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "curtain-portal",
+          "rect": {
+            "x": 930,
+            "y": 160,
+            "width": 190,
+            "height": 248
+          },
+          "visual": {
+            "type": "curtainPortal",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "curtain-threshold",
+          "rect": {
+            "x": 968,
+            "y": 392,
+            "width": 118,
+            "height": 16
+          },
+          "visual": {
+            "type": "thresholdGlow",
+            "alpha": 0,
+            "glowAlpha": 0.2,
+            "openAmount": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "birdcage",
+          "rect": {
+            "x": 500,
+            "y": 135,
+            "width": 220,
+            "height": 235
+          },
+          "visual": {
+            "type": "birdcageWithKey",
+            "alpha": 1,
+            "swing": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "paper-lantern-line",
+          "rect": {
+            "x": 120,
+            "y": 54,
+            "width": 1040,
+            "height": 92
+          },
+          "visual": {
+            "type": "lanternLine",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "proscenium-left",
+          "rect": {
+            "x": 72,
+            "y": 110,
+            "width": 44,
+            "height": 290
+          },
+          "visual": {
+            "type": "sideMask",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1.05
+        },
+        {
+          "id": "proscenium-right",
+          "rect": {
+            "x": 1120,
+            "y": 110,
+            "width": 52,
+            "height": 290
+          },
+          "visual": {
+            "type": "sideMask",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1.05
+        },
+        {
+          "id": "top-rigging",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 64
+          },
+          "visual": {
+            "type": "riggingTop",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1.02
+        }
+      ]
+    },
+    {
+      "id": "chair-corridor",
+      "playerStart": {
+        "x": 120,
+        "y": 388
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#070b12",
+          "ground": "#161d28",
+          "horizon": 0.78
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#161d28",
+          "highlight": "#4b5563"
+        }
+      },
+      "entities": [
+        {
+          "id": "corridor-shell",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 1280,
+            "height": 380
+          },
+          "visual": {
+            "type": "chairCorridor",
+            "alpha": 1,
+            "openAmount": 1
+          },
+          "layer": "background",
+          "parallax": 0.15
+        },
+        {
+          "id": "corridor-floor",
+          "rect": {
+            "x": 70,
+            "y": 392,
+            "width": 1140,
+            "height": 56
+          },
+          "visual": {
+            "type": "corridorFloor",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "corridor-glow",
+          "rect": {
+            "x": 80,
+            "y": 170,
+            "width": 1120,
+            "height": 180
+          },
+          "visual": {
+            "type": "corridorGlow",
+            "alpha": 0.9,
+            "glowAlpha": 0.45
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "corridor-closure",
+          "rect": {
+            "x": 1030,
+            "y": 250,
+            "width": 120,
+            "height": 140
+          },
+          "visual": {
+            "type": "endShadow",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "corridor-top",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 70
+          },
+          "visual": {
+            "type": "riggingTop",
+            "alpha": 0.55
+          },
+          "layer": "foreground",
+          "parallax": 1.02
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "approach-cage",
+      "spaceId": "backstage-theater",
+      "triggerId": "birdcage",
+      "duration": 2.2,
+      "startMessage": "你走近空鸟笼，铜钥匙忽然停住。",
+      "doneMessage": "纸灯没有一起摇动，而是像有什么从天花板上走过，一盏接一盏亮了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "birdcage",
+          "to": {
+            "swing": 0
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "visual",
+          "entityId": "paper-lantern-line",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0.2,
+          "duration": 1.8
+        },
+        {
+          "type": "setFlag",
+          "flag": "lantern_walk_started",
+          "at": 0.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "approach_cage_done",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "id": "reveal-corridor",
+      "spaceId": "backstage-theater",
+      "triggerId": "curtain-portal",
+      "requiresBeatId": "approach-cage",
+      "duration": 1.8,
+      "startMessage": "幕布底下慢慢露出一条发亮的走廊。",
+      "doneMessage": "亮口足够让人俯身钻过去了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "curtain-portal",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "curtain-threshold",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.7,
+            "openAmount": 1
+          },
+          "delay": 0.2,
+          "duration": 1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "curtain-threshold",
+          "at": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "corridor_revealed",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "enter-corridor",
+      "spaceId": "backstage-theater",
+      "triggerId": "curtain-threshold",
+      "requiresBeatId": "reveal-corridor",
+      "duration": 1.2,
+      "startMessage": "你从幕布下方钻了进去。",
+      "doneMessage": "走廊两边，都是刚才那些椅子的背面。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "entered_corridor",
+          "at": 0.2
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "chair-corridor",
+          "message": "两侧椅背像墙一样排开，旧剧场把观众席翻到了背面。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "corridor-arrival",
+      "spaceId": "chair-corridor",
+      "triggerId": "corridor-shell",
+      "duration": 1.6,
+      "startMessage": "这里的两边，全是椅背。",
+      "doneMessage": "它们静静立着，像刚才那阵后倒的潮水已经凝固。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "corridor-glow",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.7
+          },
+          "delay": 0,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "corridor_arrival_done",
+          "at": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "warnings": [
+    "theater-arch uses unsupported visual type theaterBackdrop; canvas backend will fall back to a rectangle",
+    "audience-field uses unsupported visual type audienceSeatField; canvas backend will fall back to a rectangle",
+    "stage-boards uses unsupported visual type stageBoards; canvas backend will fall back to a rectangle",
+    "lantern-0 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-1 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-2 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-3 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-4 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-5 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-6 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "stage-center-cage uses unsupported visual type hangingBirdcage; canvas backend will fall back to a rectangle",
+    "curtain-aperture uses unsupported visual type curtainAperture; canvas backend will fall back to a rectangle",
+    "front-curtain-edge uses unsupported visual type curtainEdge; canvas backend will fall back to a rectangle",
+    "corridor-shell uses unsupported visual type corridorSeatTunnel; canvas backend will fall back to a rectangle",
+    "corridor-curtain-fringe uses unsupported visual type curtainFringe; canvas backend will fall back to a rectangle",
+    "scene seat-back-corridor has no trigger",
+    "scene seat-back-corridor has no timelines",
+    "scene seat-back-corridor is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "warnings": [
+    "clinic-back-wall uses unsupported visual type clinicWall; canvas backend will fall back to a rectangle",
+    "clinic-floor-strip uses unsupported visual type floorStrip; canvas backend will fall back to a rectangle",
+    "radio-table uses unsupported visual type radioTable; canvas backend will fall back to a rectangle",
+    "old-radio uses unsupported visual type oldRadio; canvas backend will fall back to a rectangle",
+    "waiting-bench uses unsupported visual type waitingBench; canvas backend will fall back to a rectangle",
+    "shadow-patient uses unsupported visual type shadowPatient; canvas backend will fall back to a rectangle",
+    "wallpaper-bulge-zone uses unsupported visual type wallBulge; canvas backend will fall back to a rectangle",
+    "ceiling-light uses unsupported visual type ceilingLight; canvas backend will fall back to a rectangle",
+    "foreground-vignette-left uses unsupported visual type edgeMask; canvas backend will fall back to a rectangle",
+    "foreground-vignette-right uses unsupported visual type edgeMask; canvas backend will fall back to a rectangle",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

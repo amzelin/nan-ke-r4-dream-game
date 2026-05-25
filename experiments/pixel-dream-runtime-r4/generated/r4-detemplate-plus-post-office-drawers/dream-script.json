@@ -1,0 +1,416 @@
+{
+  "id": "r4-detemplate-plus-post-office-drawers",
+  "title": "深夜邮局的抽屉街道",
+  "initialMessage": "深夜的邮局没有人，只有整面墙的小抽屉。你的名字在其中一个上面，微微发热。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "post-office",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "po-back-wall",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 1280,
+            "height": 408
+          },
+          "visual": {
+            "type": "postOfficeWall",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.08
+        },
+        {
+          "id": "po-counter",
+          "rect": {
+            "x": 120,
+            "y": 320,
+            "width": 1040,
+            "height": 128
+          },
+          "visual": {
+            "type": "counterBlock",
+            "alpha": 1,
+            "morphToTable": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "po-drawer-wall",
+          "rect": {
+            "x": 330,
+            "y": 88,
+            "width": 610,
+            "height": 196
+          },
+          "visual": {
+            "type": "drawerWall",
+            "alpha": 1
+          },
+          "layer": "world"
+        },
+        {
+          "id": "po-name-drawer",
+          "rect": {
+            "x": 534,
+            "y": 166,
+            "width": 96,
+            "height": 46
+          },
+          "visual": {
+            "type": "magicDrawerStreet",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.42,
+            "streetDepth": 0,
+            "lampOffProgress": 0,
+            "windowGlow": 0.15,
+            "ropeDrop": 1,
+            "reachGlow": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "po-drawer-pull",
+          "rect": {
+            "x": 566,
+            "y": 206,
+            "width": 32,
+            "height": 164
+          },
+          "visual": {
+            "type": "drawerPullRope",
+            "alpha": 1,
+            "warmAlpha": 0.42,
+            "taut": 0.2
+          },
+          "layer": "world"
+        },
+        {
+          "id": "po-foreground-counter-edge",
+          "rect": {
+            "x": 120,
+            "y": 304,
+            "width": 1040,
+            "height": 28
+          },
+          "visual": {
+            "type": "counterTopEdge",
+            "alpha": 1
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "po-name-plaque",
+          "rect": {
+            "x": 548,
+            "y": 176,
+            "width": 68,
+            "height": 14
+          },
+          "visual": {
+            "type": "namePlaqueSelf",
+            "alpha": 1
+          },
+          "layer": "foreground"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "playerStart": {
+        "x": 150,
+        "y": 360
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0b1020",
+          "ground": "#2a2f2a",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#2a2f2a",
+          "highlight": "#b7b39a"
+        }
+      },
+      "entities": [
+        {
+          "id": "kitchen-room",
+          "rect": {
+            "x": 0,
+            "y": 52,
+            "width": 1280,
+            "height": 396
+          },
+          "visual": {
+            "type": "kitchenRoom",
+            "alpha": 1,
+            "tableMorph": 1,
+            "windowGlow": 1
+          },
+          "layer": "background",
+          "parallax": 0.1
+        },
+        {
+          "id": "kitchen-table",
+          "rect": {
+            "x": 90,
+            "y": 316,
+            "width": 1100,
+            "height": 132
+          },
+          "visual": {
+            "type": "kitchenTable",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world"
+        },
+        {
+          "id": "blank-letter",
+          "rect": {
+            "x": 716,
+            "y": 272,
+            "width": 170,
+            "height": 108
+          },
+          "visual": {
+            "type": "blankLetter",
+            "alpha": 0.92,
+            "glowAlpha": 0.12,
+            "addressFade": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "kitchen-window-far",
+          "rect": {
+            "x": 944,
+            "y": 110,
+            "width": 178,
+            "height": 126
+          },
+          "visual": {
+            "type": "kitchenWindowGlow",
+            "alpha": 1,
+            "windowGlow": 1
+          },
+          "layer": "far",
+          "parallax": 0.24
+        },
+        {
+          "id": "table-front-edge",
+          "rect": {
+            "x": 90,
+            "y": 304,
+            "width": 1100,
+            "height": 28
+          },
+          "visual": {
+            "type": "tableEdge",
+            "alpha": 1
+          },
+          "layer": "foreground"
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "open-self-drawer",
+      "spaceId": "post-office",
+      "triggerId": "po-drawer-pull",
+      "duration": 1.8,
+      "startMessage": "这个贴着你名字的抽屉是温热的，垂下来的拉绳也带着一点热意。",
+      "doneMessage": "你顺着拉绳拉开抽屉，里面不是信，而是一条很窄的街道。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "po-drawer-pull",
+          "to": {
+            "warmAlpha": 0.6,
+            "taut": 1
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "po-name-drawer",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.55,
+            "streetDepth": 1,
+            "windowGlow": 0.4,
+            "reachGlow": 0.2
+          },
+          "delay": 0.2,
+          "duration": 1.4
+        },
+        {
+          "type": "setFlag",
+          "flag": "drawer_opened",
+          "at": 1.5
+        }
+      ]
+    },
+    {
+      "id": "street-lights-go-out",
+      "spaceId": "post-office",
+      "triggerId": "po-drawer-pull",
+      "requiresBeatId": "open-self-drawer",
+      "duration": 2.6,
+      "startMessage": "你扶着那根拉绳往里看，里面的路灯一盏一盏熄灭。",
+      "doneMessage": "最后只剩远处一扇亮着的厨房窗。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "po-name-drawer",
+          "to": {
+            "lampOffProgress": 1,
+            "windowGlow": 1,
+            "glowAlpha": 0.28,
+            "reachGlow": 0.35
+          },
+          "delay": 0,
+          "duration": 2.4
+        },
+        {
+          "type": "visual",
+          "entityId": "po-drawer-pull",
+          "to": {
+            "warmAlpha": 0.28,
+            "taut": 0.6
+          },
+          "delay": 0.2,
+          "duration": 2.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "street_darkened",
+          "at": 2.3
+        }
+      ]
+    },
+    {
+      "id": "reach-into-drawer",
+      "spaceId": "post-office",
+      "triggerId": "po-drawer-pull",
+      "requiresBeatId": "street-lights-go-out",
+      "duration": 2,
+      "startMessage": "你顺着拉开的抽屉和垂下来的拉绳，把手伸进那条街道里。",
+      "doneMessage": "柜台慢慢变成了厨房桌面。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "po-name-drawer",
+          "to": {
+            "reachGlow": 1,
+            "glowAlpha": 0.18
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "po-counter",
+          "to": {
+            "morphToTable": 1
+          },
+          "delay": 0,
+          "duration": 1.5
+        },
+        {
+          "type": "message",
+          "message": "木头的颜色在柜台表面缓慢浮出来。",
+          "at": 1.1
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "kitchen",
+          "message": "桌上放着一封还没有写地址的信。",
+          "at": 1.7
+        }
+      ]
+    },
+    {
+      "id": "regard-blank-letter",
+      "spaceId": "kitchen",
+      "triggerId": "blank-letter",
+      "duration": 1.4,
+      "startMessage": "信封安静地躺在桌上，收件地址还是空白。",
+      "doneMessage": "像是只差你认出来该寄往哪里。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "blank-letter",
+          "to": {
+            "glowAlpha": 0.32,
+            "addressFade": 0.08
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "letter_seen",
+          "at": 1
+        },
+        {
+          "type": "message",
+          "message": "厨房窗还亮着，像抽屉深处最后留下的那一点光。",
+          "at": 1.15
+        }
+      ]
+    }
+  ]
+}

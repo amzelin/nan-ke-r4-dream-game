@@ -1,42 +1,54 @@
 [
   {
+    "key": "r4-detemplate-rain-schoolyard",
+    "label": "R4 baseline 2026-05-25 / rain schoolyard"
+  },
+  {
+    "key": "r4-detemplate-hanging-theater",
+    "label": "R4 baseline 2026-05-25 / hanging theater"
+  },
+  {
+    "key": "r4-detemplate-post-office-drawers",
+    "label": "R4 baseline 2026-05-25 / post office drawers"
+  },
+  {
     "key": "r4-quality-midnight-photo-studio-baseline",
-    "label": "R4 Quality / 午夜照相馆 baseline"
+    "label": "R4 quality reference / midnight photo studio"
   },
   {
     "key": "r4-quality-night-bus-sea-window-baseline",
-    "label": "R4 Quality / 夜车海窗 baseline"
+    "label": "R4 quality reference / night bus sea window"
   },
   {
     "key": "r4-quality-saturn-highway-baseline",
-    "label": "R4 Quality / 公路土星 baseline"
+    "label": "R4 quality reference / saturn highway"
   },
   {
     "key": "r4-bundle-night-bus-sea-window-aperturetest",
-    "label": "R4 Test / 夜车海窗 Aperture Composition"
+    "label": "R4 aperture test / night bus sea window"
   },
   {
     "key": "r4-bundle-death-elevator-aperturetest",
-    "label": "R4 Test / 临终电梯 Aperture Composition"
-  },
-  {
-    "key": "r4-bundle-night-bus-sea-window-layerfix",
-    "label": "R4 Bundle / Night Bus Sea Window Layerfix"
+    "label": "R4 aperture test / death elevator"
   },
   {
     "key": "r4-bundle-midnight-photo-studio",
-    "label": "R4 Bundle / 午夜照相馆"
+    "label": "R4 bundle / midnight photo studio"
   },
   {
     "key": "r4-bundle-night-bus-sea-window",
-    "label": "R4 Bundle / 夜车海窗"
+    "label": "R4 bundle / night bus sea window"
   },
   {
     "key": "r4-bundle-night-bus-sea-window-occlusionfix",
-    "label": "R4 Bundle / 夜车海窗遮挡修正"
+    "label": "R4 bundle / night bus sea window occlusionfix"
+  },
+  {
+    "key": "r4-bundle-night-bus-sea-window-layerfix",
+    "label": "R4 bundle / night bus sea window layerfix"
   },
   {
     "key": "r4-bundle-music-classroom-keys",
-    "label": "R4 Bundle / 音乐教室琴键"
+    "label": "R4 bundle / music classroom keys"
   }
 ]

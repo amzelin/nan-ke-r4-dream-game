@@ -224,6 +224,8 @@ Design target:
 - If a surface becomes walkable, climbable, blocked, opened, or entered, the visible object and its body/trigger must be the same entity or clearly attached sibling entities. Do not make invisible platforms.
 - If the main dream change is seen through a boundary, the animated object or material must be visible inside that aperture after later layers draw.
 - Use particleField/lightBeam/waterSurface only when their direction, color, and motion express the dream object. Do not use the same generic effect for every dream.
+- If a non-ground surface is needed, it must come from a visible dream source object or material transformation. Do not add arbitrary stairs, steps, or platforms to solve reachability.
+- Repeated motion needs a source-specific signature. Rain, smoke, snow, leaves, hanging objects, clock hands, curtains, and water should differ by pivot, weight, rhythm, direction, density, and meaning instead of reusing one generic effect.
 - The last interaction should produce a visible dream response, spatial change, transformed object, loop signal, or readable stasis. A message-only ending is acceptable only when the dream itself is about silence/stasis, and the trigger still needs a visible object.
 - No fixed template: do not default to any story object, scene genre, transition device, or stock atmosphere. Choose entities and motion from the dream.
 

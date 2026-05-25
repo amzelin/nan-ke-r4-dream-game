@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat pull-first-card trigger card-1 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat pull-second-card trigger card-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat box-closes trigger card-box-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

@@ -78,10 +78,10 @@ Minimum stable entity pattern:
 
 ```json
 {
-  "id": "white-key-0",
+  "id": "source-surface-0",
   "kind": "platform",
   "transform": { "x": 348, "y": 362, "width": 19, "height": 24 },
-  "visual": { "type": "whiteKey", "color": "#f0ead8" },
+  "visual": { "type": "walkableSurface", "color": "#f0ead8" },
   "body": { "type": "one_way_platform", "enabled": false },
   "layer": "world"
 }
@@ -91,9 +91,9 @@ Forbidden pattern:
 
 ```json
 {
-  "id": "white-key-0",
+  "id": "source-surface-0",
   "transform": { "x": 348, "y": 362, "width": 19, "height": 24 },
-  "visual": { "type": "whiteKey" },
+  "visual": { "type": "walkableSurface" },
   "body": { "type": "one_way_platform", "x": 508, "y": 405, "width": 48, "height": 11 }
 }
 ```
@@ -138,6 +138,8 @@ Interaction readability:
 - Do not invent generic control devices just to make an interaction. Use them only when the user's dream explicitly mentions that object as meaningful. The interaction surface should be part of the source object already present in the dream image.
 - A timeline that only changes messages is allowed as a quiet ending, but it should be treated as weak for normal dream play. Prefer visible motion, spatial change, light, body enablement, or object transformation.
 - A non-ground walkable body should be visible as a surface or source object. Use the same entity for the visible object and the body; do not use hidden or plain rectangle platforms as stand-ins for dream objects.
+- A non-ground walkable body is a narrative consequence, not a default reachability fix. It should come from a source object or material already present in the dream: a key, ticket, shadow, branch, page, rail, light strip, water edge, or another dream-specific surface. Do not add a stair/step/platform just because a trigger is high.
+- If something visually reads as a step, door, button, path, or standing surface, it must either be usable/interactable in that role or clearly drawn as non-playable decoration. Avoid ambiguous small ledges that invite the player to try them for no reason.
 
 Bounded aperture composition:
 
@@ -165,6 +167,12 @@ R4.4A composition rule:
 - Later interaction anchors must become obvious after the previous world change. A tiny line, small circle, hidden object, or decorative stroke is usually too weak as the only next trigger.
 - If an object becomes walkable, climbable, blocked, opened, or entered, the visible object and runtime body/trigger must stay same-entity or clearly attached. No invisible platform workaround.
 - Particle, water, and light primitives should express the dream material. Their direction and behavior should be authored from the dream instead of becoming a universal effect layer.
+- Repeated motion must have a dream-specific signature. Rain, smoke, snow, hanging objects, curtains, hair, leaves, clock hands, and water can all move, but their direction, pivot, weight, rhythm, density, and role should come from the source object and scene. Do not reuse the same vertical rain or same sine-wave sway as a stock solution.
+
+Review notes, not main prompt rules:
+
+- Initial reveal leaks, perspective mismatch, and route pacing can be reviewed after generation. They are not main prompt levers unless the issue repeats across samples.
+- Missing arrival response and progression moved away from the dream's central object are useful review observations, but they should not become prominent generation rules unless repeated tests prove the main detemplate baseline cannot handle them.
 
 R4.2 first version only allows declarative specs. Dream-specific code helpers are intentionally closed until the LLM proves it can write stable entity/timeline specs.
 

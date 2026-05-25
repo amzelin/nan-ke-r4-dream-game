@@ -1,0 +1,414 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-detemplate-plus-post-office-drawers", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- Dream Script warning: beat open-self-drawer trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat street-lights-go-out trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat reach-into-drawer trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- Keep the main interaction on the dream-core object when possible; do not repair by moving progression to a generic threshold or helper control.
+- If a blocker says a switched-to scene has no trigger/timeline closure, add a visible arrival response, closure beat, loop/stasis signal, or next interaction in that target scene.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+我梦见自己在一间深夜邮局，柜台后面没有工作人员，只有一整面墙的小抽屉。每个抽屉上都贴着不同人的名字，但我只认得自己的名字，而且那个抽屉比其他抽屉微微发热。我拉开它以后，里面不是信，而是一条很窄的街道，街道上有缩小的路灯和邮箱。路灯的光一盏一盏熄灭，最后只剩远处一扇亮着的厨房窗。我把手伸进抽屉里的街道，邮局柜台慢慢变成厨房桌面，桌上放着一封还没有写地址的信。
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "Dream Script warning: beat open-self-drawer trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "Dream Script warning: beat street-lights-go-out trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "Dream Script warning: beat reach-into-drawer trigger po-name-drawer sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-detemplate-plus-post-office-drawers",
+    "title": "深夜邮局的抽屉街道",
+    "initialMessage": "深夜的邮局没有人，只有整面墙的小抽屉。你的名字在其中一个上面，微微发热。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "post-office",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "po-back-wall",
+            "rect": {
+              "x": 0,
+              "y": 40,
+              "width": 1280,
+              "height": 408
+            },
+            "visual": {
+              "type": "postOfficeWall",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0.08
+          },
+          {
+            "id": "po-counter",
+            "rect": {
+              "x": 120,
+              "y": 320,
+              "width": 1040,
+              "height": 128
+            },
+            "visual": {
+              "type": "counterBlock",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "po-drawer-wall",
+            "rect": {
+              "x": 330,
+              "y": 88,
+              "width": 610,
+              "height": 196
+            },
+            "visual": {
+              "type": "drawerWall",
+              "alpha": 1
+            },
+            "layer": "world"
+          },
+          {
+            "id": "po-name-drawer",
+            "rect": {
+              "x": 534,
+              "y": 166,
+              "width": 96,
+              "height": 46
+            },
+            "visual": {
+              "type": "magicDrawerStreet",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.42,
+              "streetDepth": 0,
+              "lampOffProgress": 0,
+              "windowGlow": 0.15
+            },
+            "layer": "world"
+          },
+          {
+            "id": "po-foreground-counter-edge",
+            "rect": {
+              "x": 120,
+              "y": 304,
+              "width": 1040,
+              "height": 28
+            },
+            "visual": {
+              "type": "counterTopEdge",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          },
+          {
+            "id": "po-name-plaque",
+            "rect": {
+              "x": 548,
+              "y": 176,
+              "width": 68,
+              "height": 14
+            },
+            "visual": {
+              "type": "namePlaqueSelf",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          }
+        ]
+      },
+      {
+        "id": "kitchen",
+        "playerStart": {
+          "x": 150,
+          "y": 360
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#0b1020",
+            "ground": "#2a2f2a",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#2a2f2a",
+            "highlight": "#b7b39a"
+          }
+        },
+        "entities": [
+          {
+            "id": "kitchen-room",
+            "rect": {
+              "x": 0,
+              "y": 52,
+              "width": 1280,
+              "height": 396
+            },
+            "visual": {
+              "type": "kitchenRoom",
+              "alpha": 1,
+              "tableMorph": 1,
+              "windowGlow": 1
+            },
+            "layer": "background",
+            "parallax": 0.1
+          },
+          {
+            "id": "kitchen-table",
+            "rect": {
+              "x": 90,
+              "y": 316,
+              "width": 1100,
+              "height": 132
+            },
+            "visual": {
+              "type": "kitchenTable",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "blank-letter",
+            "rect": {
+              "x": 716,
+              "y": 272,
+              "width": 170,
+              "height": 108
+            },
+            "visual": {
+              "type": "blankLetter",
+              "alpha": 0.92,
+              "glowAlpha": 0.12,
+              "addressFade": 0
+            },
+            "layer": "world"
+          },
+          {
+            "id": "kitchen-window-far",
+            "rect": {
+              "x": 944,
+              "y": 110,
+              "width": 178,
+              "height": 126
+            },
+            "visual": {
+              "type": "kitchenWindowGlow",
+              "alpha": 1,
+              "windowGlow": 1
+            },
+            "layer": "far",
+            "parallax": 0.24
+          },
+          {
+            "id": "table-front-edge",
+            "rect": {
+              "x": 90,
+              "y": 304,
+              "width": 1100,
+              "height": 28
+            },
+            "visual": {
+              "type": "tableEdge",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "open-self-drawer",
+        "spaceId": "post-office",
+        "triggerId": "po-name-drawer",
+        "duration": 1.8,
+        "startMessage": "这个贴着你名字的抽屉是温热的。",
+        "doneMessage": "抽屉里不是信，而是一条很窄的街道。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "po-name-drawer",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.55,
+              "streetDepth": 1,
+              "windowGlow": 0.4
+            },
+            "delay": 0,
+            "duration": 1.5
+          },
+          {
+            "type": "setFlag",
+            "flag": "drawer_opened",
+            "at": 1.5
+          }
+        ]
+      },
+      {
+        "id": "street-lights-go-out",
+        "spaceId": "post-office",
+        "triggerId": "po-name-drawer",
+        "requiresBeatId": "open-self-drawer",
+        "duration": 2.6,
+        "startMessage": "你看见里面的路灯一盏一盏熄灭。",
+        "doneMessage": "最后只剩远处一扇亮着的厨房窗。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "po-name-drawer",
+            "to": {
+              "lampOffProgress": 1,
+              "windowGlow": 1,
+              "glowAlpha": 0.28
+            },
+            "delay": 0,
+            "duration": 2.4
+          },
+          {
+            "type": "setFlag",
+            "flag": "street_darkened",
+            "at": 2.3
+          }
+        ]
+      },
+      {
+        "id": "reach-into-drawer",
+        "spaceId": "post-office",
+        "triggerId": "po-name-drawer",
+        "requiresBeatId": "street-lights-go-out",
+        "duration": 2,
+        "startMessage": "你把手伸进那条街道里。",
+        "doneMessage": "柜台慢慢变成了厨房桌面。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "po-counter",
+            "to": {
+              "morphToTable": 1
+            },
+            "delay": 0,
+            "duration": 1.5
+          },
+          {
+            "type": "message",
+            "message": "木头的颜色在柜台表面缓慢浮出来。",
+            "at": 1.1
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "kitchen",
+            "message": "桌上放着一封还没有写地址的信。",
+            "at": 1.7
+          }
+        ]
+      },
+      {
+        "id": "regard-blank-letter",
+        "spaceId": "kitchen",
+        "triggerId": "blank-letter",
+        "duration": 1.4,
+        "startMessage": "信封安静地躺在桌上，收件地址还是空白。",
+        "doneMessage": "像是只差你认出来该寄往哪里。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "blank-letter",
+            "to": {
+              "glowAlpha": 0.32,
+              "addressFade": 0.08
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "letter_seen",
+            "at": 1
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-detemplate-plus-post-office-drawers-extension\",\n  visualDrawers: {\n    postOfficeWall: ({ ctx, rect, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#0b1423\", 1);\n      const bandH = rect.height * 0.18;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height - bandH, width: rect.width, height: bandH }, \"#162235\", 1);\n      for (let i = 0; i < 8; i++) {\n        const yy = rect.y + 26 + i * 34;\n        helpers.line(ctx, rect.x + 40, yy, rect.x + rect.width - 40, yy, \"#0f1a2b\", 1, 0.35);\n      }\n      const pulse = 0.08 + 0.04 * Math.sin(time * 0.7);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.12, width: rect.width * 0.84, height: rect.height * 0.08 }, \"#21324a\", pulse);\n      return true;\n    },\n    counterBlock: ({ ctx, rect, visual, helpers }) => {\n      const t = visual.morphToTable || 0;\n      helpers.fillRect(ctx, rect, t > 0.5 ? \"#6f5238\" : \"#4f3b2f\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.18 }, t > 0.5 ? \"#9a7651\" : \"#75563f\", 1);\n      for (let i = 0; i < 9; i++) {\n        const xx = rect.x + (i + 1) * rect.width / 10;\n        helpers.line(ctx, xx, rect.y + rect.height * 0.18, xx, rect.y + rect.height, t > 0.5 ? \"#5e432f\" : \"#3c2c23\", 2, 0.45);\n      }\n      return true;\n    },\n    drawerWall: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#5c4637\", 1);\n      const cols = 6;\n      const rows = 4;\n      const gap = 10;\n      const cellW = (rect.width - gap * (cols + 1)) / cols;\n      const cellH = (rect.height - gap * (rows + 1)) / rows;\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const x = rect.x + gap + c * (cellW + gap);\n          const y = rect.y + gap + r * (cellH + gap);\n          helpers.fillRect(ctx, { x, y, width: cellW, height: cellH }, \"#7b6048\", 1);\n          helpers.strokeRect(ctx, { x, y, width: cellW, height: cellH }, \"#3a2a1f\", 2);\n          helpers.fillRect(ctx, { x: x + cellW * 0.1, y: y + cellH * 0.62, width: cellW * 0.42, height: cellH * 0.14 }, \"#d6cfb0\", 0.85);\n          helpers.fillCircle(ctx, x + cellW * 0.84, y + cellH * 0.52, Math.min(cellW, cellH) * 0.06, \"#cba96b\", 0.95);\n        }\n      }\n      return true;\n    },\n    magicDrawerStreet: ({ ctx, rect, visual, helpers, time }) => {\n      const open = visual.openAmount || 0;\n      const glow = visual.glowAlpha || 0;\n      const depth = visual.streetDepth || 0;\n      const off = visual.lampOffProgress || 0;\n      const win = visual.windowGlow || 0;\n      helpers.fillRect(ctx, rect, \"#6f5441\", 1);\n      helpers.strokeRect(ctx, rect, \"#2e221a\", 2);\n      const lip = rect.width * 0.04;\n      const inner = {\n        x: rect.x + lip + open * rect.width * 0.12,\n        y: rect.y + rect.height * 0.12,\n        width: rect.width * (0.78 - open * 0.12),\n        height: rect.height * 0.76\n      };\n      helpers.fillRect(ctx, inner, \"#05070d\", 1);\n      if (open > 0.02) {\n        const streetLeft = inner.x + inner.width * 0.18;\n        const streetRight = inner.x + inner.width * 0.82;\n        const streetTop = inner.y + inner.height * 0.08;\n        const streetBottom = inner.y + inner.height * 0.94;\n        ctx.save();\n        ctx.beginPath();\n        ctx.rect(inner.x, inner.y, inner.width, inner.height);\n        ctx.clip();\n        ctx.beginPath();\n        ctx.moveTo(streetLeft, streetBottom);\n        ctx.lineTo((streetLeft + streetRight) * 0.5 - inner.width * 0.05, streetTop);\n        ctx.lineTo((streetLeft + streetRight) * 0.5 + inner.width * 0.05, streetTop);\n        ctx.lineTo(streetRight, streetBottom);\n        ctx.closePath();\n        ctx.fillStyle = \"#141821\";\n        ctx.globalAlpha = 0.98;\n        ctx.fill();\n        const drift = Math.sin(time * 0.8) * inner.width * 0.01 * depth;\n        for (let i = 0; i < 4; i++) {\n          const p = i / 3;\n          const y = streetBottom - (streetBottom - streetTop) * (0.18 + p * 0.58);\n          const lx = streetLeft + (streetRight - streetLeft) * (0.22 + p * 0.12) + drift * (1 - p);\n          const rx = streetRight - (streetRight - streetLeft) * (0.22 + p * 0.12) + drift * (1 - p);\n          const lampAlpha = 1 - helpers.clamp01((off - i * 0.24) / 0.24);\n          helpers.line(ctx, lx, y, lx, y - inner.height * 0.17 * (1 - p * 0.1), \"#4f5b67\", 1.2, 0.9);\n          helpers.line(ctx, rx, y, rx, y - inner.height * 0.17 * (1 - p * 0.1), \"#4f5b67\", 1.2, 0.9);\n          helpers.fillCircle(ctx, lx, y - inner.height * 0.17 * (1 - p * 0.1), inner.height * 0.026, \"#ffd785\", lampAlpha * 0.95);\n          helpers.fillCircle(ctx, rx, y - inner.height * 0.17 * (1 - p * 0.1), inner.height * 0.026, \"#ffd785\", lampAlpha * 0.95);\n          helpers.fillCircle(ctx, lx, y - inner.height * 0.17 * (1 - p * 0.1), inner.height * 0.055, \"#ffd785\", lampAlpha * 0.18);\n          helpers.fillCircle(ctx, rx, y - inner.height * 0.17 * (1 - p * 0.1), inner.height * 0.055, \"#ffd785\", lampAlpha * 0.18);\n        }\n        const boxW = inner.width * 0.09;\n        const boxH = inner.height * 0.12;\n        const boxX = streetLeft + inner.width * 0.06;\n        const boxY = streetBottom - inner.height * 0.19;\n        helpers.fillRect(ctx, { x: boxX, y: boxY, width: boxW, height: boxH }, \"#8a2f2f\", 1);\n        helpers.fillRect(ctx, { x: boxX + boxW * 0.18, y: boxY + boxH * 0.2, width: boxW * 0.64, height: boxH * 0.15 }, \"#c7b89a\", 0.8);\n        const winW = inner.width * 0.18;\n        const winH = inner.height * 0.18;\n        const winX = inner.x + inner.width * 0.62;\n        const winY = inner.y + inner.height * 0.1;\n        helpers.fillRect(ctx, { x: winX, y: winY, width: winW, height: winH }, \"#2d241a\", 1);\n        helpers.fillRect(ctx, { x: winX + 2, y: winY + 2, width: winW - 4, height: winH - 4 }, \"#f2d38c\", win);\n        helpers.fillRect(ctx, { x: winX + winW * 0.48, y: winY + 2, width: 2, height: winH - 4 }, \"#6d5841\", 0.8);\n        helpers.fillRect(ctx, { x: winX + 2, y: winY + winH * 0.48, width: winW - 4, height: 2 }, \"#6d5841\", 0.8);\n        ctx.restore();\n      }\n      const warm = 0.18 + glow * 0.6 + Math.sin(time * 2.6) * 0.05;\n      helpers.fillRect(ctx, { x: rect.x - 2, y: rect.y - 2, width: rect.width + 4, height: rect.height + 4 }, \"#f59e0b\", Math.max(0, warm * 0.22));\n      return true;\n    },\n    counterTopEdge: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#8a684a\", 1);\n      helpers.line(ctx, rect.x, rect.y + rect.height - 3, rect.x + rect.width, rect.y + rect.height - 3, \"#2f241c\", 3, 0.8);\n      return true;\n    },\n    namePlaqueSelf: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#e8deba\", 0.95);\n      helpers.strokeRect(ctx, rect, \"#6c5d43\", 1);\n      const x = rect.x;\n      const y = rect.y;\n      const w = rect.width;\n      const h = rect.height;\n      const c = \"#5a4c3d\";\n      helpers.line(ctx, x + w * 0.08, y + h * 0.75, x + w * 0.16, y + h * 0.25, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.16, y + h * 0.25, x + w * 0.24, y + h * 0.75, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.12, y + h * 0.52, x + w * 0.2, y + h * 0.52, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.3, y + h * 0.28, x + w * 0.3, y + h * 0.76, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.3, y + h * 0.28, x + w * 0.38, y + h * 0.28, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.3, y + h * 0.52, x + w * 0.37, y + h * 0.52, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.44, y + h * 0.28, x + w * 0.44, y + h * 0.76, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.44, y + h * 0.28, x + w * 0.52, y + h * 0.28, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.44, y + h * 0.52, x + w * 0.5, y + h * 0.52, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.58, y + h * 0.28, x + w * 0.58, y + h * 0.76, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.58, y + h * 0.28, x + w * 0.68, y + h * 0.28, c, 1.2, 1);\n      helpers.line(ctx, x + w * 0.68, y + h * 0.28, x + w * 0.68, y + h * 0.76, c, 1.2, 1);\n      return true;\n    },\n    kitchenRoom: ({ ctx, rect, visual, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#2b241f\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.7 }, \"#3a3027\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.7, width: rect.width, height: rect.height * 0.3 }, \"#564335\", 1);\n      for (let i = 0; i < 7; i++) {\n        const xx = rect.x + rect.width * (0.08 + i * 0.12);\n        helpers.line(ctx, xx, rect.y + rect.height * 0.72, xx, rect.y + rect.height, \"#6a5441\", 2, 0.35);\n      }\n      const wx = rect.x + rect.width * 0.74;\n      const wy = rect.y + rect.height * 0.15;\n      const ww = rect.width * 0.14;\n      const wh = rect.height * 0.24;\n      helpers.fillRect(ctx, { x: wx, y: wy, width: ww, height: wh }, \"#2c241e\", 1);\n      const pulse = 0.9 + Math.sin(time * 1.2) * 0.05;\n      helpers.fillRect(ctx, { x: wx + 3, y: wy + 3, width: ww - 6, height: wh - 6 }, \"#f0d197\", (visual.windowGlow || 1) * pulse);\n      helpers.fillRect(ctx, { x: wx + ww * 0.48, y: wy + 3, width: 3, height: wh - 6 }, \"#6d5a46\", 0.9);\n      helpers.fillRect(ctx, { x: wx + 3, y: wy + wh * 0.48, width: ww - 6, height: 3 }, \"#6d5a46\", 0.9);\n      return true;\n    },\n    kitchenTable: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#7e5c3f\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.16 }, \"#a17952\", 1);\n      for (let i = 0; i < 6; i++) {\n        const yy = rect.y + rect.height * (0.22 + i * 0.12);\n        helpers.line(ctx, rect.x + 18, yy, rect.x + rect.width - 18, yy, \"#6a4d35\", 2, 0.28);\n      }\n      return true;\n    },\n    blankLetter: ({ ctx, rect, visual, helpers, time }) => {\n      const glow = visual.glowAlpha || 0;\n      helpers.fillRect(ctx, rect, \"#f1e6cb\", visual.alpha == null ? 1 : visual.alpha);\n      helpers.strokeRect(ctx, rect, \"#9d8c6c\", 2);\n      helpers.line(ctx, rect.x, rect.y, rect.x + rect.width, rect.y + rect.height, \"#c9b99b\", 1, 0.45);\n      helpers.line(ctx, rect.x + rect.width, rect.y, rect.x, rect.y + rect.height, \"#c9b99b\", 1, 0.25);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.52, y: rect.y + rect.height * 0.18, width: rect.width * 0.3, height: rect.height * 0.08 }, \"#b1a18a\", visual.addressFade || 0);\n      const pulse = 0.5 + 0.5 * Math.sin(time * 1.6);\n      helpers.fillRect(ctx, { x: rect.x - 3, y: rect.y - 3, width: rect.width + 6, height: rect.height + 6 }, \"#f6dda2\", glow * (0.55 + 0.2 * pulse));\n      return true;\n    },\n    kitchenWindowGlow: ({ ctx, rect, visual, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#2d241d\", 1);\n      helpers.fillRect(ctx, { x: rect.x + 3, y: rect.y + 3, width: rect.width - 6, height: rect.height - 6 }, \"#f5d58b\", (visual.windowGlow || 1) * (0.92 + Math.sin(time * 1.1) * 0.04));\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.48, y: rect.y + 3, width: 3, height: rect.height - 6 }, \"#6d5945\", 0.8);\n      helpers.fillRect(ctx, { x: rect.x + 3, y: rect.y + rect.height * 0.48, width: rect.width - 6, height: 3 }, \"#6d5945\", 0.8);\n      return true;\n    },\n    tableEdge: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#9d7450\", 1);\n      helpers.line(ctx, rect.x, rect.y + rect.height - 3, rect.x + rect.width, rect.y + rect.height - 3, \"#4a3424\", 3, 0.8);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

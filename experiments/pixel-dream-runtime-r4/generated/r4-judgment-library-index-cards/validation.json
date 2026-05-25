@@ -1,0 +1,28 @@
+{
+  "errors": [],
+  "warnings": [
+    "back-wall uses unsupported visual type libraryWall; canvas backend will fall back to a rectangle",
+    "shelf-row uses unsupported visual type shelfRow; canvas backend will fall back to a rectangle",
+    "left-shelf uses unsupported visual type lowShelf; canvas backend will fall back to a rectangle",
+    "table uses unsupported visual type indexTable; canvas backend will fall back to a rectangle",
+    "card-box uses unsupported visual type cardBox; canvas backend will fall back to a rectangle",
+    "card-1 uses unsupported visual type indexCard; canvas backend will fall back to a rectangle",
+    "card-2 uses unsupported visual type indexCard; canvas backend will fall back to a rectangle",
+    "card-1-tab uses unsupported visual type cardPullTab; canvas backend will fall back to a rectangle",
+    "card-2-tab uses unsupported visual type cardPullTab; canvas backend will fall back to a rectangle",
+    "closed-card-lid uses unsupported visual type boxLid; canvas backend will fall back to a rectangle",
+    "under-table-slit uses unsupported visual type floorSlit; canvas backend will fall back to a rectangle",
+    "table-shadow-front uses unsupported visual type tableFrontShadow; canvas backend will fall back to a rectangle",
+    "back-wall-2 uses unsupported visual type libraryWall; canvas backend will fall back to a rectangle",
+    "shelf-row-quiet uses unsupported visual type shelfRow; canvas backend will fall back to a rectangle",
+    "left-shelf-2 uses unsupported visual type lowShelf; canvas backend will fall back to a rectangle",
+    "table-2 uses unsupported visual type indexTable; canvas backend will fall back to a rectangle",
+    "card-box-2 uses unsupported visual type cardBox; canvas backend will fall back to a rectangle",
+    "card-1-spent uses unsupported visual type indexCard; canvas backend will fall back to a rectangle",
+    "card-2-live uses unsupported visual type indexCard; canvas backend will fall back to a rectangle",
+    "card-box-latch uses unsupported visual type boxLatch; canvas backend will fall back to a rectangle",
+    "closed-card-lid-2 uses unsupported visual type boxLid; canvas backend will fall back to a rectangle",
+    "under-table-slit-2 uses unsupported visual type floorSlit; canvas backend will fall back to a rectangle",
+    "table-shadow-front-2 uses unsupported visual type tableFrontShadow; canvas backend will fall back to a rectangle"
+  ]
+}

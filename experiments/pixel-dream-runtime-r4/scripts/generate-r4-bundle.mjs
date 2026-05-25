@@ -255,7 +255,7 @@ Design target:
 - Do not create invisible triggers, debug-only zones, generic buttons, generic ropes, generic signs, or right-edge exits for required progression unless the user dream literally makes that object important.
 - Avoid generic control substitutes. If a dream object changes, the visible object, collider, trigger, and animation should stay tied to that same entity.
 - If an object becomes walkable or blocking, first move/draw the same visible object into place, then enable its body after visual alignment.
-- Do not rotate playable collision surfaces; use flat or stepped visible surfaces if the player must stand on them.
+- R4 collision surfaces are axis-aligned. If the player must stand on a transformed object, break that visible source object into readable axis-aligned surface pieces that still look like the object. Do not invent stairs, steps, or platforms as a generic reachability fix.
 - Base visual primitives such as rect, circle, line, sceneBackdrop, roomInterior, framedOpening, walkableSurface, waterSurface, particleField, and lightBeam are material vocabulary, not story templates.
 - You may create custom visual.type strings for dream-specific objects, but extensionSource must draw them through visualDrawers, entityDrawers, or drawEntity.
 - Avoid fixed story presets. Compose the dream's object shapes, details, and effects in extensionSource.
@@ -268,6 +268,7 @@ Design target:
   - If a boundary has depth, separate its planes: distant outside content should usually be far/parallax < 1 or rect-local inside the boundary; the playable room/interior should be world; frame edges or narrow occluders can be foreground. The player should remain readable unless the dream deliberately hides them.
   - If the main visible change happens through an aperture, animate a field that is actually visible inside that aperture. Do not place the animated outside object behind an opaque later drawer.
   - Extra details are welcome only when anchored to already readable objects, materials, foreground/background layers, or scale references.
+  - Give recurring material motion a source-specific signature. Rain, smoke, snow, leaves, hanging objects, clock hands, hair, curtains, and water should differ by source, pivot, weight, rhythm, direction, density, and meaning. Do not reuse the same vertical rain curtain or same sine-wave sway unless that is exactly what this dream implies.
 - Final self-check before returning JSON:
   1. Can the player discover each required interaction from the picture without debug overlay?
   2. Does each beat visibly change the same source object, its containing space, or a clearly attached part?
@@ -818,18 +819,36 @@ async function fetchResponsesCompletion({ body, config, timeoutMs }) {
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     const state = { buffer: "", completedText: "", rawText: "", text: "", errors: [] };
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) {
-        break;
+    let interruptedError = null;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+        const chunk = decoder.decode(value, { stream: true });
+        state.rawText += chunk;
+        state.buffer += chunk;
+        consumeResponsesSseBuffer(state, false);
       }
-      const chunk = decoder.decode(value, { stream: true });
-      state.rawText += chunk;
-      state.buffer += chunk;
-      consumeResponsesSseBuffer(state, false);
+    } catch (error) {
+      interruptedError = error;
     }
     state.buffer += decoder.decode();
     consumeResponsesSseBuffer(state, true);
+    if (interruptedError) {
+      state.rawText += `\n\n[data:stream_interrupted ${interruptedError?.code || interruptedError?.name || "error"} ${interruptedError?.message || String(interruptedError)}]\n`;
+      if (state.text.trim() || state.completedText.trim()) {
+        return {
+          interrupted: true,
+          ok: true,
+          rawText: state.rawText,
+          status: response.status,
+          text: state.text || state.completedText,
+        };
+      }
+      return { interrupted: true, ok: false, rawText: state.rawText, status: response.status, text: "" };
+    }
     if (state.errors.length > 0) {
       return { ok: false, rawText: state.rawText, status: response.status, text: state.text };
     }

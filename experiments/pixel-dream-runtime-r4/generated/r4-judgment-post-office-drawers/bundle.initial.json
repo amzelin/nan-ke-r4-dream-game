@@ -1,0 +1,450 @@
+{
+  "dreamScript": {
+    "id": "r4-judgment-post-office-drawers",
+    "title": "深夜邮局的抽屉",
+    "initialMessage": "深夜的邮局里没有人。整面墙的小抽屉都贴着名字，只有写着你名字的那一个微微发热。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "post-office",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "postal-room",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "postOfficeInterior",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "counter",
+            "rect": {
+              "x": 120,
+              "y": 314,
+              "width": 620,
+              "height": 134
+            },
+            "visual": {
+              "type": "counterBlock",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "drawer-wall",
+            "rect": {
+              "x": 780,
+              "y": 92,
+              "width": 392,
+              "height": 286
+            },
+            "visual": {
+              "type": "drawerWall",
+              "alpha": 1,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "name-drawer",
+            "rect": {
+              "x": 926,
+              "y": 188,
+              "width": 90,
+              "height": 56
+            },
+            "visual": {
+              "type": "namedDrawerAperture",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.35
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "drawer-edge-top",
+            "rect": {
+              "x": 926,
+              "y": 188,
+              "width": 90,
+              "height": 8
+            },
+            "visual": {
+              "type": "drawerEdge",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "drawer-edge-bottom",
+            "rect": {
+              "x": 926,
+              "y": 236,
+              "width": 90,
+              "height": 8
+            },
+            "visual": {
+              "type": "drawerEdge",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "drawer-edge-left",
+            "rect": {
+              "x": 926,
+              "y": 188,
+              "width": 8,
+              "height": 56
+            },
+            "visual": {
+              "type": "drawerEdge",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "drawer-edge-right",
+            "rect": {
+              "x": 1008,
+              "y": 188,
+              "width": 8,
+              "height": 56
+            },
+            "visual": {
+              "type": "drawerEdge",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "street-reach",
+            "rect": {
+              "x": 900,
+              "y": 168,
+              "width": 150,
+              "height": 108
+            },
+            "visual": {
+              "type": "reachHint",
+              "alpha": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "player",
+            "rect": {
+              "x": 120,
+              "y": 380,
+              "width": 36,
+              "height": 68
+            },
+            "visual": {
+              "type": "playerSilhouette",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "actor",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "kitchen",
+        "playerStart": {
+          "x": 170,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#0d1220",
+            "ground": "#2b2a2a",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#2b2a2a",
+            "highlight": "#cbd5e1"
+          }
+        },
+        "entities": [
+          {
+            "id": "kitchen-room",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "kitchenInterior",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "table-surface",
+            "rect": {
+              "x": 130,
+              "y": 326,
+              "width": 760,
+              "height": 122
+            },
+            "visual": {
+              "type": "kitchenTable",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "blank-letter",
+            "rect": {
+              "x": 486,
+              "y": 286,
+              "width": 168,
+              "height": 110
+            },
+            "visual": {
+              "type": "blankLetter",
+              "alpha": 1,
+              "glowAlpha": 0.14
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "window-glow",
+            "rect": {
+              "x": 955,
+              "y": 112,
+              "width": 172,
+              "height": 134
+            },
+            "visual": {
+              "type": "kitchenWindowGlow",
+              "alpha": 1
+            },
+            "layer": "far",
+            "parallax": 0.22
+          },
+          {
+            "id": "player",
+            "rect": {
+              "x": 170,
+              "y": 380,
+              "width": 36,
+              "height": 68
+            },
+            "visual": {
+              "type": "playerSilhouette",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "actor",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "open-my-drawer",
+        "spaceId": "post-office",
+        "triggerId": "name-drawer",
+        "duration": 1.6,
+        "startMessage": "这个抽屉是温热的。",
+        "doneMessage": "你把抽屉拉开，里面不是信。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "name-drawer",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.22
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "drawer-wall",
+            "to": {
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "street-reach",
+            "to": {
+              "alpha": 1
+            },
+            "delay": 0.7,
+            "duration": 0.5
+          },
+          {
+            "type": "setFlag",
+            "flag": "drawer_opened",
+            "at": 1.1
+          },
+          {
+            "type": "message",
+            "message": "抽屉里出现一条极窄的街道，路灯和邮箱都像模型一样缩小。",
+            "at": 1.15
+          }
+        ]
+      },
+      {
+        "id": "lights-go-out",
+        "spaceId": "post-office",
+        "triggerId": "name-drawer",
+        "requiresBeatId": "open-my-drawer",
+        "duration": 2.8,
+        "startMessage": "你望进那条街。",
+        "doneMessage": "最后只剩远处一扇亮着的厨房窗。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "name-drawer",
+            "to": {
+              "density": 1
+            },
+            "delay": 0,
+            "duration": 2.6
+          },
+          {
+            "type": "setFlag",
+            "flag": "street_dimmed",
+            "at": 2.4
+          },
+          {
+            "type": "message",
+            "message": "路灯一盏一盏熄灭。",
+            "at": 1.2
+          }
+        ]
+      },
+      {
+        "id": "reach-into-street",
+        "spaceId": "post-office",
+        "triggerId": "street-reach",
+        "requiresBeatId": "lights-go-out",
+        "duration": 2.2,
+        "startMessage": "你把手伸进抽屉里的街道。",
+        "doneMessage": "柜台慢慢变成了厨房桌面。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "counter",
+            "to": {
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 1.8
+          },
+          {
+            "type": "visual",
+            "entityId": "postal-room",
+            "to": {
+              "alpha": 0.25
+            },
+            "delay": 0.4,
+            "duration": 1.6
+          },
+          {
+            "type": "visual",
+            "entityId": "drawer-wall",
+            "to": {
+              "alpha": 0.45
+            },
+            "delay": 0.5,
+            "duration": 1.4
+          },
+          {
+            "type": "setFlag",
+            "flag": "reached_into_drawer",
+            "at": 1.4
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "kitchen",
+            "message": "桌上放着一封还没有写地址的信。",
+            "at": 2
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-judgment-post-office-drawers-extension\",\n  visualDrawers: {\n    postOfficeInterior: ({ ctx, rect, helpers, visual }) => {\n      helpers.fillRect(ctx, rect, \"#08111f\", visual.alpha ?? 1);\n      const wall = { x: rect.x, y: rect.y + rect.height * 0.12, width: rect.width, height: rect.height * 0.72 };\n      helpers.fillRect(ctx, wall, \"#131c2a\", 1);\n      const floor = { x: rect.x, y: rect.y + rect.height * 0.78, width: rect.width, height: rect.height * 0.22 };\n      helpers.fillRect(ctx, floor, \"#1d2431\", 1);\n      for (let i = 0; i < 7; i += 1) {\n        const x = rect.x + 110 + i * 150;\n        helpers.line(ctx, x, wall.y + 24, x, wall.y + wall.height - 18, \"#0e1520\", 1, 0.25);\n      }\n      return true;\n    },\n    counterBlock: ({ ctx, rect, helpers, visual }) => {\n      const t = visual.openAmount ?? 0;\n      const wood = [74 + t * 40, 52 + t * 20, 34 + t * 16];\n      helpers.fillRect(ctx, rect, `rgb(${wood[0]},${wood[1]},${wood[2]})`, 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: 14 }, \"#a78b6d\", 0.85);\n      for (let i = 0; i < 5; i += 1) {\n        const yy = rect.y + 24 + i * 18;\n        helpers.line(ctx, rect.x + 12, yy, rect.x + rect.width - 12, yy, \"#2b2119\", 1, 0.28);\n      }\n      if (t > 0.02) {\n        helpers.fillRect(ctx, { x: rect.x + 10, y: rect.y + 12, width: rect.width - 20, height: rect.height - 22 }, \"#7d5d43\", 0.22 * t);\n      }\n      return true;\n    },\n    drawerWall: ({ ctx, rect, helpers, visual }) => {\n      const alpha = visual.alpha ?? 1;\n      helpers.fillRect(ctx, rect, \"#2a3342\", alpha);\n      const cols = 5;\n      const rows = 4;\n      const gap = 10;\n      const dw = (rect.width - gap * (cols + 1)) / cols;\n      const dh = (rect.height - gap * (rows + 1)) / rows;\n      for (let r = 0; r < rows; r += 1) {\n        for (let c = 0; c < cols; c += 1) {\n          const dr = {\n            x: rect.x + gap + c * (dw + gap),\n            y: rect.y + gap + r * (dh + gap),\n            width: dw,\n            height: dh\n          };\n          helpers.fillRect(ctx, dr, \"#516070\", alpha);\n          helpers.strokeRect(ctx, dr, \"#94a3b8\", 1);\n          const label = { x: dr.x + dr.width * 0.16, y: dr.y + dr.height * 0.18, width: dr.width * 0.52, height: dr.height * 0.18 };\n          helpers.fillRect(ctx, label, \"#d8d2bf\", 0.8 * alpha);\n          helpers.fillCircle(ctx, dr.x + dr.width * 0.84, dr.y + dr.height * 0.5, Math.min(dr.width, dr.height) * 0.06, \"#d1a85f\", 0.9 * alpha);\n        }\n      }\n      return true;\n    },\n    namedDrawerAperture: ({ ctx, rect, helpers, visual }) => {\n      const open = helpers.clamp01(visual.openAmount ?? 0);\n      const glow = visual.glowAlpha ?? 0;\n      helpers.fillRect(ctx, rect, \"#556476\", visual.alpha ?? 1);\n      helpers.strokeRect(ctx, rect, \"#cbd5e1\", 1);\n      const label = { x: rect.x + rect.width * 0.14, y: rect.y + rect.height * 0.16, width: rect.width * 0.42, height: rect.height * 0.18 };\n      helpers.fillRect(ctx, label, \"#efe7d2\", 0.95);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.84, rect.y + rect.height * 0.5, rect.height * 0.07, \"#d6a55a\", 1);\n      if (glow > 0) {\n        helpers.fillRect(ctx, { x: rect.x - 3, y: rect.y - 3, width: rect.width + 6, height: rect.height + 6 }, \"#f59e0b\", glow * 0.35);\n      }\n      if (open > 0.02) {\n        const inset = 4;\n        const aperture = {\n          x: rect.x + inset,\n          y: rect.y + inset,\n          width: rect.width - inset * 2,\n          height: rect.height - inset * 2\n        };\n        helpers.fillRect(ctx, aperture, \"#070b12\", 1);\n        const streetY = aperture.y + aperture.height * 0.72;\n        helpers.fillRect(ctx, { x: aperture.x, y: streetY, width: aperture.width, height: aperture.height * 0.28 }, \"#1a1f29\", 1);\n        const vanishX = aperture.x + aperture.width * 0.82;\n        helpers.line(ctx, aperture.x + aperture.width * 0.08, streetY, vanishX, aperture.y + aperture.height * 0.58, \"#5b6470\", 1, 0.8);\n        helpers.line(ctx, aperture.x + aperture.width * 0.18, streetY, vanishX, aperture.y + aperture.height * 0.58, \"#3f4957\", 1, 0.65);\n        const dim = visual.density ?? 0;\n        for (let i = 0; i < 4; i += 1) {\n          const p = i / 4;\n          const lx = aperture.x + aperture.width * (0.18 + p * 0.18);\n          const ly = streetY - aperture.height * (0.12 + p * 0.09);\n          const lampAlpha = open * Math.max(0, 1 - dim * (i + 1) * 0.24);\n          helpers.line(ctx, lx, ly, lx, streetY, \"#727b88\", 1, 0.9);\n          helpers.fillCircle(ctx, lx, ly, aperture.height * (0.05 - p * 0.006), \"#f8e7a1\", lampAlpha);\n        }\n        const box = {\n          x: aperture.x + aperture.width * 0.34,\n          y: streetY - aperture.height * 0.13,\n          width: aperture.width * 0.08,\n          height: aperture.height * 0.13\n        };\n        helpers.fillRect(ctx, box, \"#7a2e2e\", open);\n        const windowRect = {\n          x: aperture.x + aperture.width * 0.77,\n          y: aperture.y + aperture.height * 0.24,\n          width: aperture.width * 0.12,\n          height: aperture.height * 0.18\n        };\n        helpers.fillRect(ctx, windowRect, \"#f6d27a\", open * (0.65 + dim * 0.35));\n        const front = {\n          x: rect.x + open * rect.width * 0.34,\n          y: rect.y + 1,\n          width: rect.width - open * rect.width * 0.34,\n          height: rect.height - 2\n        };\n        helpers.fillRect(ctx, front, \"#69788b\", 1);\n        helpers.strokeRect(ctx, front, \"#dbe4ee\", 1);\n        helpers.fillRect(ctx, { x: front.x + front.width * 0.12, y: front.y + front.height * 0.16, width: front.width * 0.3, height: front.height * 0.16 }, \"#efe7d2\", 0.95);\n        helpers.fillCircle(ctx, front.x + front.width * 0.82, front.y + front.height * 0.5, front.height * 0.07, \"#d6a55a\", 1);\n      }\n      return true;\n    },\n    drawerEdge: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#b8c3d1\", 0.9);\n      return true;\n    },\n    reachHint: ({ ctx, rect, helpers, visual, time, flags }) => {\n      const a = visual.alpha ?? 0;\n      if (a <= 0.01) return true;\n      const pulse = 0.5 + 0.5 * Math.sin(time * 2.2);\n      helpers.strokeRect(ctx, rect, \"#fde68a\", 2);\n      helpers.fillRect(ctx, rect, \"#fef3c7\", a * 0.08 * pulse);\n      return true;\n    },\n    kitchenInterior: ({ ctx, rect, helpers, visual }) => {\n      helpers.fillRect(ctx, rect, \"#151313\", visual.alpha ?? 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.14, width: rect.width, height: rect.height * 0.66 }, \"#2a2522\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.8, width: rect.width, height: rect.height * 0.2 }, \"#332c27\", 1);\n      return true;\n    },\n    kitchenTable: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#7a5b43\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: 12 }, \"#b08968\", 0.9);\n      for (let i = 0; i < 6; i += 1) {\n        const yy = rect.y + 18 + i * 16;\n        helpers.line(ctx, rect.x + 14, yy, rect.x + rect.width - 14, yy, \"#4a3527\", 1, 0.22);\n      }\n      return true;\n    },\n    blankLetter: ({ ctx, rect, helpers, visual, time }) => {\n      const glow = visual.glowAlpha ?? 0;\n      const sway = Math.sin(time * 0.8) * 1.5;\n      const paper = { x: rect.x, y: rect.y + sway, width: rect.width, height: rect.height };\n      helpers.fillRect(ctx, paper, \"#f3ead7\", visual.alpha ?? 1);\n      helpers.strokeRect(ctx, paper, \"#c9b89a\", 1);\n      helpers.fillRect(ctx, { x: paper.x + paper.width * 0.14, y: paper.y + paper.height * 0.58, width: paper.width * 0.34, height: 2 }, \"#cabaa3\", 0.8);\n      if (glow > 0) {\n        helpers.fillRect(ctx, { x: paper.x - 6, y: paper.y - 6, width: paper.width + 12, height: paper.height + 12 }, \"#f6d27a\", glow * 0.18);\n      }\n      return true;\n    },\n    kitchenWindowGlow: ({ ctx, rect, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#211d1a\", 1);\n      const inner = { x: rect.x + 10, y: rect.y + 10, width: rect.width - 20, height: rect.height - 20 };\n      const pulse = 0.82 + Math.sin(time * 1.1) * 0.08;\n      helpers.fillRect(ctx, inner, \"#f2cf7b\", pulse);\n      helpers.line(ctx, inner.x + inner.width * 0.5, inner.y, inner.x + inner.width * 0.5, inner.y + inner.height, \"#8b6b32\", 2, 0.65);\n      helpers.line(ctx, inner.x, inner.y + inner.height * 0.52, inner.x + inner.width, inner.y + inner.height * 0.52, \"#8b6b32\", 2, 0.65);\n      return true;\n    },\n    playerSilhouette: ({ ctx, rect, helpers }) => {\n      const body = { x: rect.x + rect.width * 0.22, y: rect.y + rect.height * 0.22, width: rect.width * 0.56, height: rect.height * 0.78 };\n      helpers.fillRect(ctx, body, \"#d1d5db\", 0.95);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.18, rect.width * 0.22, \"#e5e7eb\", 0.98);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

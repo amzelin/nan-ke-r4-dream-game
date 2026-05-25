@@ -1,0 +1,486 @@
+{
+  "id": "r4-judgment-museum-suitcase",
+  "title": "闭馆前的行李箱",
+  "initialMessage": "快闭馆的展厅里没有游客。玻璃柜里摆着旧行李箱，卡片上的字像被擦掉了，只剩压痕。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "museum-hall",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "hall-back-wall",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 1280,
+            "height": 408
+          },
+          "visual": {
+            "type": "museumWall",
+            "alpha": 1,
+            "panels": 6,
+            "density": 0.2
+          },
+          "layer": "background",
+          "parallax": 0.05
+        },
+        {
+          "id": "hall-floor-reflection",
+          "rect": {
+            "x": 0,
+            "y": 448,
+            "width": 1280,
+            "height": 92
+          },
+          "visual": {
+            "type": "museumFloor",
+            "alpha": 1,
+            "glowAlpha": 0.08
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-1",
+          "rect": {
+            "x": 130,
+            "y": 190,
+            "width": 220,
+            "height": 180
+          },
+          "visual": {
+            "type": "glassCase",
+            "alpha": 1,
+            "glowAlpha": 0.12,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-1-suitcase",
+          "rect": {
+            "x": 165,
+            "y": 255,
+            "width": 120,
+            "height": 62
+          },
+          "visual": {
+            "type": "suitcaseBrown",
+            "alpha": 1,
+            "density": 0.2
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-1-card",
+          "rect": {
+            "x": 205,
+            "y": 334,
+            "width": 58,
+            "height": 18
+          },
+          "visual": {
+            "type": "blankCard",
+            "alpha": 1,
+            "openAmount": 0.08
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-2",
+          "rect": {
+            "x": 400,
+            "y": 176,
+            "width": 240,
+            "height": 194
+          },
+          "visual": {
+            "type": "glassCase",
+            "alpha": 1,
+            "glowAlpha": 0.12,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-2-suitcase",
+          "rect": {
+            "x": 445,
+            "y": 246,
+            "width": 132,
+            "height": 66
+          },
+          "visual": {
+            "type": "suitcaseGray",
+            "alpha": 1,
+            "density": 0.18
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-2-card",
+          "rect": {
+            "x": 492,
+            "y": 330,
+            "width": 60,
+            "height": 18
+          },
+          "visual": {
+            "type": "blankCard",
+            "alpha": 1,
+            "openAmount": 0.08
+          },
+          "layer": "world"
+        },
+        {
+          "id": "case-3",
+          "rect": {
+            "x": 728,
+            "y": 156,
+            "width": 290,
+            "height": 230
+          },
+          "visual": {
+            "type": "glassCase",
+            "alpha": 1,
+            "glowAlpha": 0.16,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "black-suitcase",
+          "rect": {
+            "x": 788,
+            "y": 248,
+            "width": 168,
+            "height": 76
+          },
+          "visual": {
+            "type": "breathingSuitcase",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0,
+            "density": 0.22
+          },
+          "layer": "world"
+        },
+        {
+          "id": "blank-card",
+          "rect": {
+            "x": 842,
+            "y": 340,
+            "width": 68,
+            "height": 20
+          },
+          "visual": {
+            "type": "blankCard",
+            "alpha": 1,
+            "openAmount": 0.05,
+            "glowAlpha": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "display-glass",
+          "rect": {
+            "x": 728,
+            "y": 156,
+            "width": 290,
+            "height": 230
+          },
+          "visual": {
+            "type": "reflectiveMuseumGlass",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.2
+          },
+          "layer": "foreground"
+        },
+        {
+          "id": "ceiling-lights",
+          "rect": {
+            "x": 60,
+            "y": 54,
+            "width": 1100,
+            "height": 80
+          },
+          "visual": {
+            "type": "ceilingLights",
+            "alpha": 1,
+            "segments": 6,
+            "openAmount": 1
+          },
+          "layer": "far",
+          "parallax": 0.12
+        },
+        {
+          "id": "light-pull-cord",
+          "rect": {
+            "x": 868,
+            "y": 134,
+            "width": 28,
+            "height": 264
+          },
+          "visual": {
+            "type": "lightPullCord",
+            "alpha": 1,
+            "glowAlpha": 0.08,
+            "openAmount": 0
+          },
+          "layer": "world"
+        },
+        {
+          "id": "far-door",
+          "rect": {
+            "x": 1130,
+            "y": 138,
+            "width": 90,
+            "height": 210
+          },
+          "visual": {
+            "type": "closedMuseumDoor",
+            "alpha": 0.8
+          },
+          "layer": "far",
+          "parallax": 0.2
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-touch-glass",
+      "spaceId": "museum-hall",
+      "triggerId": "display-glass",
+      "duration": 1.6,
+      "startMessage": "你把手贴上最里面那只玻璃柜。",
+      "doneMessage": "玻璃里的你慢了半拍，才把手抬起来。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "glass_touched",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "display-glass",
+          "to": {
+            "glowAlpha": 0.45,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "black-suitcase",
+          "to": {
+            "density": 0.55
+          },
+          "delay": 0.15,
+          "duration": 1.1
+        },
+        {
+          "type": "message",
+          "message": "黑色行李箱像里面有人翻了个身，慢慢鼓起。",
+          "at": 0.8
+        }
+      ]
+    },
+    {
+      "id": "beat-reflection-turns",
+      "spaceId": "museum-hall",
+      "triggerId": "display-glass",
+      "requiresBeatId": "beat-touch-glass",
+      "duration": 1.8,
+      "startMessage": "倒影忽然不再跟着你。",
+      "doneMessage": "它转过身，去读那张空白卡片。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "reflection_turns",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "display-glass",
+          "to": {
+            "density": 1,
+            "glowAlpha": 0.62
+          },
+          "delay": 0,
+          "duration": 1.5
+        },
+        {
+          "type": "visual",
+          "entityId": "blank-card",
+          "to": {
+            "openAmount": 0.35
+          },
+          "delay": 0.7,
+          "duration": 0.7
+        },
+        {
+          "type": "message",
+          "message": "你看见玻璃里的那个人影离开你的手势，向卡片侧过去。",
+          "at": 0.95
+        }
+      ]
+    },
+    {
+      "id": "beat-card-numbers",
+      "spaceId": "museum-hall",
+      "triggerId": "blank-card",
+      "requiresBeatId": "beat-reflection-turns",
+      "duration": 1.7,
+      "startMessage": "卡片上的压痕开始聚拢。",
+      "doneMessage": "那不是文字，是一排很小的门牌号。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "card_numbers",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "blank-card",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.18
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "display-glass",
+          "to": {
+            "density": 1.2
+          },
+          "delay": 0.1,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "light-pull-cord",
+          "to": {
+            "glowAlpha": 0.32,
+            "openAmount": 1
+          },
+          "delay": 0.4,
+          "duration": 0.9
+        },
+        {
+          "type": "message",
+          "message": "浅浅的压痕一格一格亮起，像小门牌。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat-lights-dim",
+      "spaceId": "museum-hall",
+      "triggerId": "light-pull-cord",
+      "requiresBeatId": "beat-card-numbers",
+      "duration": 2.4,
+      "startMessage": "你伸手碰到垂下的灯绳，展厅的灯一盏一盏变暗。",
+      "doneMessage": "最后只剩那只黑色行李箱的缝里透出黄色的光。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "lights_dim",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "light-pull-cord",
+          "to": {
+            "openAmount": 0.35,
+            "glowAlpha": 0.16
+          },
+          "delay": 0,
+          "duration": 0.5
+        },
+        {
+          "type": "visual",
+          "entityId": "ceiling-lights",
+          "to": {
+            "openAmount": 0,
+            "alpha": 0.22
+          },
+          "delay": 0.1,
+          "duration": 2
+        },
+        {
+          "type": "visual",
+          "entityId": "hall-back-wall",
+          "to": {
+            "alpha": 0.45
+          },
+          "delay": 0.4,
+          "duration": 1.6
+        },
+        {
+          "type": "visual",
+          "entityId": "black-suitcase",
+          "to": {
+            "openAmount": 0.16,
+            "glowAlpha": 1
+          },
+          "delay": 1.1,
+          "duration": 1
+        },
+        {
+          "type": "visual",
+          "entityId": "display-glass",
+          "to": {
+            "glowAlpha": 0.3
+          },
+          "delay": 1.2,
+          "duration": 0.8
+        },
+        {
+          "type": "message",
+          "message": "黄光从箱缝里细细地漏出来。",
+          "at": 1.9
+        }
+      ]
+    }
+  ]
+}

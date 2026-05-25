@@ -1,0 +1,32 @@
+{
+  "errors": [],
+  "warnings": [
+    "audience-backs uses unsupported visual type seatWaveField; canvas backend will fall back to a rectangle",
+    "stage-platform uses unsupported visual type stagePlatform; canvas backend will fall back to a rectangle",
+    "curtain-shell uses unsupported visual type curtainAperture; canvas backend will fall back to a rectangle",
+    "corridor-threshold uses unsupported visual type corridorThreshold; canvas backend will fall back to a rectangle",
+    "birdcage uses unsupported visual type birdcageWithKey; canvas backend will fall back to a rectangle",
+    "lantern-1 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-2 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-3 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-4 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-5 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-6 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-7 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-8 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-9 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "lantern-10 uses unsupported visual type paperLantern; canvas backend will fall back to a rectangle",
+    "front-curtain-edge uses unsupported visual type curtainEdge; canvas backend will fall back to a rectangle",
+    "front-curtain-edge-2 uses unsupported visual type curtainEdge; canvas backend will fall back to a rectangle",
+    "top-valance uses unsupported visual type valance; canvas backend will fall back to a rectangle",
+    "timeline beat-enter-corridor has events but no visible or physical track",
+    "corridor-floor uses unsupported visual type corridorFloor; canvas backend will fall back to a rectangle",
+    "left-chair-wall uses unsupported visual type chairBackWall; canvas backend will fall back to a rectangle",
+    "right-chair-wall uses unsupported visual type chairBackWall; canvas backend will fall back to a rectangle",
+    "corridor-glow uses unsupported visual type corridorDepthGlow; canvas backend will fall back to a rectangle",
+    "rear-dark uses unsupported visual type rearVoid; canvas backend will fall back to a rectangle",
+    "corridor-entrance-memory uses unsupported visual type thresholdMemory; canvas backend will fall back to a rectangle",
+    "corridor-end-chair-face uses unsupported visual type endChairFace; canvas backend will fall back to a rectangle",
+    "corridor-end-chair-seat uses unsupported visual type endChairSeat; canvas backend will fall back to a rectangle"
+  ]
+}

@@ -1,0 +1,634 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-judgment-library-index-cards", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- Dream Script warning: beat pull-first-card trigger card-1 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat pull-second-card trigger card-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+- Dream Script warning: beat box-closes trigger card-box-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+我梦见自己在一间白天却没有阳光的图书馆，所有书架都很矮，像儿童家具。桌上放着一个木制索引卡盒，卡片上没有字，只有一排排被压出来的凹痕。我抽出第一张卡片，远处的一整排书脊同时向内凹下去，好像被看不见的手按了一下。我再抽出第二张卡片，桌面上的木纹开始排列成楼层平面图，但图上所有房间都没有门。最后卡盒自己合上，桌子下方传来翻书声，像有人在地板里面查我。
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "Dream Script warning: beat pull-first-card trigger card-1 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "Dream Script warning: beat pull-second-card trigger card-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "Dream Script warning: beat box-closes trigger card-box-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-judgment-library-index-cards",
+    "title": "无光白昼的索引卡盒",
+    "initialMessage": "白天的图书馆里没有一束阳光。矮书架像儿童家具。桌上的木制索引卡盒在等你。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "library-floor",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#d9dde3",
+            "ground": "#5b5048",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#5b5048",
+            "highlight": "#8a7b70"
+          }
+        },
+        "entities": [
+          {
+            "id": "back-wall",
+            "rect": {
+              "x": 0,
+              "y": 70,
+              "width": 1280,
+              "height": 300
+            },
+            "visual": {
+              "type": "libraryWall",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0.08
+          },
+          {
+            "id": "shelf-row",
+            "rect": {
+              "x": 700,
+              "y": 300,
+              "width": 430,
+              "height": 110
+            },
+            "visual": {
+              "type": "shelfRow",
+              "alpha": 1,
+              "openAmount": 0,
+              "density": 0
+            },
+            "layer": "far",
+            "parallax": 0.34
+          },
+          {
+            "id": "left-shelf",
+            "rect": {
+              "x": 120,
+              "y": 318,
+              "width": 190,
+              "height": 90
+            },
+            "visual": {
+              "type": "lowShelf",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "table",
+            "rect": {
+              "x": 420,
+              "y": 318,
+              "width": 260,
+              "height": 130
+            },
+            "visual": {
+              "type": "indexTable",
+              "alpha": 1,
+              "openAmount": 0,
+              "density": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "card-box",
+            "rect": {
+              "x": 488,
+              "y": 252,
+              "width": 124,
+              "height": 66
+            },
+            "visual": {
+              "type": "cardBox",
+              "alpha": 1,
+              "openAmount": 0.18
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "card-1",
+            "rect": {
+              "x": 502,
+              "y": 230,
+              "width": 18,
+              "height": 64
+            },
+            "visual": {
+              "type": "indexCard",
+              "alpha": 1,
+              "glowAlpha": 0.08,
+              "density": 0.18
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "card-2",
+            "rect": {
+              "x": 526,
+              "y": 232,
+              "width": 18,
+              "height": 62
+            },
+            "visual": {
+              "type": "indexCard",
+              "alpha": 1,
+              "glowAlpha": 0.04,
+              "density": 0.3
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "closed-card-lid",
+            "rect": {
+              "x": 486,
+              "y": 246,
+              "width": 128,
+              "height": 12
+            },
+            "visual": {
+              "type": "boxLid",
+              "alpha": 0
+            },
+            "layer": "foreground"
+          },
+          {
+            "id": "under-table-slit",
+            "rect": {
+              "x": 452,
+              "y": 426,
+              "width": 196,
+              "height": 18
+            },
+            "visual": {
+              "type": "floorSlit",
+              "alpha": 0,
+              "glowAlpha": 0,
+              "openAmount": 0
+            },
+            "layer": "effect"
+          },
+          {
+            "id": "table-shadow-front",
+            "rect": {
+              "x": 430,
+              "y": 410,
+              "width": 240,
+              "height": 24
+            },
+            "visual": {
+              "type": "tableFrontShadow",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-space",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#d7dadf",
+            "ground": "#5b5048",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#5b5048",
+            "highlight": "#8a7b70"
+          }
+        },
+        "entities": [
+          {
+            "id": "back-wall-2",
+            "rect": {
+              "x": 0,
+              "y": 70,
+              "width": 1280,
+              "height": 300
+            },
+            "visual": {
+              "type": "libraryWall",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0.08
+          },
+          {
+            "id": "shelf-row-quiet",
+            "rect": {
+              "x": 700,
+              "y": 300,
+              "width": 430,
+              "height": 110
+            },
+            "visual": {
+              "type": "shelfRow",
+              "alpha": 1,
+              "openAmount": 0.16,
+              "density": 0
+            },
+            "layer": "far",
+            "parallax": 0.34
+          },
+          {
+            "id": "left-shelf-2",
+            "rect": {
+              "x": 120,
+              "y": 318,
+              "width": 190,
+              "height": 90
+            },
+            "visual": {
+              "type": "lowShelf",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "table-2",
+            "rect": {
+              "x": 420,
+              "y": 318,
+              "width": 260,
+              "height": 130
+            },
+            "visual": {
+              "type": "indexTable",
+              "alpha": 1,
+              "openAmount": 1,
+              "density": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "card-box-2",
+            "rect": {
+              "x": 488,
+              "y": 252,
+              "width": 124,
+              "height": 66
+            },
+            "visual": {
+              "type": "cardBox",
+              "alpha": 1,
+              "openAmount": 0.2
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "card-1-spent",
+            "rect": {
+              "x": 502,
+              "y": 230,
+              "width": 18,
+              "height": 64
+            },
+            "visual": {
+              "type": "indexCard",
+              "alpha": 0.35,
+              "glowAlpha": 0,
+              "density": 0.18
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "card-2-live",
+            "rect": {
+              "x": 526,
+              "y": 232,
+              "width": 18,
+              "height": 62
+            },
+            "visual": {
+              "type": "indexCard",
+              "alpha": 1,
+              "glowAlpha": 0.12,
+              "density": 0.78
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "closed-card-lid-2",
+            "rect": {
+              "x": 486,
+              "y": 246,
+              "width": 128,
+              "height": 12
+            },
+            "visual": {
+              "type": "boxLid",
+              "alpha": 0
+            },
+            "layer": "foreground"
+          },
+          {
+            "id": "under-table-slit-2",
+            "rect": {
+              "x": 452,
+              "y": 426,
+              "width": 196,
+              "height": 18
+            },
+            "visual": {
+              "type": "floorSlit",
+              "alpha": 0,
+              "glowAlpha": 0,
+              "openAmount": 0
+            },
+            "layer": "effect"
+          },
+          {
+            "id": "table-shadow-front-2",
+            "rect": {
+              "x": 430,
+              "y": 410,
+              "width": 240,
+              "height": 24
+            },
+            "visual": {
+              "type": "tableFrontShadow",
+              "alpha": 1
+            },
+            "layer": "foreground"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "pull-first-card",
+        "spaceId": "library-floor",
+        "triggerId": "card-1",
+        "duration": 1.8,
+        "startMessage": "你抽出第一张卡片。卡面没有字，只有被压出的凹痕。",
+        "doneMessage": "远处一整排书脊同时向内凹下去，像被看不见的手按了一下。",
+        "changes": [
+          {
+            "type": "move",
+            "entityId": "card-1",
+            "to": {
+              "x": 458,
+              "y": 214,
+              "width": 18,
+              "height": 64,
+              "rotation": -8
+            },
+            "delay": 0,
+            "duration": 0.9,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "card-1",
+            "to": {
+              "glowAlpha": 0.22,
+              "alpha": 1,
+              "density": 0.22
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "shelf-row",
+            "to": {
+              "openAmount": 1,
+              "density": 1
+            },
+            "delay": 0.35,
+            "duration": 0.95
+          },
+          {
+            "type": "setFlag",
+            "flag": "first_card_pulled",
+            "at": 0.2
+          },
+          {
+            "type": "message",
+            "message": "那些凹痕像目录，又像审问留下的压印。",
+            "at": 1.15
+          }
+        ]
+      },
+      {
+        "id": "pull-second-card",
+        "spaceId": "library-floor",
+        "triggerId": "card-2",
+        "requiresBeatId": "pull-first-card",
+        "duration": 2.1,
+        "startMessage": "你再抽出第二张卡片。",
+        "doneMessage": "桌面的木纹重新排列，像一张楼层平面图，但每个房间都没有门。",
+        "changes": [
+          {
+            "type": "move",
+            "entityId": "card-2",
+            "to": {
+              "x": 548,
+              "y": 212,
+              "width": 18,
+              "height": 62,
+              "rotation": 7
+            },
+            "delay": 0,
+            "duration": 0.8,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "card-2",
+            "to": {
+              "glowAlpha": 0.24,
+              "alpha": 1,
+              "density": 0.95
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "table",
+            "to": {
+              "openAmount": 1,
+              "density": 1
+            },
+            "delay": 0.3,
+            "duration": 1.4
+          },
+          {
+            "type": "setFlag",
+            "flag": "second_card_pulled",
+            "at": 0.25
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "floor-plan-space",
+            "message": "木纹已经不像木纹了。",
+            "at": 1.7
+          }
+        ]
+      },
+      {
+        "id": "box-closes",
+        "spaceId": "floor-plan-space",
+        "triggerId": "card-box-2",
+        "requiresBeatId": "pull-second-card",
+        "duration": 2.3,
+        "startMessage": "卡盒忽然自己合上。",
+        "doneMessage": "桌子下方传来翻书声，像有人在地板里面查你。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "card-box-2",
+            "to": {
+              "openAmount": 0
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "closed-card-lid-2",
+            "to": {
+              "alpha": 1
+            },
+            "delay": 0.15,
+            "duration": 0.55
+          },
+          {
+            "type": "visual",
+            "entityId": "card-1-spent",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.05,
+            "duration": 0.4
+          },
+          {
+            "type": "visual",
+            "entityId": "card-2-live",
+            "to": {
+              "alpha": 0
+            },
+            "delay": 0.05,
+            "duration": 0.4
+          },
+          {
+            "type": "visual",
+            "entityId": "under-table-slit-2",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.28,
+              "openAmount": 1
+            },
+            "delay": 0.75,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "box_closed",
+            "at": 0.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "floor_searching",
+            "at": 0.95
+          },
+          {
+            "type": "message",
+            "message": "翻页声在木地板下面，一页页对照你。",
+            "at": 1.35
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-judgment-library-index-cards-extension\",\n  visualDrawers: {\n    libraryWall: ({ ctx, rect, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#d8dde2\", 1);\n      const bands = 6;\n      for (let i = 0; i < bands; i += 1) {\n        const y = rect.y + rect.height * (i / bands);\n        helpers.line(ctx, rect.x, y, rect.x + rect.width, y, \"#c8ced6\", 1, 0.35);\n      }\n      const pulse = 0.03 + 0.02 * Math.sin(time * 0.5);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.08, width: rect.width, height: rect.height * 0.82 }, \"#eef1f4\", pulse);\n      return true;\n    },\n    lowShelf: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#8a664d\", 1);\n      helpers.strokeRect(ctx, rect, \"#5c4332\", 2);\n      const topH = rect.height * 0.14;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: topH }, \"#9c7658\", 1);\n      const books = 10;\n      for (let i = 0; i < books; i += 1) {\n        const bx = rect.x + 8 + i * ((rect.width - 16) / books);\n        const bw = (rect.width - 28) / books;\n        const bh = rect.height * (0.46 + (i % 3) * 0.06);\n        const by = rect.y + rect.height - bh - 10;\n        const colors = [\"#b47e6b\", \"#6d7e8c\", \"#8c9a73\", \"#d0b180\"];\n        helpers.fillRect(ctx, { x: bx, y: by, width: bw, height: bh }, colors[i % colors.length], 1);\n        helpers.line(ctx, bx + bw * 0.55, by + 3, bx + bw * 0.55, by + bh - 3, \"#f3eadf\", 1, 0.4);\n      }\n      return true;\n    },\n    shelfRow: ({ ctx, rect, visual, helpers, flags, time }) => {\n      helpers.fillRect(ctx, rect, \"#6f7f72\", 0.22);\n      const press = visual.openAmount || 0;\n      const active = flags.first_card_pulled ? 1 : 0;\n      const wave = active ? Math.sin(time * 12) * 0.5 + 0.5 : 0;\n      const count = 18;\n      const gap = 4;\n      const bw = (rect.width - gap * (count - 1)) / count;\n      for (let i = 0; i < count; i += 1) {\n        const bx = rect.x + i * (bw + gap);\n        const baseInset = press * (6 + (i % 4)) * (0.72 + wave * 0.28);\n        const h = rect.height * (0.72 + ((i + 1) % 3) * 0.08);\n        const by = rect.y + rect.height - h;\n        const colorSet = [\"#8e6f5c\", \"#7888a1\", \"#a89a6f\", \"#6e7d6c\", \"#9b7f90\"];\n        helpers.fillRect(ctx, { x: bx + baseInset, y: by, width: bw - baseInset, height: h }, colorSet[i % colorSet.length], 1);\n        helpers.line(ctx, bx + baseInset + 2, by + 4, bx + bw - 2, by + 4, \"#f1e7da\", 1, 0.22);\n      }\n      helpers.line(ctx, rect.x, rect.y + rect.height, rect.x + rect.width, rect.y + rect.height, \"#4f5b50\", 3, 0.7);\n      return true;\n    },\n    indexTable: ({ ctx, rect, visual, helpers, flags, time }) => {\n      helpers.fillRect(ctx, rect, \"#7a5b45\", 1);\n      const plan = visual.openAmount || 0;\n      const plankCount = 7;\n      for (let i = 0; i < plankCount; i += 1) {\n        const y = rect.y + 8 + i * ((rect.height - 16) / plankCount);\n        const wobble = 2 * Math.sin(time * 0.4 + i);\n        helpers.line(ctx, rect.x + 10, y + wobble, rect.x + rect.width - 10, y - wobble, \"#5e4435\", 2, 0.42);\n      }\n      const veinCount = 9;\n      for (let i = 0; i < veinCount; i += 1) {\n        const x = rect.x + rect.width * ((i + 1) / (veinCount + 1));\n        const drift = flags.second_card_pulled ? Math.sin(time * 1.2 + i) * 3 : 0;\n        const targetX = rect.x + 20 + (i % 3) * (rect.width * 0.28) + (Math.floor(i / 3) * 12);\n        const mixX = x * (1 - plan) + targetX * plan + drift * plan;\n        helpers.line(ctx, mixX, rect.y + 10, mixX + (i % 2 === 0 ? 10 : -8), rect.y + rect.height - 12, \"#614635\", 1, 0.52);\n      }\n      if (plan > 0.02) {\n        const rooms = [\n          { x: 0.1, y: 0.12, w: 0.24, h: 0.22 },\n          { x: 0.39, y: 0.11, w: 0.22, h: 0.18 },\n          { x: 0.66, y: 0.12, w: 0.2, h: 0.22 },\n          { x: 0.14, y: 0.46, w: 0.2, h: 0.2 },\n          { x: 0.42, y: 0.42, w: 0.18, h: 0.24 },\n          { x: 0.67, y: 0.45, w: 0.17, h: 0.19 }\n        ];\n        for (let i = 0; i < rooms.length; i += 1) {\n          const r = rooms[i];\n          const rr = {\n            x: rect.x + rect.width * r.x,\n            y: rect.y + rect.height * r.y,\n            width: rect.width * r.w,\n            height: rect.height * r.h\n          };\n          helpers.strokeRect(ctx, rr, \"#d8c7a8\", 1 + plan, 1);\n        }\n        const hallY = rect.y + rect.height * 0.36;\n        helpers.line(ctx, rect.x + rect.width * 0.08, hallY, rect.x + rect.width * 0.9, hallY, \"#d8c7a8\", 2, 0.65 * plan);\n        helpers.line(ctx, rect.x + rect.width * 0.36, rect.y + rect.height * 0.1, rect.x + rect.width * 0.36, rect.y + rect.height * 0.8, \"#d8c7a8\", 2, 0.6 * plan);\n        helpers.line(ctx, rect.x + rect.width * 0.63, rect.y + rect.height * 0.12, rect.x + rect.width * 0.63, rect.y + rect.height * 0.78, \"#d8c7a8\", 2, 0.6 * plan);\n      }\n      helpers.fillRect(ctx, { x: rect.x - 8, y: rect.y + rect.height - 8, width: 16, height: 8 }, \"#624836\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width - 8, y: rect.y + rect.height - 8, width: 16, height: 8 }, \"#624836\", 1);\n      return true;\n    },\n    cardBox: ({ ctx, rect, visual, helpers }) => {\n      const open = visual.openAmount || 0;\n      helpers.fillRect(ctx, rect, \"#8d694d\", 1);\n      helpers.strokeRect(ctx, rect, \"#5b4332\", 2);\n      const mouthH = rect.height * (0.18 + open * 0.28);\n      helpers.fillRect(ctx, { x: rect.x + 8, y: rect.y + 8, width: rect.width - 16, height: mouthH }, \"#2a221d\", 0.9);\n      helpers.line(ctx, rect.x + 10, rect.y + rect.height * 0.72, rect.x + rect.width - 10, rect.y + rect.height * 0.72, \"#b78e6a\", 2, 0.5);\n      return true;\n    },\n    indexCard: ({ ctx, rect, visual, helpers, time }) => {\n      helpers.fillRect(ctx, rect, \"#e6ddc8\", visual.alpha == null ? 1 : visual.alpha);\n      helpers.strokeRect(ctx, rect, \"#9f927f\", 1);\n      const dents = 7;\n      const density = visual.density || 0;\n      for (let i = 0; i < dents; i += 1) {\n        const y = rect.y + 10 + i * ((rect.height - 20) / (dents - 1));\n        const len = rect.width * (0.62 + ((i + 1) % 3) * 0.08);\n        const x1 = rect.x + 3;\n        const x2 = x1 + len;\n        helpers.line(ctx, x1, y, x2, y, \"#b2a691\", 1, 0.4 + density * 0.3);\n        helpers.line(ctx, x1, y + 1, x2, y + 1, \"#f4eedf\", 1, 0.18);\n      }\n      const glow = visual.glowAlpha || 0;\n      if (glow > 0.01) {\n        const pulse = glow * (0.75 + 0.25 * Math.sin(time * 5));\n        helpers.strokeRect(ctx, { x: rect.x - 1, y: rect.y - 1, width: rect.width + 2, height: rect.height + 2 }, \"#f2e6b8\", 2 * pulse + 0.5);\n      }\n      return true;\n    },\n    boxLid: ({ ctx, rect, visual, helpers }) => {\n      if ((visual.alpha || 0) <= 0.001) return true;\n      helpers.fillRect(ctx, rect, \"#7f5f47\", visual.alpha);\n      helpers.strokeRect(ctx, rect, \"#5b4332\", 2);\n      return true;\n    },\n    floorSlit: ({ ctx, rect, visual, helpers, flags, time }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0.001) return true;\n      const pulse = flags.floor_searching ? 0.5 + 0.5 * Math.sin(time * 16) : 0.2;\n      helpers.fillRect(ctx, rect, \"#1e1713\", a);\n      const pages = 8;\n      for (let i = 0; i < pages; i += 1) {\n        const px = rect.x + 10 + i * ((rect.width - 20) / pages) + Math.sin(time * 7 + i) * 2 * pulse;\n        const py = rect.y + rect.height * 0.2 + (i % 2) * 3;\n        helpers.line(ctx, px, py, px + 10, py + 5, \"#d8cfbe\", 2, a * (0.3 + pulse * 0.4));\n      }\n      const glow = visual.glowAlpha || 0;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y - 1, width: rect.width, height: 2 }, \"#cab89a\", glow * pulse);\n      return true;\n    },\n    tableFrontShadow: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#231a16\", visual.alpha == null ? 1 : visual.alpha * 0.6);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

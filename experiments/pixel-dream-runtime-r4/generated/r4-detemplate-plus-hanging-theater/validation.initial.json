@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "rear-wall uses unsupported visual type theaterWall; canvas backend will fall back to a rectangle",
+    "seat-wave uses unsupported visual type seatWave; canvas backend will fall back to a rectangle",
+    "stage-platform uses unsupported visual type stageFloor; canvas backend will fall back to a rectangle",
+    "curtain-portal uses unsupported visual type curtainPortal; canvas backend will fall back to a rectangle",
+    "curtain-threshold uses unsupported visual type thresholdGlow; canvas backend will fall back to a rectangle",
+    "birdcage uses unsupported visual type birdcageWithKey; canvas backend will fall back to a rectangle",
+    "paper-lantern-line uses unsupported visual type lanternLine; canvas backend will fall back to a rectangle",
+    "proscenium-left uses unsupported visual type sideMask; canvas backend will fall back to a rectangle",
+    "proscenium-right uses unsupported visual type sideMask; canvas backend will fall back to a rectangle",
+    "top-rigging uses unsupported visual type riggingTop; canvas backend will fall back to a rectangle",
+    "timeline enter-corridor has events but no visible or physical track",
+    "corridor-shell uses unsupported visual type chairCorridor; canvas backend will fall back to a rectangle",
+    "corridor-floor uses unsupported visual type corridorFloor; canvas backend will fall back to a rectangle",
+    "corridor-glow uses unsupported visual type corridorGlow; canvas backend will fall back to a rectangle",
+    "corridor-closure uses unsupported visual type endShadow; canvas backend will fall back to a rectangle",
+    "corridor-top uses unsupported visual type riggingTop; canvas backend will fall back to a rectangle"
+  ]
+}

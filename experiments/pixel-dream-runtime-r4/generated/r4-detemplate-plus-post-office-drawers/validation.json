@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "warnings": [
+    "po-back-wall uses unsupported visual type postOfficeWall; canvas backend will fall back to a rectangle",
+    "po-counter uses unsupported visual type counterBlock; canvas backend will fall back to a rectangle",
+    "po-drawer-wall uses unsupported visual type drawerWall; canvas backend will fall back to a rectangle",
+    "po-name-drawer uses unsupported visual type magicDrawerStreet; canvas backend will fall back to a rectangle",
+    "po-drawer-pull uses unsupported visual type drawerPullRope; canvas backend will fall back to a rectangle",
+    "po-foreground-counter-edge uses unsupported visual type counterTopEdge; canvas backend will fall back to a rectangle",
+    "po-name-plaque uses unsupported visual type namePlaqueSelf; canvas backend will fall back to a rectangle",
+    "kitchen-room uses unsupported visual type kitchenRoom; canvas backend will fall back to a rectangle",
+    "kitchen-table uses unsupported visual type kitchenTable; canvas backend will fall back to a rectangle",
+    "blank-letter uses unsupported visual type blankLetter; canvas backend will fall back to a rectangle",
+    "kitchen-window-far uses unsupported visual type kitchenWindowGlow; canvas backend will fall back to a rectangle",
+    "table-front-edge uses unsupported visual type tableEdge; canvas backend will fall back to a rectangle"
+  ]
+}

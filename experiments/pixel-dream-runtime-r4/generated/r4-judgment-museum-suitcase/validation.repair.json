@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "hall-back-wall uses unsupported visual type museumWall; canvas backend will fall back to a rectangle",
+    "hall-floor-reflection uses unsupported visual type museumFloor; canvas backend will fall back to a rectangle",
+    "case-1 uses unsupported visual type glassCase; canvas backend will fall back to a rectangle",
+    "case-1-suitcase uses unsupported visual type suitcaseBrown; canvas backend will fall back to a rectangle",
+    "case-1-card uses unsupported visual type blankCard; canvas backend will fall back to a rectangle",
+    "case-2 uses unsupported visual type glassCase; canvas backend will fall back to a rectangle",
+    "case-2-suitcase uses unsupported visual type suitcaseGray; canvas backend will fall back to a rectangle",
+    "case-2-card uses unsupported visual type blankCard; canvas backend will fall back to a rectangle",
+    "case-3 uses unsupported visual type glassCase; canvas backend will fall back to a rectangle",
+    "black-suitcase uses unsupported visual type breathingSuitcase; canvas backend will fall back to a rectangle",
+    "blank-card uses unsupported visual type blankCard; canvas backend will fall back to a rectangle",
+    "display-glass uses unsupported visual type reflectiveMuseumGlass; canvas backend will fall back to a rectangle",
+    "ceiling-lights uses unsupported visual type ceilingLights; canvas backend will fall back to a rectangle",
+    "light-pull-cord uses unsupported visual type lightPullCord; canvas backend will fall back to a rectangle",
+    "far-door uses unsupported visual type closedMuseumDoor; canvas backend will fall back to a rectangle",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

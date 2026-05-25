@@ -1,0 +1,441 @@
+{
+  "dreamScript": {
+    "id": "r4-detemplate-plus-clinic-radio",
+    "title": "小诊所里的旧收音机",
+    "initialMessage": "一间很小的诊所，静得像没人呼吸。墙上没有挂号牌，只有一台旧收音机。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "clinic-room",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1c2430",
+            "highlight": "#64748b"
+          }
+        },
+        "entities": [
+          {
+            "id": "clinic-back-wall",
+            "rect": {
+              "x": 40,
+              "y": 70,
+              "width": 1160,
+              "height": 330
+            },
+            "visual": {
+              "type": "clinicWall",
+              "alpha": 1,
+              "bulge": 0,
+              "ear": 0
+            },
+            "layer": "world"
+          },
+          {
+            "id": "clinic-floor-strip",
+            "rect": {
+              "x": 40,
+              "y": 398,
+              "width": 1160,
+              "height": 50
+            },
+            "visual": {
+              "type": "floorStrip",
+              "alpha": 1
+            },
+            "layer": "world"
+          },
+          {
+            "id": "radio-table",
+            "rect": {
+              "x": 760,
+              "y": 330,
+              "width": 170,
+              "height": 72
+            },
+            "visual": {
+              "type": "radioTable",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "old-radio",
+            "rect": {
+              "x": 788,
+              "y": 248,
+              "width": 130,
+              "height": 82
+            },
+            "visual": {
+              "type": "oldRadio",
+              "alpha": 1,
+              "dialStep": 0,
+              "glowAlpha": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "waiting-bench",
+            "rect": {
+              "x": 190,
+              "y": 312,
+              "width": 270,
+              "height": 88
+            },
+            "visual": {
+              "type": "waitingBench",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world"
+          },
+          {
+            "id": "shadow-patient",
+            "rect": {
+              "x": 220,
+              "y": 238,
+              "width": 180,
+              "height": 162
+            },
+            "visual": {
+              "type": "shadowPatient",
+              "alpha": 1,
+              "pose": 0,
+              "driftX": 0,
+              "driftY": 0
+            },
+            "layer": "actor"
+          },
+          {
+            "id": "wallpaper-bulge-zone",
+            "rect": {
+              "x": 905,
+              "y": 142,
+              "width": 190,
+              "height": 172
+            },
+            "visual": {
+              "type": "wallBulge",
+              "alpha": 1,
+              "bulge": 0,
+              "ear": 0,
+              "glowAlpha": 0
+            },
+            "layer": "world"
+          },
+          {
+            "id": "ceiling-light",
+            "rect": {
+              "x": 520,
+              "y": 92,
+              "width": 150,
+              "height": 58
+            },
+            "visual": {
+              "type": "ceilingLight",
+              "alpha": 1,
+              "glowAlpha": 0.2
+            },
+            "layer": "effect"
+          },
+          {
+            "id": "foreground-vignette-left",
+            "rect": {
+              "x": 40,
+              "y": 70,
+              "width": 30,
+              "height": 330
+            },
+            "visual": {
+              "type": "edgeMask",
+              "alpha": 0.5
+            },
+            "layer": "foreground"
+          },
+          {
+            "id": "foreground-vignette-right",
+            "rect": {
+              "x": 1170,
+              "y": 70,
+              "width": 30,
+              "height": 330
+            },
+            "visual": {
+              "type": "edgeMask",
+              "alpha": 0.5
+            },
+            "layer": "foreground"
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "radio-step-1",
+        "spaceId": "clinic-room",
+        "triggerId": "old-radio",
+        "duration": 1.6,
+        "startMessage": "收音机没有声音，旋钮却自己慢慢转了一格。",
+        "doneMessage": "候诊椅上的影子换了个坐姿。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "old-radio",
+            "to": {
+              "dialStep": 1,
+              "glowAlpha": 0.25
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow-patient",
+            "to": {
+              "pose": 1,
+              "driftX": 6,
+              "driftY": -2
+            },
+            "delay": 0.45,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "ceiling-light",
+            "to": {
+              "glowAlpha": 0.28
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "radio_step_1_done",
+            "at": 1.2
+          },
+          {
+            "type": "message",
+            "message": "明明没有播音，房间却像听见了什么。",
+            "at": 1.25
+          }
+        ]
+      },
+      {
+        "id": "radio-step-2",
+        "spaceId": "clinic-room",
+        "triggerId": "old-radio",
+        "requiresBeatId": "radio-step-1",
+        "duration": 1.7,
+        "startMessage": "旋钮又自己转了一格。",
+        "doneMessage": "那团影子又换了姿势，像在等很久。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "old-radio",
+            "to": {
+              "dialStep": 2,
+              "glowAlpha": 0.32
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow-patient",
+            "to": {
+              "pose": 2,
+              "driftX": -5,
+              "driftY": 1
+            },
+            "delay": 0.45,
+            "duration": 0.85
+          },
+          {
+            "type": "visual",
+            "entityId": "ceiling-light",
+            "to": {
+              "glowAlpha": 0.22
+            },
+            "delay": 0.3,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "radio_step_2_done",
+            "at": 1.25
+          },
+          {
+            "type": "message",
+            "message": "候诊椅没有响，只有坐姿在变。",
+            "at": 1.3
+          }
+        ]
+      },
+      {
+        "id": "radio-step-3",
+        "spaceId": "clinic-room",
+        "triggerId": "old-radio",
+        "requiresBeatId": "radio-step-2",
+        "duration": 1.8,
+        "startMessage": "第三格。旋钮像被一只看不见的手捏着。",
+        "doneMessage": "影子坐直了，像忽然在听你。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "old-radio",
+            "to": {
+              "dialStep": 3,
+              "glowAlpha": 0.38
+            },
+            "delay": 0,
+            "duration": 1.25
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow-patient",
+            "to": {
+              "pose": 3,
+              "driftX": 0,
+              "driftY": -4
+            },
+            "delay": 0.5,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "ceiling-light",
+            "to": {
+              "glowAlpha": 0.3
+            },
+            "delay": 0.2,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "radio_step_3_done",
+            "at": 1.3
+          },
+          {
+            "type": "message",
+            "message": "你说不清是在看收音机，还是被什么东西听着。",
+            "at": 1.38
+          }
+        ]
+      },
+      {
+        "id": "wallpaper-listens",
+        "spaceId": "clinic-room",
+        "triggerId": "old-radio",
+        "requiresBeatId": "radio-step-3",
+        "duration": 2.4,
+        "startMessage": "最后一格转过去，收音机背后的墙纸忽然鼓了起来。",
+        "doneMessage": "像有人贴在墙里面，把耳朵轻轻压向你。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "old-radio",
+            "to": {
+              "dialStep": 4,
+              "glowAlpha": 0.45
+            },
+            "delay": 0,
+            "duration": 1
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow-patient",
+            "to": {
+              "pose": 4,
+              "driftX": 3,
+              "driftY": 0
+            },
+            "delay": 0.2,
+            "duration": 1
+          },
+          {
+            "type": "visual",
+            "entityId": "wallpaper-bulge-zone",
+            "to": {
+              "bulge": 1,
+              "ear": 1,
+              "glowAlpha": 0.18
+            },
+            "delay": 0.5,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "clinic-back-wall",
+            "to": {
+              "bulge": 0.45,
+              "ear": 0.6
+            },
+            "delay": 0.5,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "ceiling-light",
+            "to": {
+              "glowAlpha": 0.12
+            },
+            "delay": 0.6,
+            "duration": 1.3
+          },
+          {
+            "type": "setFlag",
+            "flag": "wallpaper_listening",
+            "at": 1.9
+          },
+          {
+            "type": "message",
+            "message": "墙里的人没有出来，只把耳朵贴得更近。",
+            "at": 2
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-detemplate-plus-clinic-radio-extension\",\n  visualDrawers: {\n    clinicWall: ({ ctx, rect, visual, helpers }) => {\n      const x = rect.x, y = rect.y, w = rect.width, h = rect.height;\n      helpers.fillRect(ctx, rect, \"#a8a29e\", visual.alpha ?? 1);\n      const stripes = 8;\n      for (let i = 0; i < stripes; i++) {\n        const sx = x + (w / stripes) * i;\n        helpers.line(ctx, sx, y, sx, y + h, i % 2 === 0 ? \"#bdb7b1\" : \"#9f988f\", 2, 0.22);\n      }\n      for (let i = 1; i < 6; i++) {\n        const yy = y + h * (i / 6);\n        helpers.line(ctx, x, yy, x + w, yy, \"#8d877f\", 1, 0.08);\n      }\n      const bulge = visual.bulge ?? 0;\n      const ear = visual.ear ?? 0;\n      if (bulge > 0.01) {\n        const bx = x + w * 0.84;\n        const by = y + h * 0.42;\n        const bw = w * 0.16;\n        const bh = h * 0.34;\n        helpers.fillCircle(ctx, bx, by + bh * 0.18, bw * (0.34 + bulge * 0.08), \"#c8c1ba\", 0.08 + bulge * 0.08);\n        helpers.fillCircle(ctx, bx + bw * 0.16, by + bh * 0.4, bw * (0.28 + bulge * 0.06), \"#d3ccc5\", 0.07 + bulge * 0.06);\n        if (ear > 0.01) {\n          helpers.fillCircle(ctx, bx + bw * 0.11, by + bh * 0.45, bw * 0.18, \"#8f776d\", ear * 0.18);\n        }\n      }\n      return true;\n    },\n    floorStrip: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#5b504b\", visual.alpha ?? 1);\n      const boards = 10;\n      for (let i = 0; i <= boards; i++) {\n        const xx = rect.x + (rect.width / boards) * i;\n        helpers.line(ctx, xx, rect.y, xx, rect.y + rect.height, \"#3f3633\", 1, 0.3);\n      }\n      helpers.line(ctx, rect.x, rect.y + 4, rect.x + rect.width, rect.y + 4, \"#8b7e78\", 2, 0.25);\n      return true;\n    },\n    radioTable: ({ ctx, rect, helpers }) => {\n      const top = { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.16 };\n      helpers.fillRect(ctx, top, \"#6b4f3f\", 1);\n      helpers.strokeRect(ctx, top, \"#3e2b22\", 2);\n      const legW = rect.width * 0.12;\n      const leftLeg = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.16, width: legW, height: rect.height * 0.84 };\n      const rightLeg = { x: rect.x + rect.width * 0.76, y: rect.y + rect.height * 0.16, width: legW, height: rect.height * 0.84 };\n      helpers.fillRect(ctx, leftLeg, \"#4b3429\", 1);\n      helpers.fillRect(ctx, rightLeg, \"#4b3429\", 1);\n      return true;\n    },\n    oldRadio: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const x = rect.x, y = rect.y, w = rect.width, h = rect.height;\n      const pulse = 0.5 + 0.5 * Math.sin(time * 1.3);\n      helpers.fillRect(ctx, rect, \"#5b4638\", visual.alpha ?? 1);\n      helpers.strokeRect(ctx, rect, \"#2b211c\", 3);\n      const grill = { x: x + w * 0.08, y: y + h * 0.18, width: w * 0.5, height: h * 0.58 };\n      helpers.fillRect(ctx, grill, \"#7b6858\", 1);\n      for (let i = 0; i < 7; i++) {\n        const gy = grill.y + grill.height * (i / 6);\n        helpers.line(ctx, grill.x + 3, gy, grill.x + grill.width - 3, gy, \"#43342c\", 1, 0.5);\n      }\n      const panel = { x: x + w * 0.63, y: y + h * 0.16, width: w * 0.25, height: h * 0.62 };\n      helpers.fillRect(ctx, panel, \"#2f3e4d\", 1);\n      helpers.strokeRect(ctx, panel, \"#aab4bf\", 1);\n      const knobCx = x + w * 0.79;\n      const knobCy = y + h * 0.78;\n      helpers.fillCircle(ctx, knobCx, knobCy, w * 0.09, \"#d1b37b\", 1);\n      helpers.fillCircle(ctx, knobCx, knobCy, w * 0.05, \"#7c5f35\", 1);\n      const step = visual.dialStep ?? 0;\n      const angle = -1.0 + step * 0.55 + (flags.wallpaper_listening ? 0.08 * Math.sin(time * 6) : 0);\n      const rx = knobCx + Math.cos(angle) * w * 0.065;\n      const ry = knobCy + Math.sin(angle) * w * 0.065;\n      helpers.line(ctx, knobCx, knobCy, rx, ry, \"#2c241c\", 3, 1);\n      const glow = visual.glowAlpha ?? 0;\n      helpers.fillCircle(ctx, panel.x + panel.width * 0.32, panel.y + panel.height * 0.35, w * 0.03, \"#a6e3ff\", glow * (0.6 + pulse * 0.4));\n      return true;\n    },\n    waitingBench: ({ ctx, rect, helpers }) => {\n      const seat = { x: rect.x, y: rect.y + rect.height * 0.34, width: rect.width, height: rect.height * 0.18 };\n      const back = { x: rect.x + rect.width * 0.04, y: rect.y + rect.height * 0.06, width: rect.width * 0.92, height: rect.height * 0.26 };\n      helpers.fillRect(ctx, back, \"#6f7c86\", 1);\n      helpers.fillRect(ctx, seat, \"#7f8c96\", 1);\n      helpers.strokeRect(ctx, back, \"#45515a\", 2);\n      helpers.strokeRect(ctx, seat, \"#45515a\", 2);\n      for (let i = 0; i < 4; i++) {\n        const lx = rect.x + rect.width * (0.1 + i * 0.24);\n        helpers.line(ctx, lx, rect.y + rect.height * 0.52, lx, rect.y + rect.height, \"#40484f\", 4, 1);\n      }\n      return true;\n    },\n    shadowPatient: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const pose = Math.round(visual.pose ?? 0);\n      const dx = visual.driftX ?? 0;\n      const dy = visual.driftY ?? 0;\n      const x = rect.x + dx;\n      const y = rect.y + dy;\n      const w = rect.width;\n      const h = rect.height;\n      const sway = flags.wallpaper_listening ? Math.sin(time * 2.4) * 2 : Math.sin(time * 1.2) * 1;\n      const color = \"#0b0f16\";\n      const alpha = 0.58;\n      let headX = x + w * 0.5;\n      let headY = y + h * 0.2;\n      let bodyTopX = x + w * 0.5;\n      let bodyTopY = y + h * 0.34;\n      let hipX = x + w * 0.52;\n      let hipY = y + h * 0.66;\n      let knee1X = x + w * 0.42;\n      let knee1Y = y + h * 0.86;\n      let knee2X = x + w * 0.63;\n      let knee2Y = y + h * 0.84;\n      let arm1X = x + w * 0.35;\n      let arm1Y = y + h * 0.52;\n      let arm2X = x + w * 0.66;\n      let arm2Y = y + h * 0.55;\n      if (pose === 1) {\n        headX = x + w * 0.46; headY = y + h * 0.2;\n        bodyTopX = x + w * 0.47; hipX = x + w * 0.48;\n        knee1X = x + w * 0.36; knee2X = x + w * 0.58;\n        arm1X = x + w * 0.28; arm2X = x + w * 0.55;\n      } else if (pose === 2) {\n        headX = x + w * 0.56; headY = y + h * 0.19;\n        bodyTopX = x + w * 0.54; hipX = x + w * 0.56;\n        knee1X = x + w * 0.46; knee2X = x + w * 0.68;\n        arm1X = x + w * 0.43; arm2X = x + w * 0.72;\n      } else if (pose === 3) {\n        headX = x + w * 0.5; headY = y + h * 0.16;\n        bodyTopX = x + w * 0.5; hipX = x + w * 0.51;\n        knee1X = x + w * 0.44; knee2X = x + w * 0.59;\n        arm1X = x + w * 0.38; arm2X = x + w * 0.62;\n        arm1Y = y + h * 0.5; arm2Y = y + h * 0.5;\n      } else if (pose === 4) {\n        headX = x + w * 0.53; headY = y + h * 0.18;\n        bodyTopX = x + w * 0.55; hipX = x + w * 0.57;\n        knee1X = x + w * 0.47; knee2X = x + w * 0.66;\n        arm1X = x + w * 0.46; arm2X = x + w * 0.74;\n      }\n      helpers.fillCircle(ctx, headX + sway, headY, w * 0.09, color, alpha);\n      helpers.line(ctx, bodyTopX + sway, bodyTopY, hipX + sway, hipY, color, 12, alpha);\n      helpers.line(ctx, bodyTopX + sway, bodyTopY + h * 0.05, arm1X + sway, arm1Y, color, 9, alpha);\n      helpers.line(ctx, bodyTopX + sway, bodyTopY + h * 0.04, arm2X + sway, arm2Y, color, 9, alpha);\n      helpers.line(ctx, hipX + sway, hipY, knee1X + sway, knee1Y, color, 10, alpha);\n      helpers.line(ctx, hipX + sway, hipY, knee2X + sway, knee2Y, color, 10, alpha);\n      helpers.fillCircle(ctx, x + w * 0.5, y + h * 0.95, w * 0.18, \"#000000\", 0.12);\n      return true;\n    },\n    wallBulge: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const x = rect.x, y = rect.y, w = rect.width, h = rect.height;\n      const bulge = visual.bulge ?? 0;\n      if (bulge <= 0.001) {\n        return true;\n      }\n      const breathe = flags.wallpaper_listening ? 0.04 * Math.sin(time * 2.1) : 0;\n      helpers.fillCircle(ctx, x + w * 0.56, y + h * 0.48, w * (0.22 + bulge * 0.06 + breathe), \"#d8d0c7\", 0.18 + bulge * 0.2);\n      helpers.fillCircle(ctx, x + w * 0.66, y + h * 0.42, w * (0.16 + bulge * 0.04), \"#cabfb5\", 0.14 + bulge * 0.16);\n      const ear = visual.ear ?? 0;\n      if (ear > 0.01) {\n        helpers.fillCircle(ctx, x + w * 0.69, y + h * 0.47, w * 0.085, \"#8e7468\", ear * 0.55);\n        helpers.fillCircle(ctx, x + w * 0.705, y + h * 0.47, w * 0.04, \"#6b544c\", ear * 0.45);\n        helpers.line(ctx, x + w * 0.66, y + h * 0.5, x + w * 0.73, y + h * 0.54, \"#7b6459\", 2, ear * 0.35);\n      }\n      return true;\n    },\n    ceilingLight: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const x = rect.x, y = rect.y, w = rect.width, h = rect.height;\n      helpers.line(ctx, x + w * 0.5, y - 18, x + w * 0.5, y + h * 0.15, \"#5f6770\", 2, 1);\n      const lamp = { x: x + w * 0.18, y: y + h * 0.15, width: w * 0.64, height: h * 0.28 };\n      helpers.fillRect(ctx, lamp, \"#d8dde2\", 0.85);\n      helpers.strokeRect(ctx, lamp, \"#7b8792\", 2);\n      const flickerBase = visual.glowAlpha ?? 0.2;\n      const flicker = flickerBase * (0.8 + 0.2 * Math.sin(time * 7 + (flags.wallpaper_listening ? 1.2 : 0)));\n      helpers.fillCircle(ctx, x + w * 0.5, y + h * 0.45, w * 0.38, \"#d8f1c9\", flicker * 0.28);\n      return true;\n    },\n    edgeMask: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#05070b\", visual.alpha ?? 0.5);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}
