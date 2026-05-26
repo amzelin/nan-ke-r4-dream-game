@@ -1,0 +1,475 @@
+{
+  "id": "r4-batch02-convenience-receipt-road-gpt55-pro",
+  "title": "凌晨便利店的小票路",
+  "initialMessage": "凌晨的便利店空着，收银台上只有小票打印机不停作响。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "convenience-store",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#111827",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#172033",
+          "highlight": "#64748b"
+        }
+      },
+      "entities": [
+        {
+          "id": "store-back-wall",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "storeBackWall",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.15
+        },
+        {
+          "id": "empty-shelf-left",
+          "rect": {
+            "x": 66,
+            "y": 180,
+            "width": 230,
+            "height": 220
+          },
+          "visual": {
+            "type": "emptyShelves",
+            "alpha": 0.72
+          },
+          "layer": "far",
+          "parallax": 0.55
+        },
+        {
+          "id": "empty-shelf-right",
+          "rect": {
+            "x": 702,
+            "y": 172,
+            "width": 170,
+            "height": 226
+          },
+          "visual": {
+            "type": "emptyShelves",
+            "alpha": 0.55
+          },
+          "layer": "far",
+          "parallax": 0.55
+        },
+        {
+          "id": "checkout-counter",
+          "rect": {
+            "x": 388,
+            "y": 334,
+            "width": 270,
+            "height": 114
+          },
+          "visual": {
+            "type": "checkoutCounter",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "receipt-printer",
+          "rect": {
+            "x": 500,
+            "y": 292,
+            "width": 92,
+            "height": 50
+          },
+          "visual": {
+            "type": "receiptPrinter",
+            "alpha": 1,
+            "chatter": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "hanging-receipt",
+          "rect": {
+            "x": 536,
+            "y": 328,
+            "width": 38,
+            "height": 108
+          },
+          "visual": {
+            "type": "hangingReceipt",
+            "alpha": 1,
+            "openAmount": 0.08,
+            "length": 1
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "receipt-road",
+          "rect": {
+            "x": 548,
+            "y": 420,
+            "width": 420,
+            "height": 26
+          },
+          "visual": {
+            "type": "receiptPaperRoad",
+            "alpha": 0,
+            "openAmount": 0,
+            "glowAlpha": 0.1
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "freezer-door",
+          "rect": {
+            "x": 940,
+            "y": 198,
+            "width": 210,
+            "height": 250
+          },
+          "visual": {
+            "type": "freezerDoorStreet",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.28
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "freezer-frost-light",
+          "rect": {
+            "x": 970,
+            "y": 224,
+            "width": 148,
+            "height": 190
+          },
+          "visual": {
+            "type": "freezerFrostLight",
+            "alpha": 1,
+            "glowAlpha": 0.55,
+            "flicker": 1
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "glass-edge-sheen",
+          "rect": {
+            "x": 932,
+            "y": 190,
+            "width": 226,
+            "height": 266
+          },
+          "visual": {
+            "type": "coolerForegroundEdges",
+            "alpha": 1
+          },
+          "layer": "foreground",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "freezer-night-street",
+      "playerStart": {
+        "x": 118,
+        "y": 382
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#050914",
+          "ground": "#101827",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#0b1220",
+          "highlight": "#e5e7eb"
+        }
+      },
+      "entities": [
+        {
+          "id": "street-depth",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "nightStreet",
+            "alpha": 1,
+            "glowAlpha": 0.6,
+            "density": 1
+          },
+          "layer": "background",
+          "parallax": 0.25
+        },
+        {
+          "id": "white-receipt-road-street",
+          "rect": {
+            "x": 42,
+            "y": 422,
+            "width": 1130,
+            "height": 26
+          },
+          "visual": {
+            "type": "receiptPaperRoad",
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.22
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "near-street-lamp",
+          "rect": {
+            "x": 278,
+            "y": 184,
+            "width": 76,
+            "height": 264
+          },
+          "visual": {
+            "type": "nearStreetLamp",
+            "alpha": 1,
+            "glowAlpha": 0.9
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "silent-shop-shadow",
+          "rect": {
+            "x": 18,
+            "y": 198,
+            "width": 190,
+            "height": 250
+          },
+          "visual": {
+            "type": "shopShadowFrame",
+            "alpha": 0.7
+          },
+          "layer": "foreground",
+          "parallax": 1.1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-receipt-becomes-road",
+      "spaceId": "convenience-store",
+      "triggerId": "receipt-printer",
+      "duration": 1.7,
+      "startMessage": "打印机吐出的不是商品名，是你刚走过的街道。",
+      "doneMessage": "纸带落到地上，铺成一条窄窄的白路。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "receipt_unfurling",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging-receipt",
+          "to": {
+            "openAmount": 1,
+            "length": 1.8,
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "receipt-road",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.34
+          },
+          "delay": 0.3,
+          "duration": 1.1
+        },
+        {
+          "type": "enableBody",
+          "entityId": "receipt-road",
+          "at": 1.05
+        },
+        {
+          "type": "message",
+          "message": "白纸上细小的黑线像路口、斑马线和你身后的街灯。",
+          "at": 1.25
+        }
+      ]
+    },
+    {
+      "id": "beat-freezer-opens-to-street",
+      "spaceId": "convenience-store",
+      "triggerId": "freezer-door",
+      "requiresBeatId": "beat-receipt-becomes-road",
+      "duration": 1.8,
+      "startMessage": "冰柜门里的路灯忽明忽暗。",
+      "doneMessage": "门自己开了，冷气后面是一条空荡荡的夜街。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "freezer_opening",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "freezer-door",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.85
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "freezer-frost-light",
+          "to": {
+            "alpha": 0.28,
+            "glowAlpha": 0.9,
+            "flicker": 0.2
+          },
+          "delay": 0.2,
+          "duration": 0.9
+        },
+        {
+          "type": "disableBody",
+          "entityId": "freezer-door",
+          "at": 1.05
+        },
+        {
+          "type": "setFlag",
+          "flag": "street_lights_start",
+          "at": 1.1
+        },
+        {
+          "type": "message",
+          "message": "一盏、又一盏，路灯往远处亮起来。",
+          "at": 1.25
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "freezer-night-street",
+          "message": "你走进冰柜里的夜街，便利店的嗡鸣留在身后。",
+          "at": 1.55
+        }
+      ]
+    },
+    {
+      "id": "beat-night-street-lamps-recede",
+      "spaceId": "freezer-night-street",
+      "triggerId": "near-street-lamp",
+      "duration": 3,
+      "startMessage": "最近的路灯在纸路旁嗡嗡亮着。",
+      "doneMessage": "空街没有尽头，只有路灯一盏一盏向远处醒来。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "street_lights_continue",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "near-street-lamp",
+          "to": {
+            "glowAlpha": 1.25,
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "street-depth",
+          "to": {
+            "glowAlpha": 1,
+            "density": 1.25
+          },
+          "delay": 0.2,
+          "duration": 2.2
+        },
+        {
+          "type": "visual",
+          "entityId": "white-receipt-road-street",
+          "to": {
+            "glowAlpha": 0.38,
+            "alpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0.35,
+          "duration": 1.6
+        },
+        {
+          "type": "message",
+          "message": "纸路上的黑线像刚走过的街口，在脚下慢慢往夜色里延伸。",
+          "at": 1.4
+        }
+      ]
+    }
+  ]
+}

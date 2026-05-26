@@ -1,0 +1,457 @@
+{
+  "id": "r4-batch01-bakery-breathing-bread-gpt55-pro",
+  "title": "凌晨面包店的呼吸",
+  "initialMessage": "凌晨的街还没亮。面包店卷帘门只开着一条缝，里面的架子像睡着的胸口一样起伏。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "bakery-street",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "bakery-facade",
+          "rect": {
+            "x": 230,
+            "y": 104,
+            "width": 360,
+            "height": 344
+          },
+          "visual": {
+            "type": "bakeryFacade",
+            "alpha": 1,
+            "openAmount": 0.08,
+            "breath": 0.25
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "glass-cabinet",
+          "rect": {
+            "x": 430,
+            "y": 286,
+            "width": 230,
+            "height": 126
+          },
+          "visual": {
+            "type": "glassCabinet",
+            "alpha": 1,
+            "openAmount": 0,
+            "pillow": 0.25,
+            "glowAlpha": 0.15
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "wet-price-tag",
+          "rect": {
+            "x": 548,
+            "y": 260,
+            "width": 70,
+            "height": 42
+          },
+          "visual": {
+            "type": "wetPriceTag",
+            "alpha": 1,
+            "changeAmount": 0,
+            "glowAlpha": 0.1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "cabinet-steam",
+          "rect": {
+            "x": 418,
+            "y": 240,
+            "width": 260,
+            "height": 190
+          },
+          "visual": {
+            "type": "cabinetSteam",
+            "alpha": 0,
+            "density": 0.25,
+            "driftX": 0,
+            "driftY": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "soft-bread-road",
+          "rect": {
+            "x": 638,
+            "y": 408,
+            "width": 300,
+            "height": 34
+          },
+          "visual": {
+            "type": "breadRoad",
+            "alpha": 0,
+            "rise": 0,
+            "glowAlpha": 0.05
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "oven-mouth",
+          "rect": {
+            "x": 928,
+            "y": 258,
+            "width": 210,
+            "height": 170
+          },
+          "visual": {
+            "type": "ovenClassroom",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.12
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "thin-morning-haze",
+          "rect": {
+            "x": 872,
+            "y": 210,
+            "width": 300,
+            "height": 210
+          },
+          "visual": {
+            "type": "ovenHaze",
+            "alpha": 0,
+            "density": 0.25,
+            "glowAlpha": 0.2
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "morning-classroom",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#f7d99b",
+          "ground": "#374151",
+          "horizon": 0.66
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#3b2f2f",
+          "highlight": "#facc15"
+        }
+      },
+      "entities": [
+        {
+          "id": "classroom-room",
+          "rect": {
+            "x": 0,
+            "y": 64,
+            "width": 1280,
+            "height": 384
+          },
+          "visual": {
+            "type": "classroomInterior",
+            "alpha": 1,
+            "glowAlpha": 0.55
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "seat-number-desk",
+          "rect": {
+            "x": 492,
+            "y": 322,
+            "width": 128,
+            "height": 82
+          },
+          "visual": {
+            "type": "seatNumberDesk",
+            "alpha": 1,
+            "glowAlpha": 0.5,
+            "breath": 0.2
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "chalk-toast-shadow",
+          "rect": {
+            "x": 710,
+            "y": 168,
+            "width": 170,
+            "height": 72
+          },
+          "visual": {
+            "type": "chalkToastShadow",
+            "alpha": 1,
+            "pillow": 0.6
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "notice-shutter-breath",
+      "spaceId": "bakery-street",
+      "triggerId": "bakery-facade",
+      "duration": 1.2,
+      "startMessage": "你弯下身看那条缝，卷帘门后面的面包架轻轻吸气。",
+      "doneMessage": "铁皮门缝里传出温热的麦香。玻璃柜的吐司也跟着鼓了一下。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "bakery-facade",
+          "to": {
+            "openAmount": 0.18,
+            "breath": 1,
+            "glowAlpha": 0.2
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "glass-cabinet",
+          "to": {
+            "pillow": 0.75,
+            "glowAlpha": 0.25
+          },
+          "delay": 0.35,
+          "duration": 0.75
+        },
+        {
+          "type": "setFlag",
+          "flag": "shutter_breathed",
+          "at": 0.2
+        },
+        {
+          "type": "message",
+          "message": "货架一胀一缩，像一排还没醒的肋骨。",
+          "at": 0.8
+        }
+      ]
+    },
+    {
+      "id": "cabinet-opens-bread-road",
+      "spaceId": "bakery-street",
+      "triggerId": "glass-cabinet",
+      "requiresBeatId": "notice-shutter-breath",
+      "duration": 1.8,
+      "startMessage": "你靠近玻璃柜。吐司像小枕头一样塌下去，又慢慢鼓起。",
+      "doneMessage": "柜门开了一点，热雾落在地上，铺成一条很软的面包路。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "glass-cabinet",
+          "to": {
+            "openAmount": 1,
+            "pillow": 1,
+            "glowAlpha": 0.45
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "wet-price-tag",
+          "to": {
+            "changeAmount": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0.2,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "cabinet-steam",
+          "to": {
+            "alpha": 0.78,
+            "density": 1,
+            "driftX": 1,
+            "driftY": 1
+          },
+          "delay": 0.25,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "soft-bread-road",
+          "to": {
+            "alpha": 1,
+            "rise": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0.55,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "seat_number_revealed",
+          "at": 0.6
+        },
+        {
+          "type": "enableBody",
+          "entityId": "soft-bread-road",
+          "at": 1.35
+        },
+        {
+          "type": "setFlag",
+          "flag": "bread_road_ready",
+          "at": 1.35
+        },
+        {
+          "type": "message",
+          "message": "被热气打湿的价签上，数字慢慢变成了你小学的座位号：27。",
+          "at": 1.15
+        }
+      ]
+    },
+    {
+      "id": "oven-becomes-classroom",
+      "spaceId": "bakery-street",
+      "triggerId": "oven-mouth",
+      "requiresBeatId": "cabinet-opens-bread-road",
+      "duration": 1.7,
+      "startMessage": "你踩着软面包走到尽头。烤箱门从里面松开。",
+      "doneMessage": "烤箱里没有火，只有一间被晨光照亮的教室。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "oven-mouth",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.9
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "thin-morning-haze",
+          "to": {
+            "alpha": 0.65,
+            "density": 1,
+            "glowAlpha": 0.75
+          },
+          "delay": 0.3,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "oven_opened",
+          "at": 0.55
+        },
+        {
+          "type": "message",
+          "message": "课桌排在烤箱深处，像刚出炉的面包一样发亮。",
+          "at": 1.05
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "morning-classroom",
+          "message": "你从炉口的晨光里走进了小学教室。",
+          "at": 1.45
+        }
+      ]
+    },
+    {
+      "id": "seat-number-settles",
+      "spaceId": "morning-classroom",
+      "triggerId": "seat-number-desk",
+      "duration": 1.3,
+      "startMessage": "那张桌子等在晨光里，桌角贴着同一个数字。",
+      "doneMessage": "数字安静下来，像一块被热气捂软的名牌。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "seat-number-desk",
+          "to": {
+            "glowAlpha": 0.9,
+            "breath": 1
+          },
+          "delay": 0,
+          "duration": 1
+        },
+        {
+          "type": "visual",
+          "entityId": "chalk-toast-shadow",
+          "to": {
+            "pillow": 1,
+            "glowAlpha": 0.45
+          },
+          "delay": 0.15,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "desk_number_answered",
+          "at": 0.75
+        },
+        {
+          "type": "message",
+          "message": "27号座位没有人，却像刚呼吸过。",
+          "at": 0.95
+        }
+      ]
+    }
+  ]
+}

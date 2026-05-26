@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "canteen-serving-hatch uses unsupported visual type servingHatch; canvas backend will fall back to a rectangle",
+    "long-queue-night-bowls uses unsupported visual type queueNightBowls; canvas backend will fall back to a rectangle",
+    "wall-menu-losing-lines uses unsupported visual type vanishingMenu; canvas backend will fall back to a rectangle",
+    "soup-cauldron-moon uses unsupported visual type moonSoupCauldron; canvas backend will fall back to a rectangle",
+    "huge-iron-ladle uses unsupported visual type hugeIronLadle; canvas backend will fall back to a rectangle",
+    "black-sky-bowl-at-window uses unsupported visual type servingBowlNight; canvas backend will fall back to a rectangle",
+    "canteen-ceiling-lamps uses unsupported visual type lampsTurningStars; canvas backend will fall back to a rectangle",
+    "low-moon-serving-hole uses unsupported visual type lowMoonHole; canvas backend will fall back to a rectangle",
+    "moon-crawl-tunnel uses unsupported visual type moonCrawlTunnel; canvas backend will fall back to a rectangle",
+    "carried-bowl-of-night uses unsupported visual type servingBowlNight; canvas backend will fall back to a rectangle",
+    "tunnel-low-ceiling-stars uses unsupported visual type lampsTurningStars; canvas backend will fall back to a rectangle",
+    "scene low-moon-crawl has no trigger",
+    "scene low-moon-crawl has no timelines",
+    "scene low-moon-crawl is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

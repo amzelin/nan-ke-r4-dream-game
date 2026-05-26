@@ -1,0 +1,403 @@
+{
+  "id": "r4-batch04-cinema-rain-screen-gpt55-pro",
+  "title": "旧电影院的雨幕",
+  "initialMessage": "你坐在一间很旧的小电影院里。前排空着几把红椅子，银幕抖动着，像一盘放坏的童年录像。银幕一侧垂着一根旧拉绳，绳尾几乎碰到湿冷的地板。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "old-cinema",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#050814",
+          "ground": "#141923",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#141923",
+          "highlight": "#334155"
+        }
+      },
+      "entities": [
+        {
+          "id": "back_wall_decay",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "oldCinemaWall",
+            "alpha": 1,
+            "stain": 0.55
+          },
+          "layer": "background",
+          "parallax": 0.12
+        },
+        {
+          "id": "screen_aperture",
+          "rect": {
+            "x": 410,
+            "y": 62,
+            "width": 500,
+            "height": 250
+          },
+          "visual": {
+            "type": "cinemaScreenAperture",
+            "alpha": 1,
+            "rainAmount": 0,
+            "doorAmount": 0,
+            "reflectionAmount": 0,
+            "shake": 1,
+            "glowAlpha": 0.2
+          },
+          "layer": "world",
+          "parallax": 0.7
+        },
+        {
+          "id": "screen_pull_rope",
+          "rect": {
+            "x": 888,
+            "y": 286,
+            "width": 46,
+            "height": 162
+          },
+          "visual": {
+            "type": "screenPullRope",
+            "alpha": 1,
+            "wetness": 0,
+            "tugAmount": 0,
+            "doorPull": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "projector_beam",
+          "rect": {
+            "x": 82,
+            "y": 86,
+            "width": 800,
+            "height": 230
+          },
+          "visual": {
+            "type": "projectorBeamDust",
+            "alpha": 0.65,
+            "density": 0.75,
+            "driftX": 0,
+            "driftY": 0,
+            "glowAlpha": 0.35
+          },
+          "layer": "effect",
+          "parallax": 0.45
+        },
+        {
+          "id": "front_red_chairs",
+          "rect": {
+            "x": 300,
+            "y": 328,
+            "width": 360,
+            "height": 82
+          },
+          "visual": {
+            "type": "redSeatRow",
+            "alpha": 1,
+            "openAmount": 0,
+            "wear": 0.7
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "pulled_seat_shadows",
+          "rect": {
+            "x": 304,
+            "y": 404,
+            "width": 420,
+            "height": 42
+          },
+          "visual": {
+            "type": "seatShadowFigures",
+            "alpha": 0.12,
+            "stretch": 0,
+            "density": 0.4
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "screen_rain_spill",
+          "rect": {
+            "x": 410,
+            "y": 306,
+            "width": 500,
+            "height": 142
+          },
+          "visual": {
+            "type": "screenRainSpill",
+            "alpha": 0,
+            "depth": 0,
+            "drip": 0,
+            "glowAlpha": 0.25
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "side_door_usher",
+          "rect": {
+            "x": 970,
+            "y": 210,
+            "width": 120,
+            "height": 238
+          },
+          "visual": {
+            "type": "usherDoorTicket",
+            "alpha": 1,
+            "ticketTear": 0,
+            "wetness": 0.15
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "aisle_floor_gloss",
+          "rect": {
+            "x": 120,
+            "y": 412,
+            "width": 900,
+            "height": 36
+          },
+          "visual": {
+            "type": "aisleFloorGloss",
+            "alpha": 0.12,
+            "depth": 0,
+            "reflectionAmount": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-screen-rain",
+      "spaceId": "old-cinema",
+      "triggerId": "screen_pull_rope",
+      "duration": 1.8,
+      "startMessage": "你靠近银幕边垂下来的旧拉绳。童年巷子的画面抖了一下，雨声却像从影院里响起。",
+      "doneMessage": "雨水从银幕下沿流出来，淌到电影院地板上。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "screen_pull_rope",
+          "to": {
+            "tugAmount": 1,
+            "wetness": 0.65
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "screen_aperture",
+          "to": {
+            "rainAmount": 1,
+            "glowAlpha": 0.5
+          },
+          "delay": 0.1,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "screen_rain_spill",
+          "to": {
+            "alpha": 0.85,
+            "depth": 1,
+            "drip": 1
+          },
+          "delay": 0.35,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "aisle_floor_gloss",
+          "to": {
+            "alpha": 0.55,
+            "depth": 1,
+            "reflectionAmount": 0.45
+          },
+          "delay": 0.45,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "pulled_seat_shadows",
+          "to": {
+            "alpha": 0.72,
+            "stretch": 1,
+            "density": 1
+          },
+          "delay": 0.55,
+          "duration": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "rain_started",
+          "at": 0.2
+        },
+        {
+          "type": "message",
+          "message": "前排椅子的影子被水拉长，慢慢像有人坐在那里。",
+          "at": 1.15
+        }
+      ]
+    },
+    {
+      "id": "beat-ticket-torn",
+      "spaceId": "old-cinema",
+      "triggerId": "side_door_usher",
+      "requiresBeatId": "beat-screen-rain",
+      "duration": 1.4,
+      "startMessage": "检票员站在侧门旁边，没有看你。湿电影票贴在他的手指上。",
+      "doneMessage": "他把湿掉的电影票撕成两半，纸边像被雨泡软的皮肤。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "side_door_usher",
+          "to": {
+            "ticketTear": 1,
+            "wetness": 1
+          },
+          "delay": 0,
+          "duration": 0.95
+        },
+        {
+          "type": "visual",
+          "entityId": "projector_beam",
+          "to": {
+            "density": 1,
+            "driftX": 1,
+            "driftY": 0.7
+          },
+          "delay": 0.1,
+          "duration": 1.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "ticket_torn",
+          "at": 0.7
+        },
+        {
+          "type": "message",
+          "message": "没有人进场，也没有人退场。只有那张票分成了两半。",
+          "at": 1.05
+        }
+      ]
+    },
+    {
+      "id": "beat-screen-doorway",
+      "spaceId": "old-cinema",
+      "triggerId": "screen_pull_rope",
+      "requiresBeatId": "beat-ticket-torn",
+      "duration": 2,
+      "startMessage": "你再次走近银幕边那根湿绳。银幕框的边缘开始变厚，像一座巷口的门洞。",
+      "doneMessage": "门洞里是小时候的巷子，可门洞外仍映着电影院的红椅子。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "screen_pull_rope",
+          "to": {
+            "tugAmount": 1.35,
+            "wetness": 1,
+            "doorPull": 1
+          },
+          "delay": 0,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "screen_aperture",
+          "to": {
+            "doorAmount": 1,
+            "reflectionAmount": 1,
+            "rainAmount": 1,
+            "glowAlpha": 0.75
+          },
+          "delay": 0.08,
+          "duration": 1.25
+        },
+        {
+          "type": "visual",
+          "entityId": "screen_rain_spill",
+          "to": {
+            "alpha": 1,
+            "depth": 1,
+            "drip": 1.4,
+            "glowAlpha": 0.45
+          },
+          "delay": 0.15,
+          "duration": 1.3
+        },
+        {
+          "type": "visual",
+          "entityId": "aisle_floor_gloss",
+          "to": {
+            "alpha": 0.75,
+            "depth": 1,
+            "reflectionAmount": 1
+          },
+          "delay": 0.25,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "pulled_seat_shadows",
+          "to": {
+            "alpha": 0.9,
+            "stretch": 1.35,
+            "density": 1
+          },
+          "delay": 0.4,
+          "duration": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "doorway_open",
+          "at": 0.85
+        },
+        {
+          "type": "message",
+          "message": "巷口没有把影院带走；影院也没有放你离开。两边互相倒映着。",
+          "at": 1.45
+        }
+      ]
+    }
+  ]
+}

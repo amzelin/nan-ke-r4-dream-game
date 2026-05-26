@@ -19,6 +19,7 @@ const LOW_LEVEL_VISUAL_TYPES = new Set(R4_LOW_LEVEL_VISUAL_TYPES);
 const R4_DREAM_SCRIPT_REACTION_TYPES = ["playerProximityVisual"];
 const R4_DREAM_SCRIPT_REACTION_AXES = ["x", "y", "center"];
 const TRANSFORM_NUMERIC_KEYS = new Set(["x", "y", "width", "height", "rotation"]);
+const TIMING_EPSILON = 1e-6;
 
 export function validateR4DreamScript(script) {
   const errors = [];
@@ -350,10 +351,14 @@ function validateBeatChangeTiming(change, beat, errors) {
   if (!isFiniteNumber(start)) {
     return;
   }
-  if (start > beat.duration) {
+  if (start - beat.duration > TIMING_EPSILON) {
     errors.push(`${label} starts after beat duration`);
   }
-  if (["move", "visual"].includes(change.type) && isFiniteNumber(change.duration) && start + change.duration > beat.duration) {
+  if (
+    ["move", "visual"].includes(change.type) &&
+    isFiniteNumber(change.duration) &&
+    start + change.duration - beat.duration > TIMING_EPSILON
+  ) {
     errors.push(`${label}.duration extends beyond beat duration`);
   }
 }

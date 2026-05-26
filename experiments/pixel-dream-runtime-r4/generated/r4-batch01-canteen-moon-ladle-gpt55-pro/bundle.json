@@ -1,0 +1,516 @@
+{
+  "dreamScript": {
+    "id": "r4-batch01-canteen-moon-ladle-gpt55-pro",
+    "title": "小学食堂的月亮汤勺",
+    "initialMessage": "你站在小学食堂长长的队尾。前面每只碗里都盛着黑色夜空，窗口里一把大铁勺正压着锅里的小月亮。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "primary-canteen",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#334155",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "canteen-serving-hatch",
+            "rect": {
+              "x": 372,
+              "y": 92,
+              "width": 560,
+              "height": 245
+            },
+            "visual": {
+              "type": "servingHatch",
+              "alpha": 1,
+              "steam": 0.35
+            },
+            "layer": "far",
+            "parallax": 0.72
+          },
+          {
+            "id": "canteen-counter",
+            "rect": {
+              "x": 350,
+              "y": 322,
+              "width": 600,
+              "height": 42
+            },
+            "visual": {
+              "type": "walkableSurface",
+              "alpha": 1,
+              "color": "#6b7280",
+              "highlight": "#e5e7eb"
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "long-queue-night-bowls",
+            "rect": {
+              "x": 42,
+              "y": 294,
+              "width": 315,
+              "height": 126
+            },
+            "visual": {
+              "type": "queueNightBowls",
+              "alpha": 1,
+              "density": 1
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "wall-menu-losing-lines",
+            "rect": {
+              "x": 124,
+              "y": 92,
+              "width": 218,
+              "height": 186
+            },
+            "visual": {
+              "type": "vanishingMenu",
+              "alpha": 1,
+              "rows": 7,
+              "glowAlpha": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "soup-cauldron-moon",
+            "rect": {
+              "x": 575,
+              "y": 236,
+              "width": 205,
+              "height": 102
+            },
+            "visual": {
+              "type": "moonSoupCauldron",
+              "alpha": 1,
+              "stir": 0,
+              "moonLift": 0,
+              "glowAlpha": 0.35
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "huge-iron-ladle",
+            "rect": {
+              "x": 625,
+              "y": 148,
+              "width": 150,
+              "height": 164
+            },
+            "visual": {
+              "type": "hugeIronLadle",
+              "alpha": 1,
+              "spin": 0,
+              "glowAlpha": 0.15
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "reachable-ladle-handle",
+            "rect": {
+              "x": 548,
+              "y": 288,
+              "width": 82,
+              "height": 132
+            },
+            "visual": {
+              "type": "ladleHandleGrip",
+              "alpha": 1,
+              "pull": 0,
+              "glowAlpha": 0.08
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "black-sky-bowl-at-window",
+            "rect": {
+              "x": 806,
+              "y": 266,
+              "width": 86,
+              "height": 58
+            },
+            "visual": {
+              "type": "servingBowlNight",
+              "alpha": 1,
+              "full": 0,
+              "glowAlpha": 0.1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "canteen-ceiling-lamps",
+            "rect": {
+              "x": 382,
+              "y": 28,
+              "width": 610,
+              "height": 72
+            },
+            "visual": {
+              "type": "lampsTurningStars",
+              "alpha": 1,
+              "starAmount": 0,
+              "glowAlpha": 0.25
+            },
+            "layer": "foreground",
+            "parallax": 0.95
+          },
+          {
+            "id": "low-moon-serving-hole",
+            "rect": {
+              "x": 1032,
+              "y": 344,
+              "width": 178,
+              "height": 104
+            },
+            "visual": {
+              "type": "lowMoonHole",
+              "alpha": 0.08,
+              "openAmount": 0,
+              "glowAlpha": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "low-moon-crawl",
+        "playerStart": {
+          "x": 110,
+          "y": 386
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#050816",
+            "ground": "#111827",
+            "horizon": 0.78
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#111827",
+            "highlight": "#dbeafe"
+          }
+        },
+        "entities": [
+          {
+            "id": "moon-crawl-tunnel",
+            "rect": {
+              "x": 56,
+              "y": 178,
+              "width": 860,
+              "height": 270
+            },
+            "visual": {
+              "type": "moonCrawlTunnel",
+              "alpha": 1,
+              "glowAlpha": 0.75,
+              "openAmount": 1,
+              "crawlGlow": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "carried-bowl-of-night",
+            "rect": {
+              "x": 148,
+              "y": 328,
+              "width": 92,
+              "height": 62
+            },
+            "visual": {
+              "type": "servingBowlNight",
+              "alpha": 1,
+              "full": 1,
+              "glowAlpha": 0.8
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "tunnel-low-ceiling-stars",
+            "rect": {
+              "x": 80,
+              "y": 96,
+              "width": 790,
+              "height": 130
+            },
+            "visual": {
+              "type": "lampsTurningStars",
+              "alpha": 1,
+              "starAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "layer": "foreground",
+            "parallax": 0.9
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "stir-ladle-erases-menu",
+        "spaceId": "primary-canteen",
+        "triggerId": "reachable-ladle-handle",
+        "duration": 2,
+        "startMessage": "你靠近窗口，伸手拉住垂到柜台边的大铁勺长柄，勺头在锅里沉沉转了一圈。",
+        "doneMessage": "菜单上的字少了几行，像被汤锅搅进夜里。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "ladle_stirred",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "reachable-ladle-handle",
+            "to": {
+              "pull": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0,
+            "duration": 0.7
+          },
+          {
+            "type": "visual",
+            "entityId": "huge-iron-ladle",
+            "to": {
+              "spin": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.05,
+            "duration": 1.6
+          },
+          {
+            "type": "visual",
+            "entityId": "soup-cauldron-moon",
+            "to": {
+              "stir": 1,
+              "glowAlpha": 0.65
+            },
+            "delay": 0.1,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "wall-menu-losing-lines",
+            "to": {
+              "rows": 3,
+              "glowAlpha": 0.25
+            },
+            "delay": 0.35,
+            "duration": 1.2
+          },
+          {
+            "type": "message",
+            "message": "每转一圈，墙上的菜单就空下一块。",
+            "at": 1.35
+          }
+        ]
+      },
+      {
+        "id": "receive-bowl-moon-rises",
+        "spaceId": "primary-canteen",
+        "triggerId": "black-sky-bowl-at-window",
+        "requiresBeatId": "stir-ladle-erases-menu",
+        "duration": 2.8,
+        "startMessage": "你接过自己的碗，碗底是一整片黑夜。",
+        "doneMessage": "锅里的小月亮升上天花板，食堂灯一盏盏变成星星。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bowl_received",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "black-sky-bowl-at-window",
+            "to": {
+              "full": 1,
+              "glowAlpha": 0.85
+            },
+            "delay": 0,
+            "duration": 0.7
+          },
+          {
+            "type": "visual",
+            "entityId": "soup-cauldron-moon",
+            "to": {
+              "moonLift": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0.25,
+            "duration": 1.7
+          },
+          {
+            "type": "visual",
+            "entityId": "canteen-ceiling-lamps",
+            "to": {
+              "starAmount": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0.7,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "wall-menu-losing-lines",
+            "to": {
+              "rows": 0,
+              "glowAlpha": 0.55
+            },
+            "delay": 0.9,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "low-moon-serving-hole",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "delay": 1.25,
+            "duration": 1.2
+          },
+          {
+            "type": "message",
+            "message": "取餐口矮了下去，变成一个贴着地面的月亮洞。",
+            "at": 2.15
+          }
+        ]
+      },
+      {
+        "id": "enter-low-moon-hole",
+        "spaceId": "primary-canteen",
+        "triggerId": "low-moon-serving-hole",
+        "requiresBeatId": "receive-bowl-moon-rises",
+        "duration": 1.1,
+        "startMessage": "你只能端着碗，弯腰对准那个月亮洞。",
+        "doneMessage": "洞里不是厨房，是低低的月光通道。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "entered_moon_hole",
+            "at": 0.15
+          },
+          {
+            "type": "visual",
+            "entityId": "low-moon-serving-hole",
+            "to": {
+              "glowAlpha": 1,
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.6
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "low-moon-crawl",
+            "message": "你弯腰走进月亮洞，碗里的夜空没有洒出来。",
+            "at": 0.9
+          }
+        ]
+      },
+      {
+        "id": "crawl-with-night-bowl",
+        "spaceId": "low-moon-crawl",
+        "triggerId": "moon-crawl-tunnel",
+        "duration": 2.2,
+        "startMessage": "低低的月光通道压在肩上，你端着碗继续弯腰往里走。",
+        "doneMessage": "碗里的黑夜映到洞顶，队伍、菜单和食堂灯都安静地变成远处的星。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "moon_crawl_closed",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "moon-crawl-tunnel",
+            "to": {
+              "crawlGlow": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0,
+            "duration": 1.6
+          },
+          {
+            "type": "visual",
+            "entityId": "carried-bowl-of-night",
+            "to": {
+              "glowAlpha": 1
+            },
+            "delay": 0.25,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "tunnel-low-ceiling-stars",
+            "to": {
+              "glowAlpha": 1,
+              "starAmount": 1
+            },
+            "delay": 0.45,
+            "duration": 1.4
+          },
+          {
+            "type": "message",
+            "message": "你没有站直，只是把那碗夜空稳稳端进月亮深处。",
+            "at": 1.55
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-batch01-canteen-moon-ladle-gpt55-pro-extension\",\n  visualDrawers: {\n    servingHatch: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha ?? 1;\n      helpers.fillRect(ctx, rect, \"#d6d3c7\", a);\n      const ox = rect.x + rect.width * 0.18;\n      const oy = rect.y + rect.height * 0.18;\n      const ow = rect.width * 0.64;\n      const oh = rect.height * 0.56;\n      helpers.fillRect(ctx, { x: ox, y: oy, width: ow, height: oh }, \"#111827\", 1);\n      helpers.fillRect(ctx, { x: ox + ow * 0.05, y: oy + oh * 0.12, width: ow * 0.9, height: oh * 0.76 }, \"#1f2937\", 0.95);\n      const s = Math.sin(time * 1.7) * rect.height * 0.015;\n      helpers.line(ctx, ox + ow * 0.23, oy + oh * 0.85, ox + ow * 0.18, oy + oh * 0.25 + s, \"#cbd5e1\", 2, visual.steam ?? 0.25);\n      helpers.line(ctx, ox + ow * 0.5, oy + oh * 0.88, ox + ow * 0.55, oy + oh * 0.22 - s, \"#cbd5e1\", 2, visual.steam ?? 0.25);\n      helpers.line(ctx, ox + ow * 0.77, oy + oh * 0.84, ox + ow * 0.82, oy + oh * 0.28 + s, \"#cbd5e1\", 2, visual.steam ?? 0.25);\n      helpers.strokeRect(ctx, { x: ox - 7, y: oy - 7, width: ow + 14, height: oh + 14 }, \"#6b7280\", 7);\n      helpers.strokeRect(ctx, rect, \"#9ca3af\", 3);\n      return true;\n    },\n    queueNightBowls: ({ ctx, rect, helpers }) => {\n      const y = rect.y + rect.height * 0.62;\n      const xs = [0.12, 0.3, 0.5, 0.7, 0.88];\n      const coats = [\"#475569\", \"#64748b\", \"#334155\", \"#475569\", \"#64748b\"];\n      for (let i = 0; i < xs.length; i += 1) {\n        const x = rect.x + rect.width * xs[i];\n        helpers.fillCircle(ctx, x, y - rect.height * (0.18 + (i % 2) * 0.04), rect.width * 0.037, \"#0f172a\", 1);\n        helpers.fillRect(ctx, { x: x - rect.width * 0.045, y: y - rect.height * 0.08, width: rect.width * 0.09, height: rect.height * 0.3 }, coats[i], 1);\n        helpers.fillRect(ctx, { x: x - rect.width * 0.055, y: y + rect.height * 0.1, width: rect.width * 0.11, height: rect.height * 0.1 }, \"#e5e7eb\", 1);\n        helpers.fillCircle(ctx, x, y + rect.height * 0.11, rect.width * 0.04, \"#020617\", 1);\n      }\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.12, y + 9, 2, \"#bfdbfe\", 0.9);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.52, y + 11, 2, \"#fde68a\", 0.9);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.9, y + 10, 2, \"#dbeafe\", 0.9);\n      return true;\n    },\n    vanishingMenu: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#111827\", visual.alpha ?? 1);\n      helpers.strokeRect(ctx, rect, \"#eab308\", 3);\n      const rows = visual.rows ?? 7;\n      const x = rect.x + rect.width * 0.16;\n      const w = rect.width * 0.68;\n      const h = rect.height * 0.035;\n      const y0 = rect.y + rect.height * 0.18;\n      const gap = rect.height * 0.105;\n      for (let i = 0; i < 7; i += 1) {\n        if (rows > i + 0.5) helpers.fillRect(ctx, { x, y: y0 + gap * i, width: w * (0.66 + ((i * 17) % 28) / 100), height: h }, \"#fef3c7\", 1);\n      }\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.86, rect.y + rect.height * 0.12, rect.width * 0.035, \"#facc15\", visual.glowAlpha ?? 0.1);\n      return true;\n    },\n    moonSoupCauldron: ({ ctx, rect, visual, time, helpers }) => {\n      const lift = visual.moonLift ?? 0;\n      const cx = rect.x + rect.width * 0.5;\n      const cy = rect.y + rect.height * 0.45 - lift * rect.height * 2.35;\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.13, \"#fef3c7\", 0.35 * (visual.glowAlpha ?? 0.4));\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.075, \"#fde68a\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.36, width: rect.width * 0.84, height: rect.height * 0.44 }, \"#1f2937\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.13, y: rect.y + rect.height * 0.29, width: rect.width * 0.74, height: rect.height * 0.18 }, \"#020617\", 1);\n      const wave = Math.sin(time * 4 + (visual.stir ?? 0) * 3) * rect.height * 0.025;\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.39 + wave, rect.x + rect.width * 0.8, rect.y + rect.height * 0.39 - wave, \"#60a5fa\", 3, 0.45);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.36, width: rect.width * 0.84, height: rect.height * 0.44 }, \"#94a3b8\", 4);\n      return true;\n    },\n    hugeIronLadle: ({ ctx, rect, visual, time, helpers }) => {\n      const spin = visual.spin ?? 0;\n      const cx = rect.x + rect.width * 0.55;\n      const cy = rect.y + rect.height * 0.62;\n      const angle = -0.65 + spin * (time * 4.2);\n      const hx = cx + Math.cos(angle) * rect.width * 0.38;\n      const hy = cy + Math.sin(angle) * rect.height * 0.42;\n      const topx = rect.x + rect.width * 0.18;\n      const topy = rect.y + rect.height * 0.04;\n      helpers.line(ctx, topx, topy, hx, hy, \"#9ca3af\", 8, visual.alpha ?? 1);\n      helpers.line(ctx, topx, topy, hx, hy, \"#e5e7eb\", 2, 0.8);\n      helpers.line(ctx, topx, topy, rect.x - rect.width * 0.34, rect.y + rect.height * 1.42, \"#9ca3af\", 5, 0.8);\n      helpers.fillCircle(ctx, hx, hy, rect.width * 0.18, \"#64748b\", 1);\n      helpers.fillCircle(ctx, hx, hy, rect.width * 0.12, \"#1e293b\", 1);\n      helpers.fillCircle(ctx, hx, hy, rect.width * 0.24, \"#bfdbfe\", visual.glowAlpha ?? 0.15);\n      return true;\n    },\n    ladleHandleGrip: ({ ctx, rect, visual, time, helpers }) => {\n      const p = visual.pull ?? 0;\n      const sway = Math.sin(time * 2.4) * rect.width * 0.025 + p * rect.width * 0.08;\n      const x1 = rect.x + rect.width * 0.65;\n      const y1 = rect.y;\n      const x2 = rect.x + rect.width * 0.38 + sway;\n      const y2 = rect.y + rect.height * 0.82;\n      helpers.line(ctx, x1, y1, x2, y2, \"#9ca3af\", 7, visual.alpha ?? 1);\n      helpers.line(ctx, x1 + rect.width * 0.08, y1 + rect.height * 0.03, x2 + rect.width * 0.1, y2, \"#475569\", 3, 0.8);\n      helpers.fillRect(ctx, { x: x2 - rect.width * 0.2, y: y2 - rect.height * 0.05, width: rect.width * 0.46, height: rect.height * 0.12 }, \"#334155\", 1);\n      helpers.strokeRect(ctx, { x: x2 - rect.width * 0.2, y: y2 - rect.height * 0.05, width: rect.width * 0.46, height: rect.height * 0.12 }, \"#cbd5e1\", 2);\n      helpers.fillCircle(ctx, x2 + rect.width * 0.03, y2, rect.width * 0.38, \"#bfdbfe\", visual.glowAlpha ?? 0.08);\n      return true;\n    },\n    servingBowlNight: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.45, width: rect.width * 0.84, height: rect.height * 0.28 }, \"#e5e7eb\", visual.alpha ?? 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.44, rect.width * 0.42, \"#f8fafc\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.42, rect.width * 0.34, \"#020617\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.38, rect.y + rect.height * 0.35, rect.width * 0.025, \"#dbeafe\", 0.9);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.58, rect.y + rect.height * 0.39, rect.width * 0.018, \"#fde68a\", 0.9);\n      if ((visual.full ?? 0) > 0.3) helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.39, rect.width * 0.18, \"#fef3c7\", visual.glowAlpha ?? 0.6);\n      return true;\n    },\n    lampsTurningStars: ({ ctx, rect, visual, time, helpers }) => {\n      const p = visual.starAmount ?? 0;\n      const y = rect.y + rect.height * 0.48;\n      const rLamp = rect.height * 0.16 * (1 - p) + rect.height * 0.045 * p;\n      const glow = visual.glowAlpha ?? 0.4;\n      const drawOne = (x, k) => {\n        helpers.line(ctx, x, rect.y, x, y - rect.height * 0.12, \"#475569\", 2, 1 - p * 0.8);\n        helpers.fillCircle(ctx, x, y + Math.sin(time * 1.2 + k) * rect.height * 0.025 * p, rLamp * (1 + p * 0.6), p > 0.5 ? \"#fde68a\" : \"#facc15\", 0.9);\n        helpers.fillCircle(ctx, x, y, rLamp * 3.2, \"#fde68a\", glow * (0.25 + p * 0.75));\n        if (p > 0.45) { helpers.line(ctx, x - rLamp * 2.1, y, x + rLamp * 2.1, y, \"#fef3c7\", 2, p); helpers.line(ctx, x, y - rLamp * 2.1, x, y + rLamp * 2.1, \"#fef3c7\", 2, p); }\n      };\n      for (let i = 0; i < 5; i += 1) drawOne(rect.x + rect.width * (0.1 + i * 0.2), i);\n      return true;\n    },\n    lowMoonHole: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha ?? 1;\n      const p = visual.openAmount ?? 0;\n      helpers.fillRect(ctx, rect, \"#1e293b\", a * 0.65);\n      const ox = rect.x + rect.width * 0.12;\n      const oy = rect.y + rect.height * (0.34 - p * 0.12);\n      const ow = rect.width * 0.76;\n      const oh = rect.height * (0.38 + p * 0.26);\n      helpers.fillCircle(ctx, ox + ow * 0.5, oy + oh * 0.42, ow * 0.46, \"#fef3c7\", (visual.glowAlpha ?? 0.4) * 0.7);\n      helpers.fillRect(ctx, { x: ox, y: oy + oh * 0.42, width: ow, height: oh * 0.58 }, \"#fef3c7\", (visual.glowAlpha ?? 0.4) * 0.55);\n      helpers.fillCircle(ctx, ox + ow * 0.5, oy + oh * 0.45, ow * 0.33, \"#020617\", 0.95);\n      helpers.fillRect(ctx, { x: ox + ow * 0.17, y: oy + oh * 0.42, width: ow * 0.66, height: oh * 0.5 }, \"#020617\", 0.95);\n      helpers.strokeRect(ctx, rect, \"#fde68a\", 2);\n      helpers.line(ctx, ox, oy + oh * 0.92, ox + ow, oy + oh * 0.92, \"#fde68a\", 3, a);\n      return true;\n    },\n    moonCrawlTunnel: ({ ctx, rect, visual, time, helpers }) => {\n      const g = visual.glowAlpha ?? 1;\n      const c = visual.crawlGlow ?? 0;\n      helpers.fillRect(ctx, rect, \"#020617\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.58, rect.height * (0.62 + c * 0.08), \"#fef3c7\", 0.18 * g);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.52, width: rect.width, height: rect.height * 0.48 }, \"#0f172a\", 1);\n      helpers.line(ctx, rect.x + rect.width * 0.04, rect.y + rect.height * 0.58, rect.x + rect.width * 0.96, rect.y + rect.height * 0.58, \"#fde68a\", 4, 0.7 + c * 0.25);\n      helpers.line(ctx, rect.x + rect.width * 0.1, rect.y + rect.height * 0.32, rect.x + rect.width * 0.9, rect.y + rect.height * 0.32 + Math.sin(time) * rect.height * 0.02, \"#334155\", 3, 0.7);\n      const stars = [[0.18,0.22,3,\"#dbeafe\"],[0.38,0.18,2,\"#fde68a\"],[0.66,0.2,3,\"#bfdbfe\"],[0.82,0.28,2,\"#fef3c7\"],[0.5,0.26,2,\"#dbeafe\"]];\n      for (let i = 0; i < stars.length; i += 1) helpers.fillCircle(ctx, rect.x + rect.width * stars[i][0], rect.y + rect.height * stars[i][1], stars[i][2] + c * 2, stars[i][3], 1);\n      helpers.strokeRect(ctx, rect, \"#475569\", 4);\n      return true;\n    },\n    walkableSurface: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, visual.color || \"#6b7280\", visual.alpha ?? 1);\n      helpers.line(ctx, rect.x, rect.y, rect.x + rect.width, rect.y, visual.highlight || \"#e5e7eb\", 3, 1);\n      return true;\n    }\n  },\n  entityDrawers: {},\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

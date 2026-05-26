@@ -1,0 +1,498 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-batch01-tailor-shadow-coat-gpt55-pro", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- R4 spec warning: scene inside-coat-corridor is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+我梦见在一间老裁缝铺里试一件黑色外套，镜子很低，只照得到我的胸口以下。裁缝没有脸，只用一把很长的剪刀量我的影子。每剪一下，地上的影子就少一块，墙上的挂布却多出一块黑色补丁。我靠近缝纫机时，机器自己转起来，把那些补丁缝成一扇窄门。门很矮，像衣服内衬里的口袋，我钻进去之后，外套里面变成了一条黑色走廊。
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "R4 spec warning: scene inside-coat-corridor is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-batch01-tailor-shadow-coat-gpt55-pro",
+    "title": "低镜裁缝铺里的黑外套",
+    "initialMessage": "老裁缝铺里有一件黑色外套。低低的镜子只照见胸口以下，裁缝举着长剪刀量你的影子。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "tailor-shop",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#171923",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#171923",
+            "highlight": "#475569"
+          }
+        },
+        "entities": [
+          {
+            "id": "shop-wall-cloth",
+            "rect": {
+              "x": 0,
+              "y": 40,
+              "width": 1280,
+              "height": 408
+            },
+            "visual": {
+              "type": "tailorShopWall",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0.18
+          },
+          {
+            "id": "low-mirror",
+            "rect": {
+              "x": 78,
+              "y": 198,
+              "width": 192,
+              "height": 174
+            },
+            "visual": {
+              "type": "lowTailorMirror",
+              "alpha": 1,
+              "glowAlpha": 0.18
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "black-coat-form",
+            "rect": {
+              "x": 324,
+              "y": 112,
+              "width": 138,
+              "height": 276
+            },
+            "visual": {
+              "type": "blackCoatOnForm",
+              "alpha": 1,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "faceless-tailor",
+            "rect": {
+              "x": 520,
+              "y": 146,
+              "width": 132,
+              "height": 244
+            },
+            "visual": {
+              "type": "facelessTailorWithScissors",
+              "alpha": 1,
+              "openAmount": 0,
+              "length": 1
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "floor-shadow",
+            "rect": {
+              "x": 352,
+              "y": 392,
+              "width": 322,
+              "height": 52
+            },
+            "visual": {
+              "type": "measuredFloorShadow",
+              "alpha": 0.82,
+              "biteAmount": 0,
+              "driftX": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "hanging-cloth",
+            "rect": {
+              "x": 710,
+              "y": 86,
+              "width": 300,
+              "height": 260
+            },
+            "visual": {
+              "type": "hangingClothWithBlackPatches",
+              "alpha": 1,
+              "patchCount": 0,
+              "density": 0.2
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sewing-machine",
+            "rect": {
+              "x": 830,
+              "y": 330,
+              "width": 184,
+              "height": 92
+            },
+            "visual": {
+              "type": "selfTurningSewingMachine",
+              "alpha": 1,
+              "speed": 0,
+              "threadPull": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "patch-pocket-door",
+            "rect": {
+              "x": 1032,
+              "y": 286,
+              "width": 76,
+              "height": 136
+            },
+            "visual": {
+              "type": "narrowPatchPocketDoor",
+              "alpha": 0,
+              "openAmount": 0,
+              "stitchGlow": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "tailor-dust",
+            "rect": {
+              "x": 486,
+              "y": 118,
+              "width": 590,
+              "height": 308
+            },
+            "visual": {
+              "type": "tailorLintField",
+              "alpha": 0.38,
+              "density": 0.45,
+              "driftX": 0.2
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "inside-coat-corridor",
+        "playerStart": {
+          "x": 92,
+          "y": 390
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#020308",
+            "ground": "#050507",
+            "horizon": 0.74
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#050507",
+            "highlight": "#1f2937"
+          }
+        },
+        "entities": [
+          {
+            "id": "coat-corridor-body",
+            "rect": {
+              "x": 0,
+              "y": 52,
+              "width": 1280,
+              "height": 396
+            },
+            "visual": {
+              "type": "blackCoatLiningCorridor",
+              "alpha": 1,
+              "openAmount": 1,
+              "length": 1
+            },
+            "layer": "background",
+            "parallax": 0.12
+          },
+          {
+            "id": "left-pocket-mouth",
+            "rect": {
+              "x": 42,
+              "y": 148,
+              "width": 156,
+              "height": 300
+            },
+            "visual": {
+              "type": "pocketMouthFrame",
+              "alpha": 1,
+              "openAmount": 1
+            },
+            "layer": "foreground",
+            "parallax": 1.05
+          },
+          {
+            "id": "lining-seams",
+            "rect": {
+              "x": 210,
+              "y": 96,
+              "width": 900,
+              "height": 326
+            },
+            "visual": {
+              "type": "corridorLiningSeams",
+              "alpha": 1,
+              "speed": 0.35,
+              "density": 0.8
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "far-thread-knot",
+            "rect": {
+              "x": 1050,
+              "y": 214,
+              "width": 126,
+              "height": 112
+            },
+            "visual": {
+              "type": "farThreadKnot",
+              "alpha": 1,
+              "glowAlpha": 0.22
+            },
+            "layer": "far",
+            "parallax": 0.45
+          },
+          {
+            "id": "corridor-black-breath",
+            "rect": {
+              "x": 120,
+              "y": 82,
+              "width": 980,
+              "height": 340
+            },
+            "visual": {
+              "type": "coatInteriorBreath",
+              "alpha": 0.5,
+              "density": 0.7,
+              "driftY": 0.15
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat-scissors-cut-shadow",
+        "spaceId": "tailor-shop",
+        "triggerId": "faceless-tailor",
+        "duration": 1.8,
+        "startMessage": "无脸裁缝没有碰到你的身体，只把长剪刀合在地上的影子上。",
+        "doneMessage": "影子缺了一块；墙上的挂布多出黑色补丁。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "faceless-tailor",
+            "to": {
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.45
+          },
+          {
+            "type": "visual",
+            "entityId": "floor-shadow",
+            "to": {
+              "biteAmount": 1,
+              "driftX": 0.22
+            },
+            "delay": 0.25,
+            "duration": 1.05
+          },
+          {
+            "type": "visual",
+            "entityId": "hanging-cloth",
+            "to": {
+              "patchCount": 3,
+              "density": 0.85
+            },
+            "delay": 0.55,
+            "duration": 0.9
+          },
+          {
+            "type": "setFlag",
+            "flag": "shadow_cut",
+            "at": 0.55
+          },
+          {
+            "type": "message",
+            "message": "剪刀每合一下，少掉的不是布，是你脚边的黑。",
+            "at": 1.05
+          }
+        ]
+      },
+      {
+        "id": "beat-machine-stitches-door",
+        "spaceId": "tailor-shop",
+        "triggerId": "sewing-machine",
+        "requiresBeatId": "beat-scissors-cut-shadow",
+        "duration": 2.25,
+        "startMessage": "你靠近缝纫机，踏板没有脚，轮子却自己转起来。",
+        "doneMessage": "黑色补丁被缝成一扇很窄很矮的门，像外套内衬里的口袋。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "sewing-machine",
+            "to": {
+              "speed": 1,
+              "threadPull": 1
+            },
+            "delay": 0,
+            "duration": 0.55
+          },
+          {
+            "type": "visual",
+            "entityId": "hanging-cloth",
+            "to": {
+              "patchCount": 6,
+              "density": 1
+            },
+            "delay": 0.15,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "patch-pocket-door",
+            "to": {
+              "alpha": 1,
+              "openAmount": 0.72,
+              "stitchGlow": 0.85
+            },
+            "delay": 0.55,
+            "duration": 1.25
+          },
+          {
+            "type": "setFlag",
+            "flag": "door_sewn",
+            "at": 1.25
+          },
+          {
+            "type": "message",
+            "message": "针脚把墙上的补丁拉直，缝线像一道窄窄的门缝。",
+            "at": 1.45
+          },
+          {
+            "type": "visual",
+            "entityId": "sewing-machine",
+            "to": {
+              "speed": 0.25,
+              "threadPull": 0.35
+            },
+            "delay": 1.75,
+            "duration": 0.45
+          }
+        ]
+      },
+      {
+        "id": "beat-crawl-into-pocket-door",
+        "spaceId": "tailor-shop",
+        "triggerId": "patch-pocket-door",
+        "requiresBeatId": "beat-machine-stitches-door",
+        "duration": 1.35,
+        "startMessage": "你弯下身，钻进那扇口袋一样的矮门。",
+        "doneMessage": "外套里面不是衬布，而是一条黑色走廊。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "patch-pocket-door",
+            "to": {
+              "openAmount": 1,
+              "stitchGlow": 1
+            },
+            "delay": 0,
+            "duration": 0.55
+          },
+          {
+            "type": "setFlag",
+            "flag": "entered_pocket",
+            "at": 0.35
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "inside-coat-corridor",
+            "message": "你从黑外套的内衬里站起来，前方只剩一条柔软、深黑的走廊。",
+            "at": 0.9
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-batch01-tailor-shadow-coat-gpt55-pro-extension\",\n  visualDrawers: {\n    tailorShopWall: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#111827\", visual.alpha ?? 1);\n      const top = rect.y;\n      const w = rect.width;\n      const h = rect.height;\n      for (let i = 0; i < 9; i++) {\n        const x = rect.x + w * (i / 8);\n        helpers.line(ctx, x, top + h * 0.08, x - w * 0.03, top + h * 0.92, \"#1f2937\", 2, 0.55);\n      }\n      for (let j = 0; j < 5; j++) {\n        const y = top + h * (0.16 + j * 0.14);\n        helpers.line(ctx, rect.x, y, rect.x + w, y + h * 0.025, \"#374151\", 1, 0.35);\n      }\n      return true;\n    },\n    lowTailorMirror: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#0f172a\", visual.alpha ?? 1);\n      const inset = Math.min(rect.width, rect.height) * 0.08;\n      const glass = { x: rect.x + inset, y: rect.y + inset, width: rect.width - inset * 2, height: rect.height - inset * 2 };\n      helpers.fillRect(ctx, glass, \"#1e293b\", 0.78);\n      const sway = Math.sin(time * 0.9) * rect.width * 0.015;\n      helpers.fillRect(ctx, { x: glass.x + glass.width * 0.38 + sway, y: glass.y + glass.height * 0.15, width: glass.width * 0.24, height: glass.height * 0.48 }, \"#111827\", 0.72);\n      helpers.fillRect(ctx, { x: glass.x + glass.width * 0.31 + sway, y: glass.y + glass.height * 0.58, width: glass.width * 0.14, height: glass.height * 0.34 }, \"#050505\", 0.8);\n      helpers.fillRect(ctx, { x: glass.x + glass.width * 0.55 + sway, y: glass.y + glass.height * 0.58, width: glass.width * 0.14, height: glass.height * 0.34 }, \"#050505\", 0.8);\n      helpers.line(ctx, glass.x + glass.width * 0.12, glass.y + glass.height * 0.28, glass.x + glass.width * 0.9, glass.y + glass.height * 0.18, \"#94a3b8\", 2, 0.22 + (visual.glowAlpha || 0));\n      helpers.strokeRect(ctx, rect, \"#6b4f32\", 7);\n      helpers.strokeRect(ctx, { x: rect.x + inset * 0.55, y: rect.y + inset * 0.55, width: rect.width - inset * 1.1, height: rect.height - inset * 1.1 }, \"#c4a46a\", 2);\n      return true;\n    },\n    blackCoatOnForm: ({ ctx, rect, visual, time, helpers }) => {\n      const cx = rect.x + rect.width * 0.5;\n      helpers.line(ctx, cx, rect.y + rect.height * 0.02, cx, rect.y + rect.height * 0.96, \"#49321f\", 5, 1);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.02, rect.width * 0.08, \"#2b1d14\", 1);\n      helpers.line(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * 0.17, rect.x + rect.width * 0.82, rect.y + rect.height * 0.17, \"#6b4f32\", 4, 1);\n      ctx.beginPath();\n      ctx.moveTo(cx, rect.y + rect.height * 0.12);\n      ctx.lineTo(rect.x + rect.width * 0.14, rect.y + rect.height * 0.34);\n      ctx.lineTo(rect.x + rect.width * 0.2, rect.y + rect.height * 0.96);\n      ctx.lineTo(rect.x + rect.width * 0.48, rect.y + rect.height * 0.88);\n      ctx.lineTo(rect.x + rect.width * 0.52, rect.y + rect.height * 0.88);\n      ctx.lineTo(rect.x + rect.width * 0.8, rect.y + rect.height * 0.96);\n      ctx.lineTo(rect.x + rect.width * 0.86, rect.y + rect.height * 0.34);\n      ctx.closePath();\n      ctx.fillStyle = \"rgba(3,7,18,\" + (visual.alpha ?? 1) + \")\";\n      ctx.fill();\n      helpers.line(ctx, cx, rect.y + rect.height * 0.18, cx, rect.y + rect.height * 0.86, \"#111827\", 2, 0.75);\n      helpers.line(ctx, rect.x + rect.width * 0.34, rect.y + rect.height * 0.28, rect.x + rect.width * 0.25, rect.y + rect.height * 0.82, \"#1f2937\", 2, 0.65);\n      helpers.line(ctx, rect.x + rect.width * 0.66, rect.y + rect.height * 0.28, rect.x + rect.width * 0.75, rect.y + rect.height * 0.82, \"#1f2937\", 2, 0.65);\n      return true;\n    },\n    facelessTailorWithScissors: ({ ctx, rect, visual, time, helpers }) => {\n      const cut = visual.openAmount || 0;\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.32, y: rect.y + rect.height * 0.22, width: rect.width * 0.36, height: rect.height * 0.58 }, \"#2b211b\", visual.alpha ?? 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.13, rect.width * 0.18, \"#d6c1a1\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.38, y: rect.y + rect.height * 0.07, width: rect.width * 0.24, height: rect.height * 0.13 }, \"#171717\", 0.95);\n      const hx = rect.x + rect.width * 0.48;\n      const hy = rect.y + rect.height * 0.42;\n      const tipx = rect.x + rect.width * 1.4;\n      const tipy = rect.y + rect.height * 0.96;\n      helpers.line(ctx, hx, hy, tipx, tipy - rect.height * 0.08 * cut, \"#cbd5e1\", 4, 1);\n      helpers.line(ctx, hx + rect.width * 0.05, hy + rect.height * 0.03, tipx, tipy + rect.height * 0.08 * cut, \"#94a3b8\", 4, 1);\n      helpers.fillCircle(ctx, hx, hy, rect.width * 0.055, \"#64748b\", 1);\n      helpers.fillCircle(ctx, hx + rect.width * 0.09, hy + rect.height * 0.04, rect.width * 0.045, \"#64748b\", 1);\n      helpers.line(ctx, rect.x + rect.width * 0.34, rect.y + rect.height * 0.48, hx, hy, \"#d6c1a1\", 7, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.66, rect.y + rect.height * 0.48, hx + rect.width * 0.1, hy + rect.height * 0.05, \"#d6c1a1\", 7, 1);\n      return true;\n    },\n    measuredFloorShadow: ({ ctx, rect, visual, time, helpers }) => {\n      const bite = visual.biteAmount || 0;\n      ctx.beginPath();\n      ctx.ellipse(rect.x + rect.width * 0.5, rect.y + rect.height * 0.58, rect.width * 0.48, rect.height * 0.38, 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(0,0,0,\" + (visual.alpha ?? 0.8) + \")\";\n      ctx.fill();\n      for (let i = 0; i < 3; i++) {\n        const bx = rect.x + rect.width * (0.36 + i * 0.13);\n        const by = rect.y + rect.height * (0.42 + (i % 2) * 0.12);\n        helpers.fillCircle(ctx, bx, by, rect.height * (0.18 + 0.08 * i) * bite, \"#171923\", 1);\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.05, rect.y + rect.height * 0.74, rect.x + rect.width * 0.95, rect.y + rect.height * 0.5, \"#020617\", 2, 0.45);\n      return true;\n    },\n    hangingClothWithBlackPatches: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.line(ctx, rect.x + rect.width * 0.04, rect.y, rect.x + rect.width * 0.96, rect.y, \"#7c5d3b\", 5, 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.04, width: rect.width * 0.84, height: rect.height * 0.88 }, \"#7f705f\", 0.78);\n      for (let i = 0; i < 6; i++) {\n        const shown = Math.max(0, Math.min(1, (visual.patchCount || 0) - i));\n        if (shown > 0) {\n          const px = rect.x + rect.width * (0.16 + (i % 3) * 0.24);\n          const py = rect.y + rect.height * (0.16 + Math.floor(i / 3) * 0.34);\n          const pw = rect.width * (0.16 + (i % 2) * 0.04);\n          const ph = rect.height * 0.18;\n          helpers.fillRect(ctx, { x: px, y: py, width: pw, height: ph }, \"#020617\", Math.min(1, shown));\n          helpers.strokeRect(ctx, { x: px, y: py, width: pw, height: ph }, \"#334155\", 1);\n        }\n      }\n      const d = visual.density || 0;\n      helpers.line(ctx, rect.x + rect.width * 0.15, rect.y + rect.height * 0.93, rect.x + rect.width * 0.85, rect.y + rect.height * (0.93 - d * 0.05), \"#111827\", 2, 0.6);\n      return true;\n    },\n    selfTurningSewingMachine: ({ ctx, rect, visual, time, helpers }) => {\n      const speed = visual.speed || 0;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.18 }, \"#5b3a22\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.1, y: rect.y + rect.height * 0.28, width: rect.width * 0.58, height: rect.height * 0.28 }, \"#101827\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.6, y: rect.y + rect.height * 0.42, width: rect.width * 0.16, height: rect.height * 0.35 }, \"#101827\", 1);\n      const cx = rect.x + rect.width * 0.82;\n      const cy = rect.y + rect.height * 0.36;\n      const r = rect.height * 0.21;\n      helpers.fillCircle(ctx, cx, cy, r, \"#1f2937\", 1);\n      const a = time * (1 + speed * 10);\n      helpers.line(ctx, cx, cy, cx + Math.cos(a) * r, cy + Math.sin(a) * r, \"#cbd5e1\", 2, 0.9);\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.55, rect.x + rect.width * 0.95, rect.y + rect.height * (0.2 + 0.1 * Math.sin(a)), \"#111827\", 1 + speed * 2, 0.55 + speed * 0.35);\n      helpers.line(ctx, rect.x + rect.width * 0.7, rect.y + rect.height * 0.46, rect.x + rect.width * 0.7, rect.y + rect.height * (0.68 + 0.05 * Math.sin(a * 2)), \"#e5e7eb\", 2, 0.8);\n      return true;\n    },\n    narrowPatchPocketDoor: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0) return true;\n      const open = visual.openAmount || 0;\n      helpers.fillRect(ctx, rect, \"#020617\", a * 0.88);\n      helpers.strokeRect(ctx, rect, \"#111827\", 5);\n      const slitW = rect.width * (0.12 + open * 0.34);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.5 - slitW * 0.5, y: rect.y + rect.height * 0.1, width: slitW, height: rect.height * 0.8 }, \"#000000\", a);\n      for (let i = 0; i < 7; i++) {\n        const y = rect.y + rect.height * (0.12 + i * 0.12);\n        helpers.line(ctx, rect.x + rect.width * 0.12, y, rect.x + rect.width * 0.88, y + rect.height * 0.02 * Math.sin(time * 2 + i), \"#475569\", 1, a * (0.35 + (visual.stitchGlow || 0) * 0.45));\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.16, rect.y + rect.height * 0.08, rect.x + rect.width * 0.16, rect.y + rect.height * 0.92, \"#94a3b8\", 1, a * (visual.stitchGlow || 0));\n      helpers.line(ctx, rect.x + rect.width * 0.84, rect.y + rect.height * 0.08, rect.x + rect.width * 0.84, rect.y + rect.height * 0.92, \"#94a3b8\", 1, a * (visual.stitchGlow || 0));\n      return true;\n    },\n    tailorLintField: ({ ctx, rect, visual, time, helpers }) => {\n      const density = visual.density || 0.4;\n      for (let i = 0; i < 18; i++) {\n        const px = rect.x + rect.width * ((i * 0.137 + time * 0.015 * (visual.driftX || 0)) % 1);\n        const py = rect.y + rect.height * ((i * 0.223 + Math.sin(time * 0.5 + i) * 0.015) % 1);\n        helpers.fillCircle(ctx, px, py, 1.2 + (i % 3), \"#cbd5e1\", (visual.alpha || 0.3) * density * 0.45);\n      }\n      return true;\n    },\n    blackCoatLiningCorridor: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#020308\", 1);\n      const cx = rect.x + rect.width * 0.58;\n      const cy = rect.y + rect.height * 0.54;\n      for (let i = 0; i < 12; i++) {\n        const t = i / 11;\n        const x1 = rect.x + rect.width * t;\n        helpers.line(ctx, x1, rect.y, cx, cy, \"#0f172a\", 2, 0.75);\n        helpers.line(ctx, x1, rect.y + rect.height, cx, cy, \"#111827\", 2, 0.55);\n      }\n      helpers.fillRect(ctx, { x: cx - rect.width * 0.07, y: cy - rect.height * 0.16, width: rect.width * 0.14, height: rect.height * 0.32 }, \"#000000\", 0.86);\n      return true;\n    },\n    pocketMouthFrame: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width * 0.26, height: rect.height }, \"#020617\", 0.96);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.74, y: rect.y, width: rect.width * 0.26, height: rect.height }, \"#020617\", 0.96);\n      helpers.line(ctx, rect.x + rect.width * 0.28, rect.y + rect.height * 0.02, rect.x + rect.width * 0.18, rect.y + rect.height * 0.96, \"#334155\", 4, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.02, rect.x + rect.width * 0.82, rect.y + rect.height * 0.96, \"#334155\", 4, 1);\n      return true;\n    },\n    corridorLiningSeams: ({ ctx, rect, visual, time, helpers }) => {\n      const speed = visual.speed || 0.2;\n      for (let i = 0; i < 10; i++) {\n        const y = rect.y + rect.height * (0.08 + i * 0.09);\n        const pulse = 0.18 + 0.12 * Math.sin(time * speed * 4 + i);\n        helpers.line(ctx, rect.x, y, rect.x + rect.width, y + rect.height * 0.06 * Math.sin(i), \"#1f2937\", 2, 0.55 + pulse);\n        for (let j = 0; j < 8; j++) {\n          const x = rect.x + rect.width * (0.04 + j * 0.13);\n          helpers.line(ctx, x, y - 5, x + rect.width * 0.018, y + 5, \"#475569\", 1, 0.25 + pulse);\n        }\n      }\n      return true;\n    },\n    farThreadKnot: ({ ctx, rect, visual, time, helpers }) => {\n      const cx = rect.x + rect.width * 0.5;\n      const cy = rect.y + rect.height * 0.5;\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.24, \"#020617\", 1);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.2, y: rect.y + rect.height * 0.22, width: rect.width * 0.6, height: rect.height * 0.56 }, \"#1f2937\", 2);\n      helpers.line(ctx, rect.x, cy, rect.x + rect.width, cy + Math.sin(time) * rect.height * 0.06, \"#64748b\", 2, visual.glowAlpha || 0.2);\n      helpers.line(ctx, cx, rect.y, cx + Math.cos(time * 0.7) * rect.width * 0.08, rect.y + rect.height, \"#475569\", 2, 0.25);\n      return true;\n    },\n    coatInteriorBreath: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0.45;\n      for (let i = 0; i < 14; i++) {\n        const y = rect.y + rect.height * ((i * 0.071 + time * 0.01 * (visual.driftY || 0.1)) % 1);\n        const x = rect.x + rect.width * (0.1 + 0.8 * ((i * 0.191) % 1));\n        helpers.fillCircle(ctx, x + Math.sin(time * 0.6 + i) * rect.width * 0.02, y, 2 + (i % 4), \"#0f172a\", a * 0.5);\n      }\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

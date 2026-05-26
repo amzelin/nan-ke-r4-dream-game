@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "library-dark uses unsupported visual type libraryBackdrop; canvas backend will fall back to a rectangle",
+    "far-shelves-left uses unsupported visual type tallShelves; canvas backend will fall back to a rectangle",
+    "far-shelves-right uses unsupported visual type tallShelves; canvas backend will fall back to a rectangle",
+    "water-shadow-floor uses unsupported visual type waterShadow; canvas backend will fall back to a rectangle",
+    "return-desk uses unsupported visual type readingDesk; canvas backend will fall back to a rectangle",
+    "wet-book-pile uses unsupported visual type wetBooks; canvas backend will fall back to a rectangle",
+    "untitled-book uses unsupported visual type untitledBook; canvas backend will fall back to a rectangle",
+    "librarian uses unsupported visual type facelessLibrarian; canvas backend will fall back to a rectangle",
+    "bookmark uses unsupported visual type bookmark; canvas backend will fall back to a rectangle",
+    "inner-shelf-elevator uses unsupported visual type elevatorShelf; canvas backend will fall back to a rectangle",
+    "foreground-dust uses unsupported visual type libraryDust; canvas backend will fall back to a rectangle",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene",
+    "elevator-threshold has a walkable body but weak visible surface; use a semantic visual such as walkableSurface or a source object visual so collider and display read as one object",
+    "foreground-dust is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ]
+}

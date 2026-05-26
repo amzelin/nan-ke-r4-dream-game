@@ -1,0 +1,513 @@
+{
+  "id": "r4-batch01-canteen-moon-ladle-gpt55-pro",
+  "title": "小学食堂的月亮汤勺",
+  "initialMessage": "你站在小学食堂长长的队尾。前面每只碗里都盛着黑色夜空，窗口里一把大铁勺正压着锅里的小月亮。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "primary-canteen",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#334155",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "canteen-serving-hatch",
+          "rect": {
+            "x": 372,
+            "y": 92,
+            "width": 560,
+            "height": 245
+          },
+          "visual": {
+            "type": "servingHatch",
+            "alpha": 1,
+            "steam": 0.35
+          },
+          "layer": "far",
+          "parallax": 0.72
+        },
+        {
+          "id": "canteen-counter",
+          "rect": {
+            "x": 350,
+            "y": 322,
+            "width": 600,
+            "height": 42
+          },
+          "visual": {
+            "type": "walkableSurface",
+            "alpha": 1,
+            "color": "#6b7280",
+            "highlight": "#e5e7eb"
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "long-queue-night-bowls",
+          "rect": {
+            "x": 42,
+            "y": 294,
+            "width": 315,
+            "height": 126
+          },
+          "visual": {
+            "type": "queueNightBowls",
+            "alpha": 1,
+            "density": 1
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "wall-menu-losing-lines",
+          "rect": {
+            "x": 124,
+            "y": 92,
+            "width": 218,
+            "height": 186
+          },
+          "visual": {
+            "type": "vanishingMenu",
+            "alpha": 1,
+            "rows": 7,
+            "glowAlpha": 0.05
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "soup-cauldron-moon",
+          "rect": {
+            "x": 575,
+            "y": 236,
+            "width": 205,
+            "height": 102
+          },
+          "visual": {
+            "type": "moonSoupCauldron",
+            "alpha": 1,
+            "stir": 0,
+            "moonLift": 0,
+            "glowAlpha": 0.35
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "huge-iron-ladle",
+          "rect": {
+            "x": 625,
+            "y": 148,
+            "width": 150,
+            "height": 164
+          },
+          "visual": {
+            "type": "hugeIronLadle",
+            "alpha": 1,
+            "spin": 0,
+            "glowAlpha": 0.15
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "reachable-ladle-handle",
+          "rect": {
+            "x": 548,
+            "y": 288,
+            "width": 82,
+            "height": 132
+          },
+          "visual": {
+            "type": "ladleHandleGrip",
+            "alpha": 1,
+            "pull": 0,
+            "glowAlpha": 0.08
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "black-sky-bowl-at-window",
+          "rect": {
+            "x": 806,
+            "y": 266,
+            "width": 86,
+            "height": 58
+          },
+          "visual": {
+            "type": "servingBowlNight",
+            "alpha": 1,
+            "full": 0,
+            "glowAlpha": 0.1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "canteen-ceiling-lamps",
+          "rect": {
+            "x": 382,
+            "y": 28,
+            "width": 610,
+            "height": 72
+          },
+          "visual": {
+            "type": "lampsTurningStars",
+            "alpha": 1,
+            "starAmount": 0,
+            "glowAlpha": 0.25
+          },
+          "layer": "foreground",
+          "parallax": 0.95
+        },
+        {
+          "id": "low-moon-serving-hole",
+          "rect": {
+            "x": 1032,
+            "y": 344,
+            "width": 178,
+            "height": 104
+          },
+          "visual": {
+            "type": "lowMoonHole",
+            "alpha": 0.08,
+            "openAmount": 0,
+            "glowAlpha": 0.05
+          },
+          "layer": "world",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "low-moon-crawl",
+      "playerStart": {
+        "x": 110,
+        "y": 386
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#050816",
+          "ground": "#111827",
+          "horizon": 0.78
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#dbeafe"
+        }
+      },
+      "entities": [
+        {
+          "id": "moon-crawl-tunnel",
+          "rect": {
+            "x": 56,
+            "y": 178,
+            "width": 860,
+            "height": 270
+          },
+          "visual": {
+            "type": "moonCrawlTunnel",
+            "alpha": 1,
+            "glowAlpha": 0.75,
+            "openAmount": 1,
+            "crawlGlow": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "carried-bowl-of-night",
+          "rect": {
+            "x": 148,
+            "y": 328,
+            "width": 92,
+            "height": 62
+          },
+          "visual": {
+            "type": "servingBowlNight",
+            "alpha": 1,
+            "full": 1,
+            "glowAlpha": 0.8
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "tunnel-low-ceiling-stars",
+          "rect": {
+            "x": 80,
+            "y": 96,
+            "width": 790,
+            "height": 130
+          },
+          "visual": {
+            "type": "lampsTurningStars",
+            "alpha": 1,
+            "starAmount": 1,
+            "glowAlpha": 0.9
+          },
+          "layer": "foreground",
+          "parallax": 0.9
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "stir-ladle-erases-menu",
+      "spaceId": "primary-canteen",
+      "triggerId": "reachable-ladle-handle",
+      "duration": 2,
+      "startMessage": "你靠近窗口，伸手拉住垂到柜台边的大铁勺长柄，勺头在锅里沉沉转了一圈。",
+      "doneMessage": "菜单上的字少了几行，像被汤锅搅进夜里。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "ladle_stirred",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "reachable-ladle-handle",
+          "to": {
+            "pull": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "huge-iron-ladle",
+          "to": {
+            "spin": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0.05,
+          "duration": 1.6
+        },
+        {
+          "type": "visual",
+          "entityId": "soup-cauldron-moon",
+          "to": {
+            "stir": 1,
+            "glowAlpha": 0.65
+          },
+          "delay": 0.1,
+          "duration": 1.4
+        },
+        {
+          "type": "visual",
+          "entityId": "wall-menu-losing-lines",
+          "to": {
+            "rows": 3,
+            "glowAlpha": 0.25
+          },
+          "delay": 0.35,
+          "duration": 1.2
+        },
+        {
+          "type": "message",
+          "message": "每转一圈，墙上的菜单就空下一块。",
+          "at": 1.35
+        }
+      ]
+    },
+    {
+      "id": "receive-bowl-moon-rises",
+      "spaceId": "primary-canteen",
+      "triggerId": "black-sky-bowl-at-window",
+      "requiresBeatId": "stir-ladle-erases-menu",
+      "duration": 2.8,
+      "startMessage": "你接过自己的碗，碗底是一整片黑夜。",
+      "doneMessage": "锅里的小月亮升上天花板，食堂灯一盏盏变成星星。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "bowl_received",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "black-sky-bowl-at-window",
+          "to": {
+            "full": 1,
+            "glowAlpha": 0.85
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "soup-cauldron-moon",
+          "to": {
+            "moonLift": 1,
+            "glowAlpha": 1
+          },
+          "delay": 0.25,
+          "duration": 1.7
+        },
+        {
+          "type": "visual",
+          "entityId": "canteen-ceiling-lamps",
+          "to": {
+            "starAmount": 1,
+            "glowAlpha": 1
+          },
+          "delay": 0.7,
+          "duration": 1.4
+        },
+        {
+          "type": "visual",
+          "entityId": "wall-menu-losing-lines",
+          "to": {
+            "rows": 0,
+            "glowAlpha": 0.55
+          },
+          "delay": 0.9,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "low-moon-serving-hole",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.9
+          },
+          "delay": 1.25,
+          "duration": 1.2
+        },
+        {
+          "type": "message",
+          "message": "取餐口矮了下去，变成一个贴着地面的月亮洞。",
+          "at": 2.15
+        }
+      ]
+    },
+    {
+      "id": "enter-low-moon-hole",
+      "spaceId": "primary-canteen",
+      "triggerId": "low-moon-serving-hole",
+      "requiresBeatId": "receive-bowl-moon-rises",
+      "duration": 1.1,
+      "startMessage": "你只能端着碗，弯腰对准那个月亮洞。",
+      "doneMessage": "洞里不是厨房，是低低的月光通道。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "entered_moon_hole",
+          "at": 0.15
+        },
+        {
+          "type": "visual",
+          "entityId": "low-moon-serving-hole",
+          "to": {
+            "glowAlpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.6
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "low-moon-crawl",
+          "message": "你弯腰走进月亮洞，碗里的夜空没有洒出来。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "crawl-with-night-bowl",
+      "spaceId": "low-moon-crawl",
+      "triggerId": "moon-crawl-tunnel",
+      "duration": 2.2,
+      "startMessage": "低低的月光通道压在肩上，你端着碗继续弯腰往里走。",
+      "doneMessage": "碗里的黑夜映到洞顶，队伍、菜单和食堂灯都安静地变成远处的星。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "moon_crawl_closed",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "moon-crawl-tunnel",
+          "to": {
+            "crawlGlow": 1,
+            "glowAlpha": 1
+          },
+          "delay": 0,
+          "duration": 1.6
+        },
+        {
+          "type": "visual",
+          "entityId": "carried-bowl-of-night",
+          "to": {
+            "glowAlpha": 1
+          },
+          "delay": 0.25,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "tunnel-low-ceiling-stars",
+          "to": {
+            "glowAlpha": 1,
+            "starAmount": 1
+          },
+          "delay": 0.45,
+          "duration": 1.4
+        },
+        {
+          "type": "message",
+          "message": "你没有站直，只是把那碗夜空稳稳端进月亮深处。",
+          "at": 1.55
+        }
+      ]
+    }
+  ]
+}

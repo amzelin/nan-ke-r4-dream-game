@@ -1,0 +1,460 @@
+{
+  "dreamScript": {
+    "id": "r4-batch01-bakery-breathing-bread-gpt55-pro",
+    "title": "凌晨面包店的呼吸",
+    "initialMessage": "凌晨的街还没亮。面包店卷帘门只开着一条缝，里面的架子像睡着的胸口一样起伏。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "bakery-street",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "bakery-facade",
+            "rect": {
+              "x": 230,
+              "y": 104,
+              "width": 360,
+              "height": 344
+            },
+            "visual": {
+              "type": "bakeryFacade",
+              "alpha": 1,
+              "openAmount": 0.08,
+              "breath": 0.25
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "glass-cabinet",
+            "rect": {
+              "x": 430,
+              "y": 286,
+              "width": 230,
+              "height": 126
+            },
+            "visual": {
+              "type": "glassCabinet",
+              "alpha": 1,
+              "openAmount": 0,
+              "pillow": 0.25,
+              "glowAlpha": 0.15
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wet-price-tag",
+            "rect": {
+              "x": 548,
+              "y": 260,
+              "width": 70,
+              "height": 42
+            },
+            "visual": {
+              "type": "wetPriceTag",
+              "alpha": 1,
+              "changeAmount": 0,
+              "glowAlpha": 0.1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "cabinet-steam",
+            "rect": {
+              "x": 418,
+              "y": 240,
+              "width": 260,
+              "height": 190
+            },
+            "visual": {
+              "type": "cabinetSteam",
+              "alpha": 0,
+              "density": 0.25,
+              "driftX": 0,
+              "driftY": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "soft-bread-road",
+            "rect": {
+              "x": 638,
+              "y": 408,
+              "width": 300,
+              "height": 34
+            },
+            "visual": {
+              "type": "breadRoad",
+              "alpha": 0,
+              "rise": 0,
+              "glowAlpha": 0.05
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "oven-mouth",
+            "rect": {
+              "x": 928,
+              "y": 258,
+              "width": 210,
+              "height": 170
+            },
+            "visual": {
+              "type": "ovenClassroom",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.12
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "thin-morning-haze",
+            "rect": {
+              "x": 872,
+              "y": 210,
+              "width": 300,
+              "height": 210
+            },
+            "visual": {
+              "type": "ovenHaze",
+              "alpha": 0,
+              "density": 0.25,
+              "glowAlpha": 0.2
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "morning-classroom",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#f7d99b",
+            "ground": "#374151",
+            "horizon": 0.66
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#3b2f2f",
+            "highlight": "#facc15"
+          }
+        },
+        "entities": [
+          {
+            "id": "classroom-room",
+            "rect": {
+              "x": 0,
+              "y": 64,
+              "width": 1280,
+              "height": 384
+            },
+            "visual": {
+              "type": "classroomInterior",
+              "alpha": 1,
+              "glowAlpha": 0.55
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "seat-number-desk",
+            "rect": {
+              "x": 492,
+              "y": 322,
+              "width": 128,
+              "height": 82
+            },
+            "visual": {
+              "type": "seatNumberDesk",
+              "alpha": 1,
+              "glowAlpha": 0.5,
+              "breath": 0.2
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "chalk-toast-shadow",
+            "rect": {
+              "x": 710,
+              "y": 168,
+              "width": 170,
+              "height": 72
+            },
+            "visual": {
+              "type": "chalkToastShadow",
+              "alpha": 1,
+              "pillow": 0.6
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "notice-shutter-breath",
+        "spaceId": "bakery-street",
+        "triggerId": "bakery-facade",
+        "duration": 1.2,
+        "startMessage": "你弯下身看那条缝，卷帘门后面的面包架轻轻吸气。",
+        "doneMessage": "铁皮门缝里传出温热的麦香。玻璃柜的吐司也跟着鼓了一下。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "bakery-facade",
+            "to": {
+              "openAmount": 0.18,
+              "breath": 1,
+              "glowAlpha": 0.2
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "glass-cabinet",
+            "to": {
+              "pillow": 0.75,
+              "glowAlpha": 0.25
+            },
+            "delay": 0.35,
+            "duration": 0.75
+          },
+          {
+            "type": "setFlag",
+            "flag": "shutter_breathed",
+            "at": 0.2
+          },
+          {
+            "type": "message",
+            "message": "货架一胀一缩，像一排还没醒的肋骨。",
+            "at": 0.8
+          }
+        ]
+      },
+      {
+        "id": "cabinet-opens-bread-road",
+        "spaceId": "bakery-street",
+        "triggerId": "glass-cabinet",
+        "requiresBeatId": "notice-shutter-breath",
+        "duration": 1.8,
+        "startMessage": "你靠近玻璃柜。吐司像小枕头一样塌下去，又慢慢鼓起。",
+        "doneMessage": "柜门开了一点，热雾落在地上，铺成一条很软的面包路。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "glass-cabinet",
+            "to": {
+              "openAmount": 1,
+              "pillow": 1,
+              "glowAlpha": 0.45
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "wet-price-tag",
+            "to": {
+              "changeAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.2,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "cabinet-steam",
+            "to": {
+              "alpha": 0.78,
+              "density": 1,
+              "driftX": 1,
+              "driftY": 1
+            },
+            "delay": 0.25,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "soft-bread-road",
+            "to": {
+              "alpha": 1,
+              "rise": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.55,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "seat_number_revealed",
+            "at": 0.6
+          },
+          {
+            "type": "enableBody",
+            "entityId": "soft-bread-road",
+            "at": 1.35
+          },
+          {
+            "type": "setFlag",
+            "flag": "bread_road_ready",
+            "at": 1.35
+          },
+          {
+            "type": "message",
+            "message": "被热气打湿的价签上，数字慢慢变成了你小学的座位号：27。",
+            "at": 1.15
+          }
+        ]
+      },
+      {
+        "id": "oven-becomes-classroom",
+        "spaceId": "bakery-street",
+        "triggerId": "oven-mouth",
+        "requiresBeatId": "cabinet-opens-bread-road",
+        "duration": 1.7,
+        "startMessage": "你踩着软面包走到尽头。烤箱门从里面松开。",
+        "doneMessage": "烤箱里没有火，只有一间被晨光照亮的教室。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "oven-mouth",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "thin-morning-haze",
+            "to": {
+              "alpha": 0.65,
+              "density": 1,
+              "glowAlpha": 0.75
+            },
+            "delay": 0.3,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "oven_opened",
+            "at": 0.55
+          },
+          {
+            "type": "message",
+            "message": "课桌排在烤箱深处，像刚出炉的面包一样发亮。",
+            "at": 1.05
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "morning-classroom",
+            "message": "你从炉口的晨光里走进了小学教室。",
+            "at": 1.45
+          }
+        ]
+      },
+      {
+        "id": "seat-number-settles",
+        "spaceId": "morning-classroom",
+        "triggerId": "seat-number-desk",
+        "duration": 1.3,
+        "startMessage": "那张桌子等在晨光里，桌角贴着同一个数字。",
+        "doneMessage": "数字安静下来，像一块被热气捂软的名牌。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "seat-number-desk",
+            "to": {
+              "glowAlpha": 0.9,
+              "breath": 1
+            },
+            "delay": 0,
+            "duration": 1
+          },
+          {
+            "type": "visual",
+            "entityId": "chalk-toast-shadow",
+            "to": {
+              "pillow": 1,
+              "glowAlpha": 0.45
+            },
+            "delay": 0.15,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "desk_number_answered",
+            "at": 0.75
+          },
+          {
+            "type": "message",
+            "message": "27号座位没有人，却像刚呼吸过。",
+            "at": 0.95
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: 'r4-batch01-bakery-breathing-bread-gpt55-pro-extension',\n  visualDrawers: {\n    bakeryFacade: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, rect, '#201714', a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.06, y: rect.y + rect.height * 0.05, width: rect.width * 0.88, height: rect.height * 0.13 }, '#3a241b', a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.14, y: rect.y + rect.height * 0.08, width: rect.width * 0.72, height: rect.height * 0.05 }, '#f6d7a7', 0.75 * a);\n      const door = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.22, width: rect.width * 0.76, height: rect.height * 0.72 };\n      helpers.fillRect(ctx, door, '#111827', a);\n      const open = helpers.clamp01(visual.openAmount || 0);\n      const slitH = door.height * (0.055 + open * 0.18);\n      const slitY = door.y + door.height * 0.52;\n      const slit = { x: door.x + door.width * 0.06, y: slitY, width: door.width * 0.88, height: slitH };\n      helpers.fillRect(ctx, slit, '#2b170f', a);\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(slit.x, slit.y, slit.width, slit.height);\n      ctx.clip();\n      const breath = 1 + Math.sin(time * 2.0) * 0.045 * (visual.breath || 0.25);\n      for (let i = 0; i < 4; i++) {\n        const yy = slit.y + slit.height * (0.18 + i * 0.22) * breath;\n        helpers.line(ctx, slit.x + slit.width * 0.08, yy, slit.x + slit.width * 0.92, yy, '#b77945', 3, 0.85 * a);\n        for (let j = 0; j < 5; j++) {\n          const bx = slit.x + slit.width * (0.13 + j * 0.17);\n          const by = yy - slit.height * 0.05 * breath;\n          helpers.fillCircle(ctx, bx, by, slit.height * 0.09 * breath, '#d7a15f', 0.8 * a);\n        }\n      }\n      ctx.restore();\n      const slatCount = 10;\n      for (let i = 0; i < slatCount; i++) {\n        const y = door.y + i * door.height / slatCount;\n        if (y + door.height / slatCount < slit.y || y > slit.y + slit.height) {\n          helpers.fillRect(ctx, { x: door.x, y, width: door.width, height: door.height / slatCount - 2 }, '#56616f', 0.95 * a);\n          helpers.line(ctx, door.x, y + door.height / slatCount - 2, door.x + door.width, y + door.height / slatCount - 2, '#94a3b8', 1, 0.35 * a);\n        }\n      }\n      helpers.strokeRect(ctx, door, '#0f172a', 5);\n      helpers.strokeRect(ctx, slit, '#f8c471', 2);\n      return true;\n    },\n    glassCabinet: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.18, width: rect.width, height: rect.height * 0.82 }, '#5b3724', a);\n      const glass = { x: rect.x + rect.width * 0.05, y: rect.y + rect.height * 0.08, width: rect.width * 0.9, height: rect.height * 0.62 };\n      helpers.fillRect(ctx, glass, '#bfe7ff', 0.18 * a);\n      const p = 0.5 + 0.5 * Math.sin(time * 2.55);\n      const pillow = visual.pillow || 0.25;\n      const toastW = glass.width * 0.42 * (1 + p * 0.08 * pillow);\n      const toastH = glass.height * 0.42 * (1 + p * 0.18 * pillow);\n      const tx = glass.x + glass.width * 0.29;\n      const ty = glass.y + glass.height * 0.48 - toastH * 0.5;\n      ctx.save();\n      ctx.beginPath();\n      ctx.moveTo(tx, ty + toastH * 0.35);\n      ctx.quadraticCurveTo(tx + toastW * 0.08, ty, tx + toastW * 0.28, ty + toastH * 0.05);\n      ctx.quadraticCurveTo(tx + toastW * 0.5, ty - toastH * 0.25 * pillow * p, tx + toastW * 0.72, ty + toastH * 0.05);\n      ctx.quadraticCurveTo(tx + toastW * 0.94, ty, tx + toastW, ty + toastH * 0.35);\n      ctx.lineTo(tx + toastW * 0.94, ty + toastH);\n      ctx.lineTo(tx + toastW * 0.06, ty + toastH);\n      ctx.closePath();\n      ctx.fillStyle = '#e9b96e';\n      ctx.globalAlpha = a;\n      ctx.fill();\n      ctx.strokeStyle = '#9a5f31';\n      ctx.lineWidth = 4;\n      ctx.stroke();\n      ctx.restore();\n      const open = helpers.clamp01(visual.openAmount || 0);\n      helpers.fillRect(ctx, { x: glass.x + open * glass.width * 0.08, y: glass.y, width: glass.width, height: glass.height }, '#d9f5ff', 0.12 * a);\n      helpers.line(ctx, glass.x + glass.width * 0.08 + open * 22, glass.y + 6, glass.x + glass.width * 0.9 + open * 22, glass.y + glass.height - 7, '#ffffff', 2, 0.45 * a);\n      helpers.strokeRect(ctx, glass, '#dbeafe', 3);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.74, width: rect.width * 0.84, height: rect.height * 0.1 }, '#7c4a2d', a);\n      return true;\n    },\n    wetPriceTag: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, rect, '#f8f0c8', 0.92 * a);\n      helpers.strokeRect(ctx, rect, '#b08952', 2);\n      const p = helpers.clamp01(visual.changeAmount || helpers.progress(flags, time, 'seat_number_revealed', 1, 0));\n      for (let i = 0; i < 4; i++) {\n        const x = rect.x + rect.width * (0.18 + i * 0.18);\n        helpers.line(ctx, x, rect.y + rect.height * 0.12, x - rect.width * 0.04, rect.y + rect.height * (0.55 + 0.25 * Math.sin(time * 2 + i)), '#8b6f47', 1, 0.18 * a * p);\n      }\n      ctx.save();\n      ctx.fillStyle = p > 0.55 ? '#7c2d12' : '#78350f';\n      ctx.globalAlpha = a;\n      ctx.font = Math.floor(rect.height * 0.56) + 'px sans-serif';\n      ctx.textAlign = 'center';\n      ctx.textBaseline = 'middle';\n      ctx.fillText(p > 0.55 ? '27' : '¥8', rect.x + rect.width * 0.5, rect.y + rect.height * 0.57);\n      ctx.restore();\n      return true;\n    },\n    cabinetSteam: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual.alpha || 0) * (visual.density || 1);\n      for (let i = 0; i < 9; i++) {\n        const t = (time * 0.28 + i * 0.13) % 1;\n        const x = rect.x + rect.width * (0.15 + i * 0.085) + Math.sin(time * 1.4 + i) * rect.width * 0.025;\n        const y = rect.y + rect.height * (0.78 - t * 0.62);\n        helpers.fillCircle(ctx, x, y, rect.height * (0.035 + t * 0.045), '#fff1d6', a * (1 - t) * 0.38);\n      }\n      return true;\n    },\n    breadRoad: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0.01) return true;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.45, width: rect.width, height: rect.height * 0.42 }, '#d99b54', 0.32 * a);\n      for (let i = 0; i < 8; i++) {\n        const x = rect.x + rect.width * (0.07 + i * 0.125);\n        const yy = rect.y + rect.height * (0.52 + Math.sin(time * 1.9 + i) * 0.035);\n        helpers.fillCircle(ctx, x, yy, rect.height * (0.35 + 0.04 * Math.sin(time * 2.3 + i)), '#e8bd75', 0.9 * a);\n        helpers.fillCircle(ctx, x - rect.height * 0.12, yy - rect.height * 0.08, rect.height * 0.1, '#fff0bf', 0.35 * a);\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.03, rect.y + rect.height * 0.55, rect.x + rect.width * 0.97, rect.y + rect.height * 0.55, '#fff4cf', 3, 0.5 * a);\n      return true;\n    },\n    ovenClassroom: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, rect, '#33251f', a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.08, width: rect.width * 0.84, height: rect.height * 0.84 }, '#17110f', a);\n      const inner = { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.2, width: rect.width * 0.64, height: rect.height * 0.52 };\n      const open = helpers.clamp01(visual.openAmount || 0);\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(inner.x, inner.y, inner.width, inner.height);\n      ctx.clip();\n      helpers.fillRect(ctx, inner, '#f9d98d', (0.25 + open * 0.75) * a);\n      helpers.fillRect(ctx, { x: inner.x, y: inner.y + inner.height * 0.55, width: inner.width, height: inner.height * 0.45 }, '#9b6a3d', (0.45 + open * 0.35) * a);\n      for (let i = 0; i < 3; i++) {\n        const dx = inner.x + inner.width * (0.18 + i * 0.28);\n        helpers.fillRect(ctx, { x: dx, y: inner.y + inner.height * 0.56, width: inner.width * 0.14, height: inner.height * 0.11 }, '#7c4a2d', open * a);\n        helpers.line(ctx, dx, inner.y + inner.height * 0.67, dx - inner.width * 0.04, inner.y + inner.height * 0.88, '#5c3421', 2, open * a);\n        helpers.line(ctx, dx + inner.width * 0.14, inner.y + inner.height * 0.67, dx + inner.width * 0.18, inner.y + inner.height * 0.88, '#5c3421', 2, open * a);\n      }\n      helpers.fillRect(ctx, { x: inner.x + inner.width * 0.62, y: inner.y + inner.height * 0.08, width: inner.width * 0.26, height: inner.height * 0.22 }, '#fff7c2', open * a);\n      ctx.restore();\n      const doorW = rect.width * 0.42;\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.5 - doorW * 0.5 - open * rect.width * 0.28, y: rect.y + rect.height * 0.17 + open * 8, width: doorW, height: rect.height * 0.62 }, '#4b2f24', a * (1 - open * 0.15));\n      helpers.strokeRect(ctx, inner, '#fbbf24', 2 + open * 2);\n      helpers.strokeRect(ctx, rect, '#111827', 5);\n      return true;\n    },\n    ovenHaze: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      for (let i = 0; i < 7; i++) {\n        const t = (time * 0.18 + i * 0.17) % 1;\n        helpers.fillCircle(ctx, rect.x + rect.width * (0.18 + t * 0.64), rect.y + rect.height * (0.52 + Math.sin(time + i) * 0.12), rect.height * (0.06 + t * 0.08), '#ffe8a3', a * (1 - t) * 0.28);\n      }\n      return true;\n    },\n    classroomInterior: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      helpers.fillRect(ctx, rect, '#f4c983', a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.62, width: rect.width, height: rect.height * 0.38 }, '#6b4a32', a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.12, width: rect.width * 0.25, height: rect.height * 0.22 }, '#23311f', a);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.12, width: rect.width * 0.25, height: rect.height * 0.22 }, '#d6b16c', 3);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.72, y: rect.y + rect.height * 0.08, width: rect.width * 0.16, height: rect.height * 0.28 }, '#fff7c2', 0.95 * a);\n      for (let r = 0; r < 3; r++) {\n        for (let c = 0; c < 4; c++) {\n          const x = rect.x + rect.width * (0.18 + c * 0.15 + r * 0.025);\n          const y = rect.y + rect.height * (0.5 + r * 0.12);\n          helpers.fillRect(ctx, { x, y, width: rect.width * 0.07, height: rect.height * 0.04 }, '#8a5a35', 0.8 * a);\n          helpers.line(ctx, x, y + rect.height * 0.04, x - 8, y + rect.height * 0.11, '#5d3a25', 2, a);\n          helpers.line(ctx, x + rect.width * 0.07, y + rect.height * 0.04, x + rect.width * 0.07 + 8, y + rect.height * 0.11, '#5d3a25', 2, a);\n        }\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.22, rect.x + rect.width * 0.38, rect.y + rect.height * 0.72, '#fff1a8', 18, 0.18 * a);\n      return true;\n    },\n    seatNumberDesk: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const b = 1 + Math.sin(time * 2.1) * 0.025 * (visual.breath || 0.2);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.44 * b }, '#9a6238', a);\n      helpers.strokeRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.44 * b }, '#f4d28f', 2);\n      helpers.line(ctx, rect.x + rect.width * 0.12, rect.y + rect.height * 0.44, rect.x + rect.width * 0.03, rect.y + rect.height, '#5b3522', 4, a);\n      helpers.line(ctx, rect.x + rect.width * 0.88, rect.y + rect.height * 0.44, rect.x + rect.width * 0.97, rect.y + rect.height, '#5b3522', 4, a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.33, y: rect.y + rect.height * 0.08, width: rect.width * 0.34, height: rect.height * 0.22 }, '#fff0c2', a);\n      ctx.save();\n      ctx.fillStyle = '#7c2d12';\n      ctx.globalAlpha = a;\n      ctx.font = Math.floor(rect.height * 0.18) + 'px sans-serif';\n      ctx.textAlign = 'center';\n      ctx.textBaseline = 'middle';\n      ctx.fillText('27', rect.x + rect.width * 0.5, rect.y + rect.height * 0.195);\n      ctx.restore();\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.2, rect.width * 0.5, '#fde68a', (visual.glowAlpha || 0) * 0.12);\n      return true;\n    },\n    chalkToastShadow: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const p = 0.5 + 0.5 * Math.sin(time * 2.2);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.16, width: rect.width, height: rect.height * 0.68 }, '#ffffff', 0.07 * a);\n      ctx.save();\n      ctx.beginPath();\n      const w = rect.width * (0.72 + p * 0.04 * (visual.pillow || 0.5));\n      const h = rect.height * (0.72 + p * 0.08 * (visual.pillow || 0.5));\n      const x = rect.x + rect.width * 0.14;\n      const y = rect.y + rect.height * 0.18;\n      ctx.moveTo(x, y + h * 0.35);\n      ctx.quadraticCurveTo(x + w * 0.15, y - h * 0.1, x + w * 0.5, y + h * 0.05);\n      ctx.quadraticCurveTo(x + w * 0.85, y - h * 0.1, x + w, y + h * 0.35);\n      ctx.lineTo(x + w, y + h);\n      ctx.lineTo(x, y + h);\n      ctx.closePath();\n      ctx.strokeStyle = '#fff7ed';\n      ctx.globalAlpha = 0.55 * a;\n      ctx.lineWidth = 3;\n      ctx.stroke();\n      ctx.restore();\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

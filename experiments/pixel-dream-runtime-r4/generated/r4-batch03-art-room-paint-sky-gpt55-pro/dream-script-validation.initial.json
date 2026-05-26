@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat lift-brush trigger old-giant-brush sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat paint-first-stroke trigger wall-stroke-1 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat paint-second-stroke trigger wall-stroke-2 sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform"
+  ]
+}

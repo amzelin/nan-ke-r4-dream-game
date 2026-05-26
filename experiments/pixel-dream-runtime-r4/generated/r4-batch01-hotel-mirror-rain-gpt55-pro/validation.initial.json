@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "hotel-back-wall uses unsupported visual type narrowHotelBackWall; canvas backend will fall back to a rectangle",
+    "rising-rain-window uses unsupported visual type risingRainWindow; canvas backend will fall back to a rectangle",
+    "narrow-bed uses unsupported visual type narrowBed; canvas backend will fall back to a rectangle",
+    "bed-headboard uses unsupported visual type thinHeadboard; canvas backend will fall back to a rectangle",
+    "cracked-bedside-mirror uses unsupported visual type crackedMirrorDoor; canvas backend will fall back to a rectangle",
+    "mirror-rain-aura uses unsupported visual type mirrorRainAura; canvas backend will fall back to a rectangle",
+    "hotel-foreground-sidewall uses unsupported visual type narrowRoomEdges; canvas backend will fall back to a rectangle",
+    "hotel-foreground-sidewall is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+    "mirror-room-walls uses unsupported visual type reflectionRoomInterior; canvas backend will fall back to a rectangle",
+    "inverted-city-window uses unsupported visual type invertedCityWindow; canvas backend will fall back to a rectangle",
+    "mirror-room-water-floor uses unsupported visual type blackWaterFloor; canvas backend will fall back to a rectangle",
+    "submerged-table-lamp uses unsupported visual type lampInWater; canvas backend will fall back to a rectangle",
+    "mirror-room-foreground-cracks uses unsupported visual type foregroundMirrorCracks; canvas backend will fall back to a rectangle",
+    "mirror-room-foreground-cracks is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ]
+}

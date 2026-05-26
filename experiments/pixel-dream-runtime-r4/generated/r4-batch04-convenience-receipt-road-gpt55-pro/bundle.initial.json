@@ -1,0 +1,516 @@
+{
+  "dreamScript": {
+    "id": "r4-batch04-convenience-receipt-road-gpt55-pro",
+    "title": "半夜便利店的收据路",
+    "initialMessage": "半夜的便利店亮得像没有影子。收银台上只有一只小铃在等你。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "midnight-store",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#d9e3ef",
+            "highlight": "#ffffff"
+          }
+        },
+        "entities": [
+          {
+            "id": "store-white-room",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "convenienceStoreInterior",
+              "alpha": 1,
+              "glowAlpha": 0.38,
+              "panels": 5
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "ceiling-light-wash",
+            "rect": {
+              "x": 70,
+              "y": 24,
+              "width": 1120,
+              "height": 88
+            },
+            "visual": {
+              "type": "fluorescentWash",
+              "alpha": 1,
+              "glowAlpha": 0.55,
+              "density": 0.45
+            },
+            "layer": "effect",
+            "parallax": 0.05
+          },
+          {
+            "id": "freezer-moon-glass",
+            "rect": {
+              "x": 72,
+              "y": 126,
+              "width": 226,
+              "height": 236
+            },
+            "visual": {
+              "type": "freezerMoonGlass",
+              "alpha": 1,
+              "glowAlpha": 0.35,
+              "driftX": 0,
+              "driftY": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "watching-shelves",
+            "rect": {
+              "x": 360,
+              "y": 168,
+              "width": 545,
+              "height": 206
+            },
+            "visual": {
+              "type": "watchingShelves",
+              "alpha": 1,
+              "faceAlpha": 0,
+              "openAmount": 0,
+              "density": 0.35
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "counter-register-bell",
+            "rect": {
+              "x": 760,
+              "y": 306,
+              "width": 272,
+              "height": 104
+            },
+            "visual": {
+              "type": "counterRegisterBell",
+              "alpha": 1,
+              "glowAlpha": 0.12,
+              "openAmount": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "receipt-road",
+            "rect": {
+              "x": 842,
+              "y": 360,
+              "width": 74,
+              "height": 18
+            },
+            "visual": {
+              "type": "receiptRoad",
+              "alpha": 0,
+              "curl": 0,
+              "length": 0,
+              "glowAlpha": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "glass-door-to-next-store",
+            "rect": {
+              "x": 1138,
+              "y": 150,
+              "width": 102,
+              "height": 298
+            },
+            "visual": {
+              "type": "doorToIdenticalStore",
+              "alpha": 1,
+              "glowAlpha": 0.18,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "front-door-edge",
+            "rect": {
+              "x": 1128,
+              "y": 140,
+              "width": 122,
+              "height": 308
+            },
+            "visual": {
+              "type": "narrowDoorFrame",
+              "alpha": 1,
+              "glowAlpha": 0.22
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "echo-store",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#f8fbff",
+            "ground": "#f1f5f9",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#f8fafc",
+            "highlight": "#ffffff"
+          }
+        },
+        "entities": [
+          {
+            "id": "echo-store-white-room",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "convenienceStoreInterior",
+              "alpha": 1,
+              "glowAlpha": 0.82,
+              "panels": 7
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "echo-ceiling-light-wash",
+            "rect": {
+              "x": 55,
+              "y": 18,
+              "width": 1170,
+              "height": 100
+            },
+            "visual": {
+              "type": "fluorescentWash",
+              "alpha": 1,
+              "glowAlpha": 0.95,
+              "density": 0.8
+            },
+            "layer": "effect",
+            "parallax": 0.05
+          },
+          {
+            "id": "echo-freezer-moon-glass",
+            "rect": {
+              "x": 72,
+              "y": 126,
+              "width": 226,
+              "height": 236
+            },
+            "visual": {
+              "type": "freezerMoonGlass",
+              "alpha": 1,
+              "glowAlpha": 0.58,
+              "driftX": 0.16,
+              "driftY": 0.08
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "echo-watching-shelves",
+            "rect": {
+              "x": 360,
+              "y": 168,
+              "width": 545,
+              "height": 206
+            },
+            "visual": {
+              "type": "watchingShelves",
+              "alpha": 1,
+              "faceAlpha": 0.75,
+              "openAmount": 0.18,
+              "density": 0.7
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "echo-counter-register-bell",
+            "rect": {
+              "x": 760,
+              "y": 306,
+              "width": 272,
+              "height": 104
+            },
+            "visual": {
+              "type": "counterRegisterBell",
+              "alpha": 1,
+              "glowAlpha": 0.75,
+              "openAmount": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "echo-receipt-road-stub",
+            "rect": {
+              "x": 14,
+              "y": 392,
+              "width": 260,
+              "height": 46
+            },
+            "visual": {
+              "type": "receiptRoad",
+              "alpha": 0.82,
+              "curl": 0.85,
+              "length": 1,
+              "glowAlpha": 0.2
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "echo-glass-door",
+            "rect": {
+              "x": 1138,
+              "y": 150,
+              "width": 102,
+              "height": 298
+            },
+            "visual": {
+              "type": "doorToIdenticalStore",
+              "alpha": 1,
+              "glowAlpha": 0.48,
+              "openAmount": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "echo-front-door-edge",
+            "rect": {
+              "x": 1128,
+              "y": 140,
+              "width": 122,
+              "height": 308
+            },
+            "visual": {
+              "type": "narrowDoorFrame",
+              "alpha": 1,
+              "glowAlpha": 0.55
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "press-the-small-bell",
+        "spaceId": "midnight-store",
+        "triggerId": "counter-register-bell",
+        "duration": 3.6,
+        "startMessage": "你按下小铃。声音很小，却像在每排货架背后继续响。",
+        "doneMessage": "收银机吐出的收据垂到地上，卷成一条白色的小路。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "bell_pressed",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "counter-register-bell",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.85
+            },
+            "delay": 0,
+            "duration": 0.45
+          },
+          {
+            "type": "move",
+            "entityId": "watching-shelves",
+            "to": {
+              "x": 395,
+              "y": 132,
+              "width": 470,
+              "height": 164,
+              "rotation": 0
+            },
+            "delay": 0.35,
+            "duration": 2.25,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "visual",
+            "entityId": "watching-shelves",
+            "to": {
+              "faceAlpha": 1,
+              "openAmount": 1,
+              "density": 0.9
+            },
+            "delay": 0.55,
+            "duration": 2.2
+          },
+          {
+            "type": "move",
+            "entityId": "receipt-road",
+            "to": {
+              "x": 804,
+              "y": 386,
+              "width": 360,
+              "height": 52,
+              "rotation": 0
+            },
+            "delay": 1.15,
+            "duration": 1.9,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "receipt-road",
+            "to": {
+              "alpha": 1,
+              "curl": 1,
+              "length": 1,
+              "glowAlpha": 0.28
+            },
+            "delay": 1.05,
+            "duration": 2.05
+          },
+          {
+            "type": "enableBody",
+            "entityId": "receipt-road",
+            "at": 2.55
+          },
+          {
+            "type": "visual",
+            "entityId": "glass-door-to-next-store",
+            "to": {
+              "glowAlpha": 0.75,
+              "openAmount": 0.08
+            },
+            "delay": 2.1,
+            "duration": 1.1
+          },
+          {
+            "type": "message",
+            "message": "包装纸上浮出睡着的人脸。它们没有醒，却都朝向你。",
+            "at": 2.25
+          },
+          {
+            "type": "setFlag",
+            "flag": "receipt_path_ready",
+            "at": 3.05
+          }
+        ]
+      },
+      {
+        "id": "walk-the-receipt-road",
+        "spaceId": "midnight-store",
+        "triggerId": "glass-door-to-next-store",
+        "requiresBeatId": "press-the-small-bell",
+        "duration": 1.35,
+        "startMessage": "你沿着收据路走到门口。玻璃门外没有街道。",
+        "doneMessage": "门外仍是便利店，只是更白；小铃声还在里面响。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "glass-door-to-next-store",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0,
+            "duration": 0.85
+          },
+          {
+            "type": "visual",
+            "entityId": "front-door-edge",
+            "to": {
+              "glowAlpha": 0.75
+            },
+            "delay": 0,
+            "duration": 0.85
+          },
+          {
+            "type": "setFlag",
+            "flag": "door_opened_to_echo",
+            "at": 0.5
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "echo-store",
+            "message": "你走进另一间一模一样的便利店。灯光更白，铃声没有停。",
+            "at": 0.92
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-batch04-convenience-receipt-road-gpt55-pro-extension\",\n  visualDrawers: {\n    convenienceStoreInterior: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#eef6ff\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.68, width: rect.width, height: rect.height * 0.32 }, \"#dbeafe\", 1);\n      const glow = visual.glowAlpha || 0;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.38 }, \"#ffffff\", 0.28 + glow * 0.35);\n      const cols = Math.max(3, Math.round(visual.panels || 5));\n      for (let i = 0; i <= cols; i++) {\n        const x = rect.x + rect.width * (i / cols);\n        helpers.line(ctx, x, rect.y + rect.height * 0.12, x, rect.y + rect.height * 0.68, \"#bfdbfe\", 1, 0.55);\n      }\n      for (let j = 0; j < 6; j++) {\n        const y = rect.y + rect.height * (0.72 + j * 0.045);\n        helpers.line(ctx, rect.x, y, rect.x + rect.width, y, \"#ffffff\", 1, 0.42);\n      }\n      return true;\n    },\n    fluorescentWash: ({ ctx, rect, visual, time, helpers }) => {\n      const pulse = 0.82 + 0.18 * Math.sin(time * 9.0);\n      helpers.fillRect(ctx, rect, \"#ffffff\", (0.18 + (visual.glowAlpha || 0) * 0.5) * pulse);\n      const stripH = rect.height * 0.16;\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.05, y: rect.y + rect.height * 0.2, width: rect.width * 0.38, height: stripH }, \"#ffffff\", 0.85);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.57, y: rect.y + rect.height * 0.2, width: rect.width * 0.38, height: stripH }, \"#ffffff\", 0.85);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.05, y: rect.y + rect.height * 0.2, width: rect.width * 0.38, height: stripH }, \"#bfdbfe\", 2);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.57, y: rect.y + rect.height * 0.2, width: rect.width * 0.38, height: stripH }, \"#bfdbfe\", 2);\n      return true;\n    },\n    freezerMoonGlass: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#dbeafe\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.07, y: rect.y + rect.height * 0.08, width: rect.width * 0.86, height: rect.height * 0.84 }, \"#06111f\", 0.92);\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(rect.x + rect.width * 0.07, rect.y + rect.height * 0.08, rect.width * 0.86, rect.height * 0.84);\n      ctx.clip();\n      const mx = rect.x + rect.width * (0.52 + 0.035 * Math.sin(time * 0.55 + (visual.driftX || 0)));\n      const my = rect.y + rect.height * (0.45 + 0.045 * Math.sin(time * 0.38 + (visual.driftY || 0)));\n      const r = rect.width * 0.17;\n      helpers.fillCircle(ctx, mx, my, r * 1.55, \"#bfdbfe\", 0.1 + (visual.glowAlpha || 0) * 0.28);\n      helpers.fillCircle(ctx, mx, my, r, \"#f8fafc\", 0.96);\n      helpers.fillCircle(ctx, mx - r * 0.32, my - r * 0.22, r * 0.09, \"#cbd5e1\", 0.55);\n      helpers.fillCircle(ctx, mx + r * 0.22, my + r * 0.12, r * 0.07, \"#cbd5e1\", 0.45);\n      for (let i = 0; i < 5; i++) {\n        const yy = rect.y + rect.height * (0.18 + i * 0.15) + Math.sin(time * 0.4 + i) * rect.height * 0.01;\n        helpers.line(ctx, rect.x + rect.width * 0.1, yy, rect.x + rect.width * 0.9, yy, \"#93c5fd\", 1, 0.18);\n      }\n      ctx.restore();\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.1, rect.x + rect.width * 0.82, rect.y + rect.height * 0.88, \"#ffffff\", 3, 0.18);\n      helpers.line(ctx, rect.x + rect.width * 0.48, rect.y + rect.height * 0.08, rect.x + rect.width * 0.48, rect.y + rect.height * 0.92, \"#e0f2fe\", 2, 0.75);\n      helpers.strokeRect(ctx, rect, \"#f8fafc\", 5);\n      return true;\n    },\n    watchingShelves: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#e2e8f0\", 1);\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 3);\n      const rows = 3;\n      const cols = 8;\n      for (let r = 0; r < rows; r++) {\n        const shelfY = rect.y + rect.height * (0.24 + r * 0.25);\n        helpers.line(ctx, rect.x + rect.width * 0.04, shelfY + rect.height * 0.12, rect.x + rect.width * 0.96, shelfY + rect.height * 0.12, \"#64748b\", 5, 0.8);\n        for (let c = 0; c < cols; c++) {\n          const px = rect.x + rect.width * (0.07 + c * 0.112);\n          const py = shelfY;\n          const pw = rect.width * 0.07;\n          const ph = rect.height * (0.13 + ((c + r) % 2) * 0.035);\n          const color = (r === 0) ? \"#f59e0b\" : (c % 3 === 0 ? \"#38bdf8\" : c % 3 === 1 ? \"#fb7185\" : \"#a7f3d0\");\n          helpers.fillRect(ctx, { x: px, y: py, width: pw, height: ph }, color, 0.9);\n          helpers.fillRect(ctx, { x: px + pw * 0.12, y: py + ph * 0.15, width: pw * 0.76, height: ph * 0.2 }, \"#ffffff\", 0.42);\n          const fa = visual.faceAlpha || 0;\n          if (fa > 0.01) {\n            const cx = px + pw * 0.5;\n            const cy = py + ph * 0.57;\n            helpers.fillCircle(ctx, cx, cy, Math.min(pw, ph) * 0.25, \"#f8fafc\", fa * 0.78);\n            helpers.line(ctx, cx - pw * 0.17, cy, cx - pw * 0.04, cy, \"#334155\", 1, fa);\n            helpers.line(ctx, cx + pw * 0.04, cy, cx + pw * 0.17, cy, \"#334155\", 1, fa);\n            helpers.line(ctx, cx - pw * 0.12, cy + ph * 0.16, cx + pw * 0.12, cy + ph * 0.16, \"#64748b\", 1, fa * 0.7);\n          }\n        }\n      }\n      const retreat = visual.openAmount || 0;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height }, \"#0f172a\", retreat * 0.12);\n      helpers.line(ctx, rect.x + rect.width * 0.04, rect.y + rect.height * 0.08, rect.x + rect.width * 0.96, rect.y + rect.height * 0.08, \"#ffffff\", 2, 0.35);\n      return true;\n    },\n    counterRegisterBell: ({ ctx, rect, visual, time, helpers }) => {\n      const top = { x: rect.x, y: rect.y + rect.height * 0.46, width: rect.width, height: rect.height * 0.54 };\n      helpers.fillRect(ctx, top, \"#cbd5e1\", 1);\n      helpers.strokeRect(ctx, top, \"#64748b\", 3);\n      const reg = { x: rect.x + rect.width * 0.13, y: rect.y + rect.height * 0.12, width: rect.width * 0.34, height: rect.height * 0.45 };\n      helpers.fillRect(ctx, reg, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: reg.x + reg.width * 0.12, y: reg.y + reg.height * 0.15, width: reg.width * 0.76, height: reg.height * 0.22 }, \"#bbf7d0\", 0.85);\n      for (let i = 0; i < 3; i++) helpers.fillRect(ctx, { x: reg.x + reg.width * (0.18 + i * 0.22), y: reg.y + reg.height * 0.52, width: reg.width * 0.12, height: reg.height * 0.12 }, \"#94a3b8\", 1);\n      const bx = rect.x + rect.width * 0.72;\n      const by = rect.y + rect.height * 0.44;\n      const ring = visual.openAmount || 0;\n      helpers.fillCircle(ctx, bx, by, rect.width * 0.09 + ring * rect.width * 0.01 * Math.sin(time * 28), \"#f8fafc\", 1);\n      helpers.fillCircle(ctx, bx, by - rect.height * 0.07, rect.width * 0.025, \"#eab308\", 1);\n      helpers.line(ctx, bx - rect.width * 0.09, by, bx + rect.width * 0.09, by, \"#94a3b8\", 2, 0.85);\n      const g = visual.glowAlpha || 0;\n      helpers.fillCircle(ctx, bx, by, rect.width * 0.23, \"#ffffff\", g * (0.2 + 0.08 * Math.sin(time * 18)));\n      if (ring > 0.02) {\n        helpers.line(ctx, bx - rect.width * 0.16, by - rect.height * 0.2, bx - rect.width * 0.24, by - rect.height * 0.31, \"#ffffff\", 2, g);\n        helpers.line(ctx, bx + rect.width * 0.16, by - rect.height * 0.2, bx + rect.width * 0.24, by - rect.height * 0.31, \"#ffffff\", 2, g);\n      }\n      return true;\n    },\n    receiptRoad: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0.01) return true;\n      const curl = visual.curl || 0;\n      helpers.fillRect(ctx, rect, \"#ffffff\", a);\n      helpers.strokeRect(ctx, rect, \"#cbd5e1\", 1);\n      for (let i = 0; i < 10; i++) {\n        const x = rect.x + rect.width * (0.08 + i * 0.085);\n        const y1 = rect.y + rect.height * (0.28 + 0.08 * Math.sin(time * 1.5 + i));\n        const y2 = y1 + rect.height * 0.38;\n        helpers.line(ctx, x, y1, x + rect.width * 0.035, y2, \"#94a3b8\", 1, a * 0.45);\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.05, rect.y + rect.height * 0.5, rect.x + rect.width * 0.95, rect.y + rect.height * 0.5, \"#e2e8f0\", 2, a * 0.7);\n      const rollX = rect.x + rect.width * (0.08 + 0.1 * Math.sin(time * 0.8));\n      helpers.fillCircle(ctx, rollX, rect.y + rect.height * 0.15, rect.height * 0.18 * curl, \"#f8fafc\", a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.18 }, \"#dbeafe\", a * 0.35);\n      helpers.fillRect(ctx, rect, \"#ffffff\", (visual.glowAlpha || 0) * 0.18);\n      return true;\n    },\n    doorToIdenticalStore: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#dbeafe\", 0.35);\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(rect.x + rect.width * 0.12, rect.y + rect.height * 0.08, rect.width * 0.76, rect.height * 0.84);\n      ctx.clip();\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.08, width: rect.width * 0.76, height: rect.height * 0.84 }, \"#f8fbff\", 0.92);\n      const open = visual.openAmount || 0;\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.16, width: rect.width * 0.64, height: rect.height * 0.16 }, \"#ffffff\", 0.55 + open * 0.25);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.25, y: rect.y + rect.height * 0.45, width: rect.width * 0.5, height: rect.height * 0.12 }, \"#e2e8f0\", 0.8);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.34, y: rect.y + rect.height * 0.5, width: rect.width * 0.1, height: rect.height * 0.1 }, \"#f59e0b\", 0.75);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.5, y: rect.y + rect.height * 0.5, width: rect.width * 0.1, height: rect.height * 0.1 }, \"#38bdf8\", 0.75);\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.72, rect.x + rect.width * 0.8, rect.y + rect.height * 0.72, \"#cbd5e1\", 2, 0.8);\n      ctx.restore();\n      helpers.line(ctx, rect.x + rect.width * 0.24, rect.y + rect.height * 0.12, rect.x + rect.width * 0.72, rect.y + rect.height * 0.86, \"#ffffff\", 2, 0.35);\n      helpers.strokeRect(ctx, rect, \"#e2e8f0\", 4);\n      helpers.fillRect(ctx, rect, \"#ffffff\", (visual.glowAlpha || 0) * (0.16 + 0.04 * Math.sin(time * 11)));\n      return true;\n    },\n    narrowDoorFrame: ({ ctx, rect, visual, helpers }) => {\n      const w = rect.width;\n      const h = rect.height;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: w * 0.08, height: h }, \"#f8fafc\", visual.alpha || 1);\n      helpers.fillRect(ctx, { x: rect.x + w * 0.92, y: rect.y, width: w * 0.08, height: h }, \"#f8fafc\", visual.alpha || 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: w, height: h * 0.05 }, \"#f8fafc\", visual.alpha || 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + h * 0.95, width: w, height: h * 0.05 }, \"#cbd5e1\", 0.9);\n      helpers.strokeRect(ctx, rect, \"#ffffff\", 2);\n      helpers.fillRect(ctx, rect, \"#ffffff\", (visual.glowAlpha || 0) * 0.08);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

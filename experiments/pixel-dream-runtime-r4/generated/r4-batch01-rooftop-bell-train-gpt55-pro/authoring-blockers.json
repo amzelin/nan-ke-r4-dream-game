@@ -1,0 +1,6 @@
+[
+  "Dream Script warning: beat bell-stirs-sheets trigger old-copper-bell sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+  "Dream Script warning: beat touch-rail-memory trigger carriage-clothesline-rail sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+  "R4 spec warning: roof-foreground-lines is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+  "R4 spec warning: window-glass-foreground is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+]

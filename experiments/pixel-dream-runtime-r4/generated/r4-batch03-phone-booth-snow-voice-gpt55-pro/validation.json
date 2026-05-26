@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "street-haze uses unsupported visual type streetSnowHaze; canvas backend will fall back to a rectangle",
+    "empty-road uses unsupported visual type emptyRoad; canvas backend will fall back to a rectangle",
+    "road-lamps uses unsupported visual type snowCoveredRoadLamps; canvas backend will fall back to a rectangle",
+    "phone-booth uses unsupported visual type redPhoneBooth; canvas backend will fall back to a rectangle",
+    "hanging-handset uses unsupported visual type hangingHandset; canvas backend will fall back to a rectangle",
+    "black-phone-cord uses unsupported visual type phoneCordSnake; canvas backend will fall back to a rectangle",
+    "cord-end-knot uses unsupported visual type cordEndKnot; canvas backend will fall back to a rectangle",
+    "booth-door-cold-light uses unsupported visual type boothDoorColdLight; canvas backend will fall back to a rectangle",
+    "street-foreground-flakes uses unsupported visual type nearSparseSnow; canvas backend will fall back to a rectangle",
+    "white-room-snow-dust uses unsupported visual type whiteRoomSnowDust; canvas backend will fall back to a rectangle",
+    "tiny-white-room-shell uses unsupported visual type tinyWhiteRoom; canvas backend will fall back to a rectangle",
+    "numberless-phone-notes uses unsupported visual type numberlessPhoneNotes; canvas backend will fall back to a rectangle",
+    "room-dangling-receiver-shadow uses unsupported visual type roomReceiverShadow; canvas backend will fall back to a rectangle",
+    "room-floor-line uses unsupported visual type thinBlackLineOnWhiteFloor; canvas backend will fall back to a rectangle"
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "dreamScript": {
+    "id": "r4-detemplate-rain-schoolyard-gpt55-pro-responses-retry2",
+    "title": "裂缝里的细雨",
+    "initialMessage": "傍晚的小学校门口，细雨从教学楼墙上的裂缝里斜斜流出。公告栏里有一张湿透的奖状像在呼吸。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "schoolyard",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "dusk-building-wall",
+            "rect": {
+              "x": 0,
+              "y": 40,
+              "width": 1280,
+              "height": 408
+            },
+            "visual": {
+              "type": "schoolWall",
+              "alpha": 1,
+              "density": 1,
+              "slant": 1,
+              "driftX": 0,
+              "driftY": 0
+            },
+            "layer": "far",
+            "parallax": 0.38
+          },
+          {
+            "id": "wall-crack-rain",
+            "rect": {
+              "x": 365,
+              "y": 120,
+              "width": 470,
+              "height": 210
+            },
+            "visual": {
+              "type": "crackRain",
+              "alpha": 0.85,
+              "density": 1,
+              "slant": 1,
+              "length": 1,
+              "speed": 1
+            },
+            "layer": "effect",
+            "parallax": 0.42
+          },
+          {
+            "id": "school-gate",
+            "rect": {
+              "x": 38,
+              "y": 268,
+              "width": 176,
+              "height": 180
+            },
+            "visual": {
+              "type": "wetSchoolGate",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "bulletin-board",
+            "rect": {
+              "x": 430,
+              "y": 232,
+              "width": 368,
+              "height": 168
+            },
+            "visual": {
+              "type": "wetBulletinBoard",
+              "alpha": 1,
+              "glowAlpha": 0.1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "award-left",
+            "rect": {
+              "x": 454,
+              "y": 256,
+              "width": 82,
+              "height": 108
+            },
+            "visual": {
+              "type": "smallWetAward",
+              "alpha": 1,
+              "openAmount": 0.15,
+              "density": 0.4
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "breathing-award",
+            "rect": {
+              "x": 558,
+              "y": 250,
+              "width": 96,
+              "height": 118
+            },
+            "visual": {
+              "type": "breathingAward",
+              "alpha": 1,
+              "bulge": 0,
+              "sealWet": 0,
+              "openAmount": 0.2,
+              "glowAlpha": 0.1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "award-right",
+            "rect": {
+              "x": 676,
+              "y": 258,
+              "width": 86,
+              "height": 104
+            },
+            "visual": {
+              "type": "smallWetAward",
+              "alpha": 1,
+              "openAmount": 0.1,
+              "density": 0.7
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "red-seal-water-line",
+            "rect": {
+              "x": 620,
+              "y": 358,
+              "width": 420,
+              "height": 84
+            },
+            "visual": {
+              "type": "crawlingReflectiveLine",
+              "alpha": 0,
+              "openAmount": 0,
+              "glowAlpha": 0,
+              "driftX": 0,
+              "speed": 1
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "infirmary-door",
+            "rect": {
+              "x": 1018,
+              "y": 248,
+              "width": 106,
+              "height": 200
+            },
+            "visual": {
+              "type": "halfOpenInfirmaryDoor",
+              "alpha": 1,
+              "openAmount": 0.34,
+              "glowAlpha": 0.05
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "door-nameplate",
+            "rect": {
+              "x": 1040,
+              "y": 284,
+              "width": 58,
+              "height": 20
+            },
+            "visual": {
+              "type": "infirmaryNameplate",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "yard-puddles",
+            "rect": {
+              "x": 190,
+              "y": 414,
+              "width": 790,
+              "height": 34
+            },
+            "visual": {
+              "type": "lowYardPuddles",
+              "alpha": 0.45,
+              "density": 0.7,
+              "driftX": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "infirmary",
+        "playerStart": {
+          "x": 96,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#0b1220",
+            "ground": "#172033",
+            "horizon": 0.76
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#172033",
+            "highlight": "#9ca3af"
+          }
+        },
+        "entities": [
+          {
+            "id": "infirmary-room",
+            "rect": {
+              "x": 0,
+              "y": 54,
+              "width": 960,
+              "height": 394
+            },
+            "visual": {
+              "type": "emptyInfirmaryRoom",
+              "alpha": 1,
+              "floorRatio": 0.56,
+              "glowAlpha": 0.18
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "infirmary-wet-floor",
+            "rect": {
+              "x": 130,
+              "y": 364,
+              "width": 660,
+              "height": 78
+            },
+            "visual": {
+              "type": "infirmaryWaterLight",
+              "alpha": 0.72,
+              "openAmount": 1,
+              "driftX": 0,
+              "glowAlpha": 0.3
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "stopped-clock",
+            "rect": {
+              "x": 440,
+              "y": 106,
+              "width": 84,
+              "height": 84
+            },
+            "visual": {
+              "type": "stoppedSchoolClock",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "turning-chair",
+            "rect": {
+              "x": 410,
+              "y": 296,
+              "width": 118,
+              "height": 132
+            },
+            "visual": {
+              "type": "slowTurningChair",
+              "alpha": 1,
+              "turnAmount": 0,
+              "glowAlpha": 0.12,
+              "driftX": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "infirmary-door-inside",
+            "rect": {
+              "x": 34,
+              "y": 238,
+              "width": 104,
+              "height": 210
+            },
+            "visual": {
+              "type": "insideHalfOpenDoor",
+              "alpha": 1,
+              "openAmount": 0.45,
+              "glowAlpha": 0.08
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "medicine-cabinet",
+            "rect": {
+              "x": 690,
+              "y": 178,
+              "width": 134,
+              "height": 132
+            },
+            "visual": {
+              "type": "quietMedicineCabinet",
+              "alpha": 1,
+              "openAmount": 0.08
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat-award-breathes",
+        "spaceId": "schoolyard",
+        "triggerId": "breathing-award",
+        "duration": 1.8,
+        "startMessage": "湿奖状的纸面向外鼓起，像有人隔着公告栏吸了一口气。",
+        "doneMessage": "红章开始渗水，水没有往下滴，而是沿墙缝爬向地面。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "breathing-award",
+            "to": {
+              "bulge": 1,
+              "sealWet": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "red-seal-water-line",
+            "to": {
+              "alpha": 0.9,
+              "openAmount": 1,
+              "glowAlpha": 0.55,
+              "driftX": 1
+            },
+            "delay": 0.55,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "wall-crack-rain",
+            "to": {
+              "density": 1.4,
+              "length": 1.25,
+              "slant": 1.15
+            },
+            "delay": 0.15,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "award_breathed",
+            "at": 0.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "seal_water_started",
+            "at": 0.75
+          },
+          {
+            "type": "message",
+            "message": "一条很浅的反光线指向半开的保健室门。",
+            "at": 1.45
+          }
+        ]
+      },
+      {
+        "id": "beat-enter-infirmary",
+        "spaceId": "schoolyard",
+        "triggerId": "infirmary-door",
+        "requiresBeatId": "beat-award-breathes",
+        "duration": 1.1,
+        "startMessage": "门缝里没有灯声，只有地上的水光延进去。",
+        "doneMessage": "你走进保健室。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "infirmary-door",
+            "to": {
+              "openAmount": 0.8,
+              "glowAlpha": 0.35
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "disableBody",
+            "entityId": "infirmary-door",
+            "at": 0.35
+          },
+          {
+            "type": "setFlag",
+            "flag": "infirmary_door_opened",
+            "at": 0.35
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "infirmary",
+            "message": "房间里没有人。墙上的钟停在放学铃响之前。",
+            "at": 0.9
+          }
+        ]
+      },
+      {
+        "id": "beat-chair-turns",
+        "spaceId": "infirmary",
+        "triggerId": "turning-chair",
+        "duration": 2,
+        "startMessage": "水光里，那把空椅子开始慢慢转动。",
+        "doneMessage": "椅背停住，正对着你；钟仍停在铃响之前。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "turning-chair",
+            "to": {
+              "turnAmount": 1,
+              "glowAlpha": 0.35,
+              "driftX": 1
+            },
+            "delay": 0,
+            "duration": 1.7
+          },
+          {
+            "type": "visual",
+            "entityId": "infirmary-wet-floor",
+            "to": {
+              "glowAlpha": 0.62,
+              "driftX": 1
+            },
+            "delay": 0.15,
+            "duration": 1.4
+          },
+          {
+            "type": "visual",
+            "entityId": "stopped-clock",
+            "to": {
+              "glowAlpha": 0.32,
+              "openAmount": 1
+            },
+            "delay": 0.7,
+            "duration": 0.7
+          },
+          {
+            "type": "setFlag",
+            "flag": "chair_faced_player",
+            "at": 1.35
+          },
+          {
+            "type": "message",
+            "message": "没有铃声响起。只有雨从另一个房间的裂缝里继续斜斜流着。",
+            "at": 1.75
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-detemplate-rain-schoolyard-gpt55-pro-responses-retry2-extension\",\n  visualDrawers: {\n    schoolWall: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#172033\", visual.alpha == null ? 1 : visual.alpha);\n      const brickH = rect.height / 12;\n      for (let i = 1; i < 12; i++) helpers.line(ctx, rect.x, rect.y + i * brickH, rect.x + rect.width, rect.y + i * brickH, \"#263244\", 1, 0.45);\n      for (let i = 0; i < 18; i++) {\n        const x = rect.x + rect.width * (i / 18) + ((i % 2) * rect.width / 36);\n        helpers.line(ctx, x, rect.y + brickH, x, rect.y + rect.height, \"#111827\", 1, 0.18);\n      }\n      const cx = rect.x + rect.width * 0.47;\n      const cy = rect.y + rect.height * 0.2;\n      helpers.line(ctx, cx, cy, cx + rect.width * 0.08, cy + rect.height * 0.13, \"#020617\", 3, 0.8);\n      helpers.line(ctx, cx + rect.width * 0.08, cy + rect.height * 0.13, cx + rect.width * 0.18, cy + rect.height * 0.16, \"#020617\", 2, 0.65);\n      helpers.line(ctx, cx + rect.width * 0.05, cy + rect.height * 0.08, cx - rect.width * 0.03, cy + rect.height * 0.14, \"#020617\", 2, 0.55);\n      return true;\n    },\n    crackRain: ({ ctx, rect, visual, time, helpers }) => {\n      const density = visual.density || 1;\n      const slant = 18 * (visual.slant || 1);\n      const len = 22 * (visual.length || 1);\n      for (let i = 0; i < 28; i++) {\n        const t = (time * 42 * (visual.speed || 1) + i * 23) % rect.height;\n        const sx = rect.x + rect.width * (0.08 + (i % 14) / 16);\n        const sy = rect.y + t;\n        const a = 0.12 + 0.35 * density * (1 - (i % 5) / 7);\n        helpers.line(ctx, sx, sy, sx + slant, sy + len, \"#9cc8d8\", 1, a);\n      }\n      return true;\n    },\n    wetSchoolGate: ({ ctx, rect, helpers }) => {\n      for (let i = 0; i < 6; i++) {\n        const x = rect.x + rect.width * (0.08 + i * 0.16);\n        helpers.fillRect(ctx, { x, y: rect.y, width: 5, height: rect.height }, \"#334155\", 1);\n        helpers.line(ctx, x + 4, rect.y, x + 4, rect.y + rect.height, \"#94a3b8\", 1, 0.35);\n      }\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.25, rect.x + rect.width, rect.y + rect.height * 0.25, \"#64748b\", 4, 0.7);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.6, rect.x + rect.width, rect.y + rect.height * 0.6, \"#64748b\", 4, 0.55);\n      return true;\n    },\n    wetBulletinBoard: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#3b2417\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.04, y: rect.y + rect.height * 0.07, width: rect.width * 0.92, height: rect.height * 0.84 }, \"#111827\", 0.88);\n      helpers.strokeRect(ctx, rect, \"#8b5a2b\", 7);\n      helpers.line(ctx, rect.x + 10, rect.y + 14, rect.x + rect.width - 12, rect.y + 22, \"#dbeafe\", 2, 0.22 + (visual.glowAlpha || 0));\n      helpers.line(ctx, rect.x + 18, rect.y + rect.height - 20, rect.x + rect.width - 18, rect.y + rect.height - 12, \"#bae6fd\", 2, 0.18);\n      return true;\n    },\n    smallWetAward: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#e7d9a2\", 0.82);\n      helpers.strokeRect(ctx, rect, \"#bfa76a\", 2);\n      for (let i = 0; i < 4; i++) helpers.line(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * (0.24 + i * 0.13), rect.x + rect.width * 0.82, rect.y + rect.height * (0.24 + i * 0.13), \"#7c5d2b\", 1, 0.35);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.72, rect.y + rect.height * 0.72, rect.width * 0.1, \"#991b1b\", 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.15, rect.y + rect.height * 0.95, rect.x + rect.width * 0.85, rect.y + rect.height * 0.9, \"#bfdbfe\", 1, 0.32 + (visual.density || 0) * 0.15);\n      return true;\n    },\n    breathingAward: ({ ctx, rect, visual, time, helpers }) => {\n      const b = visual.bulge || 0;\n      const pulse = 0.5 + 0.5 * Math.sin(time * 3.1);\n      const swell = b * (0.04 + 0.08 * pulse);\n      const r = { x: rect.x - rect.width * swell, y: rect.y - rect.height * swell * 0.5, width: rect.width * (1 + swell * 2), height: rect.height * (1 + swell) };\n      helpers.fillRect(ctx, r, \"#eadca8\", 0.9);\n      helpers.strokeRect(ctx, r, \"#d6b85e\", 2 + b * 2);\n      helpers.fillCircle(ctx, r.x + r.width * 0.5, r.y + r.height * 0.52, r.width * (0.18 + b * 0.08), \"#fff7cc\", 0.16 + b * 0.18);\n      for (let i = 0; i < 5; i++) helpers.line(ctx, r.x + r.width * 0.17, r.y + r.height * (0.18 + i * 0.12), r.x + r.width * 0.83, r.y + r.height * (0.18 + i * 0.12), \"#71531f\", 1, 0.38);\n      const wet = visual.sealWet || 0;\n      const sx = r.x + r.width * 0.72;\n      const sy = r.y + r.height * 0.72;\n      helpers.fillCircle(ctx, sx, sy, r.width * 0.12, \"#b91c1c\", 0.82);\n      helpers.line(ctx, sx, sy + r.width * 0.09, sx + r.width * 0.03, sy + r.height * (0.2 + wet * 0.18), \"#7f1d1d\", 3, 0.45 * wet);\n      helpers.line(ctx, sx - r.width * 0.04, sy + r.width * 0.1, sx - r.width * 0.02, sy + r.height * (0.16 + wet * 0.12), \"#ef4444\", 2, 0.35 * wet);\n      return true;\n    },\n    crawlingReflectiveLine: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      const p = helpers.clamp01(visual.openAmount || 0);\n      const y = rect.y + rect.height * 0.62;\n      const x1 = rect.x;\n      const x2 = rect.x + rect.width * p;\n      helpers.line(ctx, x1, y, x2, y - rect.height * 0.35, \"#bfdbfe\", 4, a * 0.55);\n      helpers.line(ctx, x1, y + 5, x2, y - rect.height * 0.35 + 5, \"#f8fafc\", 1, a * (0.25 + (visual.glowAlpha || 0) * 0.5));\n      for (let i = 0; i < 7; i++) {\n        const q = (i + ((time * 0.55) % 1)) / 7;\n        if (q <= p) helpers.fillCircle(ctx, rect.x + rect.width * q, y - rect.height * 0.35 * q + 2, 2.5, \"#e0f2fe\", a * 0.55);\n      }\n      return true;\n    },\n    halfOpenInfirmaryDoor: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#1e293b\", 1);\n      helpers.strokeRect(ctx, rect, \"#64748b\", 4);\n      const o = visual.openAmount || 0.34;\n      const panel = { x: rect.x + rect.width * (0.18 + o * 0.18), y: rect.y + rect.height * 0.05, width: rect.width * (0.72 - o * 0.28), height: rect.height * 0.9 };\n      helpers.fillRect(ctx, panel, \"#334155\", 0.96);\n      helpers.line(ctx, rect.x + rect.width * 0.14, rect.y + rect.height * 0.08, rect.x + rect.width * 0.14, rect.y + rect.height * 0.92, \"#dbeafe\", 3, 0.15 + (visual.glowAlpha || 0));\n      helpers.fillCircle(ctx, panel.x + panel.width * 0.78, panel.y + panel.height * 0.5, 4, \"#cbd5e1\", 0.8);\n      return true;\n    },\n    infirmaryNameplate: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#e5e7eb\", 0.8);\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 1);\n      helpers.line(ctx, rect.x + rect.width * 0.18, rect.y + rect.height * 0.5, rect.x + rect.width * 0.82, rect.y + rect.height * 0.5, \"#475569\", 2, 0.8);\n      return true;\n    },\n    lowYardPuddles: ({ ctx, rect, visual, time, helpers }) => {\n      for (let i = 0; i < 5; i++) {\n        const x = rect.x + rect.width * (0.08 + i * 0.18);\n        const y = rect.y + rect.height * (0.35 + (i % 2) * 0.22);\n        helpers.line(ctx, x, y, x + rect.width * 0.12, y + Math.sin(time + i) * 2, \"#93c5fd\", 2, (visual.alpha || 0.4) * 0.45);\n      }\n      return true;\n    },\n    emptyInfirmaryRoom: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#d8e0dd\", 0.18);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * (visual.floorRatio || 0.56) }, \"#cbd5d1\", 0.32);\n      const fy = rect.y + rect.height * (visual.floorRatio || 0.56);\n      helpers.fillRect(ctx, { x: rect.x, y: fy, width: rect.width, height: rect.height - (fy - rect.y) }, \"#243244\", 0.92);\n      for (let i = 0; i < 9; i++) helpers.line(ctx, rect.x, fy + (i + 1) * (rect.height - (fy - rect.y)) / 10, rect.x + rect.width, fy + (i + 1) * (rect.height - (fy - rect.y)) / 10, \"#64748b\", 1, 0.2);\n      helpers.line(ctx, rect.x, fy, rect.x + rect.width, fy, \"#e2e8f0\", 2, 0.22 + (visual.glowAlpha || 0));\n      return true;\n    },\n    infirmaryWaterLight: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0.6;\n      for (let i = 0; i < 9; i++) {\n        const y = rect.y + rect.height * (0.18 + i * 0.08);\n        const wob = Math.sin(time * 1.7 + i) * rect.width * 0.015;\n        helpers.line(ctx, rect.x + rect.width * 0.08 + wob, y, rect.x + rect.width * (0.78 - i * 0.025) + wob, y + 4, \"#bfdbfe\", 2, a * (0.13 + (visual.glowAlpha || 0) * 0.18));\n      }\n      return true;\n    },\n    stoppedSchoolClock: ({ ctx, rect, visual, helpers }) => {\n      const cx = rect.x + rect.width / 2;\n      const cy = rect.y + rect.height / 2;\n      const rr = Math.min(rect.width, rect.height) * 0.45;\n      helpers.fillCircle(ctx, cx, cy, rr, \"#e5e7eb\", 0.92);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.08, width: rect.width * 0.84, height: rect.height * 0.84 }, \"#475569\", 2);\n      helpers.fillCircle(ctx, cx, cy, 3, \"#111827\", 1);\n      helpers.line(ctx, cx, cy, cx - rr * 0.12, cy - rr * 0.62, \"#111827\", 3, 0.9);\n      helpers.line(ctx, cx, cy, cx + rr * 0.58, cy - rr * 0.18, \"#111827\", 2, 0.9);\n      helpers.fillCircle(ctx, cx, cy, rr * 0.92, \"#bfdbfe\", (visual.glowAlpha || 0) * 0.15);\n      return true;\n    },\n    slowTurningChair: ({ ctx, rect, visual, time, helpers }) => {\n      const t = helpers.clamp01(visual.turnAmount || 0);\n      const cx = rect.x + rect.width / 2;\n      const seatY = rect.y + rect.height * 0.55;\n      const skew = (0.5 - t) * rect.width * 0.34;\n      helpers.line(ctx, cx - rect.width * 0.26, seatY + rect.height * 0.08, cx - rect.width * 0.36, rect.y + rect.height * 0.96, \"#475569\", 4, 0.85);\n      helpers.line(ctx, cx + rect.width * 0.26, seatY + rect.height * 0.08, cx + rect.width * 0.36, rect.y + rect.height * 0.96, \"#475569\", 4, 0.85);\n      helpers.fillRect(ctx, { x: cx - rect.width * (0.33 - t * 0.06), y: seatY, width: rect.width * (0.66 - t * 0.1), height: rect.height * 0.16 }, \"#334155\", 1);\n      helpers.strokeRect(ctx, { x: cx - rect.width * (0.33 - t * 0.06), y: seatY, width: rect.width * (0.66 - t * 0.1), height: rect.height * 0.16 }, \"#94a3b8\", 2);\n      helpers.fillRect(ctx, { x: cx - rect.width * 0.28 + skew, y: rect.y + rect.height * 0.14, width: rect.width * (0.56 - Math.abs(0.5 - t) * 0.18), height: rect.height * 0.34 }, \"#1f2937\", 1);\n      helpers.strokeRect(ctx, { x: cx - rect.width * 0.28 + skew, y: rect.y + rect.height * 0.14, width: rect.width * (0.56 - Math.abs(0.5 - t) * 0.18), height: rect.height * 0.34 }, \"#cbd5e1\", 2);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.68, rect.width * 0.1, \"#bfdbfe\", (visual.glowAlpha || 0) * (0.25 + 0.25 * Math.sin(time * 2)));\n      return true;\n    },\n    insideHalfOpenDoor: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#0f172a\", 0.9);\n      helpers.strokeRect(ctx, rect, \"#64748b\", 4);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.35, y: rect.y + rect.height * 0.06, width: rect.width * 0.45, height: rect.height * 0.88 }, \"#334155\", 0.8);\n      helpers.line(ctx, rect.x + rect.width * 0.22, rect.y + rect.height * 0.08, rect.x + rect.width * 0.22, rect.y + rect.height * 0.92, \"#93c5fd\", 2, 0.2 + (visual.glowAlpha || 0));\n      return true;\n    },\n    quietMedicineCabinet: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#e5e7eb\", 0.45);\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 3);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y, rect.x + rect.width * 0.5, rect.y + rect.height, \"#94a3b8\", 2, 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.33, rect.y + rect.height * 0.5, rect.x + rect.width * 0.67, rect.y + rect.height * 0.5, \"#ef4444\", 5, 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.34, rect.x + rect.width * 0.5, rect.y + rect.height * 0.66, \"#ef4444\", 5, 0.55);\n      return true;\n    }\n  },\n  entityDrawers: {},\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

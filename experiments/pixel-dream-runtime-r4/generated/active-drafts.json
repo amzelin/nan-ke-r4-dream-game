@@ -1,54 +1,162 @@
 [
   {
-    "key": "r4-detemplate-rain-schoolyard",
-    "label": "R4 baseline 2026-05-25 / rain schoolyard"
+    "group": "R4 detemplate recovered baseline",
+    "description": "Current main comparison baseline restored from the early detemplate round.",
+    "items": [
+      {
+        "key": "r4-detemplate-rain-schoolyard",
+        "label": "rain schoolyard"
+      },
+      {
+        "key": "r4-detemplate-hanging-theater",
+        "label": "hanging theater"
+      },
+      {
+        "key": "r4-detemplate-post-office-drawers",
+        "label": "post office drawers"
+      }
+    ]
   },
   {
-    "key": "r4-detemplate-hanging-theater",
-    "label": "R4 baseline 2026-05-25 / hanging theater"
+    "group": "R4 quality references",
+    "description": "Older strong dreams kept for visual and interaction comparison.",
+    "items": [
+      {
+        "key": "r4-quality-midnight-photo-studio-baseline",
+        "label": "midnight photo studio"
+      },
+      {
+        "key": "r4-quality-night-bus-sea-window-baseline",
+        "label": "night bus sea window"
+      },
+      {
+        "key": "r4-quality-saturn-highway-baseline",
+        "label": "saturn highway"
+      }
+    ]
   },
   {
-    "key": "r4-detemplate-post-office-drawers",
-    "label": "R4 baseline 2026-05-25 / post office drawers"
+    "group": "R4 API route diagnostics",
+    "description": "Samples generated to compare model and transport routes, not quality baselines.",
+    "items": [
+      {
+        "key": "r4-detemplate-rain-schoolyard-gpt55-pro-responses-retry2",
+        "label": "rain schoolyard / gpt-5.5 pro responses"
+      }
+    ]
   },
   {
-    "key": "r4-quality-midnight-photo-studio-baseline",
-    "label": "R4 quality reference / midnight photo studio"
+    "group": "Older R4 bundle and aperture tests",
+    "description": "Historical R4 experiments for regression checks, not the current quality target.",
+    "items": [
+      {
+        "key": "r4-bundle-night-bus-sea-window-aperturetest",
+        "label": "night bus sea window aperture"
+      },
+      {
+        "key": "r4-bundle-death-elevator-aperturetest",
+        "label": "death elevator aperture"
+      },
+      {
+        "key": "r4-bundle-midnight-photo-studio",
+        "label": "midnight photo studio bundle"
+      },
+      {
+        "key": "r4-bundle-night-bus-sea-window",
+        "label": "night bus sea window bundle"
+      },
+      {
+        "key": "r4-bundle-night-bus-sea-window-occlusionfix",
+        "label": "night bus sea window occlusion fix"
+      },
+      {
+        "key": "r4-bundle-night-bus-sea-window-layerfix",
+        "label": "night bus sea window layer fix"
+      },
+      {
+        "key": "r4-bundle-music-classroom-keys",
+        "label": "music classroom keys"
+      }
+    ]
   },
   {
-    "key": "r4-quality-night-bus-sea-window-baseline",
-    "label": "R4 quality reference / night bus sea window"
+    "group": "R4 test batch 01 - next 6",
+    "description": "Use this group for the next six controlled detemplate-recovered tests.",
+    "items": [
+      {
+        "key": "r4-batch01-hotel-mirror-rain-gpt55-pro",
+        "label": "hotel mirror rain / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch01-canteen-moon-ladle-gpt55-pro",
+        "label": "canteen moon ladle / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch01-library-fish-lift-gpt55-pro",
+        "label": "library fish lift / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch01-bakery-breathing-bread-gpt55-pro",
+        "label": "bakery breathing bread / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch01-subway-fish-ticket-gpt55-pro",
+        "label": "subway fish ticket / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch01-tailor-shadow-coat-gpt55-pro",
+        "label": "tailor shadow coat / gpt-5.5 pro"
+      }
+    ]
   },
   {
-    "key": "r4-quality-saturn-highway-baseline",
-    "label": "R4 quality reference / saturn highway"
+    "group": "R4 test batch 02",
+    "description": "Second controlled gpt-5.5 pro batch with lower, clearer source interactions.",
+    "items": [
+      {
+        "key": "r4-batch02-laundry-moon-window-gpt55-pro",
+        "label": "laundry moon window / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch02-barber-hair-fish-gpt55-pro",
+        "label": "barber hair fish / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch02-convenience-receipt-road-gpt55-pro",
+        "label": "convenience receipt road / gpt-5.5 pro"
+      }
+    ]
   },
   {
-    "key": "r4-bundle-night-bus-sea-window-aperturetest",
-    "label": "R4 aperture test / night bus sea window"
+    "group": "R4 test batch 03",
+    "description": "Third gpt-5.5 pro batch; keep visible successes only and leave the truncation failure hidden in generated/.",
+    "items": [
+      {
+        "key": "r4-batch03-phone-booth-snow-voice-gpt55-pro",
+        "label": "phone booth snow voice / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch03-art-room-paint-sky-gpt55-pro",
+        "label": "art room paint sky / gpt-5.5 pro"
+      }
+    ]
   },
   {
-    "key": "r4-bundle-death-elevator-aperturetest",
-    "label": "R4 aperture test / death elevator"
-  },
-  {
-    "key": "r4-bundle-midnight-photo-studio",
-    "label": "R4 bundle / midnight photo studio"
-  },
-  {
-    "key": "r4-bundle-night-bus-sea-window",
-    "label": "R4 bundle / night bus sea window"
-  },
-  {
-    "key": "r4-bundle-night-bus-sea-window-occlusionfix",
-    "label": "R4 bundle / night bus sea window occlusionfix"
-  },
-  {
-    "key": "r4-bundle-night-bus-sea-window-layerfix",
-    "label": "R4 bundle / night bus sea window layerfix"
-  },
-  {
-    "key": "r4-bundle-music-classroom-keys",
-    "label": "R4 bundle / music classroom keys"
+    "group": "R4 test batch 04",
+    "description": "Fourth gpt-5.5 pro batch; focuses on continuous space shifts, boundary closures, and readable path growth.",
+    "items": [
+      {
+        "key": "r4-batch04-library-tide-drawer-gpt55-pro",
+        "label": "library tide drawer / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch04-cinema-rain-screen-gpt55-pro",
+        "label": "cinema rain screen / gpt-5.5 pro"
+      },
+      {
+        "key": "r4-batch04-convenience-receipt-road-gpt55-pro",
+        "label": "convenience receipt road / gpt-5.5 pro"
+      }
+    ]
   }
 ]

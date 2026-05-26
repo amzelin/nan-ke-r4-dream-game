@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "greenhouse-ribs uses unsupported visual type greenhouseRibs; canvas backend will fall back to a rectangle",
+    "foggy-playground-glass uses unsupported visual type foggyDeepSeaGlass; canvas backend will fall back to a rectangle",
+    "left-sunflowers uses unsupported visual type tallSunflowers; canvas backend will fall back to a rectangle",
+    "middle-sunflowers uses unsupported visual type tallSunflowers; canvas backend will fall back to a rectangle",
+    "swimming-child uses unsupported visual type airSwimmingChild; canvas backend will fall back to a rectangle",
+    "pots-row uses unsupported visual type greenhousePots; canvas backend will fall back to a rectangle",
+    "greenhouse-door uses unsupported visual type greenhouseDoor; canvas backend will fall back to a rectangle",
+    "shadow-fish uses unsupported visual type shadowFish; canvas backend will fall back to a rectangle",
+    "roof-top-glass-edge uses unsupported visual type nearGlassFramePiece; canvas backend will fall back to a rectangle",
+    "roof-bottom-sill uses unsupported visual type nearGlassFramePiece; canvas backend will fall back to a rectangle",
+    "roof-left-near-pole uses unsupported visual type nearGlassFramePiece; canvas backend will fall back to a rectangle",
+    "roof-right-near-pole uses unsupported visual type nearGlassFramePiece; canvas backend will fall back to a rectangle",
+    "blue-corridor-space uses unsupported visual type blueCorridor; canvas backend will fall back to a rectangle",
+    "corridor-water-sheen uses unsupported visual type corridorSheen; canvas backend will fall back to a rectangle",
+    "corridor-shadow-fish uses unsupported visual type shadowFish; canvas backend will fall back to a rectangle",
+    "corridor-doorframe uses unsupported visual type departedDoorFrame; canvas backend will fall back to a rectangle"
+  ]
+}

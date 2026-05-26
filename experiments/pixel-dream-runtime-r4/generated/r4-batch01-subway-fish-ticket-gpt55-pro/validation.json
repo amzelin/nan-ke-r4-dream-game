@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "warnings": [
+    "station-depth uses unsupported visual type deepStationBackdrop; canvas backend will fall back to a rectangle",
+    "platform-tiles uses unsupported visual type emptySubwayTiles; canvas backend will fall back to a rectangle",
+    "ticket-machine uses unsupported visual type ticketMachineWithFish; canvas backend will fall back to a rectangle",
+    "old-ticket uses unsupported visual type oldWetTicket; canvas backend will fall back to a rectangle",
+    "turnstile-gate uses unsupported visual type closedTurnstile; canvas backend will fall back to a rectangle",
+    "bubble-string uses unsupported visual type wetBubbleString; canvas backend will fall back to a rectangle",
+    "track-throat uses unsupported visual type risingTrackWater; canvas backend will fall back to a rectangle",
+    "track-edge-lip uses unsupported visual type trackEdgeLip; canvas backend will fall back to a rectangle",
+    "fishbone-train uses unsupported visual type headlitFishboneTrain; canvas backend will fall back to a rectangle",
+    "fish-mouth-door uses unsupported visual type glowingFishMouthDoor; canvas backend will fall back to a rectangle",
+    "station-near-left-pillar uses unsupported visual type nearPillarOccluder; canvas backend will fall back to a rectangle",
+    "station-near-right-glass-edge uses unsupported visual type nearGlassEdgeOccluder; canvas backend will fall back to a rectangle",
+    "fish-car-cavity uses unsupported visual type insideFishboneCar; canvas backend will fall back to a rectangle",
+    "rib-floor uses unsupported visual type ribbedWetFloor; canvas backend will fall back to a rectangle",
+    "mouth-behind uses unsupported visual type glowingFishMouthDoor; canvas backend will fall back to a rectangle",
+    "accepted-ticket uses unsupported visual type oldWetTicket; canvas backend will fall back to a rectangle",
+    "car-bubbles uses unsupported visual type cabinSlowBubbles; canvas backend will fall back to a rectangle",
+    "car-mouth-local-frame uses unsupported visual type localMouthFrameOccluder; canvas backend will fall back to a rectangle",
+    "car-near-right-rib uses unsupported visual type singleForegroundRib; canvas backend will fall back to a rectangle"
+  ]
+}

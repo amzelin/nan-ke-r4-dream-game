@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "warnings": [
+    "dusk-building-wall uses unsupported visual type schoolWall; canvas backend will fall back to a rectangle",
+    "wall-crack-rain uses unsupported visual type crackRain; canvas backend will fall back to a rectangle",
+    "school-gate uses unsupported visual type wetSchoolGate; canvas backend will fall back to a rectangle",
+    "bulletin-board uses unsupported visual type wetBulletinBoard; canvas backend will fall back to a rectangle",
+    "award-left uses unsupported visual type smallWetAward; canvas backend will fall back to a rectangle",
+    "breathing-award uses unsupported visual type breathingAward; canvas backend will fall back to a rectangle",
+    "award-right uses unsupported visual type smallWetAward; canvas backend will fall back to a rectangle",
+    "red-seal-water-line uses unsupported visual type crawlingReflectiveLine; canvas backend will fall back to a rectangle",
+    "infirmary-door uses unsupported visual type halfOpenInfirmaryDoor; canvas backend will fall back to a rectangle",
+    "door-nameplate uses unsupported visual type infirmaryNameplate; canvas backend will fall back to a rectangle",
+    "yard-puddles uses unsupported visual type lowYardPuddles; canvas backend will fall back to a rectangle",
+    "infirmary-room uses unsupported visual type emptyInfirmaryRoom; canvas backend will fall back to a rectangle",
+    "infirmary-wet-floor uses unsupported visual type infirmaryWaterLight; canvas backend will fall back to a rectangle",
+    "stopped-clock uses unsupported visual type stoppedSchoolClock; canvas backend will fall back to a rectangle",
+    "turning-chair uses unsupported visual type slowTurningChair; canvas backend will fall back to a rectangle",
+    "infirmary-door-inside uses unsupported visual type insideHalfOpenDoor; canvas backend will fall back to a rectangle",
+    "medicine-cabinet uses unsupported visual type quietMedicineCabinet; canvas backend will fall back to a rectangle"
+  ]
+}

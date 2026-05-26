@@ -8,7 +8,8 @@ import { validateR4Spec } from "./schema/validate-r4.js";
 const canvas = document.getElementById("game");
 const params = new URLSearchParams(window.location.search);
 const cacheBust = params.get("t") || String(Date.now());
-const activeDrafts = await loadActiveDrafts();
+const activeDraftGroups = await loadActiveDraftGroups();
+const activeDrafts = activeDraftGroups.flatMap((group) => group.items);
 const requestedSlug = params.get("sample") || params.get("draft") || activeDrafts[0]?.key;
 
 try {
@@ -26,7 +27,7 @@ try {
   throw error;
 }
 
-async function loadActiveDrafts() {
+async function loadActiveDraftGroups() {
   try {
     const response = await fetch(`./generated/active-drafts.json?t=${encodeURIComponent(cacheBust)}`, {
       cache: "no-store",
@@ -38,15 +39,45 @@ async function loadActiveDrafts() {
     if (!Array.isArray(parsed)) {
       return [];
     }
-    return parsed
-      .filter((draft) => isSafeSlug(draft?.key))
-      .map((draft) => ({
-        key: draft.key,
-        label: draft.label || draft.key,
-      }));
+    return normalizeDraftGroups(parsed);
   } catch {
     return [];
   }
+}
+
+function normalizeDraftGroups(parsed) {
+  if (parsed.some((entry) => Array.isArray(entry?.items))) {
+    return parsed
+      .map((group, index) => ({
+        title: group.group || group.title || `Draft group ${index + 1}`,
+        description: group.description || "",
+        items: normalizeDraftItems(group.items || []),
+      }))
+      .filter((group) => group.title || group.items.length > 0);
+  }
+
+  const items = normalizeDraftItems(parsed);
+  return items.length > 0
+    ? [
+        {
+          title: "Active drafts",
+          description: "Legacy flat draft list.",
+          items,
+        },
+      ]
+    : [];
+}
+
+function normalizeDraftItems(items) {
+  if (!Array.isArray(items)) {
+    return [];
+  }
+  return items
+    .filter((draft) => isSafeSlug(draft?.key))
+    .map((draft) => ({
+      key: draft.key,
+      label: draft.label || draft.key,
+    }));
 }
 
 async function loadGeneratedDraft(slug) {
@@ -137,21 +168,7 @@ function renderDraftMeta(record, validation) {
 
   title.textContent = record.label;
   meta.textContent = `generated draft / ${record.key} / extension ${record.extension ? "loaded" : "none"}`;
-  const linkRecords = [...activeDrafts];
-  if (!linkRecords.some((draft) => draft.key === record.key)) {
-    linkRecords.push({ key: record.key, label: record.key });
-  }
-
-  links.replaceChildren(
-    ...linkRecords.map((draft) => {
-      const link = document.createElement("a");
-      link.href = `?sample=${encodeURIComponent(draft.key)}&t=${encodeURIComponent(cacheBust)}`;
-      link.textContent = draft.key;
-      link.title = draft.label;
-      link.className = draft.key === record.key ? "draft-link active" : "draft-link";
-      return link;
-    }),
-  );
+  renderDraftDirectory(links, activeDraftGroups, record.key);
 
   if (record.dreamText) {
     dreamSource.hidden = false;
@@ -204,14 +221,7 @@ function renderLoadError(slug, error) {
   dreamSource.hidden = true;
   dreamSourceText.textContent = "";
   links.replaceChildren(
-    ...activeDrafts.map((draft) => {
-      const link = document.createElement("a");
-      link.href = `?sample=${encodeURIComponent(draft.key)}&t=${encodeURIComponent(cacheBust)}`;
-      link.textContent = draft.key;
-      link.title = draft.label;
-      link.className = "draft-link";
-      return link;
-    }),
+    createDraftDirectory(activeDraftGroups, slug),
   );
   validationEl.textContent = error?.message || String(error);
   validationEl.className = "validation bad";
@@ -222,6 +232,83 @@ function renderLoadError(slug, error) {
   ctx.fillText("R4 generated draft load failed", 24, 40);
   ctx.fillText(slug, 24, 70);
   ctx.fillText(String(error?.message || error).slice(0, 100), 24, 100);
+}
+
+function renderDraftDirectory(container, groups, activeKey) {
+  container.replaceChildren(createDraftDirectory(withDirectDraftGroup(groups, activeKey), activeKey));
+}
+
+function withDirectDraftGroup(groups, activeKey) {
+  if (!activeKey || groups.some((group) => group.items.some((draft) => draft.key === activeKey))) {
+    return groups;
+  }
+  return [
+    {
+      title: "Direct link",
+      description: "Loaded from the URL, not listed in active-drafts.json.",
+      items: [{ key: activeKey, label: activeKey }],
+    },
+    ...groups,
+  ];
+}
+
+function createDraftDirectory(groups, activeKey) {
+  const details = document.createElement("details");
+  details.className = "draft-menu";
+
+  const summary = document.createElement("summary");
+  summary.className = "draft-menu-summary";
+  const activeDraft = groups.flatMap((group) => group.items).find((draft) => draft.key === activeKey);
+  summary.textContent = activeDraft ? `Draft directory: ${activeDraft.label}` : "Draft directory";
+  details.append(summary);
+
+  const list = document.createElement("div");
+  list.className = "draft-menu-list";
+
+  for (const group of groups) {
+    const section = document.createElement("section");
+    section.className = "draft-group";
+
+    const title = document.createElement("div");
+    title.className = "draft-group-title";
+    title.textContent = `${group.title} (${group.items.length})`;
+    section.append(title);
+
+    if (group.description) {
+      const description = document.createElement("div");
+      description.className = "draft-group-description";
+      description.textContent = group.description;
+      section.append(description);
+    }
+
+    if (group.items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "draft-group-empty";
+      empty.textContent = "No drafts in this group yet.";
+      section.append(empty);
+    } else {
+      const itemList = document.createElement("div");
+      itemList.className = "draft-group-items";
+      for (const draft of group.items) {
+        itemList.append(createDraftLink(draft, activeKey));
+      }
+      section.append(itemList);
+    }
+
+    list.append(section);
+  }
+
+  details.append(list);
+  return details;
+}
+
+function createDraftLink(draft, activeKey) {
+  const link = document.createElement("a");
+  link.href = `?sample=${encodeURIComponent(draft.key)}&t=${encodeURIComponent(cacheBust)}`;
+  link.textContent = draft.label || draft.key;
+  link.title = draft.key;
+  link.className = draft.key === activeKey ? "draft-link active" : "draft-link";
+  return link;
 }
 
 function isSafeSlug(value) {

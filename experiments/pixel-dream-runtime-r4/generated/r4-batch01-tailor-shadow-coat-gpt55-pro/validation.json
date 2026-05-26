@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "warnings": [
+    "shop-wall-cloth uses unsupported visual type tailorShopWall; canvas backend will fall back to a rectangle",
+    "low-mirror uses unsupported visual type lowTailorMirror; canvas backend will fall back to a rectangle",
+    "black-coat-form uses unsupported visual type blackCoatOnForm; canvas backend will fall back to a rectangle",
+    "faceless-tailor uses unsupported visual type facelessTailorWithScissors; canvas backend will fall back to a rectangle",
+    "floor-shadow uses unsupported visual type measuredFloorShadow; canvas backend will fall back to a rectangle",
+    "hanging-cloth uses unsupported visual type hangingClothWithBlackPatches; canvas backend will fall back to a rectangle",
+    "sewing-machine uses unsupported visual type selfTurningSewingMachine; canvas backend will fall back to a rectangle",
+    "patch-pocket-door uses unsupported visual type narrowPatchPocketDoor; canvas backend will fall back to a rectangle",
+    "tailor-dust uses unsupported visual type tailorLintField; canvas backend will fall back to a rectangle",
+    "coat-corridor-body uses unsupported visual type blackCoatLiningCorridor; canvas backend will fall back to a rectangle",
+    "left-pocket-mouth uses unsupported visual type pocketMouthFrame; canvas backend will fall back to a rectangle",
+    "lining-seams uses unsupported visual type corridorLiningSeams; canvas backend will fall back to a rectangle",
+    "far-thread-knot uses unsupported visual type farThreadKnot; canvas backend will fall back to a rectangle",
+    "corridor-black-breath uses unsupported visual type coatInteriorBreath; canvas backend will fall back to a rectangle"
+  ]
+}

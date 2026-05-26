@@ -1,0 +1,527 @@
+{
+  "id": "r4-batch01-rooftop-bell-train-gpt55-pro",
+  "title": "楼顶铜铃与无轨列车",
+  "initialMessage": "老小区的楼顶很低，白床单挂满铁丝。远处一列没有轨道的火车贴着天空边缘开过。中央那只旧铜铃像是在等你靠近。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "rooftop",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "distant-sky-train",
+          "rect": {
+            "x": 650,
+            "y": 82,
+            "width": 390,
+            "height": 54
+          },
+          "visual": {
+            "type": "skyTrain",
+            "alpha": 0.82,
+            "speed": 1
+          },
+          "layer": "far",
+          "parallax": 0.18
+        },
+        {
+          "id": "left-roof-block",
+          "rect": {
+            "x": 20,
+            "y": 328,
+            "width": 150,
+            "height": 120
+          },
+          "visual": {
+            "type": "roofBlock",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "right-roof-block",
+          "rect": {
+            "x": 1110,
+            "y": 330,
+            "width": 130,
+            "height": 118
+          },
+          "visual": {
+            "type": "roofBlock",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "roof-water-tank",
+          "rect": {
+            "x": 920,
+            "y": 268,
+            "width": 110,
+            "height": 180
+          },
+          "visual": {
+            "type": "waterTank",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "laundry-wire-a",
+          "rect": {
+            "x": 178,
+            "y": 176,
+            "width": 708,
+            "height": 18
+          },
+          "visual": {
+            "type": "laundryWire",
+            "alpha": 1,
+            "sag": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "laundry-wire-b",
+          "rect": {
+            "x": 225,
+            "y": 230,
+            "width": 650,
+            "height": 18
+          },
+          "visual": {
+            "type": "laundryWire",
+            "alpha": 1,
+            "sag": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "white-sheets-front",
+          "rect": {
+            "x": 210,
+            "y": 185,
+            "width": 590,
+            "height": 230
+          },
+          "visual": {
+            "type": "rooftopSheets",
+            "alpha": 1,
+            "openAmount": 0,
+            "shadowSwing": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "white-sheets-back",
+          "rect": {
+            "x": 360,
+            "y": 238,
+            "width": 485,
+            "height": 178
+          },
+          "visual": {
+            "type": "rooftopSheetsBack",
+            "alpha": 0.82,
+            "openAmount": 0,
+            "shadowSwing": 0
+          },
+          "layer": "far",
+          "parallax": 0.82
+        },
+        {
+          "id": "old-copper-bell",
+          "rect": {
+            "x": 590,
+            "y": 206,
+            "width": 76,
+            "height": 112
+          },
+          "visual": {
+            "type": "oldCopperBell",
+            "alpha": 1,
+            "swing": 0,
+            "glowAlpha": 0
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "carriage-door",
+          "rect": {
+            "x": 585,
+            "y": 254,
+            "width": 128,
+            "height": 164
+          },
+          "visual": {
+            "type": "revealedCarriageDoor",
+            "alpha": 0,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "roof-foreground-lines",
+          "rect": {
+            "x": 160,
+            "y": 150,
+            "width": 790,
+            "height": 308
+          },
+          "visual": {
+            "type": "foregroundClothesPins",
+            "alpha": 1,
+            "swing": 0
+          },
+          "layer": "foreground",
+          "parallax": 1.08
+        }
+      ]
+    },
+    {
+      "id": "empty-carriage",
+      "playerStart": {
+        "x": 118,
+        "y": 382
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#0b1220",
+          "ground": "#111827",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#64748b"
+        }
+      },
+      "entities": [
+        {
+          "id": "train-cabin",
+          "rect": {
+            "x": 0,
+            "y": 68,
+            "width": 1280,
+            "height": 382
+          },
+          "visual": {
+            "type": "trainCabinWithWindows",
+            "alpha": 1,
+            "driftX": 1
+          },
+          "layer": "background",
+          "parallax": 1
+        },
+        {
+          "id": "train-floor-shadow",
+          "rect": {
+            "x": 0,
+            "y": 418,
+            "width": 1280,
+            "height": 30
+          },
+          "visual": {
+            "type": "carriageFloorShadow",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "carriage-clothesline-rail",
+          "rect": {
+            "x": 190,
+            "y": 132,
+            "width": 900,
+            "height": 34
+          },
+          "visual": {
+            "type": "trainClotheslineRail",
+            "alpha": 1,
+            "swing": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "hanging-empty-sheets",
+          "rect": {
+            "x": 290,
+            "y": 160,
+            "width": 620,
+            "height": 190
+          },
+          "visual": {
+            "type": "trainHangingSheets",
+            "alpha": 0.92,
+            "swing": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "empty-seat-left",
+          "rect": {
+            "x": 205,
+            "y": 350,
+            "width": 230,
+            "height": 98
+          },
+          "visual": {
+            "type": "emptyCarriageSeat",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "empty-seat-right",
+          "rect": {
+            "x": 850,
+            "y": 350,
+            "width": 230,
+            "height": 98
+          },
+          "visual": {
+            "type": "emptyCarriageSeat",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "window-glass-foreground",
+          "rect": {
+            "x": 108,
+            "y": 98,
+            "width": 1064,
+            "height": 256
+          },
+          "visual": {
+            "type": "softWindowGlass",
+            "alpha": 0.35
+          },
+          "layer": "foreground",
+          "parallax": 1.02
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "bell-stirs-sheets",
+      "spaceId": "rooftop",
+      "triggerId": "old-copper-bell",
+      "duration": 2.2,
+      "startMessage": "你靠近旧铜铃，它没有被碰到，却自己轻轻摆起来。",
+      "doneMessage": "铜铃一响，床单上的影子像被另一阵风拉走，几张白床单掀开了。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "old-copper-bell",
+          "to": {
+            "swing": 1,
+            "glowAlpha": 0.55
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "white-sheets-front",
+          "to": {
+            "openAmount": 1,
+            "shadowSwing": 1
+          },
+          "delay": 0.35,
+          "duration": 1.45
+        },
+        {
+          "type": "visual",
+          "entityId": "white-sheets-back",
+          "to": {
+            "openAmount": 1,
+            "shadowSwing": 1
+          },
+          "delay": 0.45,
+          "duration": 1.35
+        },
+        {
+          "type": "visual",
+          "entityId": "carriage-door",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0.65,
+          "duration": 1.15
+        },
+        {
+          "type": "visual",
+          "entityId": "roof-foreground-lines",
+          "to": {
+            "swing": 1
+          },
+          "delay": 0.15,
+          "duration": 1.5
+        },
+        {
+          "type": "setFlag",
+          "flag": "bell_rung",
+          "at": 0.15
+        },
+        {
+          "type": "message",
+          "message": "床单后面不是墙，是一节空车厢的门。",
+          "at": 1.65
+        }
+      ]
+    },
+    {
+      "id": "enter-empty-carriage",
+      "spaceId": "rooftop",
+      "triggerId": "carriage-door",
+      "requiresBeatId": "bell-stirs-sheets",
+      "duration": 1.1,
+      "startMessage": "你走进床单后露出的车厢门。",
+      "doneMessage": "车厢里空着，扶手仍然像晾衣绳。窗外的楼顶开始慢慢后退。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "carriage-door",
+          "to": {
+            "alpha": 1,
+            "openAmount": 2
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "setFlag",
+          "flag": "entered_carriage",
+          "at": 0.15
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "empty-carriage",
+          "message": "你站在空车厢里。扶手还是铁丝晾衣绳，窗外的楼顶慢慢退远。",
+          "at": 0.85
+        }
+      ]
+    },
+    {
+      "id": "touch-rail-memory",
+      "spaceId": "empty-carriage",
+      "triggerId": "carriage-clothesline-rail",
+      "duration": 1.6,
+      "startMessage": "你抬手碰到扶手，它摸起来还是楼顶晒衣服的铁丝。",
+      "doneMessage": "车厢没有人回答，只剩窗外老楼顶一排排向后退。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "carriage-clothesline-rail",
+          "to": {
+            "swing": 2
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging-empty-sheets",
+          "to": {
+            "swing": 2
+          },
+          "delay": 0.1,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "train-cabin",
+          "to": {
+            "driftX": 2
+          },
+          "delay": 0,
+          "duration": 1.4
+        },
+        {
+          "type": "setFlag",
+          "flag": "rail_touched",
+          "at": 0.1
+        },
+        {
+          "type": "message",
+          "message": "扶手和晾衣绳没有区别，像整座楼顶被悄悄拉进了车厢。",
+          "at": 1.15
+        }
+      ]
+    }
+  ]
+}

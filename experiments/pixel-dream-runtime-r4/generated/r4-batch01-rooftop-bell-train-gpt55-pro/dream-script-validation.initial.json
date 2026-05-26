@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "missing required field: beats",
+    "beats must be an array"
+  ],
+  "warnings": []
+}

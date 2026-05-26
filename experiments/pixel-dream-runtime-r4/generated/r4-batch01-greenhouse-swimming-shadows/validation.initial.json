@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "warnings": [
+    "gh_structure_far uses unsupported visual type greenhouseStructure; canvas backend will fall back to a rectangle",
+    "sunflowers_left uses unsupported visual type sunflowerTall; canvas backend will fall back to a rectangle",
+    "sunflowers_mid uses unsupported visual type sunflowerTall; canvas backend will fall back to a rectangle",
+    "sunflowers_right uses unsupported visual type sunflowerTall; canvas backend will fall back to a rectangle",
+    "pots_cluster uses unsupported visual type potCluster; canvas backend will fall back to a rectangle",
+    "air_water_field uses unsupported visual type airWaterField; canvas backend will fall back to a rectangle",
+    "swimmer_kid uses unsupported visual type swimmerKid; canvas backend will fall back to a rectangle",
+    "foggy_glass_window uses unsupported visual type foggyGlassAperture; canvas backend will fall back to a rectangle",
+    "greenhouse_door uses unsupported visual type doorWithCrack; canvas backend will fall back to a rectangle",
+    "shadow_fish uses unsupported visual type shadowFishGlow; canvas backend will fall back to a rectangle",
+    "glass_drip_foreground uses unsupported visual type glassCondensationFilm; canvas backend will fall back to a rectangle",
+    "glass_drip_foreground is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+    "corridor_shell uses unsupported visual type blueCorridorShell; canvas backend will fall back to a rectangle",
+    "corridor_floor_glow uses unsupported visual type corridorFloorGlow; canvas backend will fall back to a rectangle",
+    "corridor_fish_guide uses unsupported visual type shadowFishGlow; canvas backend will fall back to a rectangle",
+    "corridor_end_dark uses unsupported visual type corridorEndVoid; canvas backend will fall back to a rectangle",
+    "scene blue_corridor has no trigger",
+    "scene blue_corridor has no timelines",
+    "scene blue_corridor is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

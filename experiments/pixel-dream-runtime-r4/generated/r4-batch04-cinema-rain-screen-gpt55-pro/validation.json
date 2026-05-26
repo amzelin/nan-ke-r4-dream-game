@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "back_wall_decay uses unsupported visual type oldCinemaWall; canvas backend will fall back to a rectangle",
+    "screen_aperture uses unsupported visual type cinemaScreenAperture; canvas backend will fall back to a rectangle",
+    "screen_pull_rope uses unsupported visual type screenPullRope; canvas backend will fall back to a rectangle",
+    "projector_beam uses unsupported visual type projectorBeamDust; canvas backend will fall back to a rectangle",
+    "front_red_chairs uses unsupported visual type redSeatRow; canvas backend will fall back to a rectangle",
+    "pulled_seat_shadows uses unsupported visual type seatShadowFigures; canvas backend will fall back to a rectangle",
+    "screen_rain_spill uses unsupported visual type screenRainSpill; canvas backend will fall back to a rectangle",
+    "side_door_usher uses unsupported visual type usherDoorTicket; canvas backend will fall back to a rectangle",
+    "aisle_floor_gloss uses unsupported visual type aisleFloorGloss; canvas backend will fall back to a rectangle",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "warnings": [
+    "station-depth uses unsupported visual type deepStationBackdrop; canvas backend will fall back to a rectangle",
+    "platform-tiles uses unsupported visual type emptySubwayTiles; canvas backend will fall back to a rectangle",
+    "ticket-machine uses unsupported visual type ticketMachineWithFish; canvas backend will fall back to a rectangle",
+    "old-ticket uses unsupported visual type oldWetTicket; canvas backend will fall back to a rectangle",
+    "turnstile-gate uses unsupported visual type closedTurnstile; canvas backend will fall back to a rectangle",
+    "bubble-string uses unsupported visual type wetBubbleString; canvas backend will fall back to a rectangle",
+    "track-throat uses unsupported visual type risingTrackWater; canvas backend will fall back to a rectangle",
+    "track-edge-lip uses unsupported visual type trackEdgeLip; canvas backend will fall back to a rectangle",
+    "fishbone-train uses unsupported visual type headlitFishboneTrain; canvas backend will fall back to a rectangle",
+    "fish-mouth-door uses unsupported visual type glowingFishMouthDoor; canvas backend will fall back to a rectangle",
+    "station-foreground-pillars uses unsupported visual type nearSubwayPillars; canvas backend will fall back to a rectangle",
+    "station-foreground-pillars is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+    "fish-car-cavity uses unsupported visual type insideFishboneCar; canvas backend will fall back to a rectangle",
+    "rib-floor uses unsupported visual type ribbedWetFloor; canvas backend will fall back to a rectangle",
+    "mouth-behind uses unsupported visual type glowingFishMouthDoor; canvas backend will fall back to a rectangle",
+    "accepted-ticket uses unsupported visual type oldWetTicket; canvas backend will fall back to a rectangle",
+    "car-bubbles uses unsupported visual type cabinSlowBubbles; canvas backend will fall back to a rectangle",
+    "car-foreground-ribs uses unsupported visual type foregroundRibOccluders; canvas backend will fall back to a rectangle",
+    "scene inside-fishbone-car has no trigger",
+    "scene inside-fishbone-car has no timelines",
+    "scene inside-fishbone-car is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival",
+    "car-foreground-ribs is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ]
+}

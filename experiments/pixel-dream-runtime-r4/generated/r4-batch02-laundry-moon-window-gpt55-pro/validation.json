@@ -1,0 +1,11 @@
+{
+  "errors": [],
+  "warnings": [
+    "laundromat-room uses unsupported visual type laundromatBack; canvas backend will fall back to a rectangle",
+    "sleeping-washer-bank uses unsupported visual type washerBank; canvas backend will fall back to a rectangle",
+    "corner-moon-washer uses unsupported visual type moonWasher; canvas backend will fall back to a rectangle",
+    "moonlight-puddle uses unsupported visual type moonPuddle; canvas backend will fall back to a rectangle",
+    "wet-coin uses unsupported visual type wetCoin; canvas backend will fall back to a rectangle",
+    "floor-reflection-lines uses unsupported visual type floorReflectionLines; canvas backend will fall back to a rectangle"
+  ]
+}

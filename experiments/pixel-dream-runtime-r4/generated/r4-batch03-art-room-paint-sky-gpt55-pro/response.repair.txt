@@ -1,0 +1,816 @@
+{
+  "dreamScript": {
+    "id": "r4-batch03-art-room-paint-sky-gpt55-pro",
+    "title": "美术教室里卷开的夜空墙",
+    "initialMessage": "学校美术教室很安静。桌上那支很大的旧画笔还泡着水，玻璃杯里却映着夜空。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "art-room",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "room-back",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "artRoomBack",
+              "alpha": 1
+            },
+            "layer": "background",
+            "parallax": 0.12
+          },
+          {
+            "id": "classroom-window",
+            "rect": {
+              "x": 650,
+              "y": 58,
+              "width": 250,
+              "height": 138
+            },
+            "visual": {
+              "type": "classroomWindow",
+              "alpha": 1,
+              "openAmount": 0
+            },
+            "layer": "far",
+            "parallax": 0.22
+          },
+          {
+            "id": "wet-paper-wall",
+            "rect": {
+              "x": 610,
+              "y": 122,
+              "width": 545,
+              "height": 326
+            },
+            "visual": {
+              "type": "wetPaperWall",
+              "alpha": 1,
+              "openAmount": 0,
+              "curlAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "blue-light-shadows",
+            "rect": {
+              "x": 72,
+              "y": 338,
+              "width": 860,
+              "height": 108
+            },
+            "visual": {
+              "type": "blueShadowField",
+              "alpha": 0,
+              "length": 0,
+              "density": 0.5
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "art-table",
+            "rect": {
+              "x": 150,
+              "y": 330,
+              "width": 420,
+              "height": 42
+            },
+            "visual": {
+              "type": "scarredArtTable",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "left-stool",
+            "rect": {
+              "x": 190,
+              "y": 372,
+              "width": 72,
+              "height": 76
+            },
+            "visual": {
+              "type": "classroomStool",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "right-stool",
+            "rect": {
+              "x": 455,
+              "y": 374,
+              "width": 70,
+              "height": 74
+            },
+            "visual": {
+              "type": "classroomStool",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "glass-water-cup",
+            "rect": {
+              "x": 492,
+              "y": 222,
+              "width": 84,
+              "height": 110
+            },
+            "visual": {
+              "type": "glassCupNightWater",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.25
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "old-giant-brush",
+            "rect": {
+              "x": 235,
+              "y": 258,
+              "width": 250,
+              "height": 54
+            },
+            "visual": {
+              "type": "oldGiantBrush",
+              "alpha": 1,
+              "starAlpha": 0,
+              "lift": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "brush-hanging-handle",
+            "rect": {
+              "x": 242,
+              "y": 292,
+              "width": 38,
+              "height": 142
+            },
+            "visual": {
+              "type": "brushHangingHandle",
+              "alpha": 1,
+              "pull": 0,
+              "starAlpha": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wall-stroke-1",
+            "rect": {
+              "x": 688,
+              "y": 215,
+              "width": 282,
+              "height": 26
+            },
+            "visual": {
+              "type": "skySlit",
+              "alpha": 0.12,
+              "openAmount": 0,
+              "glowAlpha": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "wall-stroke-1-reachable-run",
+            "rect": {
+              "x": 684,
+              "y": 230,
+              "width": 44,
+              "height": 192
+            },
+            "visual": {
+              "type": "reachableSkyPaintRun",
+              "alpha": 0.35,
+              "openAmount": 0,
+              "glowAlpha": 0,
+              "tilt": -0.25
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "wall-stroke-2",
+            "rect": {
+              "x": 742,
+              "y": 272,
+              "width": 318,
+              "height": 28
+            },
+            "visual": {
+              "type": "skySlit",
+              "alpha": 0.1,
+              "openAmount": 0,
+              "glowAlpha": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "wall-stroke-2-reachable-run",
+            "rect": {
+              "x": 738,
+              "y": 287,
+              "width": 46,
+              "height": 140
+            },
+            "visual": {
+              "type": "reachableSkyPaintRun",
+              "alpha": 0.32,
+              "openAmount": 0,
+              "glowAlpha": 0,
+              "tilt": 0.18
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "wall-stroke-3",
+            "rect": {
+              "x": 665,
+              "y": 332,
+              "width": 372,
+              "height": 30
+            },
+            "visual": {
+              "type": "skySlit",
+              "alpha": 0.1,
+              "openAmount": 0,
+              "glowAlpha": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "paper-bridge-1",
+            "rect": {
+              "x": 835,
+              "y": 394,
+              "width": 205,
+              "height": 24
+            },
+            "visual": {
+              "type": "paperBridge",
+              "alpha": 0,
+              "openAmount": 0,
+              "glowAlpha": 0.25
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "paper-bridge-2",
+            "rect": {
+              "x": 1025,
+              "y": 362,
+              "width": 198,
+              "height": 24
+            },
+            "visual": {
+              "type": "paperBridge",
+              "alpha": 0,
+              "openAmount": 0,
+              "glowAlpha": 0.35
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "bridge-end",
+            "rect": {
+              "x": 1130,
+              "y": 316,
+              "width": 74,
+              "height": 46
+            },
+            "visual": {
+              "type": "paperBridgeEnd",
+              "alpha": 0,
+              "glowAlpha": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "foreground-brush-jar-rim",
+            "rect": {
+              "x": 489,
+              "y": 220,
+              "width": 90,
+              "height": 116
+            },
+            "visual": {
+              "type": "glassCupRim",
+              "alpha": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "night-sky-paper-bridge",
+        "playerStart": {
+          "x": 120,
+          "y": 350
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#030712",
+            "ground": "#0f172a",
+            "horizon": 0.9
+          }
+        },
+        "ground": {
+          "y": 520,
+          "height": 20,
+          "visual": {
+            "color": "#020617",
+            "highlight": "#1e3a8a"
+          }
+        },
+        "entities": [
+          {
+            "id": "sky-bridge-backdrop",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 520
+            },
+            "visual": {
+              "type": "skyBridgeBackdrop",
+              "alpha": 1,
+              "density": 0.8
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "distant-rolled-classroom",
+            "rect": {
+              "x": 38,
+              "y": 128,
+              "width": 180,
+              "height": 190
+            },
+            "visual": {
+              "type": "distantRolledClassroom",
+              "alpha": 1,
+              "curlAmount": 1
+            },
+            "layer": "far",
+            "parallax": 0.25
+          },
+          {
+            "id": "sky-paper-bridge-deck",
+            "rect": {
+              "x": 78,
+              "y": 392,
+              "width": 1120,
+              "height": 34
+            },
+            "visual": {
+              "type": "skyBridgeDeck",
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.4
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "star-knot-on-paper-bridge",
+            "rect": {
+              "x": 310,
+              "y": 332,
+              "width": 86,
+              "height": 70
+            },
+            "visual": {
+              "type": "starKnotOnPaperBridge",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.35
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "loose-paper-edge",
+            "rect": {
+              "x": 90,
+              "y": 424,
+              "width": 1060,
+              "height": 42
+            },
+            "visual": {
+              "type": "loosePaperEdge",
+              "alpha": 1,
+              "driftY": 0.35
+            },
+            "layer": "foreground",
+            "parallax": 1.05
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "lift-brush",
+        "spaceId": "art-room",
+        "triggerId": "brush-hanging-handle",
+        "duration": 1.2,
+        "startMessage": "你握住垂下来的旧笔柄。杯中的星星像湿颜料一样爬上笔尖。",
+        "doneMessage": "笔尖沉甸甸地发蓝，像蘸满了一小片夜。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "brush-hanging-handle",
+            "to": {
+              "pull": 1,
+              "starAlpha": 1
+            },
+            "delay": 0,
+            "duration": 0.75
+          },
+          {
+            "type": "visual",
+            "entityId": "old-giant-brush",
+            "to": {
+              "starAlpha": 1,
+              "lift": 1
+            },
+            "delay": 0,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "glass-water-cup",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.85
+            },
+            "delay": 0,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "brush_lifted",
+            "at": 0.25
+          },
+          {
+            "type": "message",
+            "message": "墙上的旧水渍忽然像等着被画开。",
+            "at": 0.95
+          }
+        ]
+      },
+      {
+        "id": "paint-first-stroke",
+        "spaceId": "art-room",
+        "triggerId": "wall-stroke-1-reachable-run",
+        "requiresBeatId": "lift-brush",
+        "duration": 1.4,
+        "startMessage": "你从垂到手边的蓝色湿痕向上带出第一笔，粉灰没有掉下来，反而裂出一条真正的天空。",
+        "doneMessage": "蓝光从细缝里伸出来，桌腿和椅脚的影子被拉长。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "wall-stroke-1-reachable-run",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.7
+            },
+            "delay": 0,
+            "duration": 0.8,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "wall-stroke-1",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.65
+            },
+            "delay": 0.08,
+            "duration": 1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "blue-light-shadows",
+            "to": {
+              "alpha": 0.35,
+              "length": 0.35,
+              "density": 0.55
+            },
+            "delay": 0.2,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "first_stroke",
+            "at": 0.15
+          }
+        ]
+      },
+      {
+        "id": "paint-second-stroke",
+        "spaceId": "art-room",
+        "triggerId": "wall-stroke-2-reachable-run",
+        "requiresBeatId": "paint-first-stroke",
+        "duration": 1.4,
+        "startMessage": "第二道湿痕垂在墙上，你顺着它把更长的一笔拖开，像把窗外和杯里的夜色一起拖到墙上。",
+        "doneMessage": "两道天空缝隙互相照亮，教室里的木头边缘都变成深蓝色。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "wall-stroke-2-reachable-run",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.8
+            },
+            "delay": 0,
+            "duration": 0.8,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "wall-stroke-2",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.75
+            },
+            "delay": 0.08,
+            "duration": 1,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "blue-light-shadows",
+            "to": {
+              "alpha": 0.62,
+              "length": 0.7,
+              "density": 0.7
+            },
+            "delay": 0.1,
+            "duration": 1
+          },
+          {
+            "type": "visual",
+            "entityId": "glass-water-cup",
+            "to": {
+              "glowAlpha": 1
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "setFlag",
+            "flag": "second_stroke",
+            "at": 0.15
+          }
+        ]
+      },
+      {
+        "id": "paint-third-wall-opens",
+        "spaceId": "art-room",
+        "triggerId": "wall-stroke-3",
+        "requiresBeatId": "paint-second-stroke",
+        "duration": 2.2,
+        "startMessage": "第三笔落下时，整面墙软了，像浸湿的纸。",
+        "doneMessage": "墙卷开，后面不是走廊，而是一条通向夜空的纸桥。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "wall-stroke-3",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "delay": 0,
+            "duration": 0.8,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "wet-paper-wall",
+            "to": {
+              "openAmount": 1,
+              "curlAmount": 1
+            },
+            "delay": 0.35,
+            "duration": 1.25,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "visual",
+            "entityId": "blue-light-shadows",
+            "to": {
+              "alpha": 1,
+              "length": 1,
+              "density": 0.95
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "paper-bridge-1",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.6
+            },
+            "delay": 0.8,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "paper-bridge-2",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.7
+            },
+            "delay": 1,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "bridge-end",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.85
+            },
+            "delay": 1.25,
+            "duration": 0.8
+          },
+          {
+            "type": "enableBody",
+            "entityId": "paper-bridge-1",
+            "at": 1.55
+          },
+          {
+            "type": "enableBody",
+            "entityId": "paper-bridge-2",
+            "at": 1.75
+          },
+          {
+            "type": "setFlag",
+            "flag": "wall_open",
+            "at": 1.2
+          },
+          {
+            "type": "message",
+            "message": "纸桥在蓝光里轻轻起伏，但能站上去。",
+            "at": 1.85
+          }
+        ]
+      },
+      {
+        "id": "step-onto-paper-bridge",
+        "spaceId": "art-room",
+        "triggerId": "bridge-end",
+        "requiresBeatId": "paint-third-wall-opens",
+        "duration": 0.9,
+        "startMessage": "你踏到卷开的墙后面，教室的气味留在纸边。",
+        "doneMessage": "脚下的纸桥漂在夜空里，远处还能看见卷成一筒的美术教室。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "entered_sky_bridge",
+            "at": 0.2
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "night-sky-paper-bridge",
+            "message": "纸桥没有尽头，只把你稳稳托在星光之间。",
+            "at": 0.5
+          }
+        ]
+      },
+      {
+        "id": "night-bridge-settles",
+        "spaceId": "night-sky-paper-bridge",
+        "triggerId": "star-knot-on-paper-bridge",
+        "requiresBeatId": "step-onto-paper-bridge",
+        "duration": 1.4,
+        "startMessage": "纸桥上的星结轻轻亮起，像把刚才笔尖上的夜色系在桥面。",
+        "doneMessage": "卷开的美术教室留在身后，纸桥在星光里安静地托住你。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "star-knot-on-paper-bridge",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 1
+            },
+            "delay": 0,
+            "duration": 1
+          },
+          {
+            "type": "visual",
+            "entityId": "sky-paper-bridge-deck",
+            "to": {
+              "glowAlpha": 0.85
+            },
+            "delay": 0.15,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "sky_bridge_settled",
+            "at": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: 'r4-batch03-art-room-paint-sky-gpt55-pro-extension',\n  visualDrawers: {\n    artRoomBack: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, '#172033', 1);\n      const floorY = rect.y + rect.height * 0.72;\n      helpers.fillRect(ctx, { x: rect.x, y: floorY, width: rect.width, height: rect.height - floorY + rect.y }, '#273245', 1);\n      for (let i = 0; i < 7; i++) helpers.line(ctx, rect.x + 80 + i * 150, floorY, rect.x - 15 + i * 150, rect.y + rect.height, '#334155', 2, 0.55);\n      for (let j = 0; j < 5; j++) helpers.line(ctx, rect.x, floorY + 22 + j * 22, rect.x + rect.width, floorY + 22 + j * 22, '#1e293b', 2, 0.5);\n      const board = { x: rect.x + rect.width * 0.05, y: rect.y + rect.height * 0.16, width: rect.width * 0.28, height: rect.height * 0.36 };\n      helpers.fillRect(ctx, board, '#233047', 1);\n      helpers.strokeRect(ctx, board, '#64748b', 3);\n      for (let k = 0; k < 6; k++) helpers.line(ctx, board.x + board.width * 0.08, board.y + board.height * (0.14 + k * 0.12), board.x + board.width * 0.9, board.y + board.height * (0.12 + k * 0.12), '#94a3b8', 1.5, 0.35);\n      return true;\n    },\n    classroomWindow: ({ ctx, rect, visual, helpers }) => {\n      const pad = rect.width * 0.07;\n      const ap = { x: rect.x + pad, y: rect.y + pad, width: rect.width - pad * 2, height: rect.height - pad * 2 };\n      ctx.save(); ctx.beginPath(); ctx.rect(ap.x, ap.y, ap.width, ap.height); ctx.clip();\n      helpers.fillRect(ctx, ap, '#9fb4c7', 1);\n      helpers.fillRect(ctx, { x: ap.x, y: ap.y + ap.height * 0.52, width: ap.width, height: ap.height * 0.48 }, '#6b7f55', 1);\n      helpers.fillRect(ctx, { x: ap.x, y: ap.y + ap.height * 0.62, width: ap.width, height: ap.height * 0.12 }, '#8b5e3c', 0.85);\n      const night = Math.max(0, Math.min(1, visual.openAmount || 0));\n      helpers.fillRect(ctx, ap, '#071426', night * 0.55);\n      for (let s = 0; s < 18; s++) helpers.fillCircle(ctx, ap.x + ((s * 37) % 100) / 100 * ap.width, ap.y + ((s * 53) % 42) / 100 * ap.height, 1.1 + (s % 3) * 0.4, '#dbeafe', night * 0.8);\n      ctx.restore();\n      helpers.strokeRect(ctx, rect, '#cbd5e1', 5);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y + pad, rect.x + rect.width * 0.5, rect.y + rect.height - pad, '#e2e8f0', 3, 0.9);\n      helpers.line(ctx, rect.x + pad, rect.y + rect.height * 0.5, rect.x + rect.width - pad, rect.y + rect.height * 0.5, '#e2e8f0', 3, 0.9);\n      return true;\n    },\n    wetPaperWall: ({ ctx, rect, visual, helpers }) => {\n      const open = Math.max(0, Math.min(1, visual.openAmount || 0));\n      const curl = Math.max(0, Math.min(1, visual.curlAmount || 0));\n      helpers.fillRect(ctx, rect, '#d8cbb6', 1);\n      for (let i = 0; i < 9; i++) helpers.line(ctx, rect.x + 14, rect.y + 28 + i * 31, rect.x + rect.width - 18, rect.y + 20 + i * 33, '#b7a58d', 1, 0.28);\n      helpers.strokeRect(ctx, rect, '#8b7a62', 2);\n      const tear = { x: rect.x + rect.width * (0.44 - 0.27 * open), y: rect.y + rect.height * 0.18, width: rect.width * (0.12 + 0.55 * open), height: rect.height * 0.74 };\n      if (open > 0.03) {\n        ctx.save(); ctx.beginPath(); ctx.rect(tear.x, tear.y, tear.width, tear.height); ctx.clip();\n        helpers.fillRect(ctx, tear, '#020617', open);\n        for (let s = 0; s < 35; s++) helpers.fillCircle(ctx, tear.x + ((s * 29) % 100) / 100 * tear.width, tear.y + ((s * 47) % 100) / 100 * tear.height, 1 + (s % 4) * 0.45, '#bfdbfe', open);\n        helpers.fillCircle(ctx, tear.x + tear.width * 0.78, tear.y + tear.height * 0.22, tear.width * 0.09, '#93c5fd', open * 0.45);\n        ctx.restore();\n      }\n      const rollW = rect.width * (0.08 + 0.18 * curl);\n      const roll = { x: rect.x + rect.width - rollW - 8, y: rect.y + rect.height * 0.1, width: rollW, height: rect.height * 0.82 };\n      helpers.fillRect(ctx, roll, '#c9b899', 0.35 + curl * 0.65);\n      helpers.strokeRect(ctx, roll, '#7c6b52', 2);\n      helpers.line(ctx, roll.x + roll.width * 0.5, roll.y, roll.x + roll.width * 0.5, roll.y + roll.height, '#fef3c7', 4, 0.45 * curl);\n      return true;\n    },\n    blueShadowField: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha || 0; const len = visual.length || 0;\n      for (let i = 0; i < 7; i++) helpers.line(ctx, rect.x + i * 34, rect.y + rect.height * (0.18 + i * 0.1), rect.x + rect.width * (0.25 + len * 0.75), rect.y + rect.height * (0.18 + i * 0.1) + 16 + i * 3, '#38bdf8', 5 + i, a * (0.18 + i * 0.04));\n      return true;\n    },\n    scarredArtTable: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, '#6b4423', 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.22 }, '#9a6738', 1);\n      helpers.strokeRect(ctx, rect, '#3f2817', 2);\n      for (let i = 0; i < 8; i++) helpers.line(ctx, rect.x + 18 + i * 48, rect.y + 9, rect.x + 48 + i * 48, rect.y + 18 + (i % 2) * 8, '#f8fafc', 1.5, 0.28);\n      return true;\n    },\n    classroomStool: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.1, y: rect.y, width: rect.width * 0.8, height: rect.height * 0.18 }, '#475569', 1);\n      helpers.line(ctx, rect.x + rect.width * 0.25, rect.y + rect.height * 0.18, rect.x + rect.width * 0.15, rect.y + rect.height, '#334155', 5, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.75, rect.y + rect.height * 0.18, rect.x + rect.width * 0.88, rect.y + rect.height, '#334155', 5, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.62, rect.x + rect.width * 0.82, rect.y + rect.height * 0.62, '#1e293b', 3, 1);\n      return true;\n    },\n    glassCupNightWater: ({ ctx, rect, visual, time, helpers }) => {\n      const glow = visual.glowAlpha || 0;\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.15, y: rect.y + rect.height * 0.08, width: rect.width * 0.7, height: rect.height * 0.86 }, '#dbeafe', 0.12);\n      const water = { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.38, width: rect.width * 0.64, height: rect.height * 0.48 };\n      ctx.save(); ctx.beginPath(); ctx.rect(water.x, water.y, water.width, water.height); ctx.clip();\n      helpers.fillRect(ctx, water, '#06142d', 0.82);\n      for (let i = 0; i < 17; i++) helpers.fillCircle(ctx, water.x + ((i * 31 + Math.sin(time + i) * 4) % 100) / 100 * water.width, water.y + ((i * 41) % 100) / 100 * water.height, 1.1 + (i % 3) * 0.45, '#dbeafe', 0.45 + glow * 0.55);\n      helpers.line(ctx, water.x, water.y + Math.sin(time * 2) * 2, water.x + water.width, water.y - Math.sin(time * 1.7) * 2, '#7dd3fc', 2, 0.65 + glow * 0.25);\n      ctx.restore();\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.05, width: rect.width * 0.76, height: rect.height * 0.9 }, '#e0f2fe', 2);\n      return true;\n    },\n    glassCupRim: ({ ctx, rect, helpers }) => {\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.17, y: rect.y + rect.height * 0.08, width: rect.width * 0.66, height: rect.height * 0.14 }, '#f8fafc', 2);\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height * 0.18, rect.x + rect.width * 0.09, rect.y + rect.height * 0.92, '#f8fafc', 1.5, 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.8, rect.y + rect.height * 0.18, rect.x + rect.width * 0.91, rect.y + rect.height * 0.92, '#f8fafc', 1.5, 0.55);\n      return true;\n    },\n    oldGiantBrush: ({ ctx, rect, visual, time, helpers }) => {\n      const lift = visual.lift || 0; const star = visual.starAlpha || 0; const y = rect.y - lift * 10;\n      helpers.fillRect(ctx, { x: rect.x, y: y + rect.height * 0.34, width: rect.width * 0.72, height: rect.height * 0.28 }, '#7c2d12', 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.68, y: y + rect.height * 0.25, width: rect.width * 0.11, height: rect.height * 0.46 }, '#a1a1aa', 1);\n      const bristleX = rect.x + rect.width * 0.78;\n      helpers.fillRect(ctx, { x: bristleX, y: y + rect.height * 0.18, width: rect.width * 0.2, height: rect.height * 0.6 }, '#4b2e1f', 1);\n      for (let i = 0; i < 9; i++) helpers.line(ctx, bristleX + i * rect.width * 0.018, y + rect.height * 0.2, bristleX + rect.width * (0.06 + i * 0.018), y + rect.height * 0.82, '#1f130d', 1, 0.75);\n      for (let s = 0; s < 10; s++) helpers.fillCircle(ctx, bristleX + rect.width * (0.04 + (s % 5) * 0.028), y + rect.height * (0.28 + Math.floor(s / 5) * 0.25) + Math.sin(time * 3 + s) * 1.5, 1.4 + (s % 2), '#bfdbfe', star);\n      helpers.line(ctx, rect.x + rect.width * 0.05, y + rect.height * 0.48, rect.x + rect.width * 0.65, y + rect.height * 0.47, '#fed7aa', 2, 0.35);\n      return true;\n    },\n    brushHangingHandle: ({ ctx, rect, visual, helpers }) => {\n      const pull = visual.pull || 0; const star = visual.starAlpha || 0;\n      const cx = rect.x + rect.width * 0.5 + pull * rect.width * 0.12;\n      helpers.line(ctx, cx, rect.y, cx, rect.y + rect.height * 0.82, '#7c2d12', 8, 1);\n      helpers.line(ctx, cx + rect.width * 0.12, rect.y + rect.height * 0.02, cx + rect.width * 0.08, rect.y + rect.height * 0.8, '#fed7aa', 2, 0.35);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.9, rect.width * 0.34, '#7c2d12', 1);\n      helpers.strokeRect(ctx, { x: cx - rect.width * 0.28, y: rect.y + rect.height * 0.78, width: rect.width * 0.56, height: rect.height * 0.18 }, '#fed7aa', 2);\n      for (let i = 0; i < 5; i++) helpers.fillCircle(ctx, cx + (i - 2) * rect.width * 0.09, rect.y + rect.height * (0.16 + i * 0.12), 1.4, '#bfdbfe', star * 0.85);\n      return true;\n    },\n    skySlit: ({ ctx, rect, visual, helpers }) => {\n      const open = Math.max(0, Math.min(1, visual.openAmount || 0)); const a = visual.alpha || 0;\n      const h = rect.height * (0.18 + open * 0.82); const slit = { x: rect.x, y: rect.y + (rect.height - h) * 0.5, width: rect.width, height: h };\n      ctx.save(); ctx.beginPath(); ctx.rect(slit.x, slit.y, slit.width, slit.height); ctx.clip();\n      helpers.fillRect(ctx, slit, '#020617', a);\n      for (let i = 0; i < 18; i++) helpers.fillCircle(ctx, slit.x + ((i * 23) % 100) / 100 * slit.width, slit.y + ((i * 37) % 100) / 100 * slit.height, 1 + (i % 3) * 0.45, '#e0f2fe', a * open);\n      ctx.restore();\n      helpers.strokeRect(ctx, slit, '#7dd3fc', 1 + open * 2);\n      helpers.line(ctx, slit.x, slit.y + slit.height * 0.2, slit.x + slit.width, slit.y + slit.height * 0.85, '#38bdf8', 2, (visual.glowAlpha || 0) * 0.6);\n      return true;\n    },\n    reachableSkyPaintRun: ({ ctx, rect, visual, helpers }) => {\n      const open = Math.max(0, Math.min(1, visual.openAmount || 0)); const a = visual.alpha || 0; const glow = visual.glowAlpha || 0; const tilt = visual.tilt || 0;\n      const topX = rect.x + rect.width * (0.5 + tilt * 0.15); const botX = rect.x + rect.width * (0.5 - tilt * 0.25);\n      helpers.line(ctx, topX, rect.y, botX, rect.y + rect.height, '#38bdf8', 6 + open * 5, a * (0.5 + open * 0.5));\n      helpers.line(ctx, topX + rect.width * 0.12, rect.y + rect.height * 0.05, botX + rect.width * 0.05, rect.y + rect.height * 0.9, '#020617', 3 + open * 6, a * open);\n      helpers.fillCircle(ctx, botX, rect.y + rect.height * 0.92, rect.width * (0.16 + open * 0.1), '#bfdbfe', a * (0.45 + glow * 0.4));\n      for (let i = 0; i < 6; i++) helpers.fillCircle(ctx, rect.x + rect.width * (0.35 + (i % 3) * 0.15), rect.y + rect.height * (0.12 + i * 0.13), 1.2 + (i % 2), '#e0f2fe', glow * 0.8);\n      return true;\n    },\n    paperBridge: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0; if (a <= 0.01) return true;\n      helpers.fillRect(ctx, rect, '#e8dcc8', a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.24 }, '#fef3c7', a * 0.8);\n      helpers.strokeRect(ctx, rect, '#93c5fd', 2);\n      for (let i = 0; i < 8; i++) helpers.line(ctx, rect.x + i * rect.width / 7, rect.y + rect.height * 0.12, rect.x + i * rect.width / 7 + Math.sin(time + i) * 4, rect.y + rect.height * 0.9, '#9ca3af', 1, a * 0.35);\n      return true;\n    },\n    paperBridgeEnd: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha || 0;\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.5, rect.width * 0.32, '#bfdbfe', a * 0.28);\n      helpers.strokeRect(ctx, { x: rect.x + rect.width * 0.15, y: rect.y + rect.height * 0.22, width: rect.width * 0.7, height: rect.height * 0.42 }, '#dbeafe', 2);\n      return true;\n    },\n    skyBridgeBackdrop: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, '#020617', 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.78, rect.y + rect.height * 0.18, rect.width * 0.055, '#93c5fd', 0.45);\n      for (let i = 0; i < 90; i++) helpers.fillCircle(ctx, rect.x + ((i * 47) % 100) / 100 * rect.width, rect.y + ((i * 61) % 100) / 100 * rect.height, 0.8 + (i % 4) * 0.35, '#dbeafe', 0.35 + (i % 5) * 0.08);\n      for (let b = 0; b < 5; b++) helpers.line(ctx, rect.x + rect.width * 0.12, rect.y + rect.height * (0.18 + b * 0.12), rect.x + rect.width * 0.86, rect.y + rect.height * (0.25 + b * 0.1), '#1d4ed8', 3, 0.13);\n      return true;\n    },\n    distantRolledClassroom: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, '#d8cbb6', 0.75);\n      helpers.strokeRect(ctx, rect, '#60a5fa', 2);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.92, rect.y + rect.height * 0.5, rect.width * 0.18, '#c4b59c', 0.9);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.55, width: rect.width * 0.72, height: rect.height * 0.08 }, '#6b4423', 0.8);\n      return true;\n    },\n    skyBridgeDeck: ({ ctx, rect, visual, time, helpers }) => {\n      const glow = visual.glowAlpha || 0.4;\n      helpers.fillRect(ctx, rect, '#efe4cf', 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.24 }, '#fef3c7', 0.95);\n      helpers.strokeRect(ctx, rect, '#bfdbfe', 2 + glow * 2);\n      for (let i = 0; i < 26; i++) helpers.line(ctx, rect.x + rect.width * i / 25, rect.y + 2, rect.x + rect.width * i / 25 + Math.sin(time * 1.5 + i) * 6, rect.y + rect.height - 2, '#94a3b8', 1, 0.28);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.55, rect.x + rect.width, rect.y + rect.height * 0.45, '#60a5fa', 3, glow * 0.35);\n      return true;\n    },\n    starKnotOnPaperBridge: ({ ctx, rect, visual, time, helpers }) => {\n      const open = visual.openAmount || 0; const glow = visual.glowAlpha || 0;\n      const cx = rect.x + rect.width * 0.5; const cy = rect.y + rect.height * 0.58;\n      helpers.line(ctx, rect.x + rect.width * 0.12, cy + rect.height * 0.18, rect.x + rect.width * 0.88, cy + rect.height * 0.1, '#d6c7aa', 5, 0.85);\n      helpers.fillCircle(ctx, cx, cy, rect.width * (0.14 + open * 0.06), '#dbeafe', 0.55 + glow * 0.45);\n      helpers.strokeRect(ctx, { x: cx - rect.width * 0.18, y: cy - rect.height * 0.16, width: rect.width * 0.36, height: rect.height * 0.26 }, '#93c5fd', 2 + open * 2);\n      for (let i = 0; i < 8; i++) {\n        const ang = i * 0.785 + time * 0.2;\n        helpers.line(ctx, cx, cy, cx + Math.cos(ang) * rect.width * (0.22 + open * 0.12), cy + Math.sin(ang) * rect.height * (0.22 + open * 0.12), '#bfdbfe', 1.5, glow * 0.8);\n      }\n      return true;\n    },\n    loosePaperEdge: ({ ctx, rect, visual, time, helpers }) => {\n      for (let i = 0; i < 18; i++) {\n        const x = rect.x + rect.width * i / 17;\n        const y = rect.y + Math.sin(time * 1.8 + i * 0.7) * rect.height * 0.12;\n        helpers.line(ctx, x, rect.y, x + rect.width / 30, y + rect.height * 0.62, '#e8dcc8', 3, 0.65);\n      }\n      return true;\n    }\n  },\n  entityDrawers: {},\n  drawEntity(context) { return false; }\n};\nexport default dreamCanvasExtension;\n"
+}

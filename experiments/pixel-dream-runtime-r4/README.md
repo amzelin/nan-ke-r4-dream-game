@@ -114,6 +114,21 @@ generated/active-drafts.json
 ```
 
 This file only controls navigation links. It does not import specs and does not make the draft a stable sample.
+It may use either the old flat list format or the grouped directory format:
+
+```json
+[
+  {
+    "group": "R4 test batch 01",
+    "description": "Six controlled drafts for one analysis round.",
+    "items": [
+      { "key": "r4-test-slug", "label": "short label" }
+    ]
+  }
+]
+```
+
+Use one group per test batch so feedback, scores, and regressions stay easy to compare.
 
 Hidden regression references:
 

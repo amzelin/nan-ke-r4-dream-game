@@ -1,0 +1,646 @@
+{
+  "id": "r4-batch04-library-tide-drawer-gpt55-pro",
+  "title": "旧图书馆的潮汐借书卡",
+  "initialMessage": "旧阅览室很安静。桌子排得太整齐，桌面却像浅水一样晃动。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "reading-room",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#172033",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#64748b"
+        }
+      },
+      "entities": [
+        {
+          "id": "room-back-wall",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "readingRoomWall",
+            "alpha": 1,
+            "tideHeight": 0
+          },
+          "layer": "background",
+          "parallax": 0.08
+        },
+        {
+          "id": "window-glow-row",
+          "rect": {
+            "x": 70,
+            "y": 62,
+            "width": 320,
+            "height": 92
+          },
+          "visual": {
+            "type": "libraryWindows",
+            "alpha": 0.45,
+            "glowAlpha": 0.2
+          },
+          "layer": "far",
+          "parallax": 0.18
+        },
+        {
+          "id": "desk-row-near",
+          "rect": {
+            "x": 70,
+            "y": 335,
+            "width": 540,
+            "height": 70
+          },
+          "visual": {
+            "type": "waterDeskRow",
+            "alpha": 1,
+            "density": 0.35,
+            "driftX": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "desk-row-mid",
+          "rect": {
+            "x": 110,
+            "y": 270,
+            "width": 500,
+            "height": 52
+          },
+          "visual": {
+            "type": "waterDeskRow",
+            "alpha": 0.92,
+            "density": 0.25,
+            "driftX": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "stopped-clock",
+          "rect": {
+            "x": 508,
+            "y": 62,
+            "width": 96,
+            "height": 96
+          },
+          "visual": {
+            "type": "clockFishSecond",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "librarian-card-desk",
+          "rect": {
+            "x": 250,
+            "y": 302,
+            "width": 190,
+            "height": 92
+          },
+          "visual": {
+            "type": "librarianDeskCard",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.05
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "borrow-card",
+          "rect": {
+            "x": 386,
+            "y": 354,
+            "width": 66,
+            "height": 40
+          },
+          "visual": {
+            "type": "borrowCard",
+            "alpha": 0.95,
+            "openAmount": 0,
+            "glowAlpha": 0.05
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "shelf-boat",
+          "rect": {
+            "x": 690,
+            "y": 164,
+            "width": 355,
+            "height": 244
+          },
+          "visual": {
+            "type": "shelfBoatBooks",
+            "alpha": 1,
+            "openAmount": 0,
+            "tideHeight": 0,
+            "driftX": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bottom-drawer",
+          "rect": {
+            "x": 720,
+            "y": 354,
+            "width": 240,
+            "height": 48
+          },
+          "visual": {
+            "type": "bottomDrawer",
+            "alpha": 1,
+            "openAmount": 0,
+            "tideHeight": 0
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "tide-door",
+          "rect": {
+            "x": 1090,
+            "y": 174,
+            "width": 122,
+            "height": 274
+          },
+          "visual": {
+            "type": "tideDoor",
+            "alpha": 1,
+            "openAmount": 0.08,
+            "tideHeight": 0,
+            "glowAlpha": 0,
+            "dockAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "page-sound",
+          "rect": {
+            "x": 1060,
+            "y": 125,
+            "width": 190,
+            "height": 95
+          },
+          "visual": {
+            "type": "pageSoundGlyphs",
+            "alpha": 0,
+            "density": 0.3,
+            "driftY": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "black-sea-dock",
+      "playerStart": {
+        "x": 128,
+        "y": 383
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#030712",
+          "ground": "#0f172a",
+          "horizon": 0.64
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#475569"
+        }
+      },
+      "entities": [
+        {
+          "id": "sea-night",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "dockSea",
+            "alpha": 1,
+            "tideHeight": 0.55,
+            "density": 0.5
+          },
+          "layer": "background",
+          "parallax": 0.05
+        },
+        {
+          "id": "far-library-lighthouse",
+          "rect": {
+            "x": 750,
+            "y": 118,
+            "width": 180,
+            "height": 210
+          },
+          "visual": {
+            "type": "libraryLighthouse",
+            "alpha": 1,
+            "glowAlpha": 0.55,
+            "openAmount": 0
+          },
+          "layer": "far",
+          "parallax": 0.22
+        },
+        {
+          "id": "doorframe-dock",
+          "rect": {
+            "x": 76,
+            "y": 192,
+            "width": 570,
+            "height": 256
+          },
+          "visual": {
+            "type": "dockFromDoor",
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.18
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "held-card-light",
+          "rect": {
+            "x": 178,
+            "y": 342,
+            "width": 72,
+            "height": 42
+          },
+          "visual": {
+            "type": "borrowCard",
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.7
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "distant-window-beacons",
+          "rect": {
+            "x": 742,
+            "y": 152,
+            "width": 195,
+            "height": 86
+          },
+          "visual": {
+            "type": "libraryWindows",
+            "alpha": 0.9,
+            "glowAlpha": 0.8
+          },
+          "layer": "effect",
+          "parallax": 0.24
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "accept-borrow-card",
+      "spaceId": "reading-room",
+      "triggerId": "borrow-card",
+      "duration": 1.2,
+      "startMessage": "管理员不说话，只把那张借书卡推到你手边。",
+      "doneMessage": "借书卡微微发潮，像刚从书页里取出。",
+      "changes": [
+        {
+          "type": "move",
+          "entityId": "borrow-card",
+          "to": {
+            "x": 338,
+            "y": 364,
+            "width": 70,
+            "height": 42,
+            "rotation": 0
+          },
+          "delay": 0,
+          "duration": 0.8,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "borrow-card",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.45,
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "librarian-card-desk",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.25
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "setFlag",
+          "flag": "card_taken",
+          "at": 0.75
+        }
+      ]
+    },
+    {
+      "id": "pull-lowest-drawer",
+      "spaceId": "reading-room",
+      "triggerId": "bottom-drawer",
+      "requiresBeatId": "accept-borrow-card",
+      "duration": 3.2,
+      "startMessage": "你拉开最底层书架的抽屉，潮气从书页缝里醒来。",
+      "doneMessage": "整排书架离开墙面，像一艘载满书脊的船。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "bottom-drawer",
+          "to": {
+            "openAmount": 1,
+            "tideHeight": 1
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "shelf-boat",
+          "to": {
+            "openAmount": 1,
+            "tideHeight": 1,
+            "driftX": 1
+          },
+          "delay": 0.25,
+          "duration": 2.2
+        },
+        {
+          "type": "move",
+          "entityId": "shelf-boat",
+          "to": {
+            "x": 735,
+            "y": 170,
+            "width": 355,
+            "height": 244,
+            "rotation": 0
+          },
+          "delay": 0.55,
+          "duration": 2.3,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "visual",
+          "entityId": "room-back-wall",
+          "to": {
+            "tideHeight": 0.55
+          },
+          "delay": 0.6,
+          "duration": 2
+        },
+        {
+          "type": "message",
+          "message": "水没有从地面来，而是从每一页之间渗出。",
+          "at": 1.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "drawer_tide",
+          "at": 1.5
+        }
+      ]
+    },
+    {
+      "id": "door-crack-sea",
+      "spaceId": "reading-room",
+      "triggerId": "tide-door",
+      "requiresBeatId": "pull-lowest-drawer",
+      "duration": 2.5,
+      "startMessage": "门缝里出现黑色海面，门后有翻书声。",
+      "doneMessage": "门仍在阅览室里，门缝却已经通向潮夜。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "tide-door",
+          "to": {
+            "openAmount": 0.72,
+            "tideHeight": 1,
+            "glowAlpha": 0.25
+          },
+          "delay": 0,
+          "duration": 1.6
+        },
+        {
+          "type": "visual",
+          "entityId": "page-sound",
+          "to": {
+            "alpha": 1,
+            "density": 1,
+            "driftY": 1
+          },
+          "delay": 0.35,
+          "duration": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "door_sea",
+          "at": 0.7
+        },
+        {
+          "type": "message",
+          "message": "翻页声像浪，从门后一次次贴近。",
+          "at": 1.45
+        }
+      ]
+    },
+    {
+      "id": "card-to-dock",
+      "spaceId": "reading-room",
+      "triggerId": "tide-door",
+      "requiresBeatId": "door-crack-sea",
+      "duration": 2.1,
+      "startMessage": "你拿着借书卡走向门缝。",
+      "doneMessage": "门框变成码头，远处的图书馆窗户像灯塔一样亮着。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "tide-door",
+          "to": {
+            "openAmount": 1,
+            "tideHeight": 1,
+            "glowAlpha": 0.75,
+            "dockAmount": 1
+          },
+          "delay": 0,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "borrow-card",
+          "to": {
+            "glowAlpha": 0.9,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.9
+        },
+        {
+          "type": "setFlag",
+          "flag": "dock_opened",
+          "at": 0.8
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "black-sea-dock",
+          "message": "门框下的木纹伸长成码头，黑海在书页声里起伏。",
+          "at": 1.35
+        }
+      ]
+    },
+    {
+      "id": "dock-card-beacon-closure",
+      "spaceId": "black-sea-dock",
+      "triggerId": "held-card-light",
+      "requiresBeatId": "card-to-dock",
+      "duration": 3,
+      "startMessage": "你低头看手里的借书卡，潮气把卡面照亮。",
+      "doneMessage": "远处图书馆的窗户一格格亮起，像灯塔回应最后一次翻页声。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "held-card-light",
+          "to": {
+            "glowAlpha": 1,
+            "openAmount": 1,
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "move",
+          "entityId": "held-card-light",
+          "to": {
+            "x": 188,
+            "y": 334,
+            "width": 78,
+            "height": 45,
+            "rotation": 0
+          },
+          "delay": 0,
+          "duration": 0.7,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "doorframe-dock",
+          "to": {
+            "glowAlpha": 0.35,
+            "openAmount": 1
+          },
+          "delay": 0.25,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "sea-night",
+          "to": {
+            "density": 0.75,
+            "tideHeight": 0.7
+          },
+          "delay": 0.45,
+          "duration": 1.5
+        },
+        {
+          "type": "visual",
+          "entityId": "far-library-lighthouse",
+          "to": {
+            "glowAlpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0.8,
+          "duration": 1.4
+        },
+        {
+          "type": "visual",
+          "entityId": "distant-window-beacons",
+          "to": {
+            "glowAlpha": 1,
+            "alpha": 1
+          },
+          "delay": 0.8,
+          "duration": 1.4
+        },
+        {
+          "type": "message",
+          "message": "黑海没有吞没阅览室；它只把窗光推得更远、更亮。",
+          "at": 1.65
+        },
+        {
+          "type": "setFlag",
+          "flag": "dock_scene_closed",
+          "at": 2.4
+        }
+      ]
+    }
+  ]
+}

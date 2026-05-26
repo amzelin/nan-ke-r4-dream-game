@@ -1,0 +1,379 @@
+{
+  "id": "r4-batch01-hotel-mirror-rain-gpt55-pro",
+  "title": "窄旅馆、逆雨与裂镜房间",
+  "initialMessage": "你醒在一间窄得像走廊的旅馆房里。窗外的雨从地面升向天空，床头裂开的镜子里亮着另一个空房间。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "narrow-hotel-room",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#07101d",
+          "ground": "#171923",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#161a24",
+          "highlight": "#475569"
+        }
+      },
+      "entities": [
+        {
+          "id": "hotel-back-wall",
+          "rect": {
+            "x": 0,
+            "y": 42,
+            "width": 1280,
+            "height": 406
+          },
+          "visual": {
+            "type": "narrowHotelBackWall",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.15
+        },
+        {
+          "id": "rising-rain-window",
+          "rect": {
+            "x": 710,
+            "y": 78,
+            "width": 250,
+            "height": 238
+          },
+          "visual": {
+            "type": "risingRainWindow",
+            "alpha": 1,
+            "density": 0.75,
+            "speed": 1,
+            "glowAlpha": 0.2
+          },
+          "layer": "far",
+          "parallax": 0.42
+        },
+        {
+          "id": "narrow-bed",
+          "rect": {
+            "x": 214,
+            "y": 374,
+            "width": 318,
+            "height": 74
+          },
+          "visual": {
+            "type": "narrowBed",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "bed-headboard",
+          "rect": {
+            "x": 510,
+            "y": 284,
+            "width": 34,
+            "height": 164
+          },
+          "visual": {
+            "type": "thinHeadboard",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "cracked-bedside-mirror",
+          "rect": {
+            "x": 548,
+            "y": 132,
+            "width": 156,
+            "height": 230
+          },
+          "visual": {
+            "type": "crackedMirrorDoor",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.25,
+            "density": 0.45
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "mirror-rain-aura",
+          "rect": {
+            "x": 530,
+            "y": 116,
+            "width": 194,
+            "height": 266
+          },
+          "visual": {
+            "type": "mirrorRainAura",
+            "alpha": 0,
+            "density": 0.2,
+            "glowAlpha": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "hotel-foreground-sidewall",
+          "rect": {
+            "x": 0,
+            "y": 48,
+            "width": 1280,
+            "height": 400
+          },
+          "visual": {
+            "type": "narrowRoomEdges",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.18
+        }
+      ]
+    },
+    {
+      "id": "mirror-room",
+      "playerStart": {
+        "x": 180,
+        "y": 382
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#030712",
+          "ground": "#07111d",
+          "horizon": 0.7
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#07111d",
+          "highlight": "#38bdf8"
+        }
+      },
+      "entities": [
+        {
+          "id": "mirror-room-walls",
+          "rect": {
+            "x": 0,
+            "y": 54,
+            "width": 1280,
+            "height": 394
+          },
+          "visual": {
+            "type": "reflectionRoomInterior",
+            "alpha": 1,
+            "glowAlpha": 0.18
+          },
+          "layer": "background",
+          "parallax": 0.12
+        },
+        {
+          "id": "inverted-city-window",
+          "rect": {
+            "x": 654,
+            "y": 62,
+            "width": 344,
+            "height": 270
+          },
+          "visual": {
+            "type": "invertedCityWindow",
+            "alpha": 1,
+            "density": 0.65,
+            "driftY": 0,
+            "glowAlpha": 0.25
+          },
+          "layer": "far",
+          "parallax": 0.34
+        },
+        {
+          "id": "mirror-room-water-floor",
+          "rect": {
+            "x": 0,
+            "y": 386,
+            "width": 1280,
+            "height": 62
+          },
+          "visual": {
+            "type": "blackWaterFloor",
+            "alpha": 1,
+            "density": 0.55,
+            "glowAlpha": 0.18
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "submerged-table-lamp",
+          "rect": {
+            "x": 500,
+            "y": 286,
+            "width": 132,
+            "height": 126
+          },
+          "visual": {
+            "type": "lampInWater",
+            "alpha": 1,
+            "glowAlpha": 0.55,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "mirror-room-foreground-cracks",
+          "rect": {
+            "x": 636,
+            "y": 44,
+            "width": 384,
+            "height": 310
+          },
+          "visual": {
+            "type": "foregroundMirrorCracks",
+            "alpha": 1,
+            "glowAlpha": 0.22
+          },
+          "layer": "foreground",
+          "parallax": 1.02
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-mirror-listens-and-opens",
+      "spaceId": "narrow-hotel-room",
+      "triggerId": "cracked-bedside-mirror",
+      "duration": 2,
+      "startMessage": "你靠近床头镜。裂缝里的雨声忽然贴到耳边，像从地板倒灌进天空。",
+      "doneMessage": "镜子的边缘向里开了，里面那间空房间正在等你。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "mirror_rain_loud",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "cracked-bedside-mirror",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.85,
+            "density": 1
+          },
+          "delay": 0,
+          "duration": 1.55
+        },
+        {
+          "type": "visual",
+          "entityId": "mirror-rain-aura",
+          "to": {
+            "alpha": 1,
+            "density": 1,
+            "glowAlpha": 0.75
+          },
+          "delay": 0.1,
+          "duration": 1.1
+        },
+        {
+          "type": "message",
+          "message": "镜面不是碎开，而是像一扇窄门往里让出缝隙。",
+          "at": 1.05
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "mirror-room",
+          "message": "你穿过裂开的镜边，脚下立刻踩进浅水。",
+          "at": 1.75
+        }
+      ]
+    },
+    {
+      "id": "beat-lamp-brightens-in-water",
+      "spaceId": "mirror-room",
+      "triggerId": "submerged-table-lamp",
+      "duration": 1.8,
+      "startMessage": "水里的台灯没有人碰，却像认出你一样亮起来。",
+      "doneMessage": "窗外，原来的旅馆房和城市一起倒挂在雨里。",
+      "changes": [
+        {
+          "type": "setFlag",
+          "flag": "lamp_answered",
+          "at": 0
+        },
+        {
+          "type": "visual",
+          "entityId": "submerged-table-lamp",
+          "to": {
+            "glowAlpha": 1,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 1
+        },
+        {
+          "type": "visual",
+          "entityId": "mirror-room-water-floor",
+          "to": {
+            "density": 1,
+            "glowAlpha": 0.55
+          },
+          "delay": 0.15,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "inverted-city-window",
+          "to": {
+            "density": 1,
+            "driftY": 1,
+            "glowAlpha": 0.7
+          },
+          "delay": 0.25,
+          "duration": 1.25
+        },
+        {
+          "type": "message",
+          "message": "你看见自己来时的房间变成窗外的一部分，窄窄地悬在城市上方。",
+          "at": 1.2
+        }
+      ]
+    }
+  ]
+}

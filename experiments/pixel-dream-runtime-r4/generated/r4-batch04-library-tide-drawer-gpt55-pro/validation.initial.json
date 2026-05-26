@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "warnings": [
+    "room-back-wall uses unsupported visual type readingRoomWall; canvas backend will fall back to a rectangle",
+    "window-glow-row uses unsupported visual type libraryWindows; canvas backend will fall back to a rectangle",
+    "desk-row-near uses unsupported visual type waterDeskRow; canvas backend will fall back to a rectangle",
+    "desk-row-mid uses unsupported visual type waterDeskRow; canvas backend will fall back to a rectangle",
+    "stopped-clock uses unsupported visual type clockFishSecond; canvas backend will fall back to a rectangle",
+    "librarian-card-desk uses unsupported visual type librarianDeskCard; canvas backend will fall back to a rectangle",
+    "borrow-card uses unsupported visual type borrowCard; canvas backend will fall back to a rectangle",
+    "shelf-boat uses unsupported visual type shelfBoatBooks; canvas backend will fall back to a rectangle",
+    "bottom-drawer uses unsupported visual type bottomDrawer; canvas backend will fall back to a rectangle",
+    "tide-door uses unsupported visual type tideDoor; canvas backend will fall back to a rectangle",
+    "page-sound uses unsupported visual type pageSoundGlyphs; canvas backend will fall back to a rectangle",
+    "sea-night uses unsupported visual type dockSea; canvas backend will fall back to a rectangle",
+    "far-library-lighthouse uses unsupported visual type libraryLighthouse; canvas backend will fall back to a rectangle",
+    "doorframe-dock uses unsupported visual type dockFromDoor; canvas backend will fall back to a rectangle",
+    "held-card-light uses unsupported visual type borrowCard; canvas backend will fall back to a rectangle",
+    "distant-window-beacons uses unsupported visual type libraryWindows; canvas backend will fall back to a rectangle",
+    "scene black-sea-dock has no trigger",
+    "scene black-sea-dock has no timelines",
+    "scene black-sea-dock is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}

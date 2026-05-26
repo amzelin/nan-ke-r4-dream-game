@@ -1,0 +1,8 @@
+{
+  "errors": [],
+  "warnings": [
+    "beat wet-books-breathe trigger wet-book-pile sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "beat fish-scale-pages trigger untitled-book sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform",
+    "night-library.elevator-threshold has a body but uses low-level visual rect; use a semantic visible surface/object or omit body if it is decorative"
+  ]
+}

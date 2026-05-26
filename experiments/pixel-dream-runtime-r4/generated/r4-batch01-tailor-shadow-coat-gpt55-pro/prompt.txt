@@ -1,0 +1,150 @@
+You generate one PixelDream Runtime R4 bundle as strict JSON.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Output shape:
+{
+  "dreamScript": {
+    "id": "r4-batch01-tailor-shadow-coat-gpt55-pro",
+    "title": "...",
+    "initialMessage": "...",
+    "world": { "width": 1280, "height": 540, "gravity": 1800, "viewport": { "width": 960, "height": 540 } },
+    "player": { "entityId": "player", "start": { "x": 120, "y": 380 }, "speed": 230, "jumpVelocity": 650 },
+    "spaces": [
+      {
+        "id": "space-id",
+        "playerStart": { "x": 120, "y": 380 },
+        "backdrop": { "visual": { "sky": "#08111f", "ground": "#1f2937", "horizon": 0.72 } },
+        "ground": { "y": 448, "height": 92, "visual": { "color": "#1f2937", "highlight": "#94a3b8" } },
+        "entities": [
+          {
+            "id": "dream-object-id",
+            "rect": { "x": 100, "y": 100, "width": 160, "height": 120 },
+            "visual": { "type": "customVisualTypeOrBasePrimitive", "alpha": 1 },
+            "body": { "type": "solid|one_way_platform", "enabled": true },
+            "layer": "background|far|world|actor|effect|foreground|ui",
+            "parallax": 0.28
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat-id",
+        "spaceId": "space-id",
+        "triggerId": "dream-object-id",
+        "requiresBeatId": "previous-beat-id",
+        "duration": 1.4,
+        "startMessage": "...",
+        "doneMessage": "...",
+        "changes": [
+          { "type": "move", "entityId": "dream-object-id", "to": { "x": 100, "y": 200, "width": 80, "height": 20, "rotation": 0 }, "delay": 0, "duration": 1, "ease": "linear|outCubic|inOutSine" },
+          { "type": "visual", "entityId": "dream-object-id", "to": { "alpha": 1, "glowAlpha": 0.4, "openAmount": 1 }, "delay": 0, "duration": 1 },
+          { "type": "enableBody", "entityId": "dream-object-id", "at": 0.8 },
+          { "type": "disableBody", "entityId": "dream-object-id", "at": 0.2 },
+          { "type": "setFlag", "flag": "flag_name", "at": 0.4 },
+          { "type": "message", "message": "...", "at": 0.9 },
+          { "type": "switchSpace", "spaceId": "another-space-id", "message": "...", "at": 1.2 }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Boundary:
+- dreamScript owns spaces, entity transforms, physics bodies, trigger ids, beat timelines, flags, and scene switches.
+- extensionSource owns this dream's drawing, material details, local animation, and dream-specific effects.
+- The runtime already provides one world coordinate system, physics, camera, timeline clock, layer order, debug overlay, and canvas backend.
+- Do not write React, DOM, CSS, Phaser code, new loops, timers, imports, network calls, random numbers, or global state.
+- The extension can use ctx, rect, entity, visual, time, flags, camera, and helpers from the provided context.
+- All dream-local drawing must be anchored to the provided entity rect. Derive sub-rectangles from rect.x, rect.y, rect.width, and rect.height. Do not hard-code full screen/world coordinates for scenery unless the entity is ui or the coordinates are still derived from rect.
+- For a bounded view such as a window, door, mirror, frame, screen, vehicle cabin, corridor gap, or picture surface, privately choose one aperture composition before writing JSON:
+  1. one dream-specific compositor drawer owns the whole relation and draws shell, outside/inside content, masks, and frame in the correct order inside its rect; or
+  2. separate entities are split into aperture content plus shell pieces around the opening plus narrow foreground edges.
+  Do not use a single opaque full-rect room/vehicle/shell drawer above the outside view unless that same drawer redraws the outside view through the opening afterward.
+
+Extension API:
+export const dreamCanvasExtension = {
+  id: "r4-batch01-tailor-shadow-coat-gpt55-pro-extension",
+  entityDrawers: {
+    "entity-id": ({ ctx, rect, visual, time, flags, helpers }) => {
+      helpers.fillRect(ctx, rect, "#111827", 1);
+      return true;
+    }
+  },
+  visualDrawers: {
+    "customVisualType": (context) => {
+      const { ctx, rect, helpers } = context;
+      helpers.strokeRect(ctx, rect, "#e5e7eb", 2);
+      return true;
+    }
+  },
+  drawEntity(context) {
+    return false;
+  }
+};
+export default dreamCanvasExtension;
+
+Available helpers:
+- helpers.fillRect(ctx, rect, color, alpha)
+- helpers.strokeRect(ctx, rect, color, width)
+- helpers.fillCircle(ctx, cx, cy, radius, color, alpha)
+- helpers.line(ctx, x1, y1, x2, y2, color, width, alpha)
+- helpers.progress(flags, time, flag, duration, delay)
+- helpers.yoyo(value)
+- helpers.clamp01(value)
+
+Timeline numeric contract:
+- move.to only changes transform fields: x, y, width, height, rotation.
+- visual.to may contain finite numeric fields. Common reusable fields include alpha, glowAlpha, openAmount, density, driftX, driftY, speed, size, length, slant, floorRatio, panels, segments.
+- Dream-specific numeric fields are allowed when extensionSource actually reads them, for example tideHeight, petalOpen, eyeTurn, or ropePull. This is how one-off dream motion stays expressive without changing runtime.
+- Do not put transform fields x, y, width, height, or rotation inside visual.to.
+- Do not put strings, enum labels, arrays, or objects inside visual.to. For variants such as courier/grandma/destination, use separate visible entities, setFlag events, alpha/openAmount changes, or numeric progress fields that extensionSource reads.
+- Omit body on decorative, background, light, particle, window, frame, and effect entities unless the player must collide with them, stand on them, or a beat later enables/disables that exact body.
+
+Layer and camera contract:
+- background is fixed or almost fixed sky/backdrop, default parallax 0.
+- far is distant scenery outside the playable plane, default parallax 0.28.
+- world is the playable/midground plane where floors, walls, source objects, and most interaction anchors live, default parallax 1.
+- actor is for player-scale moving subjects, default parallax 1.
+- effect is for local light/weather/material motion tied to world objects, default parallax 1 unless the effect belongs to far scenery.
+- foreground is only for near masks, frame edges, glass, posts, curtains, branches, and deliberate local occluders. It must not be a blanket shell that hides the player or the midground.
+- ui is screen-fixed interface only, default parallax 0. Do not put dream scenery in ui.
+- You may set entity.parallax when the dream needs a stronger or weaker camera response. Smaller parallax means farther away; larger means nearer. This is a spatial cue, not a required template.
+
+Design target:
+- Source fidelity first. Express the dream's literal anchors, sequence, scale, emotion, and ambiguity.
+- Do not add a normal game plot, quest, tutorial, portal, or right-edge exit unless the dream supports it.
+- Choose spaces from true place/viewpoint changes. Do not split one continuous space into fake scenes.
+- Before writing JSON, privately make a compact visual beat sheet: for each space decide the dominant visible anchor, the source action, the visible world response, and the next readable path or closure. For every bounded view, also decide the aperture rect, the content carrier, the shell/frame pieces, and which drawer owns clipping/occlusion. Do not output this sheet.
+- Interactions should come from source objects named or strongly implied by the dream.
+- The triggerId for an important beat should usually be the visible source object itself. Use a separate small part only when that part is visibly attached, meaningful in the dream image, and drawn as part of the same object system.
+- Do not create invisible triggers, debug-only zones, generic buttons, generic ropes, generic signs, or right-edge exits for required progression unless the user dream literally makes that object important.
+- Avoid generic control substitutes. If a dream object changes, the visible object, collider, trigger, and animation should stay tied to that same entity.
+- If an object becomes walkable or blocking, first move/draw the same visible object into place, then enable its body after visual alignment.
+- R4 collision surfaces are axis-aligned. If the player must stand on a transformed object, break that visible source object into readable axis-aligned surface pieces that still look like the object. Do not invent stairs, steps, or platforms as a generic reachability fix.
+- Base visual primitives such as rect, circle, line, sceneBackdrop, roomInterior, framedOpening, walkableSurface, waterSurface, particleField, and lightBeam are material vocabulary, not story templates.
+- You may create custom visual.type strings for dream-specific objects, but extensionSource must draw them through visualDrawers, entityDrawers, or drawEntity.
+- Avoid fixed story presets. Compose the dream's object shapes, details, and effects in extensionSource.
+- Use time and flags for animation. For a beat-specific animation, use helpers.progress(flags, time, "beat_done_or_started_flag", duration, delay) or test flags created by the beat.
+- Main response quality:
+  - Every required beat needs a visible/spatial/physical response tied to the source object or its containing space, not only a message or flag.
+  - Establish the carrier before it changes: a frame must read as a frame before showing what is beyond it; a surface must read as the original object before becoming walkable; a huge object must have scale references.
+  - Dynamic background is allowed, but it must be bounded by a readable spatial system when the dream describes viewing through a boundary.
+  - Spatial boundary rule: if there is an outside/inside pair such as window + sea, door + room, mirror + reflection, screen + image, vehicle interior + passing world, the opening must remain visually open after all later layers draw. Either draw the whole aperture relation in one compositor drawer, or split the shell into non-covering pieces around the opening. A world-layer interior shell is still wrong if it fills the entire scene and hides far/background content that should be visible through the aperture.
+  - If a boundary has depth, separate its planes: distant outside content should usually be far/parallax < 1 or rect-local inside the boundary; the playable room/interior should be world; frame edges or narrow occluders can be foreground. The player should remain readable unless the dream deliberately hides them.
+  - If the main visible change happens through an aperture, animate a field that is actually visible inside that aperture. Do not place the animated outside object behind an opaque later drawer.
+  - Extra details are welcome only when anchored to already readable objects, materials, foreground/background layers, or scale references.
+  - Give recurring material motion a source-specific signature. Rain, smoke, snow, leaves, hanging objects, clock hands, hair, curtains, and water should differ by source, pivot, weight, rhythm, direction, density, and meaning. Do not reuse the same vertical rain curtain or same sine-wave sway unless that is exactly what this dream implies.
+- Final self-check before returning JSON:
+  1. Can the player discover each required interaction from the picture without debug overlay?
+  2. Does each beat visibly change the same source object, its containing space, or a clearly attached part?
+  3. Do visible object, trigger, body, and debug rectangle share the same entity transform whenever possible?
+  4. If a new space appears, does the arrival space have its own readable response or closure?
+  5. Does extensionSource draw every custom visual type used by dreamScript?
+  6. Can every bounded outside/inside visual still be seen after all foreground/UI drawers run?
+  7. Does every custom drawer use the provided rect so camera movement, parallax, trigger boxes, and visible shapes stay aligned?
+
+User dream:
+我梦见在一间老裁缝铺里试一件黑色外套，镜子很低，只照得到我的胸口以下。裁缝没有脸，只用一把很长的剪刀量我的影子。每剪一下，地上的影子就少一块，墙上的挂布却多出一块黑色补丁。我靠近缝纫机时，机器自己转起来，把那些补丁缝成一扇窄门。门很矮，像衣服内衬里的口袋，我钻进去之后，外套里面变成了一条黑色走廊。

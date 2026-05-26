@@ -1,0 +1,614 @@
+{
+  "dreamScript": {
+    "id": "r4-batch01-greenhouse-swimming-shadows",
+    "title": "温室里游泳的影子鱼",
+    "initialMessage": "屋顶温室里，玻璃起雾，向日葵长得太高。花盆之间像灌满了水：有个穿泳衣的小孩在“空气”里游泳。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "greenhouse_roof",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "gh_structure_far",
+            "rect": {
+              "x": 0,
+              "y": 40,
+              "width": 1280,
+              "height": 420
+            },
+            "visual": {
+              "type": "greenhouseStructure",
+              "alpha": 1,
+              "density": 0.65
+            },
+            "layer": "far",
+            "parallax": 0.34
+          },
+          {
+            "id": "sunflowers_left",
+            "rect": {
+              "x": 40,
+              "y": 70,
+              "width": 360,
+              "height": 380
+            },
+            "visual": {
+              "type": "sunflowerTall",
+              "alpha": 1,
+              "segments": 7,
+              "driftX": 0.3
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sunflowers_mid",
+            "rect": {
+              "x": 360,
+              "y": 50,
+              "width": 420,
+              "height": 400
+            },
+            "visual": {
+              "type": "sunflowerTall",
+              "alpha": 1,
+              "segments": 9,
+              "driftX": 0.45
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sunflowers_right",
+            "rect": {
+              "x": 780,
+              "y": 70,
+              "width": 420,
+              "height": 380
+            },
+            "visual": {
+              "type": "sunflowerTall",
+              "alpha": 1,
+              "segments": 8,
+              "driftX": 0.4
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "pots_cluster",
+            "rect": {
+              "x": 120,
+              "y": 332,
+              "width": 920,
+              "height": 118
+            },
+            "visual": {
+              "type": "potCluster",
+              "alpha": 1,
+              "panels": 8,
+              "density": 0.8
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "pots_collision_strip",
+            "rect": {
+              "x": 160,
+              "y": 420,
+              "width": 840,
+              "height": 20
+            },
+            "visual": {
+              "type": "walkableSurface",
+              "alpha": 0
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "air_water_field",
+            "rect": {
+              "x": 140,
+              "y": 300,
+              "width": 900,
+              "height": 150
+            },
+            "visual": {
+              "type": "airWaterField",
+              "alpha": 0.85,
+              "speed": 0.75,
+              "density": 0.55
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "swimmer_kid",
+            "rect": {
+              "x": 520,
+              "y": 352,
+              "width": 62,
+              "height": 46
+            },
+            "visual": {
+              "type": "swimmerKid",
+              "alpha": 1,
+              "speed": 0.65,
+              "driftX": 0.25
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "foggy_glass_window",
+            "rect": {
+              "x": 900,
+              "y": 92,
+              "width": 300,
+              "height": 280
+            },
+            "visual": {
+              "type": "foggyGlassAperture",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.15,
+              "density": 1
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "greenhouse_door",
+            "rect": {
+              "x": 1048,
+              "y": 284,
+              "width": 150,
+              "height": 164
+            },
+            "visual": {
+              "type": "doorWithCrack",
+              "alpha": 1,
+              "openAmount": 0.05,
+              "glowAlpha": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "shadow_fish",
+            "rect": {
+              "x": 1042,
+              "y": 406,
+              "width": 84,
+              "height": 28
+            },
+            "visual": {
+              "type": "shadowFishGlow",
+              "alpha": 0,
+              "glowAlpha": 0.9,
+              "speed": 0.7,
+              "driftX": 0.2
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "glass_film_haze",
+            "rect": {
+              "x": 40,
+              "y": 48,
+              "width": 1200,
+              "height": 360
+            },
+            "visual": {
+              "type": "glassCondensationFilm",
+              "alpha": 0.16,
+              "density": 0.55,
+              "speed": 0.25
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "glass_drip_foreground",
+            "rect": {
+              "x": 40,
+              "y": 48,
+              "width": 1200,
+              "height": 78
+            },
+            "visual": {
+              "type": "glassCondensationEdge",
+              "alpha": 0.65,
+              "density": 0.75,
+              "speed": 0.28
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "blue_corridor",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#041223",
+            "ground": "#051b2f",
+            "horizon": 0.8
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#051b2f",
+            "highlight": "#7dd3fc"
+          }
+        },
+        "entities": [
+          {
+            "id": "corridor_shell",
+            "rect": {
+              "x": 0,
+              "y": 40,
+              "width": 1280,
+              "height": 408
+            },
+            "visual": {
+              "type": "blueCorridorShell",
+              "alpha": 1,
+              "density": 0.55,
+              "driftY": 0.18
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "corridor_entry_frame",
+            "rect": {
+              "x": 0,
+              "y": 250,
+              "width": 220,
+              "height": 198
+            },
+            "visual": {
+              "type": "corridorEntryFrame",
+              "alpha": 1,
+              "glowAlpha": 0.35
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "corridor_floor_glow",
+            "rect": {
+              "x": 0,
+              "y": 396,
+              "width": 1280,
+              "height": 52
+            },
+            "visual": {
+              "type": "corridorFloorGlow",
+              "alpha": 0.9,
+              "glowAlpha": 0.35,
+              "speed": 0.45
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "corridor_fish_guide",
+            "rect": {
+              "x": 240,
+              "y": 360,
+              "width": 110,
+              "height": 34
+            },
+            "visual": {
+              "type": "shadowFishGlow",
+              "alpha": 1,
+              "glowAlpha": 0.95,
+              "speed": 0.55,
+              "driftX": 0.15
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "corridor_end_dark",
+            "rect": {
+              "x": 980,
+              "y": 120,
+              "width": 240,
+              "height": 300
+            },
+            "visual": {
+              "type": "corridorEndVoid",
+              "alpha": 1,
+              "density": 0.7,
+              "glowAlpha": 0.15
+            },
+            "layer": "far",
+            "parallax": 0.85
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "beat_wipe_glass_reveal_sea",
+        "spaceId": "greenhouse_roof",
+        "triggerId": "foggy_glass_window",
+        "duration": 1.8,
+        "startMessage": "你靠近起雾的玻璃，手心贴上去，雾气被擦开一块。",
+        "doneMessage": "擦开的地方像一个洞：操场的颜色退下去，深海顶了上来。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "foggy_glass_window",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.55,
+              "density": 0.35,
+              "alpha": 1
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "glass_film_haze",
+            "to": {
+              "alpha": 0.1,
+              "density": 0.45,
+              "speed": 0.22
+            },
+            "delay": 0.1,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "ocean_revealed",
+            "at": 0.25
+          },
+          {
+            "type": "message",
+            "message": "外面的篮球架慢慢弯下去，像海草在深处呼吸。",
+            "at": 1.05
+          },
+          {
+            "type": "setFlag",
+            "flag": "hoop_bending",
+            "at": 1.1
+          }
+        ]
+      },
+      {
+        "id": "beat_shadow_fish_enters",
+        "spaceId": "greenhouse_roof",
+        "triggerId": "greenhouse_door",
+        "requiresBeatId": "beat_wipe_glass_reveal_sea",
+        "duration": 2.2,
+        "startMessage": "门缝里先是冷光一闪，像有东西从另一种介质里挤进来。",
+        "doneMessage": "一条发光的影子鱼贴着地面游进温室，停一下，又向门口回头。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "greenhouse_door",
+            "to": {
+              "glowAlpha": 0.65,
+              "openAmount": 0.12,
+              "alpha": 1
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "shadow_fish",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.95,
+              "speed": 0.75
+            },
+            "delay": 0.25,
+            "duration": 0.5
+          },
+          {
+            "type": "move",
+            "entityId": "shadow_fish",
+            "to": {
+              "x": 900,
+              "y": 398,
+              "width": 96,
+              "height": 30,
+              "rotation": 0
+            },
+            "delay": 0.35,
+            "duration": 1.1,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "move",
+            "entityId": "shadow_fish",
+            "to": {
+              "x": 980,
+              "y": 402,
+              "width": 92,
+              "height": 28,
+              "rotation": 0
+            },
+            "delay": 1.55,
+            "duration": 0.55,
+            "ease": "outCubic"
+          },
+          {
+            "type": "setFlag",
+            "flag": "fish_invites",
+            "at": 1.7
+          }
+        ]
+      },
+      {
+        "id": "beat_follow_fish_to_corridor",
+        "spaceId": "greenhouse_roof",
+        "triggerId": "shadow_fish",
+        "requiresBeatId": "beat_shadow_fish_enters",
+        "duration": 1.7,
+        "startMessage": "你跟着它往门口走。光像被它牵着，轻轻滑动。",
+        "doneMessage": "门后不是楼梯，而是一段安静的蓝色走廊。",
+        "changes": [
+          {
+            "type": "move",
+            "entityId": "shadow_fish",
+            "to": {
+              "x": 1078,
+              "y": 410,
+              "width": 84,
+              "height": 26,
+              "rotation": 0
+            },
+            "delay": 0.05,
+            "duration": 0.75,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "greenhouse_door",
+            "to": {
+              "openAmount": 0.22,
+              "glowAlpha": 0.85,
+              "alpha": 1
+            },
+            "delay": 0,
+            "duration": 0.9
+          },
+          {
+            "type": "setFlag",
+            "flag": "door_threshold_blue",
+            "at": 0.85
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "blue_corridor",
+            "message": "你跨过门槛，温室的湿热被留在身后。",
+            "at": 1.25
+          }
+        ]
+      },
+      {
+        "id": "beat_corridor_fish_finds_quiet_end",
+        "spaceId": "blue_corridor",
+        "triggerId": "corridor_fish_guide",
+        "requiresBeatId": "beat_follow_fish_to_corridor",
+        "duration": 2.4,
+        "startMessage": "走廊里没有回声，只有蓝色在慢慢往前铺开。",
+        "doneMessage": "影子鱼把光轻轻放进走廊尽头的暗处，蓝色因此更安静了。",
+        "changes": [
+          {
+            "type": "move",
+            "entityId": "corridor_fish_guide",
+            "to": {
+              "x": 820,
+              "y": 366,
+              "width": 110,
+              "height": 34,
+              "rotation": 0
+            },
+            "delay": 0.05,
+            "duration": 1.05,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "move",
+            "entityId": "corridor_fish_guide",
+            "to": {
+              "x": 1005,
+              "y": 330,
+              "width": 92,
+              "height": 28,
+              "rotation": 0
+            },
+            "delay": 1.1,
+            "duration": 0.7,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "corridor_end_dark",
+            "to": {
+              "glowAlpha": 0.42,
+              "density": 0.78,
+              "alpha": 1
+            },
+            "delay": 0.9,
+            "duration": 0.9
+          },
+          {
+            "type": "visual",
+            "entityId": "corridor_fish_guide",
+            "to": {
+              "alpha": 0.18,
+              "glowAlpha": 0.55,
+              "speed": 0.3
+            },
+            "delay": 1.85,
+            "duration": 0.55
+          },
+          {
+            "type": "setFlag",
+            "flag": "corridor_settled",
+            "at": 2.05
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-batch01-greenhouse-swimming-shadows-extension\",\n  visualDrawers: {\n    greenhouseStructure: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      helpers.fillRect(ctx, rect, \"#071826\", 0.35 * a);\n      const cols = 10;\n      const rows = 4;\n      for (let i = 0; i <= cols; i++) {\n        const x = rect.x + (rect.width * i) / cols;\n        helpers.line(ctx, x, rect.y, x, rect.y + rect.height, \"#93c5fd\", 1, 0.08 * a);\n      }\n      for (let j = 0; j <= rows; j++) {\n        const y = rect.y + (rect.height * j) / rows;\n        helpers.line(ctx, rect.x, y, rect.x + rect.width, y, \"#93c5fd\", 1, 0.06 * a);\n      }\n      const d = Math.max(0, Math.min(1, visual?.density ?? 0.6));\n      helpers.fillRect(ctx, rect, \"#0b2a3f\", 0.12 * d * a);\n      return true;\n    },\n\n    sunflowerTall: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const segments = Math.max(3, Math.floor(visual?.segments ?? 7));\n      const sway = 0.06 + 0.02 * (visual?.driftX ?? 0.4);\n      const t = time * 0.7;\n      for (let i = 0; i < segments; i++) {\n        const lane = (i + 0.5) / segments;\n        const baseX = rect.x + rect.width * lane;\n        const baseY = rect.y + rect.height;\n        const topY = rect.y + rect.height * (0.06 + 0.06 * (i % 3));\n        const dx = Math.sin(t + i * 0.8) * rect.width * sway * (0.7 + 0.3 * helpers.yoyo(lane));\n        helpers.line(ctx, baseX, baseY, baseX + dx, topY, \"#14532d\", 3, 0.55 * a);\n        helpers.line(ctx, baseX + 2, baseY, baseX + dx + 2, topY, \"#22c55e\", 1, 0.22 * a);\n        const ly = rect.y + rect.height * (0.55 + 0.15 * Math.sin(i));\n        helpers.line(ctx, baseX, ly, baseX + dx * 0.6 + rect.width * 0.03, ly - rect.height * 0.05, \"#16a34a\", 2, 0.25 * a);\n        helpers.line(ctx, baseX, ly + rect.height * 0.03, baseX + dx * 0.5 - rect.width * 0.025, ly - rect.height * 0.02, \"#16a34a\", 2, 0.22 * a);\n        const hx = baseX + dx;\n        const hy = topY + rect.height * 0.06;\n        const r = Math.max(10, rect.width * 0.04);\n        helpers.fillCircle(ctx, hx, hy, r * 1.05, \"#fbbf24\", 0.55 * a);\n        helpers.fillCircle(ctx, hx, hy, r * 0.55, \"#7c2d12\", 0.55 * a);\n        for (let p = 0; p < 8; p++) {\n          const ang = (Math.PI * 2 * p) / 8 + 0.3 * Math.sin(t + i);\n          const px = hx + Math.cos(ang) * r * 1.25;\n          const py = hy + Math.sin(ang) * r * 1.05;\n          helpers.fillCircle(ctx, px, py, r * 0.22, \"#fde68a\", 0.28 * a);\n        }\n      }\n      return true;\n    },\n\n    potCluster: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const pots = Math.max(4, Math.floor(visual?.panels ?? 8));\n      helpers.fillRect(ctx, rect, \"#0b1220\", 0.25 * a);\n      for (let i = 0; i < pots; i++) {\n        const u = (i + 0.5) / pots;\n        const w = rect.width * (0.075 + 0.02 * (i % 3));\n        const h = rect.height * (0.55 + 0.12 * ((i + 1) % 4));\n        const x = rect.x + rect.width * u - w * 0.5;\n        const y = rect.y + rect.height - h;\n        const potRect = { x, y, width: w, height: h };\n        helpers.fillRect(ctx, potRect, \"#4b5563\", 0.75 * a);\n        helpers.strokeRect(ctx, potRect, \"#9ca3af\", 1);\n        helpers.fillRect(ctx, { x: x - w * 0.02, y: y + h * 0.12, width: w * 1.04, height: h * 0.1 }, \"#6b7280\", 0.7 * a);\n        helpers.fillRect(ctx, { x: x + w * 0.08, y: y + h * 0.12, width: w * 0.84, height: h * 0.18 }, \"#3f2a1b\", 0.75 * a);\n      }\n      const d = Math.max(0, Math.min(1, visual?.density ?? 0.8));\n      const drift = Math.sin(time * 0.7) * rect.width * 0.01;\n      helpers.fillRect(ctx, { x: rect.x + drift, y: rect.y + rect.height * 0.05, width: rect.width, height: rect.height * 0.85 }, \"#93c5fd\", 0.06 * d * a);\n      return true;\n    },\n\n    airWaterField: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const sp = Math.max(0, visual?.speed ?? 0.7);\n      const d = Math.max(0, Math.min(1, visual?.density ?? 0.5));\n      helpers.fillRect(ctx, rect, \"#0b3a5a\", 0.18 * a);\n      const lines = 12;\n      for (let i = 0; i < lines; i++) {\n        const u = i / (lines - 1);\n        const x1 = rect.x + rect.width * u;\n        const y1 = rect.y + rect.height * (0.2 + 0.7 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * sp + i)));\n        const x2 = x1 + rect.width * 0.08 * Math.sin(time * sp * 0.9 + i * 1.7);\n        const y2 = rect.y + rect.height * (0.15 + 0.7 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * sp * 1.2 + i * 0.8)));\n        helpers.line(ctx, x1, y1, x2, y2, \"#7dd3fc\", 2, 0.09 * d * a);\n      }\n      const bubbles = 10;\n      for (let b = 0; b < bubbles; b++) {\n        const u = (b + 0.25) / bubbles;\n        const phase = time * sp + b * 1.3;\n        const cx = rect.x + rect.width * u + Math.sin(phase) * rect.width * 0.01;\n        const cy = rect.y + rect.height * (0.9 - 0.8 * helpers.clamp01((Math.sin(phase * 0.7) + 1) * 0.5));\n        const r = rect.height * (0.02 + 0.01 * (b % 3));\n        helpers.fillCircle(ctx, cx, cy, r, \"#e0f2fe\", 0.06 * a);\n        helpers.strokeRect(ctx, { x: cx - r, y: cy - r, width: r * 2, height: r * 2 }, \"#bae6fd\", 1);\n      }\n      return true;\n    },\n\n    swimmerKid: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const sp = Math.max(0, visual?.speed ?? 0.6);\n      const bob = Math.sin(time * 3.2 * sp) * rect.height * 0.08;\n      const lean = Math.sin(time * 2.1 * sp) * rect.width * 0.05;\n      const body = { x: rect.x + rect.width * 0.18 + lean, y: rect.y + rect.height * 0.28 + bob, width: rect.width * 0.64, height: rect.height * 0.44 };\n      helpers.line(ctx, rect.x + rect.width * 0.05, rect.y + rect.height * 0.7 + bob, rect.x + rect.width * 0.95, rect.y + rect.height * 0.7 + bob, \"#7dd3fc\", 2, 0.12 * a);\n      helpers.fillRect(ctx, body, \"#fecaca\", 0.45 * a);\n      helpers.fillRect(ctx, { x: body.x, y: body.y + body.height * 0.55, width: body.width, height: body.height * 0.45 }, \"#1d4ed8\", 0.55 * a);\n      const hx = rect.x + rect.width * 0.72 + lean;\n      const hy = rect.y + rect.height * 0.28 + bob;\n      helpers.fillCircle(ctx, hx, hy, rect.height * 0.18, \"#fee2e2\", 0.55 * a);\n      helpers.fillCircle(ctx, hx, hy - rect.height * 0.03, rect.height * 0.18, \"#0f172a\", 0.25 * a);\n      helpers.line(ctx, rect.x + rect.width * 0.35 + lean, rect.y + rect.height * 0.5 + bob, rect.x + rect.width * 0.15 + lean, rect.y + rect.height * 0.35 + bob, \"#fecaca\", 3, 0.35 * a);\n      return true;\n    },\n\n    foggyGlassAperture: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const open = helpers.clamp01(visual?.openAmount ?? 0);\n      const fog = helpers.clamp01(visual?.density ?? 1);\n      const glow = helpers.clamp01(visual?.glowAlpha ?? 0.15);\n      helpers.fillRect(ctx, rect, \"#0b1220\", 0.55 * a);\n      const inset = Math.max(6, Math.min(rect.width, rect.height) * 0.06);\n      const inner = { x: rect.x + inset, y: rect.y + inset, width: rect.width - inset * 2, height: rect.height - inset * 2 };\n      helpers.fillRect(ctx, inner, \"#051624\", 0.8 * a);\n\n      const oceanFlag = flags?.ocean_revealed ? 1 : 0;\n      const oceanMix = helpers.clamp01(open * 0.7 + oceanFlag * 0.65);\n      helpers.fillRect(ctx, inner, \"#0b2540\", (0.35 + 0.35 * oceanMix) * a);\n      helpers.fillRect(ctx, { x: inner.x, y: inner.y + inner.height * 0.55, width: inner.width, height: inner.height * 0.45 }, \"#062033\", (0.45 + 0.35 * oceanMix) * a);\n\n      const yardA = (1 - oceanMix) * 0.25 * a;\n      if (yardA > 0.001) {\n        helpers.line(ctx, inner.x + inner.width * 0.08, inner.y + inner.height * 0.78, inner.x + inner.width * 0.92, inner.y + inner.height * 0.78, \"#94a3b8\", 2, yardA);\n        for (let i = 0; i < 6; i++) {\n          const x = inner.x + inner.width * (0.1 + i * 0.14);\n          helpers.line(ctx, x, inner.y + inner.height * 0.62, x, inner.y + inner.height * 0.82, \"#cbd5e1\", 2, yardA);\n        }\n      }\n\n      const seaA = oceanMix * 0.28 * a;\n      for (let i = 0; i < 14; i++) {\n        const u = (i + 0.5) / 14;\n        const cx = inner.x + inner.width * u + Math.sin(time * 0.6 + i) * inner.width * 0.01;\n        const cy = inner.y + inner.height * (0.25 + 0.65 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.5 + i * 1.7)));\n        const r = Math.max(1.5, inner.width * 0.008);\n        helpers.fillCircle(ctx, cx, cy, r, \"#a5f3fc\", seaA);\n      }\n\n      const bend = flags?.hoop_bending ? helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.6)) : 0;\n      const bendAmt = oceanMix * (0.15 + 0.25 * bend);\n      const poleX = inner.x + inner.width * 0.72;\n      const poleTopY = inner.y + inner.height * 0.34;\n      const poleBotY = inner.y + inner.height * 0.9;\n      const dx = inner.width * bendAmt;\n      helpers.line(ctx, poleX, poleBotY, poleX - dx, poleTopY, \"#0ea5e9\", 3, (0.12 + 0.25 * oceanMix) * a);\n      helpers.line(ctx, poleX - dx, poleTopY, poleX - dx - inner.width * 0.12, poleTopY + inner.height * 0.06, \"#22c55e\", 3, (0.1 + 0.25 * oceanMix) * a);\n      helpers.fillCircle(ctx, poleX - dx - inner.width * 0.14, poleTopY + inner.height * 0.075, inner.width * 0.03, \"#16a34a\", (0.08 + 0.25 * oceanMix) * a);\n\n      helpers.fillRect(ctx, inner, \"#e2e8f0\", (0.2 + 0.35 * fog) * (1 - open * 0.85) * a);\n      const streakA = (0.18 + 0.18 * fog) * (1 - open) * a;\n      for (let s = 0; s < 9; s++) {\n        const x = inner.x + inner.width * ((s + 0.2) / 9);\n        const y1 = inner.y + inner.height * (0.05 + 0.1 * (s % 3));\n        const y2 = inner.y + inner.height * (0.9 - 0.05 * (s % 2));\n        helpers.line(ctx, x, y1, x + inner.width * 0.02 * Math.sin(time * 0.4 + s), y2, \"#cbd5e1\", 2, streakA);\n      }\n      const wipeCx = inner.x + inner.width * 0.52;\n      const wipeCy = inner.y + inner.height * 0.56;\n      const wipeR = Math.min(inner.width, inner.height) * (0.18 + 0.2 * open);\n      helpers.fillCircle(ctx, wipeCx, wipeCy, wipeR * 1.05, \"#000000\", 0.10 * (1 - open) * a);\n      helpers.fillCircle(ctx, wipeCx, wipeCy, wipeR, \"#93c5fd\", 0.08 * open * a);\n      helpers.strokeRect(ctx, inner, \"#93c5fd\", 2);\n      helpers.strokeRect(ctx, rect, \"#7dd3fc\", 2);\n      helpers.fillRect(ctx, rect, \"#38bdf8\", 0.03 * glow * a);\n      return true;\n    },\n\n    doorWithCrack: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const open = helpers.clamp01(visual?.openAmount ?? 0.05);\n      const glow = helpers.clamp01(visual?.glowAlpha ?? 0);\n      helpers.fillRect(ctx, rect, \"#111827\", 0.85 * a);\n      helpers.strokeRect(ctx, rect, \"#475569\", 2);\n      const pad = rect.width * 0.08;\n      helpers.strokeRect(ctx, { x: rect.x + pad, y: rect.y + rect.height * 0.14, width: rect.width - pad * 2, height: rect.height * 0.74 }, \"#334155\", 2);\n      const crackW = rect.width * (0.03 + 0.11 * open);\n      const crackX = rect.x + rect.width * 0.08;\n      const crack = { x: crackX, y: rect.y + rect.height * 0.72, width: crackW, height: rect.height * 0.22 };\n      helpers.fillRect(ctx, crack, \"#22d3ee\", (0.08 + 0.35 * glow) * a);\n      helpers.fillRect(ctx, { x: crackX, y: rect.y + rect.height * 0.12, width: crackW * 0.55, height: rect.height * 0.62 }, \"#38bdf8\", (0.03 + 0.22 * glow) * a);\n      const shimmer = 0.5 + 0.5 * Math.sin(time * 2.4);\n      helpers.fillRect(ctx, crack, \"#a5f3fc\", (0.03 + 0.07 * shimmer) * glow * a);\n      return true;\n    },\n\n    shadowFishGlow: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const g = helpers.clamp01(visual?.glowAlpha ?? 0.9);\n      const sp = Math.max(0, visual?.speed ?? 0.7);\n      const wig = Math.sin(time * 4.2 * sp) * rect.height * 0.12;\n      const body = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.25 + wig, width: rect.width * 0.72, height: rect.height * 0.5 };\n      helpers.fillRect(ctx, body, \"#020617\", 0.55 * a);\n      helpers.fillRect(ctx, { x: body.x - rect.width * 0.05, y: body.y - rect.height * 0.25, width: body.width + rect.width * 0.1, height: body.height + rect.height * 0.5 }, \"#22d3ee\", 0.08 * g * a);\n      helpers.line(ctx, body.x, body.y + body.height * 0.5, rect.x + rect.width * 0.02, rect.y + rect.height * 0.5 - wig, \"#0ea5e9\", 3, 0.25 * g * a);\n      helpers.line(ctx, body.x, body.y + body.height * 0.5, rect.x + rect.width * 0.02, rect.y + rect.height * 0.5 + wig, \"#0ea5e9\", 3, 0.22 * g * a);\n      helpers.fillCircle(ctx, body.x + body.width * 0.82, body.y + body.height * 0.35, Math.max(2, rect.height * 0.08), \"#a5f3fc\", 0.35 * g * a);\n      for (let i = 0; i < 4; i++) {\n        const y = rect.y + rect.height * (0.2 + i * 0.2) + Math.sin(time * 2.2 + i) * rect.height * 0.03;\n        helpers.line(ctx, rect.x + rect.width * 0.65, y, rect.x + rect.width * 0.98, y, \"#67e8f9\", 2, 0.05 * g * a);\n      }\n      return true;\n    },\n\n    glassCondensationFilm: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const d = helpers.clamp01(visual?.density ?? 0.6);\n      const sp = Math.max(0, visual?.speed ?? 0.25);\n      helpers.fillRect(ctx, rect, \"#e2e8f0\", 0.06 * d * a);\n      const drips = 18;\n      for (let i = 0; i < drips; i++) {\n        const u = (i + 0.35) / drips;\n        const x = rect.x + rect.width * u + Math.sin(time * 0.7 * sp + i) * rect.width * 0.005;\n        const y1 = rect.y + rect.height * (0.02 + 0.18 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.4 * sp + i)));\n        const y2 = rect.y + rect.height * (0.55 + 0.4 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.35 * sp + i * 1.3)));\n        helpers.line(ctx, x, y1, x, y2, \"#cbd5e1\", 2, 0.06 * d * a);\n      }\n      return true;\n    },\n\n    glassCondensationEdge: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const d = helpers.clamp01(visual?.density ?? 0.75);\n      const sp = Math.max(0, visual?.speed ?? 0.28);\n      helpers.fillRect(ctx, rect, \"#e2e8f0\", 0.085 * d * a);\n      const lipH = Math.max(3, rect.height * 0.18);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: lipH }, \"#cbd5e1\", 0.11 * d * a);\n      const drips = 9;\n      for (let i = 0; i < drips; i++) {\n        const u = (i + 0.35) / drips;\n        const x = rect.x + rect.width * u + Math.sin(time * 0.9 * sp + i * 1.7) * rect.width * 0.01;\n        const y1 = rect.y + lipH * 0.8;\n        const y2 = rect.y + rect.height * (0.55 + 0.35 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.5 * sp + i)));\n        helpers.line(ctx, x, y1, x, y2, \"#f1f5f9\", 2, 0.12 * d * a);\n        helpers.fillCircle(ctx, x, y2, Math.max(1.5, rect.height * 0.06), \"#f8fafc\", 0.1 * d * a);\n      }\n      return true;\n    },\n\n    corridorEntryFrame: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const g = helpers.clamp01(visual?.glowAlpha ?? 0.35);\n      // Draw a visible threshold: outside(left) -> corridor(inside)\n      // Frame\n      helpers.fillRect(ctx, rect, \"#020617\", 0.55 * a);\n      const inset = Math.max(6, Math.min(rect.width, rect.height) * 0.08);\n      const inner = { x: rect.x + inset, y: rect.y + inset, width: rect.width - inset * 2, height: rect.height - inset * 2 };\n      helpers.fillRect(ctx, inner, \"#041a2e\", 0.65 * a);\n      // Door jamb glow\n      const pulse = 0.5 + 0.5 * Math.sin(time * 1.4);\n      const edgeW = Math.max(4, rect.width * 0.06);\n      helpers.fillRect(ctx, { x: rect.x + rect.width - edgeW, y: rect.y, width: edgeW, height: rect.height }, \"#22d3ee\", (0.05 + 0.06 * pulse) * g * a);\n      // Slight occluding lip (local, not blanket)\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: Math.max(5, rect.height * 0.07) }, \"#0b1220\", 0.35 * a);\n      helpers.strokeRect(ctx, rect, \"#7dd3fc\", 2);\n      return true;\n    },\n\n    blueCorridorShell: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const haze = helpers.clamp01(visual?.density ?? 0.55);\n      const drift = (visual?.driftY ?? 0.18);\n      helpers.fillRect(ctx, rect, \"#041a2e\", 0.9 * a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.62 }, \"#05233d\", 0.75 * a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.62, width: rect.width, height: rect.height * 0.38 }, \"#031526\", 0.9 * a);\n      const ribs = 10;\n      for (let i = 0; i <= ribs; i++) {\n        const u = i / ribs;\n        const x = rect.x + rect.width * u;\n        const mid = rect.y + rect.height * (0.25 + 0.05 * Math.sin(time * 0.5 + u * 3));\n        helpers.line(ctx, x, rect.y + rect.height * 0.08, rect.x + rect.width * 0.5 + (x - (rect.x + rect.width * 0.5)) * 0.25, mid, \"#7dd3fc\", 1, 0.06 * a);\n      }\n      const dy = Math.sin(time * 0.6) * rect.height * 0.02 * drift;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.18 + dy, width: rect.width, height: rect.height * 0.26 }, \"#0ea5e9\", 0.07 * haze * a);\n      return true;\n    },\n\n    corridorFloorGlow: ({ ctx, rect, visual, time, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const g = helpers.clamp01(visual?.glowAlpha ?? 0.35);\n      const sp = Math.max(0, visual?.speed ?? 0.45);\n      helpers.fillRect(ctx, rect, \"#02263f\", 0.7 * a);\n      const bands = 7;\n      for (let i = 0; i < bands; i++) {\n        const u = i / (bands - 1);\n        const x = rect.x + rect.width * u;\n        const w = rect.width * 0.03;\n        const pulse = 0.5 + 0.5 * Math.sin(time * 2.0 * sp + i * 0.9);\n        helpers.fillRect(ctx, { x: x - w * 0.5, y: rect.y + rect.height * 0.15, width: w, height: rect.height * 0.7 }, \"#22d3ee\", (0.03 + 0.08 * pulse) * g * a);\n      }\n      helpers.strokeRect(ctx, rect, \"#7dd3fc\", 2);\n      return true;\n    },\n\n    corridorEndVoid: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = (visual?.alpha ?? 1);\n      const d = helpers.clamp01(visual?.density ?? 0.7);\n      const gBase = helpers.clamp01(visual?.glowAlpha ?? 0.15);\n      const settled = flags?.corridor_settled ? 1 : 0;\n      const pulse = 0.5 + 0.5 * Math.sin(time * (0.9 + 0.7 * (1 - settled)));\n      const g = helpers.clamp01(gBase + (1 - settled) * 0.08 * pulse);\n      helpers.fillRect(ctx, rect, \"#020617\", 0.95 * a);\n      helpers.strokeRect(ctx, rect, \"#38bdf8\", 2);\n      helpers.fillRect(ctx, rect, \"#0ea5e9\", 0.04 * g * a);\n      for (let i = 0; i < 10; i++) {\n        const u = (i + 0.5) / 10;\n        const y = rect.y + rect.height * (0.1 + 0.8 * u);\n        const w = rect.width * (0.2 + 0.7 * helpers.clamp01(0.5 + 0.5 * Math.sin(time * 0.7 + i)));\n        helpers.fillRect(ctx, { x: rect.x + rect.width * 0.5 - w * 0.5, y, width: w, height: rect.height * 0.02 }, \"#0b3a5a\", 0.08 * d * a);\n      }\n      // A subtle \"breathing\" inner rim when not settled yet\n      const rimPad = Math.max(6, rect.width * 0.06);\n      const rim = { x: rect.x + rimPad, y: rect.y + rimPad, width: rect.width - rimPad * 2, height: rect.height - rimPad * 2 };\n      helpers.strokeRect(ctx, rim, \"#22d3ee\", 2);\n      helpers.fillRect(ctx, rim, \"#67e8f9\", (0.01 + 0.02 * pulse) * (1 - settled) * a);\n      return true;\n    },\n\n    walkableSurface: ({ ctx, rect, visual, helpers }) => {\n      const a = (visual?.alpha ?? 0);\n      if (a > 0.001) {\n        helpers.fillRect(ctx, rect, \"#22c55e\", a);\n      }\n      return true;\n    }\n  },\n\n  drawEntity() {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

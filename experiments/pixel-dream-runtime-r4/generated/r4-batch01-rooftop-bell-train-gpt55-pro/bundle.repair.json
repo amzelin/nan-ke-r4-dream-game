@@ -1,0 +1,530 @@
+{
+  "dreamScript": {
+    "id": "r4-batch01-rooftop-bell-train-gpt55-pro",
+    "title": "楼顶铜铃与无轨列车",
+    "initialMessage": "老小区的楼顶很低，白床单挂满铁丝。远处一列没有轨道的火车贴着天空边缘开过。中央那只旧铜铃像是在等你靠近。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "rooftop",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#1f2937",
+            "highlight": "#94a3b8"
+          }
+        },
+        "entities": [
+          {
+            "id": "distant-sky-train",
+            "rect": {
+              "x": 650,
+              "y": 82,
+              "width": 390,
+              "height": 54
+            },
+            "visual": {
+              "type": "skyTrain",
+              "alpha": 0.82,
+              "speed": 1
+            },
+            "layer": "far",
+            "parallax": 0.18
+          },
+          {
+            "id": "left-roof-block",
+            "rect": {
+              "x": 20,
+              "y": 328,
+              "width": 150,
+              "height": 120
+            },
+            "visual": {
+              "type": "roofBlock",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "right-roof-block",
+            "rect": {
+              "x": 1110,
+              "y": 330,
+              "width": 130,
+              "height": 118
+            },
+            "visual": {
+              "type": "roofBlock",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "roof-water-tank",
+            "rect": {
+              "x": 920,
+              "y": 268,
+              "width": 110,
+              "height": 180
+            },
+            "visual": {
+              "type": "waterTank",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "laundry-wire-a",
+            "rect": {
+              "x": 178,
+              "y": 176,
+              "width": 708,
+              "height": 18
+            },
+            "visual": {
+              "type": "laundryWire",
+              "alpha": 1,
+              "sag": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "laundry-wire-b",
+            "rect": {
+              "x": 225,
+              "y": 230,
+              "width": 650,
+              "height": 18
+            },
+            "visual": {
+              "type": "laundryWire",
+              "alpha": 1,
+              "sag": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "white-sheets-front",
+            "rect": {
+              "x": 210,
+              "y": 185,
+              "width": 590,
+              "height": 230
+            },
+            "visual": {
+              "type": "rooftopSheets",
+              "alpha": 1,
+              "openAmount": 0,
+              "shadowSwing": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "white-sheets-back",
+            "rect": {
+              "x": 360,
+              "y": 238,
+              "width": 485,
+              "height": 178
+            },
+            "visual": {
+              "type": "rooftopSheetsBack",
+              "alpha": 0.82,
+              "openAmount": 0,
+              "shadowSwing": 0
+            },
+            "layer": "far",
+            "parallax": 0.82
+          },
+          {
+            "id": "old-copper-bell",
+            "rect": {
+              "x": 590,
+              "y": 206,
+              "width": 76,
+              "height": 112
+            },
+            "visual": {
+              "type": "oldCopperBell",
+              "alpha": 1,
+              "swing": 0,
+              "glowAlpha": 0
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "carriage-door",
+            "rect": {
+              "x": 585,
+              "y": 254,
+              "width": 128,
+              "height": 164
+            },
+            "visual": {
+              "type": "revealedCarriageDoor",
+              "alpha": 0,
+              "openAmount": 0
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "roof-foreground-lines",
+            "rect": {
+              "x": 160,
+              "y": 150,
+              "width": 790,
+              "height": 308
+            },
+            "visual": {
+              "type": "foregroundClothesPins",
+              "alpha": 1,
+              "swing": 0
+            },
+            "layer": "foreground",
+            "parallax": 1.08
+          }
+        ]
+      },
+      {
+        "id": "empty-carriage",
+        "playerStart": {
+          "x": 118,
+          "y": 382
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#0b1220",
+            "ground": "#111827",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#111827",
+            "highlight": "#64748b"
+          }
+        },
+        "entities": [
+          {
+            "id": "train-cabin",
+            "rect": {
+              "x": 0,
+              "y": 68,
+              "width": 1280,
+              "height": 382
+            },
+            "visual": {
+              "type": "trainCabinWithWindows",
+              "alpha": 1,
+              "driftX": 1
+            },
+            "layer": "background",
+            "parallax": 1
+          },
+          {
+            "id": "train-floor-shadow",
+            "rect": {
+              "x": 0,
+              "y": 418,
+              "width": 1280,
+              "height": 30
+            },
+            "visual": {
+              "type": "carriageFloorShadow",
+              "alpha": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "carriage-clothesline-rail",
+            "rect": {
+              "x": 190,
+              "y": 132,
+              "width": 900,
+              "height": 34
+            },
+            "visual": {
+              "type": "trainClotheslineRail",
+              "alpha": 1,
+              "swing": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "hanging-empty-sheets",
+            "rect": {
+              "x": 290,
+              "y": 160,
+              "width": 620,
+              "height": 190
+            },
+            "visual": {
+              "type": "trainHangingSheets",
+              "alpha": 0.92,
+              "swing": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "empty-seat-left",
+            "rect": {
+              "x": 205,
+              "y": 350,
+              "width": 230,
+              "height": 98
+            },
+            "visual": {
+              "type": "emptyCarriageSeat",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "empty-seat-right",
+            "rect": {
+              "x": 850,
+              "y": 350,
+              "width": 230,
+              "height": 98
+            },
+            "visual": {
+              "type": "emptyCarriageSeat",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "window-glass-foreground",
+            "rect": {
+              "x": 108,
+              "y": 98,
+              "width": 1064,
+              "height": 256
+            },
+            "visual": {
+              "type": "softWindowGlass",
+              "alpha": 0.35
+            },
+            "layer": "foreground",
+            "parallax": 1.02
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "bell-stirs-sheets",
+        "spaceId": "rooftop",
+        "triggerId": "old-copper-bell",
+        "duration": 2.2,
+        "startMessage": "你靠近旧铜铃，它没有被碰到，却自己轻轻摆起来。",
+        "doneMessage": "铜铃一响，床单上的影子像被另一阵风拉走，几张白床单掀开了。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "old-copper-bell",
+            "to": {
+              "swing": 1,
+              "glowAlpha": 0.55
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "white-sheets-front",
+            "to": {
+              "openAmount": 1,
+              "shadowSwing": 1
+            },
+            "delay": 0.35,
+            "duration": 1.45
+          },
+          {
+            "type": "visual",
+            "entityId": "white-sheets-back",
+            "to": {
+              "openAmount": 1,
+              "shadowSwing": 1
+            },
+            "delay": 0.45,
+            "duration": 1.35
+          },
+          {
+            "type": "visual",
+            "entityId": "carriage-door",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1
+            },
+            "delay": 0.65,
+            "duration": 1.15
+          },
+          {
+            "type": "visual",
+            "entityId": "roof-foreground-lines",
+            "to": {
+              "swing": 1
+            },
+            "delay": 0.15,
+            "duration": 1.5
+          },
+          {
+            "type": "setFlag",
+            "flag": "bell_rung",
+            "at": 0.15
+          },
+          {
+            "type": "message",
+            "message": "床单后面不是墙，是一节空车厢的门。",
+            "at": 1.65
+          }
+        ]
+      },
+      {
+        "id": "enter-empty-carriage",
+        "spaceId": "rooftop",
+        "triggerId": "carriage-door",
+        "requiresBeatId": "bell-stirs-sheets",
+        "duration": 1.1,
+        "startMessage": "你走进床单后露出的车厢门。",
+        "doneMessage": "车厢里空着，扶手仍然像晾衣绳。窗外的楼顶开始慢慢后退。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "carriage-door",
+            "to": {
+              "alpha": 1,
+              "openAmount": 2
+            },
+            "delay": 0,
+            "duration": 0.7
+          },
+          {
+            "type": "setFlag",
+            "flag": "entered_carriage",
+            "at": 0.15
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "empty-carriage",
+            "message": "你站在空车厢里。扶手还是铁丝晾衣绳，窗外的楼顶慢慢退远。",
+            "at": 0.85
+          }
+        ]
+      },
+      {
+        "id": "touch-rail-memory",
+        "spaceId": "empty-carriage",
+        "triggerId": "carriage-clothesline-rail",
+        "duration": 1.6,
+        "startMessage": "你抬手碰到扶手，它摸起来还是楼顶晒衣服的铁丝。",
+        "doneMessage": "车厢没有人回答，只剩窗外老楼顶一排排向后退。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "carriage-clothesline-rail",
+            "to": {
+              "swing": 2
+            },
+            "delay": 0,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "hanging-empty-sheets",
+            "to": {
+              "swing": 2
+            },
+            "delay": 0.1,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "train-cabin",
+            "to": {
+              "driftX": 2
+            },
+            "delay": 0,
+            "duration": 1.4
+          },
+          {
+            "type": "setFlag",
+            "flag": "rail_touched",
+            "at": 0.1
+          },
+          {
+            "type": "message",
+            "message": "扶手和晾衣绳没有区别，像整座楼顶被悄悄拉进了车厢。",
+            "at": 1.15
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-batch01-rooftop-bell-train-gpt55-pro-extension\",\n  visualDrawers: {\n    skyTrain: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha ?? 1;\n      const drift = (time * 18 * (visual.speed || 1)) % (rect.width * 0.35);\n      const x = rect.x + rect.width * 0.12 - drift;\n      helpers.line(ctx, rect.x, rect.y + rect.height + 10, rect.x + rect.width, rect.y + rect.height + 2, \"#1e293b\", 2, 0.35);\n      helpers.fillRect(ctx, { x, y: rect.y + rect.height * 0.26, width: rect.width * 0.82, height: rect.height * 0.46 }, \"#cbd5e1\", a);\n      for (let i = 0; i < 4; i++) helpers.fillRect(ctx, { x: x + rect.width * (0.06 + i * 0.17), y: rect.y + rect.height * 0.37, width: rect.width * 0.12, height: rect.height * 0.18 }, \"#0f172a\", 0.85 * a);\n      helpers.line(ctx, x - rect.width * 0.06, rect.y + rect.height * 0.45, x, rect.y + rect.height * 0.45, \"#f8fafc\", 3, 0.45 * a);\n      return true;\n    },\n    roofBlock: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#293241\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.07, y: rect.y + rect.height * 0.1, width: rect.width * 0.86, height: rect.height * 0.12 }, \"#475569\", 0.75);\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 2);\n      return true;\n    },\n    waterTank: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.22, width: rect.width * 0.64, height: rect.height * 0.72 }, \"#334155\", 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.22, rect.width * 0.32, \"#475569\", 1);\n      helpers.line(ctx, rect.x + rect.width * 0.2, rect.y + rect.height, rect.x + rect.width * 0.2, rect.y + rect.height * 0.36, \"#94a3b8\", 3, 0.8);\n      helpers.line(ctx, rect.x + rect.width * 0.8, rect.y + rect.height, rect.x + rect.width * 0.8, rect.y + rect.height * 0.36, \"#94a3b8\", 3, 0.8);\n      return true;\n    },\n    laundryWire: ({ ctx, rect, helpers }) => {\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.55, rect.x + rect.width, rect.y + rect.height * 0.45, \"#9ca3af\", 3, 0.85);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.75, rect.x + rect.width, rect.y + rect.height * 0.65, \"#334155\", 1, 0.8);\n      return true;\n    },\n    rooftopSheets: ({ ctx, rect, visual, time, helpers }) => {\n      const open = visual.openAmount || 0;\n      const shadow = visual.shadowSwing || 0;\n      const w = rect.width / 4.8;\n      for (let i = 0; i < 4; i++) {\n        const fold = i % 2 === 0 ? 1 : -1;\n        const lift = open * (i === 1 || i === 2 ? rect.height * 0.32 : rect.height * 0.12);\n        const sx = rect.x + i * w * 1.05 + fold * open * rect.width * 0.03;\n        const sy = rect.y + rect.height * 0.07 + Math.sin(time * 1.4 + i) * 4;\n        const h = Math.max(rect.height * 0.22, rect.height - lift);\n        helpers.fillRect(ctx, { x: sx, y: sy, width: w, height: h }, \"#f8fafc\", 0.94);\n        helpers.fillRect(ctx, { x: sx + w * 0.08, y: sy + rect.height * 0.08, width: w * 0.16, height: Math.max(8, h - rect.height * 0.12) }, \"#cbd5e1\", 0.25 + open * 0.18);\n        helpers.line(ctx, sx + w * 0.5, sy, sx + w * (0.5 + Math.sin(time * 2.2 + i) * (0.04 + open * 0.1)), sy + h, \"#64748b\", 2, 0.18 + shadow * 0.25);\n      }\n      return true;\n    },\n    rooftopSheetsBack: ({ ctx, rect, visual, helpers }) => {\n      const open = visual.openAmount || 0;\n      const w = rect.width / 3.6;\n      for (let i = 0; i < 3; i++) {\n        const shift = open * (i - 1) * rect.width * 0.07;\n        const h = rect.height - open * rect.height * 0.24;\n        helpers.fillRect(ctx, { x: rect.x + i * w * 0.95 + shift, y: rect.y + rect.height * 0.04, width: w, height: h }, \"#e2e8f0\", visual.alpha || 0.8);\n        helpers.line(ctx, rect.x + i * w * 0.95 + shift + w * 0.2, rect.y + rect.height * 0.16, rect.x + i * w * 0.95 + shift + w * 0.75, rect.y + h, \"#475569\", 2, 0.16 + open * 0.18);\n      }\n      return true;\n    },\n    oldCopperBell: ({ ctx, rect, visual, time, helpers }) => {\n      const s = (visual.swing || 0) * Math.sin(time * 5.2) * rect.width * 0.12;\n      const cx = rect.x + rect.width * 0.5 + s;\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y, cx, rect.y + rect.height * 0.28, \"#78350f\", 4, 1);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.6, rect.width * 0.55, \"#fbbf24\", visual.glowAlpha || 0);\n      helpers.fillRect(ctx, { x: cx - rect.width * 0.16, y: rect.y + rect.height * 0.25, width: rect.width * 0.32, height: rect.height * 0.14 }, \"#92400e\", 1);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.57, rect.width * 0.38, \"#b45309\", 1);\n      helpers.fillRect(ctx, { x: cx - rect.width * 0.38, y: rect.y + rect.height * 0.55, width: rect.width * 0.76, height: rect.height * 0.25 }, \"#a16207\", 1);\n      helpers.fillCircle(ctx, cx, rect.y + rect.height * 0.83, rect.width * 0.12, \"#451a03\", 1);\n      return true;\n    },\n    revealedCarriageDoor: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0.01) return true;\n      const open = Math.min(1, visual.openAmount || 0);\n      helpers.fillRect(ctx, rect, \"#0f172a\", a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.12, width: rect.width * 0.76, height: rect.height * 0.74 }, \"#020617\", a);\n      helpers.strokeRect(ctx, rect, \"#cbd5e1\", 3);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y, rect.x + rect.width * 0.5, rect.y + rect.height, \"#64748b\", 2, a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * (0.18 + open * 0.18), y: rect.y + rect.height * 0.2, width: rect.width * 0.22, height: rect.height * 0.58 }, \"#1e293b\", a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * (0.6 - open * 0.18), y: rect.y + rect.height * 0.2, width: rect.width * 0.22, height: rect.height * 0.58 }, \"#1e293b\", a);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.82, rect.y + rect.height * 0.52, 4, \"#fbbf24\", a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.78, width: rect.width * 0.64, height: rect.height * 0.08 }, \"#334155\", a);\n      return true;\n    },\n    foregroundClothesPins: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.013, rect.x + rect.width, rect.y + rect.height * 0.039, \"#64748b\", 2, 0.65);\n      for (let i = 0; i < 10; i++) {\n        const x = rect.x + rect.width * (0.06 + i * 0.09);\n        const y = rect.y + rect.height * 0.016 + Math.sin(time * 2 + i) * (visual.swing || 0) * 3;\n        helpers.fillRect(ctx, { x, y, width: rect.width * 0.009, height: rect.height * 0.058 }, i % 2 ? \"#facc15\" : \"#e2e8f0\", 0.85);\n      }\n      return true;\n    },\n    trainCabinWithWindows: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#182235\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.17 }, \"#0f172a\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.82, width: rect.width, height: rect.height * 0.18 }, \"#1f2937\", 1);\n      const wx = rect.x + rect.width * 0.11, wy = rect.y + rect.height * 0.2, ww = rect.width * 0.78, wh = rect.height * 0.43;\n      helpers.fillRect(ctx, { x: wx, y: wy, width: ww, height: wh }, \"#08111f\", 1);\n      const drift = (time * 18 * (visual.driftX || 1)) % (ww * 0.25);\n      for (let i = -1; i < 7; i++) {\n        const bx = wx + i * ww * 0.22 - drift;\n        helpers.fillRect(ctx, { x: bx, y: wy + wh * 0.44, width: ww * 0.15, height: wh * 0.56 }, \"#334155\", 0.95);\n        helpers.fillRect(ctx, { x: bx + ww * 0.025, y: wy + wh * 0.52, width: ww * 0.04, height: wh * 0.12 }, \"#94a3b8\", 0.55);\n        helpers.fillRect(ctx, { x: bx + ww * 0.085, y: wy + wh * 0.52, width: ww * 0.04, height: wh * 0.12 }, \"#94a3b8\", 0.45);\n      }\n      helpers.strokeRect(ctx, { x: wx, y: wy, width: ww, height: wh }, \"#cbd5e1\", 5);\n      helpers.line(ctx, wx + ww * 0.33, wy, wx + ww * 0.33, wy + wh, \"#cbd5e1\", 4, 1);\n      helpers.line(ctx, wx + ww * 0.66, wy, wx + ww * 0.66, wy + wh, \"#cbd5e1\", 4, 1);\n      helpers.line(ctx, rect.x + rect.width * 0.06, rect.y + rect.height * 0.74, rect.x + rect.width * 0.94, rect.y + rect.height * 0.74, \"#475569\", 3, 0.9);\n      return true;\n    },\n    carriageFloorShadow: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#020617\", 0.38);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.13, rect.x + rect.width, rect.y + rect.height * 0.13, \"#94a3b8\", 2, 0.35);\n      return true;\n    },\n    trainClotheslineRail: ({ ctx, rect, visual, time, helpers }) => {\n      const amp = (visual.swing || 1) * 3;\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.5, rect.x + rect.width, rect.y + rect.height * 0.5 + Math.sin(time * 1.7) * amp, \"#cbd5e1\", 5, 0.95);\n      for (let i = 0; i < 8; i++) {\n        const x = rect.x + rect.width * (0.08 + i * 0.12);\n        helpers.line(ctx, x, rect.y + rect.height * 0.5, x, rect.y + rect.height * 1.25, \"#94a3b8\", 2, 0.75);\n        helpers.fillCircle(ctx, x, rect.y + rect.height * 1.28, rect.height * 0.2, \"#e2e8f0\", 0.85);\n      }\n      return true;\n    },\n    trainHangingSheets: ({ ctx, rect, visual, time, helpers }) => {\n      const amp = (visual.swing || 1) * 7;\n      for (let i = 0; i < 4; i++) {\n        const w = rect.width * 0.19;\n        const x = rect.x + rect.width * (0.06 + i * 0.23) + Math.sin(time * 1.6 + i) * amp;\n        const h = rect.height * (0.78 + (i % 2) * 0.12);\n        helpers.fillRect(ctx, { x, y: rect.y + rect.height * 0.04, width: w, height: h }, \"#f8fafc\", visual.alpha || 0.9);\n        helpers.line(ctx, x + w * 0.25, rect.y + rect.height * 0.13, x + w * 0.42, rect.y + h, \"#94a3b8\", 2, 0.22);\n        helpers.line(ctx, x + w * 0.72, rect.y + rect.height * 0.09, x + w * 0.58, rect.y + h, \"#64748b\", 2, 0.18);\n      }\n      return true;\n    },\n    emptyCarriageSeat: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.35, width: rect.width, height: rect.height * 0.45 }, \"#334155\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y, width: rect.width * 0.84, height: rect.height * 0.42 }, \"#475569\", 1);\n      helpers.strokeRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.35, width: rect.width, height: rect.height * 0.45 }, \"#94a3b8\", 2);\n      return true;\n    },\n    softWindowGlass: ({ ctx, rect, helpers }) => {\n      helpers.line(ctx, rect.x + rect.width * 0.08, rect.y + rect.height * 0.1, rect.x + rect.width * 0.34, rect.y + rect.height * 0.88, \"#e0f2fe\", 2, 0.16);\n      helpers.line(ctx, rect.x + rect.width * 0.58, rect.y + rect.height * 0.06, rect.x + rect.width * 0.78, rect.y + rect.height * 0.9, \"#e0f2fe\", 2, 0.13);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

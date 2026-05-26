@@ -1,0 +1,533 @@
+{
+  "dreamScript": {
+    "id": "r4-batch01-library-fish-lift-gpt55-pro",
+    "title": "夜图书馆的鱼鳞书与窄电梯",
+    "initialMessage": "夜里的图书馆很潮。借书台上的湿书在暗处泛着水光。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "night-library",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#111827",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#111827",
+            "highlight": "#334155"
+          }
+        },
+        "entities": [
+          {
+            "id": "library-dark",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "libraryBackdrop",
+              "alpha": 1,
+              "density": 0.55
+            },
+            "layer": "background",
+            "parallax": 0
+          },
+          {
+            "id": "far-shelves-left",
+            "rect": {
+              "x": 30,
+              "y": 70,
+              "width": 360,
+              "height": 350
+            },
+            "visual": {
+              "type": "tallShelves",
+              "alpha": 0.82,
+              "density": 0.45
+            },
+            "layer": "far",
+            "parallax": 0.35
+          },
+          {
+            "id": "far-shelves-right",
+            "rect": {
+              "x": 720,
+              "y": 62,
+              "width": 440,
+              "height": 360
+            },
+            "visual": {
+              "type": "tallShelves",
+              "alpha": 0.78,
+              "density": 0.55
+            },
+            "layer": "far",
+            "parallax": 0.35
+          },
+          {
+            "id": "water-shadow-floor",
+            "rect": {
+              "x": 120,
+              "y": 394,
+              "width": 660,
+              "height": 52
+            },
+            "visual": {
+              "type": "waterShadow",
+              "alpha": 0.2,
+              "density": 0.15,
+              "driftX": 0,
+              "speed": 0.6
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "return-desk",
+            "rect": {
+              "x": 210,
+              "y": 302,
+              "width": 360,
+              "height": 90
+            },
+            "visual": {
+              "type": "readingDesk",
+              "alpha": 1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wet-book-pile",
+            "rect": {
+              "x": 252,
+              "y": 244,
+              "width": 250,
+              "height": 72
+            },
+            "visual": {
+              "type": "wetBooks",
+              "alpha": 1,
+              "density": 0.15,
+              "glowAlpha": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "wet-book-drips",
+            "rect": {
+              "x": 258,
+              "y": 318,
+              "width": 238,
+              "height": 104
+            },
+            "visual": {
+              "type": "wetBookDrips",
+              "alpha": 0.75,
+              "density": 0.2,
+              "glowAlpha": 0.04
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "untitled-book",
+            "rect": {
+              "x": 515,
+              "y": 263,
+              "width": 72,
+              "height": 48
+            },
+            "visual": {
+              "type": "untitledBook",
+              "alpha": 0.88,
+              "openAmount": 0,
+              "glowAlpha": 0.05
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "untitled-book-ribbon",
+            "rect": {
+              "x": 544,
+              "y": 302,
+              "width": 22,
+              "height": 118
+            },
+            "visual": {
+              "type": "bookRibbon",
+              "alpha": 0.9,
+              "openAmount": 0,
+              "glowAlpha": 0.08
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "librarian",
+            "rect": {
+              "x": 620,
+              "y": 206,
+              "width": 92,
+              "height": 192
+            },
+            "visual": {
+              "type": "facelessLibrarian",
+              "alpha": 1,
+              "openAmount": 0
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "bookmark",
+            "rect": {
+              "x": 690,
+              "y": 272,
+              "width": 30,
+              "height": 72
+            },
+            "visual": {
+              "type": "bookmark",
+              "alpha": 0,
+              "glowAlpha": 0.2,
+              "openAmount": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "inner-shelf-elevator",
+            "rect": {
+              "x": 890,
+              "y": 74,
+              "width": 260,
+              "height": 366
+            },
+            "visual": {
+              "type": "elevatorShelf",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.1
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "elevator-threshold",
+            "rect": {
+              "x": 980,
+              "y": 424,
+              "width": 82,
+              "height": 10
+            },
+            "visual": {
+              "type": "elevatorThreshold",
+              "alpha": 0,
+              "openAmount": 0,
+              "glowAlpha": 0.1
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "foreground-dust",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "libraryDust",
+              "alpha": 0.35,
+              "density": 0.4
+            },
+            "layer": "effect",
+            "parallax": 0.15
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "wet-books-breathe",
+        "spaceId": "night-library",
+        "triggerId": "wet-book-drips",
+        "duration": 1.4,
+        "startMessage": "你碰到从湿书堆垂到桌边的冷水线，书脊之间咕噜一声，像有人在书架深处换气。",
+        "doneMessage": "书脊缝里升起细小气泡，借书台边缘开始滴水。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "wet-book-pile",
+            "to": {
+              "density": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "wet-book-drips",
+            "to": {
+              "alpha": 1,
+              "density": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "water-shadow-floor",
+            "to": {
+              "alpha": 0.38,
+              "density": 0.55,
+              "speed": 1.1
+            },
+            "delay": 0.25,
+            "duration": 1
+          },
+          {
+            "type": "setFlag",
+            "flag": "wet_books_awake",
+            "at": 0.1
+          }
+        ]
+      },
+      {
+        "id": "fish-scale-pages",
+        "spaceId": "night-library",
+        "triggerId": "untitled-book-ribbon",
+        "requiresBeatId": "wet-books-breathe",
+        "duration": 1.6,
+        "startMessage": "你拉住那本没有标题的书垂下来的湿书带。它没有字，只有一层层冷亮的页。",
+        "doneMessage": "书页忽然变成鱼鳞般翻动，地板的影子也跟着起伏。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "untitled-book-ribbon",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.6
+            },
+            "delay": 0,
+            "duration": 0.55
+          },
+          {
+            "type": "move",
+            "entityId": "untitled-book",
+            "to": {
+              "x": 498,
+              "y": 238,
+              "width": 108,
+              "height": 66,
+              "rotation": 0
+            },
+            "delay": 0.12,
+            "duration": 0.7,
+            "ease": "outCubic"
+          },
+          {
+            "type": "move",
+            "entityId": "untitled-book-ribbon",
+            "to": {
+              "x": 550,
+              "y": 304,
+              "width": 18,
+              "height": 116,
+              "rotation": 0
+            },
+            "delay": 0.1,
+            "duration": 0.6,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "untitled-book",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.75
+            },
+            "delay": 0.15,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "water-shadow-floor",
+            "to": {
+              "alpha": 0.7,
+              "density": 1,
+              "driftX": 1,
+              "speed": 1.8
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "fish_pages_open",
+            "at": 0.3
+          }
+        ]
+      },
+      {
+        "id": "librarian-bookmark",
+        "spaceId": "night-library",
+        "triggerId": "librarian",
+        "requiresBeatId": "fish-scale-pages",
+        "duration": 1.5,
+        "startMessage": "没有脸的图书管理员抬起手，袖口像一块干燥的黑布。",
+        "doneMessage": "一枚细长书签被递到你面前，绿光在纸边上停住。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "librarian",
+            "to": {
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "bookmark",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.85,
+              "openAmount": 1
+            },
+            "delay": 0.35,
+            "duration": 0.8
+          },
+          {
+            "type": "move",
+            "entityId": "bookmark",
+            "to": {
+              "x": 735,
+              "y": 318,
+              "width": 30,
+              "height": 72,
+              "rotation": 0
+            },
+            "delay": 0.45,
+            "duration": 0.75,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "setFlag",
+            "flag": "bookmark_given",
+            "at": 0.8
+          }
+        ]
+      },
+      {
+        "id": "narrow-elevator-opens",
+        "spaceId": "night-library",
+        "triggerId": "inner-shelf-elevator",
+        "requiresBeatId": "librarian-bookmark",
+        "duration": 1.8,
+        "startMessage": "你拿着书签靠近最里面的书架。书脊忽然向两边缩窄。",
+        "doneMessage": "书架中间打开一扇很窄的电梯门，里面亮着绿色的楼层数字。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "inner-shelf-elevator",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "delay": 0,
+            "duration": 1.2,
+            "ease": "outCubic"
+          },
+          {
+            "type": "move",
+            "entityId": "elevator-threshold",
+            "to": {
+              "x": 980,
+              "y": 398,
+              "width": 82,
+              "height": 22,
+              "rotation": 0
+            },
+            "delay": 0.92,
+            "duration": 0.36,
+            "ease": "outCubic"
+          },
+          {
+            "type": "visual",
+            "entityId": "elevator-threshold",
+            "to": {
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.65
+            },
+            "delay": 0.92,
+            "duration": 0.36
+          },
+          {
+            "type": "enableBody",
+            "entityId": "elevator-threshold",
+            "at": 1.34
+          },
+          {
+            "type": "setFlag",
+            "flag": "elevator_opened",
+            "at": 0.45
+          },
+          {
+            "type": "message",
+            "message": "绿色数字没有显示楼层，只像水下的标记一样一格格亮起。",
+            "at": 1.35
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: 'r4-batch01-library-fish-lift-gpt55-pro-extension',\n  visualDrawers: {\n    libraryBackdrop: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, '#07111f', visual.alpha ?? 1);\n      const h = rect.height;\n      for (let i = 0; i < 9; i++) {\n        const x = rect.x + rect.width * (i / 9) + rect.width * 0.014;\n        helpers.line(ctx, x, rect.y + h * 0.12, x, rect.y + h * 0.96, '#101c2e', 10, 0.75);\n      }\n      for (let j = 0; j < 5; j++) {\n        const y = rect.y + h * (0.2 + j * 0.14);\n        helpers.line(ctx, rect.x + rect.width * 0.016, y, rect.x + rect.width * 0.984, y, '#172338', 2, 0.6);\n      }\n      return true;\n    },\n    tallShelves: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, '#0b1322', visual.alpha ?? 1);\n      helpers.strokeRect(ctx, rect, '#263449', 3);\n      const rows = 6;\n      const cols = 12;\n      for (let r = 0; r < rows; r++) {\n        const shelfY = rect.y + rect.height * (0.08 + r / rows * 0.86);\n        helpers.line(ctx, rect.x + rect.width * 0.02, shelfY, rect.x + rect.width * 0.98, shelfY, '#334155', 3, 0.75);\n        for (let c = 0; c < cols; c++) {\n          const bw = rect.width / cols * 0.55;\n          const bx = rect.x + rect.width * 0.035 + c * rect.width / cols;\n          const bh = rect.height * (0.055 + ((c + r) % 3) * 0.012);\n          const color = ((c + r) % 4 === 0) ? '#1e3a5f' : (((c + r) % 4 === 1) ? '#312e42' : '#1f2937');\n          helpers.fillRect(ctx, { x: bx, y: shelfY - bh, width: bw, height: bh }, color, 0.8);\n        }\n      }\n      return true;\n    },\n    readingDesk: ({ ctx, rect, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.2, width: rect.width, height: rect.height * 0.45 }, '#3b2618', 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.04, y: rect.y + rect.height * 0.65, width: rect.width * 0.12, height: rect.height * 0.35 }, '#22150e', 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.82, y: rect.y + rect.height * 0.65, width: rect.width * 0.12, height: rect.height * 0.35 }, '#22150e', 1);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.22, rect.x + rect.width, rect.y + rect.height * 0.22, '#7c4a2d', 4, 0.9);\n      return true;\n    },\n    wetBooks: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha ?? 1;\n      for (let i = 0; i < 9; i++) {\n        const w = rect.width * (0.08 + (i % 3) * 0.015);\n        const h = rect.height * (0.48 + (i % 4) * 0.08);\n        const x = rect.x + rect.width * (0.03 + i * 0.102);\n        const y = rect.y + rect.height - h;\n        const c = i % 3 === 0 ? '#1e3a5f' : (i % 3 === 1 ? '#374151' : '#164e63');\n        helpers.fillRect(ctx, { x, y, width: w, height: h }, c, a);\n        helpers.line(ctx, x + w * 0.5, y + 4, x + w * 0.5, y + h - 4, '#9ca3af', 1, 0.22);\n      }\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.16 }, '#0e7490', 0.18 + (visual.glowAlpha || 0));\n      const p = Math.max(visual.density || 0, flags.wet_books_awake ? 1 : 0);\n      for (let b = 0; b < 14; b++) {\n        const bx = rect.x + rect.width * ((b * 0.073 + 0.08) % 0.9);\n        const rise = ((time * (0.16 + b * 0.01) + b * 0.11) % 1);\n        const by = rect.y + rect.height * (0.78 - rise * 0.95 * p);\n        const rr = rect.width * (0.008 + (b % 3) * 0.003);\n        helpers.strokeRect(ctx, { x: bx - rr, y: by - rr, width: rr * 2, height: rr * 2 }, '#a7f3d0', 1);\n      }\n      return true;\n    },\n    wetBookDrips: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const awake = flags.wet_books_awake ? 1 : 0;\n      const density = Math.max(visual.density || 0, awake);\n      const a = visual.alpha ?? 1;\n      for (let i = 0; i < 7; i++) {\n        const x = rect.x + rect.width * (0.08 + i * 0.14);\n        const top = rect.y;\n        const len = rect.height * (0.34 + (i % 3) * 0.12 + density * 0.25);\n        const sway = Math.sin(time * 2 + i) * rect.width * 0.006;\n        helpers.line(ctx, x, top, x + sway, top + len, '#67e8f9', 1 + density, a * (0.35 + density * 0.35));\n        const drop = ((time * (0.25 + i * 0.02) + i * 0.17) % 1);\n        helpers.fillCircle(ctx, x + sway, top + len + drop * rect.height * 0.36, rect.width * 0.012, '#a7f3d0', a * (0.25 + density * 0.5));\n      }\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.68, width: rect.width, height: rect.height * 0.08 }, '#0891b2', (visual.glowAlpha || 0) * 0.45);\n      return true;\n    },\n    untitledBook: ({ ctx, rect, visual, time, helpers }) => {\n      const open = visual.openAmount || 0;\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.1, width: rect.width, height: rect.height * 0.8 }, '#0f172a', visual.alpha ?? 1);\n      helpers.strokeRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.1, width: rect.width, height: rect.height * 0.8 }, '#64748b', 2);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.15, rect.x + rect.width * 0.5, rect.y + rect.height * 0.85, '#94a3b8', 1, 0.45);\n      for (let i = 0; i < 8; i++) {\n        const flap = Math.sin(time * 7 + i * 0.8) * 0.5 + 0.5;\n        const sx = rect.x + rect.width * (0.1 + i * 0.1);\n        const sy = rect.y + rect.height * (0.22 + open * flap * 0.18);\n        helpers.fillCircle(ctx, sx, sy, rect.width * (0.055 + open * 0.015), '#67e8f9', 0.18 + open * 0.45);\n        helpers.line(ctx, sx - rect.width * 0.035, sy, sx + rect.width * 0.035, sy, '#d9f99d', 1, open * 0.7);\n      }\n      helpers.fillRect(ctx, rect, '#34d399', (visual.glowAlpha || 0) * 0.08);\n      return true;\n    },\n    bookRibbon: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha ?? 1;\n      const pull = visual.openAmount || 0;\n      const sway = Math.sin(time * 2.5) * rect.width * 0.08;\n      const topX = rect.x + rect.width * 0.5;\n      const botX = rect.x + rect.width * (0.5 + pull * 0.16) + sway;\n      helpers.line(ctx, topX, rect.y, botX, rect.y + rect.height * 0.86, '#9f1239', Math.max(2, rect.width * 0.22), a);\n      helpers.line(ctx, topX + rect.width * 0.12, rect.y, botX + rect.width * 0.08, rect.y + rect.height * 0.86, '#fda4af', 1, a * 0.55);\n      helpers.fillRect(ctx, { x: botX - rect.width * 0.22, y: rect.y + rect.height * 0.84, width: rect.width * 0.44, height: rect.height * 0.13 }, '#be123c', a);\n      helpers.fillCircle(ctx, botX, rect.y + rect.height * 0.88, rect.width * 0.18, '#bbf7d0', (visual.glowAlpha || 0) * 0.8);\n      return true;\n    },\n    waterShadow: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      for (let i = 0; i < 10; i++) {\n        const y = rect.y + rect.height * (0.12 + i * 0.08);\n        const off = Math.sin(time * (visual.speed || 1) * 2 + i) * rect.width * 0.018 * (visual.density || 0.3);\n        helpers.line(ctx, rect.x + off, y, rect.x + rect.width + off * 0.4, y + Math.sin(i) * 3, '#0ea5e9', 2, a * (0.35 + i * 0.04));\n      }\n      helpers.fillRect(ctx, rect, '#0369a1', a * 0.08);\n      return true;\n    },\n    facelessLibrarian: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.26, width: rect.width * 0.64, height: rect.height * 0.7 }, '#111827', visual.alpha ?? 1);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.16, rect.width * 0.24, '#d6d3d1', 0.92);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.16, rect.width * 0.18, '#0b1020', 0.96);\n      const arm = visual.openAmount || 0;\n      helpers.line(ctx, rect.x + rect.width * 0.68, rect.y + rect.height * 0.42, rect.x + rect.width * (0.78 + arm * 0.45), rect.y + rect.height * (0.48 + arm * 0.1), '#111827', 12, 1);\n      return true;\n    },\n    bookmark: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0) return true;\n      const bob = Math.sin(time * 3) * rect.height * 0.03 * (visual.openAmount || 0);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + bob, width: rect.width, height: rect.height }, '#a7f3d0', a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.18, y: rect.y + rect.height * 0.1 + bob, width: rect.width * 0.64, height: rect.height * 0.72 }, '#064e3b', a * 0.55);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y + bob, rect.x + rect.width * 0.5, rect.y + rect.height + bob, '#ecfccb', 2, a);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.5, rect.y + rect.height * 0.18 + bob, rect.width * 0.18, '#bbf7d0', (visual.glowAlpha || 0) * 0.9);\n      return true;\n    },\n    elevatorShelf: ({ ctx, rect, visual, time, helpers }) => {\n      const open = visual.openAmount || 0;\n      helpers.fillRect(ctx, rect, '#0c1220', visual.alpha ?? 1);\n      helpers.strokeRect(ctx, rect, '#334155', 3);\n      const doorwayW = rect.width * 0.32;\n      const doorX = rect.x + rect.width * 0.5 - doorwayW * 0.5;\n      const doorY = rect.y + rect.height * 0.12;\n      const doorH = rect.height * 0.8;\n      helpers.fillRect(ctx, { x: doorX, y: doorY, width: doorwayW, height: doorH }, '#031b18', 0.18 + 0.74 * open);\n      for (let r = 0; r < 6; r++) {\n        const y = rect.y + rect.height * (0.08 + r * 0.15);\n        helpers.line(ctx, rect.x + 8, y, rect.x + rect.width - 8, y, '#475569', 2, 0.7);\n      }\n      const gap = doorwayW * open;\n      const leftEdge = rect.x + rect.width * 0.5 - gap * 0.5;\n      const rightEdge = rect.x + rect.width * 0.5 + gap * 0.5;\n      const leftW = Math.max(0, leftEdge - rect.x);\n      const rightW = Math.max(0, rect.x + rect.width - rightEdge);\n      for (let i = 0; i < 28; i++) {\n        const sideLeft = i % 2 === 0;\n        const span = sideLeft ? leftW : rightW;\n        const bx = sideLeft ? rect.x + 14 + (i % 7) * span * 0.12 : rightEdge + 10 + (i % 7) * span * 0.12;\n        const by = rect.y + rect.height * (0.13 + Math.floor(i / 7) * 0.15);\n        const bw = rect.width * 0.025;\n        const bh = rect.height * (0.07 + (i % 4) * 0.01);\n        helpers.fillRect(ctx, { x: bx, y: by, width: bw, height: bh }, i % 3 === 0 ? '#1e293b' : '#263449', 0.95);\n      }\n      helpers.strokeRect(ctx, { x: doorX, y: doorY, width: doorwayW, height: doorH }, '#6ee7b7', 1 + open * 2);\n      const slitW = rect.width * 0.04 * (1 - open);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.5 - slitW * 0.5, y: doorY, width: slitW, height: doorH }, '#0f172a', 1 - open * 0.3);\n      for (let n = 0; n < 5; n++) {\n        const yy = doorY + doorH * (0.18 + n * 0.13);\n        const bright = 0.25 + 0.55 * (Math.sin(time * 4 + n) * 0.5 + 0.5);\n        helpers.line(ctx, doorX + doorwayW * 0.32, yy, doorX + doorwayW * 0.68, yy, '#86efac', 2, open * bright);\n      }\n      helpers.fillRect(ctx, { x: doorX, y: doorY, width: doorwayW, height: doorH }, '#22c55e', open * (visual.glowAlpha || 0) * 0.12);\n      return true;\n    },\n    elevatorThreshold: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha || 0;\n      if (a <= 0) return true;\n      helpers.fillRect(ctx, rect, '#10251f', a * 0.95);\n      helpers.strokeRect(ctx, rect, '#6ee7b7', 2);\n      helpers.line(ctx, rect.x + rect.width * 0.08, rect.y + rect.height * 0.25, rect.x + rect.width * 0.92, rect.y + rect.height * 0.25, '#a7f3d0', 1, a * 0.8);\n      helpers.fillRect(ctx, rect, '#22c55e', (visual.glowAlpha || 0) * 0.16);\n      return true;\n    },\n    libraryDust: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha || 0;\n      for (let i = 0; i < 24; i++) {\n        const x = rect.x + rect.width * ((i * 0.137 + time * 0.006) % 1);\n        const y = rect.y + rect.height * ((i * 0.071 + Math.sin(time * 0.4 + i) * 0.01 + 0.2) % 1);\n        helpers.fillCircle(ctx, x, y, 1.2 + (i % 3) * 0.5, '#cbd5e1', a * 0.22);\n      }\n      return true;\n    },\n    rect: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, '#000000', visual.alpha || 0);\n      return true;\n    }\n  },\n  entityDrawers: {},\n  drawEntity(context) { return false; }\n};\nexport default dreamCanvasExtension;\n"
+}

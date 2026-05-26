@@ -1,0 +1,15 @@
+{
+  "errors": [],
+  "warnings": [
+    "bakery-facade uses unsupported visual type bakeryFacade; canvas backend will fall back to a rectangle",
+    "glass-cabinet uses unsupported visual type glassCabinet; canvas backend will fall back to a rectangle",
+    "wet-price-tag uses unsupported visual type wetPriceTag; canvas backend will fall back to a rectangle",
+    "cabinet-steam uses unsupported visual type cabinetSteam; canvas backend will fall back to a rectangle",
+    "soft-bread-road uses unsupported visual type breadRoad; canvas backend will fall back to a rectangle",
+    "oven-mouth uses unsupported visual type ovenClassroom; canvas backend will fall back to a rectangle",
+    "thin-morning-haze uses unsupported visual type ovenHaze; canvas backend will fall back to a rectangle",
+    "classroom-room uses unsupported visual type classroomInterior; canvas backend will fall back to a rectangle",
+    "seat-number-desk uses unsupported visual type seatNumberDesk; canvas backend will fall back to a rectangle",
+    "chalk-toast-shadow uses unsupported visual type chalkToastShadow; canvas backend will fall back to a rectangle"
+  ]
+}

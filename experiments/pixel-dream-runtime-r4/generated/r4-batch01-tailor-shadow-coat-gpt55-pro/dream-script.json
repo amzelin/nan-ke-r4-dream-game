@@ -1,0 +1,526 @@
+{
+  "id": "r4-batch01-tailor-shadow-coat-gpt55-pro",
+  "title": "低镜裁缝铺里的黑外套",
+  "initialMessage": "老裁缝铺里有一件黑色外套。低低的镜子只照见胸口以下，裁缝举着长剪刀量你的影子。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "tailor-shop",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#171923",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#171923",
+          "highlight": "#475569"
+        }
+      },
+      "entities": [
+        {
+          "id": "shop-wall-cloth",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "width": 1280,
+            "height": 408
+          },
+          "visual": {
+            "type": "tailorShopWall",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0.18
+        },
+        {
+          "id": "low-mirror",
+          "rect": {
+            "x": 78,
+            "y": 198,
+            "width": 192,
+            "height": 174
+          },
+          "visual": {
+            "type": "lowTailorMirror",
+            "alpha": 1,
+            "glowAlpha": 0.18
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "black-coat-form",
+          "rect": {
+            "x": 324,
+            "y": 112,
+            "width": 138,
+            "height": 276
+          },
+          "visual": {
+            "type": "blackCoatOnForm",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "faceless-tailor",
+          "rect": {
+            "x": 520,
+            "y": 146,
+            "width": 132,
+            "height": 244
+          },
+          "visual": {
+            "type": "facelessTailorWithScissors",
+            "alpha": 1,
+            "openAmount": 0,
+            "length": 1
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "floor-shadow",
+          "rect": {
+            "x": 352,
+            "y": 392,
+            "width": 322,
+            "height": 52
+          },
+          "visual": {
+            "type": "measuredFloorShadow",
+            "alpha": 0.82,
+            "biteAmount": 0,
+            "driftX": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "hanging-cloth",
+          "rect": {
+            "x": 710,
+            "y": 86,
+            "width": 300,
+            "height": 260
+          },
+          "visual": {
+            "type": "hangingClothWithBlackPatches",
+            "alpha": 1,
+            "patchCount": 0,
+            "density": 0.2
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "sewing-machine",
+          "rect": {
+            "x": 830,
+            "y": 330,
+            "width": 184,
+            "height": 92
+          },
+          "visual": {
+            "type": "selfTurningSewingMachine",
+            "alpha": 1,
+            "speed": 0,
+            "threadPull": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "patch-pocket-door",
+          "rect": {
+            "x": 1032,
+            "y": 286,
+            "width": 76,
+            "height": 136
+          },
+          "visual": {
+            "type": "narrowPatchPocketDoor",
+            "alpha": 0,
+            "openAmount": 0,
+            "stitchGlow": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "tailor-dust",
+          "rect": {
+            "x": 486,
+            "y": 118,
+            "width": 590,
+            "height": 308
+          },
+          "visual": {
+            "type": "tailorLintField",
+            "alpha": 0.38,
+            "density": 0.45,
+            "driftX": 0.2
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    },
+    {
+      "id": "inside-coat-corridor",
+      "playerStart": {
+        "x": 92,
+        "y": 390
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#020308",
+          "ground": "#050507",
+          "horizon": 0.74
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#050507",
+          "highlight": "#1f2937"
+        }
+      },
+      "entities": [
+        {
+          "id": "coat-corridor-body",
+          "rect": {
+            "x": 0,
+            "y": 52,
+            "width": 1280,
+            "height": 396
+          },
+          "visual": {
+            "type": "blackCoatLiningCorridor",
+            "alpha": 1,
+            "openAmount": 1,
+            "length": 1
+          },
+          "layer": "background",
+          "parallax": 0.12
+        },
+        {
+          "id": "left-pocket-mouth",
+          "rect": {
+            "x": 42,
+            "y": 148,
+            "width": 156,
+            "height": 300
+          },
+          "visual": {
+            "type": "pocketMouthFrame",
+            "alpha": 1,
+            "openAmount": 1,
+            "stitchGlow": 0.25
+          },
+          "layer": "foreground",
+          "parallax": 1.05
+        },
+        {
+          "id": "lining-seams",
+          "rect": {
+            "x": 210,
+            "y": 96,
+            "width": 900,
+            "height": 326
+          },
+          "visual": {
+            "type": "corridorLiningSeams",
+            "alpha": 1,
+            "speed": 0.35,
+            "density": 0.8,
+            "tightness": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "far-thread-knot",
+          "rect": {
+            "x": 1050,
+            "y": 214,
+            "width": 126,
+            "height": 112
+          },
+          "visual": {
+            "type": "farThreadKnot",
+            "alpha": 1,
+            "glowAlpha": 0.22,
+            "pull": 0
+          },
+          "layer": "far",
+          "parallax": 0.45
+        },
+        {
+          "id": "corridor-black-breath",
+          "rect": {
+            "x": 120,
+            "y": 82,
+            "width": 980,
+            "height": 340
+          },
+          "visual": {
+            "type": "coatInteriorBreath",
+            "alpha": 0.5,
+            "density": 0.7,
+            "driftY": 0.15
+          },
+          "layer": "effect",
+          "parallax": 1
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-scissors-cut-shadow",
+      "spaceId": "tailor-shop",
+      "triggerId": "faceless-tailor",
+      "duration": 1.8,
+      "startMessage": "无脸裁缝没有碰到你的身体，只把长剪刀合在地上的影子上。",
+      "doneMessage": "影子缺了一块；墙上的挂布多出黑色补丁。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "faceless-tailor",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "floor-shadow",
+          "to": {
+            "biteAmount": 1,
+            "driftX": 0.22
+          },
+          "delay": 0.25,
+          "duration": 1.05
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging-cloth",
+          "to": {
+            "patchCount": 3,
+            "density": 0.85
+          },
+          "delay": 0.55,
+          "duration": 0.9
+        },
+        {
+          "type": "setFlag",
+          "flag": "shadow_cut",
+          "at": 0.55
+        },
+        {
+          "type": "message",
+          "message": "剪刀每合一下，少掉的不是布，是你脚边的黑。",
+          "at": 1.05
+        }
+      ]
+    },
+    {
+      "id": "beat-machine-stitches-door",
+      "spaceId": "tailor-shop",
+      "triggerId": "sewing-machine",
+      "requiresBeatId": "beat-scissors-cut-shadow",
+      "duration": 2.25,
+      "startMessage": "你靠近缝纫机，踏板没有脚，轮子却自己转起来。",
+      "doneMessage": "黑色补丁被缝成一扇很窄很矮的门，像外套内衬里的口袋。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "sewing-machine",
+          "to": {
+            "speed": 1,
+            "threadPull": 1
+          },
+          "delay": 0,
+          "duration": 0.55
+        },
+        {
+          "type": "visual",
+          "entityId": "hanging-cloth",
+          "to": {
+            "patchCount": 6,
+            "density": 1
+          },
+          "delay": 0.15,
+          "duration": 0.9
+        },
+        {
+          "type": "visual",
+          "entityId": "patch-pocket-door",
+          "to": {
+            "alpha": 1,
+            "openAmount": 0.72,
+            "stitchGlow": 0.85
+          },
+          "delay": 0.55,
+          "duration": 1.25
+        },
+        {
+          "type": "setFlag",
+          "flag": "door_sewn",
+          "at": 1.25
+        },
+        {
+          "type": "message",
+          "message": "针脚把墙上的补丁拉直，缝线像一道窄窄的门缝。",
+          "at": 1.45
+        },
+        {
+          "type": "visual",
+          "entityId": "sewing-machine",
+          "to": {
+            "speed": 0.25,
+            "threadPull": 0.35
+          },
+          "delay": 1.75,
+          "duration": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat-crawl-into-pocket-door",
+      "spaceId": "tailor-shop",
+      "triggerId": "patch-pocket-door",
+      "requiresBeatId": "beat-machine-stitches-door",
+      "duration": 1.35,
+      "startMessage": "你弯下身，钻进那扇口袋一样的矮门。",
+      "doneMessage": "外套里面不是衬布，而是一条黑色走廊。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "patch-pocket-door",
+          "to": {
+            "openAmount": 1,
+            "stitchGlow": 1
+          },
+          "delay": 0,
+          "duration": 0.55
+        },
+        {
+          "type": "setFlag",
+          "flag": "entered_pocket",
+          "at": 0.35
+        },
+        {
+          "type": "switchSpace",
+          "spaceId": "inside-coat-corridor",
+          "message": "你从黑外套的内衬里站起来，前方只剩一条柔软、深黑的走廊。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat-pocket-mouth-tightens-corridor",
+      "spaceId": "inside-coat-corridor",
+      "triggerId": "left-pocket-mouth",
+      "requiresBeatId": "beat-crawl-into-pocket-door",
+      "duration": 2.1,
+      "startMessage": "身后的口袋门还贴着肩背，像外套内衬的边缘。",
+      "doneMessage": "口袋口在你身后收窄，黑色走廊的缝线一路向远处勒紧。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "left-pocket-mouth",
+          "to": {
+            "openAmount": 0.34,
+            "stitchGlow": 0.9
+          },
+          "delay": 0,
+          "duration": 0.7
+        },
+        {
+          "type": "visual",
+          "entityId": "lining-seams",
+          "to": {
+            "speed": 0.9,
+            "density": 1,
+            "tightness": 1
+          },
+          "delay": 0.25,
+          "duration": 1.25
+        },
+        {
+          "type": "visual",
+          "entityId": "coat-corridor-body",
+          "to": {
+            "openAmount": 0.62,
+            "length": 1.18
+          },
+          "delay": 0.35,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "far-thread-knot",
+          "to": {
+            "glowAlpha": 0.62,
+            "pull": 1
+          },
+          "delay": 0.65,
+          "duration": 1.05
+        },
+        {
+          "type": "visual",
+          "entityId": "corridor-black-breath",
+          "to": {
+            "alpha": 0.72,
+            "density": 1,
+            "driftY": 0.35
+          },
+          "delay": 0.7,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "coat_corridor_answered",
+          "at": 1.45
+        },
+        {
+          "type": "message",
+          "message": "你回头只能看见一圈窄窄的口袋边，外面的裁缝铺被衬布挡住了。",
+          "at": 1.55
+        }
+      ]
+    }
+  ]
+}

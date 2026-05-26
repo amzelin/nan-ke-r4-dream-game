@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "warnings": [
+    "distant-sky-train uses unsupported visual type skyTrain; canvas backend will fall back to a rectangle",
+    "left-roof-block uses unsupported visual type roofBlock; canvas backend will fall back to a rectangle",
+    "right-roof-block uses unsupported visual type roofBlock; canvas backend will fall back to a rectangle",
+    "roof-water-tank uses unsupported visual type waterTank; canvas backend will fall back to a rectangle",
+    "laundry-wire-a uses unsupported visual type laundryWire; canvas backend will fall back to a rectangle",
+    "laundry-wire-b uses unsupported visual type laundryWire; canvas backend will fall back to a rectangle",
+    "white-sheets-front uses unsupported visual type rooftopSheets; canvas backend will fall back to a rectangle",
+    "white-sheets-back uses unsupported visual type rooftopSheetsBack; canvas backend will fall back to a rectangle",
+    "old-copper-bell uses unsupported visual type oldCopperBell; canvas backend will fall back to a rectangle",
+    "carriage-door uses unsupported visual type revealedCarriageDoor; canvas backend will fall back to a rectangle",
+    "roof-foreground-lines uses unsupported visual type foregroundClothesPins; canvas backend will fall back to a rectangle",
+    "roof-foreground-lines is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+    "train-cabin uses unsupported visual type trainCabinWithWindows; canvas backend will fall back to a rectangle",
+    "train-floor-shadow uses unsupported visual type carriageFloorShadow; canvas backend will fall back to a rectangle",
+    "carriage-clothesline-rail uses unsupported visual type trainClotheslineRail; canvas backend will fall back to a rectangle",
+    "hanging-empty-sheets uses unsupported visual type trainHangingSheets; canvas backend will fall back to a rectangle",
+    "empty-seat-left uses unsupported visual type emptyCarriageSeat; canvas backend will fall back to a rectangle",
+    "empty-seat-right uses unsupported visual type emptyCarriageSeat; canvas backend will fall back to a rectangle",
+    "window-glass-foreground uses unsupported visual type softWindowGlass; canvas backend will fall back to a rectangle",
+    "window-glass-foreground is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ]
+}

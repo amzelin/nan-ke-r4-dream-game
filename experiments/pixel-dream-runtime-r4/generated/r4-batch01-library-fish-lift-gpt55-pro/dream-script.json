@@ -1,0 +1,530 @@
+{
+  "id": "r4-batch01-library-fish-lift-gpt55-pro",
+  "title": "夜图书馆的鱼鳞书与窄电梯",
+  "initialMessage": "夜里的图书馆很潮。借书台上的湿书在暗处泛着水光。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "night-library",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#111827",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#334155"
+        }
+      },
+      "entities": [
+        {
+          "id": "library-dark",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "libraryBackdrop",
+            "alpha": 1,
+            "density": 0.55
+          },
+          "layer": "background",
+          "parallax": 0
+        },
+        {
+          "id": "far-shelves-left",
+          "rect": {
+            "x": 30,
+            "y": 70,
+            "width": 360,
+            "height": 350
+          },
+          "visual": {
+            "type": "tallShelves",
+            "alpha": 0.82,
+            "density": 0.45
+          },
+          "layer": "far",
+          "parallax": 0.35
+        },
+        {
+          "id": "far-shelves-right",
+          "rect": {
+            "x": 720,
+            "y": 62,
+            "width": 440,
+            "height": 360
+          },
+          "visual": {
+            "type": "tallShelves",
+            "alpha": 0.78,
+            "density": 0.55
+          },
+          "layer": "far",
+          "parallax": 0.35
+        },
+        {
+          "id": "water-shadow-floor",
+          "rect": {
+            "x": 120,
+            "y": 394,
+            "width": 660,
+            "height": 52
+          },
+          "visual": {
+            "type": "waterShadow",
+            "alpha": 0.2,
+            "density": 0.15,
+            "driftX": 0,
+            "speed": 0.6
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "return-desk",
+          "rect": {
+            "x": 210,
+            "y": 302,
+            "width": 360,
+            "height": 90
+          },
+          "visual": {
+            "type": "readingDesk",
+            "alpha": 1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "wet-book-pile",
+          "rect": {
+            "x": 252,
+            "y": 244,
+            "width": 250,
+            "height": 72
+          },
+          "visual": {
+            "type": "wetBooks",
+            "alpha": 1,
+            "density": 0.15,
+            "glowAlpha": 0.05
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "wet-book-drips",
+          "rect": {
+            "x": 258,
+            "y": 318,
+            "width": 238,
+            "height": 104
+          },
+          "visual": {
+            "type": "wetBookDrips",
+            "alpha": 0.75,
+            "density": 0.2,
+            "glowAlpha": 0.04
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "untitled-book",
+          "rect": {
+            "x": 515,
+            "y": 263,
+            "width": 72,
+            "height": 48
+          },
+          "visual": {
+            "type": "untitledBook",
+            "alpha": 0.88,
+            "openAmount": 0,
+            "glowAlpha": 0.05
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "untitled-book-ribbon",
+          "rect": {
+            "x": 544,
+            "y": 302,
+            "width": 22,
+            "height": 118
+          },
+          "visual": {
+            "type": "bookRibbon",
+            "alpha": 0.9,
+            "openAmount": 0,
+            "glowAlpha": 0.08
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "librarian",
+          "rect": {
+            "x": 620,
+            "y": 206,
+            "width": 92,
+            "height": 192
+          },
+          "visual": {
+            "type": "facelessLibrarian",
+            "alpha": 1,
+            "openAmount": 0
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "bookmark",
+          "rect": {
+            "x": 690,
+            "y": 272,
+            "width": 30,
+            "height": 72
+          },
+          "visual": {
+            "type": "bookmark",
+            "alpha": 0,
+            "glowAlpha": 0.2,
+            "openAmount": 0
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "inner-shelf-elevator",
+          "rect": {
+            "x": 890,
+            "y": 74,
+            "width": 260,
+            "height": 366
+          },
+          "visual": {
+            "type": "elevatorShelf",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.1
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "elevator-threshold",
+          "rect": {
+            "x": 980,
+            "y": 424,
+            "width": 82,
+            "height": 10
+          },
+          "visual": {
+            "type": "elevatorThreshold",
+            "alpha": 0,
+            "openAmount": 0,
+            "glowAlpha": 0.1
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "foreground-dust",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "libraryDust",
+            "alpha": 0.35,
+            "density": 0.4
+          },
+          "layer": "effect",
+          "parallax": 0.15
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "wet-books-breathe",
+      "spaceId": "night-library",
+      "triggerId": "wet-book-drips",
+      "duration": 1.4,
+      "startMessage": "你碰到从湿书堆垂到桌边的冷水线，书脊之间咕噜一声，像有人在书架深处换气。",
+      "doneMessage": "书脊缝里升起细小气泡，借书台边缘开始滴水。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "wet-book-pile",
+          "to": {
+            "density": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "wet-book-drips",
+          "to": {
+            "alpha": 1,
+            "density": 1,
+            "glowAlpha": 0.35
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "water-shadow-floor",
+          "to": {
+            "alpha": 0.38,
+            "density": 0.55,
+            "speed": 1.1
+          },
+          "delay": 0.25,
+          "duration": 1
+        },
+        {
+          "type": "setFlag",
+          "flag": "wet_books_awake",
+          "at": 0.1
+        }
+      ]
+    },
+    {
+      "id": "fish-scale-pages",
+      "spaceId": "night-library",
+      "triggerId": "untitled-book-ribbon",
+      "requiresBeatId": "wet-books-breathe",
+      "duration": 1.6,
+      "startMessage": "你拉住那本没有标题的书垂下来的湿书带。它没有字，只有一层层冷亮的页。",
+      "doneMessage": "书页忽然变成鱼鳞般翻动，地板的影子也跟着起伏。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "untitled-book-ribbon",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.6
+          },
+          "delay": 0,
+          "duration": 0.55
+        },
+        {
+          "type": "move",
+          "entityId": "untitled-book",
+          "to": {
+            "x": 498,
+            "y": 238,
+            "width": 108,
+            "height": 66,
+            "rotation": 0
+          },
+          "delay": 0.12,
+          "duration": 0.7,
+          "ease": "outCubic"
+        },
+        {
+          "type": "move",
+          "entityId": "untitled-book-ribbon",
+          "to": {
+            "x": 550,
+            "y": 304,
+            "width": 18,
+            "height": 116,
+            "rotation": 0
+          },
+          "delay": 0.1,
+          "duration": 0.6,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "untitled-book",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.75
+          },
+          "delay": 0.15,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "water-shadow-floor",
+          "to": {
+            "alpha": 0.7,
+            "density": 1,
+            "driftX": 1,
+            "speed": 1.8
+          },
+          "delay": 0.35,
+          "duration": 1.1
+        },
+        {
+          "type": "setFlag",
+          "flag": "fish_pages_open",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": "librarian-bookmark",
+      "spaceId": "night-library",
+      "triggerId": "librarian",
+      "requiresBeatId": "fish-scale-pages",
+      "duration": 1.5,
+      "startMessage": "没有脸的图书管理员抬起手，袖口像一块干燥的黑布。",
+      "doneMessage": "一枚细长书签被递到你面前，绿光在纸边上停住。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "librarian",
+          "to": {
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.8
+        },
+        {
+          "type": "visual",
+          "entityId": "bookmark",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.85,
+            "openAmount": 1
+          },
+          "delay": 0.35,
+          "duration": 0.8
+        },
+        {
+          "type": "move",
+          "entityId": "bookmark",
+          "to": {
+            "x": 735,
+            "y": 318,
+            "width": 30,
+            "height": 72,
+            "rotation": 0
+          },
+          "delay": 0.45,
+          "duration": 0.75,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "setFlag",
+          "flag": "bookmark_given",
+          "at": 0.8
+        }
+      ]
+    },
+    {
+      "id": "narrow-elevator-opens",
+      "spaceId": "night-library",
+      "triggerId": "inner-shelf-elevator",
+      "requiresBeatId": "librarian-bookmark",
+      "duration": 1.8,
+      "startMessage": "你拿着书签靠近最里面的书架。书脊忽然向两边缩窄。",
+      "doneMessage": "书架中间打开一扇很窄的电梯门，里面亮着绿色的楼层数字。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "inner-shelf-elevator",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.9
+          },
+          "delay": 0,
+          "duration": 1.2,
+          "ease": "outCubic"
+        },
+        {
+          "type": "move",
+          "entityId": "elevator-threshold",
+          "to": {
+            "x": 980,
+            "y": 398,
+            "width": 82,
+            "height": 22,
+            "rotation": 0
+          },
+          "delay": 0.92,
+          "duration": 0.36,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "elevator-threshold",
+          "to": {
+            "alpha": 1,
+            "openAmount": 1,
+            "glowAlpha": 0.65
+          },
+          "delay": 0.92,
+          "duration": 0.36
+        },
+        {
+          "type": "enableBody",
+          "entityId": "elevator-threshold",
+          "at": 1.34
+        },
+        {
+          "type": "setFlag",
+          "flag": "elevator_opened",
+          "at": 0.45
+        },
+        {
+          "type": "message",
+          "message": "绿色数字没有显示楼层，只像水下的标记一样一格格亮起。",
+          "at": 1.35
+        }
+      ]
+    }
+  ]
+}

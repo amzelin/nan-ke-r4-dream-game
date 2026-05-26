@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "store-white-room uses unsupported visual type convenienceStoreInterior; canvas backend will fall back to a rectangle",
+    "ceiling-light-wash uses unsupported visual type fluorescentWash; canvas backend will fall back to a rectangle",
+    "freezer-moon-glass uses unsupported visual type freezerMoonGlass; canvas backend will fall back to a rectangle",
+    "watching-shelves uses unsupported visual type watchingShelves; canvas backend will fall back to a rectangle",
+    "counter-register-bell uses unsupported visual type counterRegisterBell; canvas backend will fall back to a rectangle",
+    "receipt-road uses unsupported visual type receiptRoad; canvas backend will fall back to a rectangle",
+    "glass-door-to-next-store uses unsupported visual type doorToIdenticalStore; canvas backend will fall back to a rectangle",
+    "front-door-edge uses unsupported visual type narrowDoorFrame; canvas backend will fall back to a rectangle",
+    "echo-store-white-room uses unsupported visual type convenienceStoreInterior; canvas backend will fall back to a rectangle",
+    "echo-ceiling-light-wash uses unsupported visual type fluorescentWash; canvas backend will fall back to a rectangle",
+    "echo-freezer-moon-glass uses unsupported visual type freezerMoonGlass; canvas backend will fall back to a rectangle",
+    "echo-watching-shelves uses unsupported visual type watchingShelves; canvas backend will fall back to a rectangle",
+    "echo-counter-register-bell uses unsupported visual type counterRegisterBell; canvas backend will fall back to a rectangle",
+    "echo-receipt-road-stub uses unsupported visual type receiptRoad; canvas backend will fall back to a rectangle",
+    "echo-glass-door uses unsupported visual type doorToIdenticalStore; canvas backend will fall back to a rectangle",
+    "echo-front-door-edge uses unsupported visual type narrowDoorFrame; canvas backend will fall back to a rectangle"
+  ]
+}

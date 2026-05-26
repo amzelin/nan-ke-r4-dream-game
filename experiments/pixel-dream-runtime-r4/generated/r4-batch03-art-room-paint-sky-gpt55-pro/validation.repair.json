@@ -1,0 +1,30 @@
+{
+  "errors": [],
+  "warnings": [
+    "room-back uses unsupported visual type artRoomBack; canvas backend will fall back to a rectangle",
+    "classroom-window uses unsupported visual type classroomWindow; canvas backend will fall back to a rectangle",
+    "wet-paper-wall uses unsupported visual type wetPaperWall; canvas backend will fall back to a rectangle",
+    "blue-light-shadows uses unsupported visual type blueShadowField; canvas backend will fall back to a rectangle",
+    "art-table uses unsupported visual type scarredArtTable; canvas backend will fall back to a rectangle",
+    "left-stool uses unsupported visual type classroomStool; canvas backend will fall back to a rectangle",
+    "right-stool uses unsupported visual type classroomStool; canvas backend will fall back to a rectangle",
+    "glass-water-cup uses unsupported visual type glassCupNightWater; canvas backend will fall back to a rectangle",
+    "old-giant-brush uses unsupported visual type oldGiantBrush; canvas backend will fall back to a rectangle",
+    "brush-hanging-handle uses unsupported visual type brushHangingHandle; canvas backend will fall back to a rectangle",
+    "wall-stroke-1 uses unsupported visual type skySlit; canvas backend will fall back to a rectangle",
+    "wall-stroke-1-reachable-run uses unsupported visual type reachableSkyPaintRun; canvas backend will fall back to a rectangle",
+    "wall-stroke-2 uses unsupported visual type skySlit; canvas backend will fall back to a rectangle",
+    "wall-stroke-2-reachable-run uses unsupported visual type reachableSkyPaintRun; canvas backend will fall back to a rectangle",
+    "wall-stroke-3 uses unsupported visual type skySlit; canvas backend will fall back to a rectangle",
+    "paper-bridge-1 uses unsupported visual type paperBridge; canvas backend will fall back to a rectangle",
+    "paper-bridge-2 uses unsupported visual type paperBridge; canvas backend will fall back to a rectangle",
+    "bridge-end uses unsupported visual type paperBridgeEnd; canvas backend will fall back to a rectangle",
+    "foreground-brush-jar-rim uses unsupported visual type glassCupRim; canvas backend will fall back to a rectangle",
+    "timeline step-onto-paper-bridge has events but no visible or physical track",
+    "sky-bridge-backdrop uses unsupported visual type skyBridgeBackdrop; canvas backend will fall back to a rectangle",
+    "distant-rolled-classroom uses unsupported visual type distantRolledClassroom; canvas backend will fall back to a rectangle",
+    "sky-paper-bridge-deck uses unsupported visual type skyBridgeDeck; canvas backend will fall back to a rectangle",
+    "star-knot-on-paper-bridge uses unsupported visual type starKnotOnPaperBridge; canvas backend will fall back to a rectangle",
+    "loose-paper-edge uses unsupported visual type loosePaperEdge; canvas backend will fall back to a rectangle"
+  ]
+}

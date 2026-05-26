@@ -1,0 +1,18 @@
+{
+  "errors": [],
+  "warnings": [
+    "back-wall uses unsupported visual type oldBarberWall; canvas backend will fall back to a rectangle",
+    "tile-floor uses unsupported visual type barberTileFloor; canvas backend will fall back to a rectangle",
+    "low-chair uses unsupported visual type lowMirrorChair; canvas backend will fall back to a rectangle",
+    "barber-body uses unsupported visual type shadowlessBarber; canvas backend will fall back to a rectangle",
+    "bright-clipper uses unsupported visual type glowingClipper; canvas backend will fall back to a rectangle",
+    "hair-cluster-near uses unsupported visual type fishTailHairTuft; canvas backend will fall back to a rectangle",
+    "hair-cluster-left uses unsupported visual type fishTailHairTuft; canvas backend will fall back to a rectangle",
+    "hair-cluster-under-chair uses unsupported visual type fishTailHairTuft; canvas backend will fall back to a rectangle",
+    "black-hair-stream uses unsupported visual type blackHairStream; canvas backend will fall back to a rectangle",
+    "mirror uses unsupported visual type waterMirrorUpsideShop; canvas backend will fall back to a rectangle",
+    "mirror-bottom-ripple uses unsupported visual type mirrorBottomRipple; canvas backend will fall back to a rectangle",
+    "fallen-hair-fleck-field uses unsupported visual type looseHairField; canvas backend will fall back to a rectangle",
+    "spec has one scene with 4 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

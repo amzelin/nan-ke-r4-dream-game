@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "warnings": [
+    "store-back-wall uses unsupported visual type storeBackWall; canvas backend will fall back to a rectangle",
+    "empty-shelf-left uses unsupported visual type emptyShelves; canvas backend will fall back to a rectangle",
+    "empty-shelf-right uses unsupported visual type emptyShelves; canvas backend will fall back to a rectangle",
+    "checkout-counter uses unsupported visual type checkoutCounter; canvas backend will fall back to a rectangle",
+    "receipt-printer uses unsupported visual type receiptPrinter; canvas backend will fall back to a rectangle",
+    "hanging-receipt uses unsupported visual type hangingReceipt; canvas backend will fall back to a rectangle",
+    "receipt-road uses unsupported visual type receiptPaperRoad; canvas backend will fall back to a rectangle",
+    "freezer-door uses unsupported visual type freezerDoorStreet; canvas backend will fall back to a rectangle",
+    "freezer-frost-light uses unsupported visual type freezerFrostLight; canvas backend will fall back to a rectangle",
+    "glass-edge-sheen uses unsupported visual type coolerForegroundEdges; canvas backend will fall back to a rectangle",
+    "street-depth uses unsupported visual type nightStreet; canvas backend will fall back to a rectangle",
+    "white-receipt-road-street uses unsupported visual type receiptPaperRoad; canvas backend will fall back to a rectangle",
+    "near-street-lamp uses unsupported visual type nearStreetLamp; canvas backend will fall back to a rectangle",
+    "silent-shop-shadow uses unsupported visual type shopShadowFrame; canvas backend will fall back to a rectangle",
+    "scene freezer-night-street has no trigger",
+    "scene freezer-night-street has no timelines",
+    "scene freezer-night-street is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival"
+  ]
+}
