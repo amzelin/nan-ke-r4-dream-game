@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "warnings": [
+    "white-snow-outside uses unsupported visual type greenhouseSnowfield; canvas backend will fall back to a rectangle",
+    "greenhouse-glass-ribs uses unsupported visual type greenhouseGlassRibs; canvas backend will fall back to a rectangle",
+    "wet-greenhouse-floor uses unsupported visual type wetGreenhouseFloor; canvas backend will fall back to a rectangle",
+    "sleeping-plant-1 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "sleeping-plant-2 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "sleeping-plant-3 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "sleeping-plant-4 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "sleeping-plant-5 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "sleeping-plant-6 uses unsupported visual type sleepingPottedPlant; canvas backend will fall back to a rectangle",
+    "frosted-glass-door uses unsupported visual type frostedGlassDoor; canvas backend will fall back to a rectangle",
+    "floor-glass-footprints uses unsupported visual type floorGlassFootprints; canvas backend will fall back to a rectangle",
+    "glass-footprint-path uses unsupported visual type footprintPathOnGlass; canvas backend will fall back to a rectangle",
+    "roof-water-drops uses unsupported visual type roofWaterDrops; canvas backend will fall back to a rectangle",
+    "garden-snow-silence uses unsupported visual type blackGardenSnowSilence; canvas backend will fall back to a rectangle",
+    "garden-glass-echo uses unsupported visual type greenhouseGlassRibs; canvas backend will fall back to a rectangle",
+    "dark-garden-path uses unsupported visual type blackGardenFootprintPath; canvas backend will fall back to a rectangle",
+    "door-behind-player uses unsupported visual type frostedGlassDoor; canvas backend will fall back to a rectangle",
+    "black-flower-bed uses unsupported visual type blackFlowerBed; canvas backend will fall back to a rectangle"
+  ]
+}

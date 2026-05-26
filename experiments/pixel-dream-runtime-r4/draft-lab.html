@@ -55,6 +55,13 @@
         z-index: 5;
       }
 
+      .skin-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
       .draft-menu {
         color: #cbd5e1;
         display: inline-block;
@@ -138,6 +145,19 @@
       }
 
       .draft-link.active {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
+      .skin-link {
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        color: #cbd5e1;
+        font-size: 11px;
+        padding: 4px 8px;
+        text-decoration: none;
+      }
+
+      .skin-link.active {
         border-color: rgba(125, 211, 252, 0.8);
         color: #e0f2fe;
       }
@@ -244,6 +264,7 @@
         <div>
           <div class="lab-title" id="draft-title">PixelDream R4 Draft Lab</div>
           <div class="lab-meta" id="draft-meta">generated drafts only</div>
+          <nav class="skin-links" id="skin-links" aria-label="R4 player skins"></nav>
         </div>
         <nav class="draft-links" id="draft-links" aria-label="R4 generated drafts"></nav>
       </div>

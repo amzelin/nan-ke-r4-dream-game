@@ -158,5 +158,23 @@
         "label": "convenience receipt road / gpt-5.5 pro"
       }
     ]
+  },
+  {
+    "group": "R4 flowcheck 2026-05-26",
+    "description": "Fresh samples generated to verify the R4 generation route; visible for manual playtest, not quality baselines.",
+    "items": [
+      {
+        "key": "r4-flowcheck-rain-platform-paper-road-gpt55-retry3",
+        "label": "rain platform paper road / flowcheck"
+      },
+      {
+        "key": "r4-flowcheck-snow-greenhouse-glass-footprints-gpt55-retry1",
+        "label": "snow greenhouse glass footprints / flowcheck"
+      },
+      {
+        "key": "r4-flowcheck-backstage-inverted-moon-gpt55",
+        "label": "backstage inverted moon / flowcheck"
+      }
+    ]
   }
 ]

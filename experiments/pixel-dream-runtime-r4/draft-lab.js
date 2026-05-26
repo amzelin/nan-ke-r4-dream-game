@@ -2,12 +2,22 @@ import { CanvasBackend } from "./backends/canvas/canvas-backend.js";
 import { updateVisualReactions } from "./capabilities/visual-reactions.js";
 import { createInput } from "./runtime/input.js";
 import { createGameLoop } from "./runtime/loop.js";
+import {
+  loadPlayerSkinDefinition,
+  resolvePlayerSkinId,
+  resolvePlayerSkinParts,
+  listPlayerSkinOptions,
+  writePlayerSkinPartsToParams,
+} from "./runtime/player-skin-host.js";
 import { createWorld } from "./runtime/world.js";
 import { validateR4Spec } from "./schema/validate-r4.js";
 
 const canvas = document.getElementById("game");
 const params = new URLSearchParams(window.location.search);
 const cacheBust = params.get("t") || String(Date.now());
+const playerSkinId = resolvePlayerSkinId(params);
+const playerSkinParts = resolvePlayerSkinParts(params);
+const playerSkinDefinition = await loadPlayerSkinDefinition(playerSkinId, cacheBust, playerSkinParts);
 const activeDraftGroups = await loadActiveDraftGroups();
 const activeDrafts = activeDraftGroups.flatMap((group) => group.items);
 const requestedSlug = params.get("sample") || params.get("draft") || activeDrafts[0]?.key;
@@ -20,8 +30,8 @@ try {
   const record = await loadGeneratedDraft(requestedSlug);
   record.extension = await loadGeneratedExtension(requestedSlug);
   record.dreamText = await loadGeneratedDreamText(requestedSlug);
-  renderDraftMeta(record, getDisplayValidation(record.spec, record.extension));
-  startDraft(record.spec, record.extension);
+  renderDraftMeta(record, getDisplayValidation(record.spec, record.extension), playerSkinDefinition);
+  startDraft(record.spec, record.extension, playerSkinDefinition);
 } catch (error) {
   renderLoadError(requestedSlug || "(none)", error);
   throw error;
@@ -122,7 +132,7 @@ async function loadGeneratedDreamText(slug) {
   return (await response.text()).trim();
 }
 
-function startDraft(spec, extension) {
+function startDraft(spec, extension, playerSkinDefinition) {
   const validation = validateR4Spec(spec);
   if (validation.errors.length > 0) {
     renderValidationFailure(validation);
@@ -131,7 +141,7 @@ function startDraft(spec, extension) {
 
   const world = createWorld(spec);
   const input = createInput(window);
-  const backend = new CanvasBackend(canvas, { extension });
+  const backend = new CanvasBackend(canvas, { extension, playerSkinId: playerSkinDefinition.id, playerSkinDefinition });
   const loop = createGameLoop({ world, input, backend, systems: [updateVisualReactions] });
   loop.start();
 }
@@ -158,17 +168,19 @@ function isUnsupportedVisualHandledByExtension(warning, extension) {
   return Boolean(extension.entityDrawers?.[entityId] || extension.visualDrawers?.[visualType]);
 }
 
-function renderDraftMeta(record, validation) {
+function renderDraftMeta(record, validation, playerSkinDefinition) {
   const title = document.getElementById("draft-title");
   const meta = document.getElementById("draft-meta");
   const links = document.getElementById("draft-links");
+  const skinLinks = document.getElementById("skin-links");
   const validationEl = document.getElementById("draft-validation");
   const dreamSource = document.getElementById("dream-source");
   const dreamSourceText = document.getElementById("dream-source-text");
 
   title.textContent = record.label;
-  meta.textContent = `generated draft / ${record.key} / extension ${record.extension ? "loaded" : "none"}`;
-  renderDraftDirectory(links, activeDraftGroups, record.key);
+  meta.textContent = `generated draft / ${record.key} / extension ${record.extension ? "loaded" : "none"} / skin ${playerSkinDefinition.id} / ${playerSkinDefinition.name} / parts ${describeSkinParts(playerSkinDefinition.parts)}`;
+  renderSkinLinks(skinLinks, record.key, playerSkinDefinition.id, playerSkinDefinition.parts, cacheBust);
+  renderDraftDirectory(links, activeDraftGroups, record.key, playerSkinDefinition.id, playerSkinDefinition.parts);
 
   if (record.dreamText) {
     dreamSource.hidden = false;
@@ -211,17 +223,19 @@ function renderLoadError(slug, error) {
   const title = document.getElementById("draft-title");
   const meta = document.getElementById("draft-meta");
   const links = document.getElementById("draft-links");
+  const skinLinks = document.getElementById("skin-links");
   const validationEl = document.getElementById("draft-validation");
   const dreamSource = document.getElementById("dream-source");
   const dreamSourceText = document.getElementById("dream-source-text");
   const ctx = canvas.getContext("2d");
 
   title.textContent = "R4 generated draft load failed";
-  meta.textContent = slug;
+  meta.textContent = `${slug} / skin ${playerSkinId}`;
+  renderSkinLinks(skinLinks, slug, playerSkinId, playerSkinParts, cacheBust);
   dreamSource.hidden = true;
   dreamSourceText.textContent = "";
   links.replaceChildren(
-    createDraftDirectory(activeDraftGroups, slug),
+    createDraftDirectory(activeDraftGroups, slug, playerSkinId, playerSkinParts),
   );
   validationEl.textContent = error?.message || String(error);
   validationEl.className = "validation bad";
@@ -234,8 +248,8 @@ function renderLoadError(slug, error) {
   ctx.fillText(String(error?.message || error).slice(0, 100), 24, 100);
 }
 
-function renderDraftDirectory(container, groups, activeKey) {
-  container.replaceChildren(createDraftDirectory(withDirectDraftGroup(groups, activeKey), activeKey));
+function renderDraftDirectory(container, groups, activeKey, playerSkinId, playerSkinParts) {
+  container.replaceChildren(createDraftDirectory(withDirectDraftGroup(groups, activeKey), activeKey, playerSkinId, playerSkinParts));
 }
 
 function withDirectDraftGroup(groups, activeKey) {
@@ -252,7 +266,7 @@ function withDirectDraftGroup(groups, activeKey) {
   ];
 }
 
-function createDraftDirectory(groups, activeKey) {
+function createDraftDirectory(groups, activeKey, playerSkinId, playerSkinParts) {
   const details = document.createElement("details");
   details.className = "draft-menu";
 
@@ -290,7 +304,7 @@ function createDraftDirectory(groups, activeKey) {
       const itemList = document.createElement("div");
       itemList.className = "draft-group-items";
       for (const draft of group.items) {
-        itemList.append(createDraftLink(draft, activeKey));
+        itemList.append(createDraftLink(draft, activeKey, playerSkinId, playerSkinParts));
       }
       section.append(itemList);
     }
@@ -302,9 +316,14 @@ function createDraftDirectory(groups, activeKey) {
   return details;
 }
 
-function createDraftLink(draft, activeKey) {
+function createDraftLink(draft, activeKey, playerSkinId, playerSkinParts) {
   const link = document.createElement("a");
-  link.href = `?sample=${encodeURIComponent(draft.key)}&t=${encodeURIComponent(cacheBust)}`;
+  const url = new URL(window.location.href);
+  url.searchParams.set("sample", draft.key);
+  url.searchParams.set("playerSkinId", playerSkinId);
+  url.searchParams.set("t", cacheBust);
+  writePlayerSkinPartsToParams(url.searchParams, playerSkinParts);
+  link.href = url.pathname + "?" + url.searchParams.toString();
   link.textContent = draft.label || draft.key;
   link.title = draft.key;
   link.className = draft.key === activeKey ? "draft-link active" : "draft-link";
@@ -313,4 +332,45 @@ function createDraftLink(draft, activeKey) {
 
 function isSafeSlug(value) {
   return typeof value === "string" && /^[a-z0-9][a-z0-9-_]*$/u.test(value);
+}
+
+function renderSkinLinks(container, activeSampleKey, activeSkinId, activeSkinParts, cacheBustValue) {
+  const skinOptions = listPlayerSkinOptions();
+  const links = skinOptions.map((skin) => {
+    const link = document.createElement("a");
+    const url = new URL(window.location.href);
+    url.searchParams.set("sample", activeSampleKey);
+    url.searchParams.set("playerSkinId", skin.id);
+    writePlayerSkinPartsToParams(url.searchParams, activeSkinParts);
+    if (cacheBustValue) {
+      url.searchParams.set("t", cacheBustValue);
+    }
+    link.href = url.pathname + "?" + url.searchParams.toString();
+    link.textContent = skin.label;
+    link.className = skin.id === activeSkinId ? "skin-link active" : "skin-link";
+    return link;
+  });
+  links.push(createSkinLabLink(activeSkinId, activeSkinParts, cacheBustValue));
+  container.replaceChildren(...links);
+}
+
+function createSkinLabLink(activeSkinId, activeSkinParts, cacheBustValue) {
+  const link = document.createElement("a");
+  const url = new URL("./player-skin-lab.html", window.location.href);
+  url.searchParams.set("playerSkinId", activeSkinId);
+  writePlayerSkinPartsToParams(url.searchParams, activeSkinParts);
+  if (cacheBustValue) {
+    url.searchParams.set("t", cacheBustValue);
+  }
+  link.href = url.pathname + "?" + url.searchParams.toString();
+  link.textContent = "Skin Lab";
+  link.className = "skin-link";
+  return link;
+}
+
+function describeSkinParts(parts) {
+  if (!parts || typeof parts !== "object") {
+    return "preset";
+  }
+  return Object.values(parts).join("+");
 }

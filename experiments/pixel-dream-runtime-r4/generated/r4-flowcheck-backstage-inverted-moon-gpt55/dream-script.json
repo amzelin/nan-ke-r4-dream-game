@@ -1,0 +1,342 @@
+{
+  "id": "r4-flowcheck-backstage-inverted-moon-gpt55",
+  "title": "后台剧场的倒挂月亮",
+  "initialMessage": "红色安全灯低低照着旧戏服。天花板上的倒挂月亮几乎碰到地面，一根舞台绳垂在它旁边。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "backstage",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#111827",
+          "highlight": "#7f1d1d"
+        }
+      },
+      "entities": [
+        {
+          "id": "back_wall",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "backstageWall",
+            "alpha": 1,
+            "panels": 9,
+            "density": 0.45
+          },
+          "layer": "background",
+          "parallax": 0.12
+        },
+        {
+          "id": "red_safety_light",
+          "rect": {
+            "x": 64,
+            "y": 74,
+            "width": 460,
+            "height": 300
+          },
+          "visual": {
+            "type": "redSafetyLight",
+            "alpha": 0.75,
+            "glowAlpha": 0.55
+          },
+          "layer": "effect",
+          "parallax": 0.18
+        },
+        {
+          "id": "costume_rack",
+          "rect": {
+            "x": 166,
+            "y": 152,
+            "width": 318,
+            "height": 262
+          },
+          "visual": {
+            "type": "costumeRack",
+            "alpha": 1,
+            "density": 0.75
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "white_costume",
+          "rect": {
+            "x": 350,
+            "y": 198,
+            "width": 74,
+            "height": 190
+          },
+          "visual": {
+            "type": "whiteCostumeBridge",
+            "alpha": 1,
+            "bridgeAmount": 0,
+            "openAmount": 0
+          },
+          "body": {
+            "type": "one_way_platform",
+            "enabled": false
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "stage_rope",
+          "rect": {
+            "x": 646,
+            "y": 46,
+            "width": 26,
+            "height": 354
+          },
+          "visual": {
+            "type": "stageRope",
+            "alpha": 1,
+            "ropePull": 0,
+            "length": 1
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "moon_shadow",
+          "rect": {
+            "x": 526,
+            "y": 418,
+            "width": 244,
+            "height": 28
+          },
+          "visual": {
+            "type": "wateryShadow",
+            "alpha": 0.62,
+            "wave": 0,
+            "density": 0.5
+          },
+          "layer": "effect",
+          "parallax": 1
+        },
+        {
+          "id": "inverted_moon",
+          "rect": {
+            "x": 572,
+            "y": 286,
+            "width": 146,
+            "height": 138
+          },
+          "visual": {
+            "type": "invertedMoon",
+            "alpha": 1,
+            "glowAlpha": 0.5,
+            "swingAmp": 0
+          },
+          "layer": "actor",
+          "parallax": 1
+        },
+        {
+          "id": "stage_curtain_street",
+          "rect": {
+            "x": 760,
+            "y": 58,
+            "width": 430,
+            "height": 390
+          },
+          "visual": {
+            "type": "curtainStreetAperture",
+            "alpha": 1,
+            "openAmount": 0,
+            "glowAlpha": 0.2,
+            "density": 0.65
+          },
+          "layer": "world",
+          "parallax": 0.95
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "pull_stage_rope",
+      "spaceId": "backstage",
+      "triggerId": "stage_rope",
+      "duration": 1.6,
+      "startMessage": "你拉动舞台绳。绳子带着灰尘向下沉了一下。",
+      "doneMessage": "倒挂月亮轻轻摆过，地上的影子像水一样晃开。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "stage_rope",
+          "to": {
+            "ropePull": 1
+          },
+          "delay": 0,
+          "duration": 0.45
+        },
+        {
+          "type": "visual",
+          "entityId": "inverted_moon",
+          "to": {
+            "swingAmp": 1,
+            "glowAlpha": 0.7
+          },
+          "delay": 0.05,
+          "duration": 1.1
+        },
+        {
+          "type": "visual",
+          "entityId": "moon_shadow",
+          "to": {
+            "wave": 1,
+            "alpha": 0.9
+          },
+          "delay": 0.05,
+          "duration": 1.2
+        },
+        {
+          "type": "setFlag",
+          "flag": "moon_sway",
+          "at": 0.05
+        },
+        {
+          "type": "message",
+          "message": "旧戏服没有风也跟着抖了一下。",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "id": "white_costume_bridge",
+      "spaceId": "backstage",
+      "triggerId": "white_costume",
+      "requiresBeatId": "pull_stage_rope",
+      "duration": 1.8,
+      "startMessage": "白色戏服从衣架上滑下来，像被看不见的手铺平。",
+      "doneMessage": "它在地上变成一段很窄的布桥，通向低垂的月亮。",
+      "changes": [
+        {
+          "type": "move",
+          "entityId": "white_costume",
+          "to": {
+            "x": 388,
+            "y": 414,
+            "width": 332,
+            "height": 24,
+            "rotation": 0
+          },
+          "delay": 0,
+          "duration": 1.25,
+          "ease": "inOutSine"
+        },
+        {
+          "type": "visual",
+          "entityId": "white_costume",
+          "to": {
+            "bridgeAmount": 1,
+            "openAmount": 1,
+            "alpha": 1
+          },
+          "delay": 0,
+          "duration": 1.25
+        },
+        {
+          "type": "enableBody",
+          "entityId": "white_costume",
+          "at": 1.18
+        },
+        {
+          "type": "setFlag",
+          "flag": "cloth_bridge_laid",
+          "at": 1.18
+        },
+        {
+          "type": "message",
+          "message": "布桥窄得只能让脚尖相信它存在。",
+          "at": 1.35
+        }
+      ]
+    },
+    {
+      "id": "curtain_opens_to_cold_street",
+      "spaceId": "backstage",
+      "triggerId": "inverted_moon",
+      "requiresBeatId": "white_costume_bridge",
+      "duration": 3,
+      "startMessage": "你沿着白布靠近倒挂月亮。厚重幕布开始慢慢分开。",
+      "doneMessage": "幕布后没有观众席，只有一条亮着冷光的空街。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "stage_curtain_street",
+          "to": {
+            "openAmount": 1,
+            "glowAlpha": 0.85,
+            "density": 1
+          },
+          "delay": 0,
+          "duration": 2.4
+        },
+        {
+          "type": "visual",
+          "entityId": "inverted_moon",
+          "to": {
+            "glowAlpha": 1,
+            "swingAmp": 0.4
+          },
+          "delay": 0.2,
+          "duration": 1.8
+        },
+        {
+          "type": "visual",
+          "entityId": "moon_shadow",
+          "to": {
+            "wave": 0.55,
+            "alpha": 0.55
+          },
+          "delay": 0.4,
+          "duration": 1.6
+        },
+        {
+          "type": "setFlag",
+          "flag": "curtain_opening",
+          "at": 0
+        },
+        {
+          "type": "message",
+          "message": "冷街的光沿着布桥爬进后台，却没有一个观众发出声音。",
+          "at": 2.35
+        }
+      ]
+    }
+  ]
+}

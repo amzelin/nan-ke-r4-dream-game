@@ -1,12 +1,17 @@
 import { buildDebugPrimitives } from "../../runtime/debug.js";
 import { screenRectOf } from "../../runtime/camera.js";
 import { buildRenderGraph } from "../../runtime/render-graph.js";
+import { drawPlayerSkin } from "./player-skin-renderer.js";
 
 export class CanvasBackend {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.extension = options.extension || null;
+    this.playerSkinId = options.playerSkinId || options.playerSkinDefinition?.id || "default-dreamer";
+    this.playerSkinDefinition = options.playerSkinDefinition || null;
+    this.playerFacing = 1;
+    this.playerVisualState = createPlayerVisualState();
     this.ctx.imageSmoothingEnabled = false;
   }
 
@@ -166,7 +171,22 @@ export class CanvasBackend {
         drawStaffLines(this.ctx, world, entity);
         break;
       case "player":
-        drawLocal((localRect) => drawPlayer(this.ctx, localRect));
+        drawLocal((localRect) => {
+          this.playerFacing = resolvePlayerFacing(entity.body, this.playerFacing);
+          this.playerVisualState = updatePlayerVisualState(this.playerVisualState, world, entity.body);
+          const handled = safeDrawPlayerSkin(this.ctx, localRect, {
+            world,
+            entity,
+            visual,
+            facing: this.playerFacing,
+            visualState: this.playerVisualState,
+            playerSkinId: this.playerSkinId,
+            skin: this.playerSkinDefinition,
+          });
+          if (!handled) {
+            drawPlayer(this.ctx, localRect);
+          }
+        });
         break;
       case "rect":
         drawLocal((localRect) => {
@@ -979,6 +999,55 @@ function drawPlayer(ctx, rect) {
   strokeRect(ctx, rect, "#334155", 3);
   drawRect(ctx, { x: rect.x + 8, y: rect.y + 12, width: 5, height: 5 }, "#0f172a", 1);
   drawRect(ctx, { x: rect.x + 20, y: rect.y + 12, width: 5, height: 5 }, "#0f172a", 1);
+}
+
+function safeDrawPlayerSkin(ctx, rect, context) {
+  try {
+    return drawPlayerSkin(ctx, rect, context) !== false;
+  } catch {
+    return false;
+  }
+}
+
+function resolvePlayerFacing(body, fallback) {
+  const vx = Number(body?.vx || 0);
+  if (vx < -2) {
+    return -1;
+  }
+  if (vx > 2) {
+    return 1;
+  }
+  return fallback < 0 ? -1 : 1;
+}
+
+function createPlayerVisualState() {
+  return {
+    wasGrounded: true,
+    landedAt: -Infinity,
+    interactedAt: -Infinity,
+    landAge: Infinity,
+    interactAge: Infinity,
+  };
+}
+
+function updatePlayerVisualState(previous, world, body) {
+  const time = Number(world?.time || 0);
+  const grounded = body?.grounded === true;
+  const state = {
+    ...previous,
+    landAge: time - previous.landedAt,
+    interactAge: time - previous.interactedAt,
+  };
+  if (grounded && previous.wasGrounded === false) {
+    state.landedAt = time;
+    state.landAge = 0;
+  }
+  if (world?.input?.justInteract) {
+    state.interactedAt = time;
+    state.interactAge = 0;
+  }
+  state.wasGrounded = grounded;
+  return state;
 }
 
 function drawMotes(ctx, world, entity) {

@@ -1,0 +1,14 @@
+{
+  "errors": [],
+  "warnings": [
+    "back_wall uses unsupported visual type backstageWall; canvas backend will fall back to a rectangle",
+    "red_safety_light uses unsupported visual type redSafetyLight; canvas backend will fall back to a rectangle",
+    "costume_rack uses unsupported visual type costumeRack; canvas backend will fall back to a rectangle",
+    "white_costume uses unsupported visual type whiteCostumeBridge; canvas backend will fall back to a rectangle",
+    "stage_rope uses unsupported visual type stageRope; canvas backend will fall back to a rectangle",
+    "moon_shadow uses unsupported visual type wateryShadow; canvas backend will fall back to a rectangle",
+    "inverted_moon uses unsupported visual type invertedMoon; canvas backend will fall back to a rectangle",
+    "stage_curtain_street uses unsupported visual type curtainStreetAperture; canvas backend will fall back to a rectangle",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

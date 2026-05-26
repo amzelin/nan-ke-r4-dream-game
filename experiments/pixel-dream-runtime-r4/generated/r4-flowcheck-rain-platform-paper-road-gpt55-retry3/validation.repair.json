@@ -1,0 +1,16 @@
+{
+  "errors": [],
+  "warnings": [
+    "night-backdrop uses unsupported visual type oldStationBackdrop; canvas backend will fall back to a rectangle",
+    "distant-rain-over-station uses unsupported visual type fineRainSheet; canvas backend will fall back to a rectangle",
+    "black-water-under-rails uses unsupported visual type blackWaterUnderRails; canvas backend will fall back to a rectangle",
+    "station-lamp-row uses unsupported visual type stationLampRow; canvas backend will fall back to a rectangle",
+    "old-roof-posts uses unsupported visual type oldStationPosts; canvas backend will fall back to a rectangle",
+    "ticket-machine uses unsupported visual type vendingMachineNoTickets; canvas backend will fall back to a rectangle",
+    "paper-road uses unsupported visual type paperRoadLetters; canvas backend will fall back to a rectangle",
+    "waiting-bench uses unsupported visual type waitingBenchTurn; canvas backend will fall back to a rectangle",
+    "train-door-slit uses unsupported visual type trainDoorSlit; canvas backend will fall back to a rectangle",
+    "platform-edge-rain-streaks uses unsupported visual type platformEdgeRainStreaks; canvas backend will fall back to a rectangle",
+    "spec has one scene with 3 timelines; if the dream changes place or viewpoint, prefer 2-3 playable scenes instead of compressing every phase into one scene"
+  ]
+}

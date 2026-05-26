@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelDream R4 Player Skin Lab</title>
+    <style>
+      html,
+      body {
+        background: #070b12;
+        color: #dbeafe;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+      }
+
+      main {
+        max-width: 1120px;
+        width: min(100vw, 1120px);
+      }
+
+      .lab-header {
+        align-items: end;
+        display: flex;
+        gap: 18px;
+        justify-content: space-between;
+        margin: 0 2px 12px;
+      }
+
+      .lab-title {
+        color: #eff6ff;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .lab-meta {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      .page-links,
+      .skin-links,
+      .control-row,
+      .part-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .page-links {
+        justify-content: flex-end;
+      }
+
+      .skin-links,
+      .control-row {
+        margin: 0 2px 10px;
+      }
+
+      .part-controls {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin: 0 2px 10px;
+      }
+
+      .part-group {
+        min-width: 0;
+      }
+
+      .part-title {
+        color: #94a3b8;
+        font-size: 11px;
+        margin-bottom: 5px;
+      }
+
+      .skin-link,
+      .page-link,
+      .control-button,
+      .debug-toggle,
+      .part-button {
+        background: transparent;
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        color: #cbd5e1;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1;
+        min-height: 30px;
+        padding: 8px 10px;
+        text-decoration: none;
+      }
+
+      .skin-link {
+        font-size: 11px;
+        min-height: 26px;
+        padding: 6px 8px;
+      }
+
+      .skin-link.active,
+      .page-link:hover,
+      .control-button.active,
+      .debug-toggle.active,
+      .part-button.active {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
+      .control-button,
+      .debug-toggle,
+      .part-button {
+        cursor: pointer;
+      }
+
+      .stage {
+        aspect-ratio: 16 / 9;
+        background: #07111c;
+        border: 1px solid rgba(125, 211, 252, 0.24);
+        box-shadow:
+          0 24px 90px rgba(0, 0, 0, 0.52),
+          0 0 80px rgba(125, 211, 252, 0.08);
+        overflow: hidden;
+        width: 100%;
+      }
+
+      canvas {
+        display: block;
+        height: 100%;
+        image-rendering: pixelated;
+        width: 100%;
+      }
+
+      .caption {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 10px 2px 0;
+      }
+
+      @media (max-width: 720px) {
+        .lab-header {
+          align-items: start;
+          display: block;
+        }
+
+        .page-links {
+          justify-content: flex-start;
+          margin-top: 10px;
+        }
+
+        .part-controls {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="lab-header">
+        <div>
+          <div class="lab-title">PixelDream R4 Player Skin Lab</div>
+          <div class="lab-meta" id="skin-meta">standalone skin preview / no generated dream loaded</div>
+        </div>
+        <nav class="page-links" aria-label="R4 lab pages">
+          <a class="page-link" id="draft-lab-link" href="./draft-lab.html">Draft Lab</a>
+          <a class="page-link" id="runtime-lab-link" href="./index.html">Runtime Lab</a>
+        </nav>
+      </div>
+      <nav class="skin-links" id="skin-links" aria-label="R4 player skins"></nav>
+      <div class="part-controls" id="part-controls" aria-label="Player skin parts"></div>
+      <div class="control-row" id="state-controls" aria-label="Animation states"></div>
+      <div class="control-row" id="facing-controls" aria-label="Facing direction"></div>
+      <div class="control-row">
+        <button class="debug-toggle" id="debug-toggle" type="button">Collider</button>
+      </div>
+      <div class="stage">
+        <canvas id="skin-lab" width="960" height="540"></canvas>
+      </div>
+      <p class="caption" id="skin-caption"></p>
+    </main>
+    <script type="module" src="./player-skin-lab.js"></script>
+  </body>
+</html>

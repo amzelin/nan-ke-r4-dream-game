@@ -1,0 +1,614 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-flowcheck-snow-greenhouse-glass-footprints-gpt55-retry1", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- R4 spec warning: greenhouse-glass-ribs is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground
+- R4 spec warning: scene black-garden-beyond is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival
+- R4 spec warning: garden-glass-echo is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+雪地温室里的玻璃鞋印
+我梦见自己走进一间建在雪地里的温室，外面全是白色，里面却很潮湿，玻璃顶上挂着水珠。地上有很多盆栽，但每一盆植物都像睡着了一样低着头。我每走一步，雪水就在地面留下发亮的鞋印，鞋印慢慢长出小叶子。温室尽头有一面结霜的玻璃门，我把手贴上去时，门外的雪突然停住，所有植物同时抬头，玻璃上出现一条由鞋印连成的小路，通向门后的黑色花园。
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "R4 spec warning: greenhouse-glass-ribs is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground",
+    "R4 spec warning: scene black-garden-beyond is a switched-to scene with no trigger/timeline closure; it may feel empty after arrival",
+    "R4 spec warning: garden-glass-echo is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-flowcheck-snow-greenhouse-glass-footprints-gpt55-retry1",
+    "title": "雪地温室里的玻璃鞋印",
+    "initialMessage": "雪地白得没有边，温室里却潮湿发亮。低头的盆栽挤在路边，玻璃顶的水珠慢慢坠着。走到尽头，把手贴上那面结霜的玻璃门。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "snow-greenhouse",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#e5e7eb",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#263238",
+            "highlight": "#cbd5e1"
+          }
+        },
+        "entities": [
+          {
+            "id": "white-snow-outside",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "greenhouseSnowfield",
+              "alpha": 1,
+              "density": 1,
+              "speed": 1,
+              "glowAlpha": 0.25
+            },
+            "layer": "far",
+            "parallax": 0.18
+          },
+          {
+            "id": "wet-greenhouse-floor",
+            "rect": {
+              "x": 0,
+              "y": 392,
+              "width": 1280,
+              "height": 56
+            },
+            "visual": {
+              "type": "wetGreenhouseFloor",
+              "alpha": 1,
+              "glowAlpha": 0.28
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-1",
+            "rect": {
+              "x": 205,
+              "y": 318,
+              "width": 74,
+              "height": 130
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 0.78
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-2",
+            "rect": {
+              "x": 314,
+              "y": 300,
+              "width": 88,
+              "height": 148
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 1
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-3",
+            "rect": {
+              "x": 458,
+              "y": 326,
+              "width": 70,
+              "height": 122
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 0.72
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-4",
+            "rect": {
+              "x": 592,
+              "y": 292,
+              "width": 94,
+              "height": 156
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 1.08
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-5",
+            "rect": {
+              "x": 744,
+              "y": 320,
+              "width": 78,
+              "height": 128
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 0.82
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "sleeping-plant-6",
+            "rect": {
+              "x": 882,
+              "y": 302,
+              "width": 86,
+              "height": 146
+            },
+            "visual": {
+              "type": "sleepingPottedPlant",
+              "alpha": 1,
+              "openAmount": 0,
+              "size": 0.96
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "frosted-glass-door",
+            "rect": {
+              "x": 1050,
+              "y": 158,
+              "width": 154,
+              "height": 290
+            },
+            "visual": {
+              "type": "frostedGlassDoor",
+              "alpha": 1,
+              "openAmount": 0,
+              "frost": 1,
+              "glowAlpha": 0.12
+            },
+            "body": {
+              "type": "solid",
+              "enabled": true
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "floor-glass-footprints",
+            "rect": {
+              "x": 118,
+              "y": 396,
+              "width": 842,
+              "height": 48
+            },
+            "visual": {
+              "type": "floorGlassFootprints",
+              "alpha": 0.55,
+              "density": 0.35,
+              "glowAlpha": 0.28,
+              "openAmount": 0
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "glass-footprint-path",
+            "rect": {
+              "x": 1063,
+              "y": 188,
+              "width": 128,
+              "height": 226
+            },
+            "visual": {
+              "type": "footprintPathOnGlass",
+              "alpha": 0,
+              "glowAlpha": 0,
+              "openAmount": 0
+            },
+            "layer": "foreground",
+            "parallax": 1
+          },
+          {
+            "id": "roof-water-drops",
+            "rect": {
+              "x": 38,
+              "y": 24,
+              "width": 1160,
+              "height": 170
+            },
+            "visual": {
+              "type": "roofWaterDrops",
+              "alpha": 1,
+              "density": 1,
+              "driftY": 0.25,
+              "glowAlpha": 0.3
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "greenhouse-glass-ribs",
+            "rect": {
+              "x": 0,
+              "y": 18,
+              "width": 1280,
+              "height": 430
+            },
+            "visual": {
+              "type": "greenhouseGlassRibs",
+              "alpha": 1,
+              "glowAlpha": 0.5,
+              "segments": 9
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      },
+      {
+        "id": "black-garden-beyond",
+        "playerStart": {
+          "x": 112,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#020617",
+            "ground": "#050505",
+            "horizon": 0.7
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#050505",
+            "highlight": "#334155"
+          }
+        },
+        "entities": [
+          {
+            "id": "garden-snow-silence",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "blackGardenSnowSilence",
+              "alpha": 1,
+              "glowAlpha": 0.18,
+              "density": 0.4
+            },
+            "layer": "far",
+            "parallax": 0.25
+          },
+          {
+            "id": "dark-garden-path",
+            "rect": {
+              "x": 118,
+              "y": 392,
+              "width": 980,
+              "height": 56
+            },
+            "visual": {
+              "type": "blackGardenFootprintPath",
+              "alpha": 1,
+              "glowAlpha": 0.8,
+              "openAmount": 1
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "door-behind-player",
+            "rect": {
+              "x": 34,
+              "y": 160,
+              "width": 128,
+              "height": 288
+            },
+            "visual": {
+              "type": "frostedGlassDoor",
+              "alpha": 0.85,
+              "openAmount": 1,
+              "frost": 0.22,
+              "glowAlpha": 0.18
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "black-flower-bed",
+            "rect": {
+              "x": 300,
+              "y": 300,
+              "width": 760,
+              "height": 148
+            },
+            "visual": {
+              "type": "blackFlowerBed",
+              "alpha": 1,
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "garden-glass-echo",
+            "rect": {
+              "x": 0,
+              "y": 20,
+              "width": 1280,
+              "height": 428
+            },
+            "visual": {
+              "type": "greenhouseGlassRibs",
+              "alpha": 0.28,
+              "glowAlpha": 0.18,
+              "segments": 7
+            },
+            "layer": "foreground",
+            "parallax": 1
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "hand-on-frosted-door",
+        "spaceId": "snow-greenhouse",
+        "triggerId": "frosted-glass-door",
+        "duration": 2.8,
+        "startMessage": "你的手贴上霜面，冷意没有穿过来，反而像潮气一样回到温室里。",
+        "doneMessage": "外面的雪停在半空。所有低头的植物同时抬起，门上的霜退开，亮鞋印连成一条小路。",
+        "changes": [
+          {
+            "type": "setFlag",
+            "flag": "door_touched",
+            "at": 0
+          },
+          {
+            "type": "visual",
+            "entityId": "white-snow-outside",
+            "to": {
+              "speed": 0,
+              "density": 0.18,
+              "glowAlpha": 0.08
+            },
+            "delay": 0,
+            "duration": 0.8
+          },
+          {
+            "type": "visual",
+            "entityId": "frosted-glass-door",
+            "to": {
+              "frost": 0.22,
+              "openAmount": 1,
+              "glowAlpha": 0.5
+            },
+            "delay": 0.15,
+            "duration": 1.55
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-1",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-2",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-3",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-4",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-5",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "sleeping-plant-6",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.35
+            },
+            "delay": 0.35,
+            "duration": 1.1
+          },
+          {
+            "type": "setFlag",
+            "flag": "plants_lifted",
+            "at": 0.7
+          },
+          {
+            "type": "visual",
+            "entityId": "floor-glass-footprints",
+            "to": {
+              "density": 1,
+              "glowAlpha": 0.85,
+              "openAmount": 1
+            },
+            "delay": 0.75,
+            "duration": 1.2
+          },
+          {
+            "type": "visual",
+            "entityId": "glass-footprint-path",
+            "to": {
+              "alpha": 1,
+              "glowAlpha": 0.95,
+              "openAmount": 1
+            },
+            "delay": 1.05,
+            "duration": 1.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "glass_path_visible",
+            "at": 1.15
+          },
+          {
+            "type": "message",
+            "message": "黑色花园在门后显出来，不像夜晚，更像一块没有被雪覆盖的梦。",
+            "at": 2.1
+          }
+        ]
+      },
+      {
+        "id": "follow-glass-footprints",
+        "spaceId": "snow-greenhouse",
+        "triggerId": "glass-footprint-path",
+        "requiresBeatId": "hand-on-frosted-door",
+        "duration": 1.4,
+        "startMessage": "你靠近门上那串鞋印，像踩在自己刚刚留下的湿光里。",
+        "doneMessage": "玻璃不再像门，像一层薄水。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "glass-footprint-path",
+            "to": {
+              "glowAlpha": 1,
+              "openAmount": 1
+            },
+            "delay": 0,
+            "duration": 0.5
+          },
+          {
+            "type": "visual",
+            "entityId": "frosted-glass-door",
+            "to": {
+              "frost": 0.05,
+              "openAmount": 1,
+              "glowAlpha": 0.9
+            },
+            "delay": 0,
+            "duration": 0.7
+          },
+          {
+            "type": "switchSpace",
+            "spaceId": "black-garden-beyond",
+            "message": "你站在门后的黑色花园里，回头还能看见温室潮湿的玻璃和停住的雪。",
+            "at": 0.95
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-flowcheck-snow-greenhouse-glass-footprints-gpt55-retry1-extension\",\n  visualDrawers: {\n    greenhouseSnowfield: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha ?? 1;\n      helpers.fillRect(ctx, rect, \"#f8fafc\", a);\n      const speed = visual.speed ?? 1;\n      const d = visual.density ?? 1;\n      for (let i = 0; i < 70; i++) {\n        const px = rect.x + ((i * 47 + (time * 18 * speed)) % rect.width);\n        const py = rect.y + ((i * 31 + (time * 52 * speed)) % rect.height);\n        const r = 1.4 + (i % 4) * 0.55;\n        helpers.fillCircle(ctx, px, py, r, \"#ffffff\", 0.25 + 0.55 * d);\n      }\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.62, width: rect.width, height: rect.height * 0.38 }, \"#e2e8f0\", 0.82);\n      helpers.line(ctx, rect.x, rect.y + rect.height * 0.62, rect.x + rect.width, rect.y + rect.height * 0.62, \"#ffffff\", 3, 0.7);\n      return true;\n    },\n    wetGreenhouseFloor: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#1f2937\", visual.alpha ?? 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.36 }, \"#475569\", 0.28);\n      for (let i = 0; i < 12; i++) {\n        const y = rect.y + rect.height * (0.18 + (i % 4) * 0.16);\n        const x1 = rect.x + rect.width * ((i * 0.083 + time * 0.015) % 1);\n        helpers.line(ctx, x1, y, x1 + rect.width * 0.09, y + 2, \"#bae6fd\", 1.5, 0.16 + (visual.glowAlpha ?? 0.2));\n      }\n      return true;\n    },\n    sleepingPottedPlant: ({ ctx, rect, visual, time, helpers }) => {\n      const open = helpers.clamp01(visual.openAmount ?? 0);\n      const glow = visual.glowAlpha ?? 0;\n      const pot = { x: rect.x + rect.width * 0.2, y: rect.y + rect.height * 0.72, width: rect.width * 0.6, height: rect.height * 0.24 };\n      helpers.fillRect(ctx, pot, \"#78350f\", 1);\n      helpers.fillRect(ctx, { x: pot.x - pot.width * 0.08, y: pot.y, width: pot.width * 1.16, height: pot.height * 0.28 }, \"#92400e\", 1);\n      const cx = rect.x + rect.width * 0.5;\n      const baseY = pot.y;\n      helpers.line(ctx, cx, baseY, cx, rect.y + rect.height * (0.36 - 0.13 * open), \"#166534\", 4, 1);\n      for (let i = 0; i < 5; i++) {\n        const side = i % 2 === 0 ? -1 : 1;\n        const h = rect.height * (0.28 + i * 0.035);\n        const leafY = baseY - h * (0.38 + 0.1 * open);\n        const droop = (1 - open) * rect.height * 0.2;\n        const tipX = cx + side * rect.width * (0.16 + 0.05 * i + 0.08 * open);\n        const tipY = leafY + droop - open * rect.height * 0.1 + Math.sin(time * 1.6 + i) * open * 2;\n        helpers.line(ctx, cx, leafY, tipX, tipY, \"#14532d\", 5, 1);\n        helpers.fillCircle(ctx, tipX, tipY, rect.width * (0.08 + 0.01 * i), \"#22c55e\", 0.55 + 0.35 * open);\n        if (glow > 0) helpers.fillCircle(ctx, tipX, tipY, rect.width * 0.12, \"#bbf7d0\", glow * 0.22);\n      }\n      return true;\n    },\n    frostedGlassDoor: ({ ctx, rect, visual, time, helpers }) => {\n      const frost = helpers.clamp01(visual.frost ?? 1);\n      const open = helpers.clamp01(visual.openAmount ?? 0);\n      helpers.fillRect(ctx, rect, \"#0b1120\", 1);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.06, width: rect.width * 0.84, height: rect.height * 0.88 }, \"#020617\", 0.8 * open);\n      for (let i = 0; i < 16; i++) {\n        const sx = rect.x + rect.width * (0.18 + (i % 4) * 0.18);\n        const sy = rect.y + rect.height * (0.14 + Math.floor(i / 4) * 0.18);\n        helpers.fillCircle(ctx, sx, sy, rect.width * 0.018, \"#e0f2fe\", 0.25 * (1 - open));\n      }\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.08, y: rect.y + rect.height * 0.06, width: rect.width * 0.84, height: rect.height * 0.88 }, \"#dbeafe\", 0.58 * frost);\n      for (let i = 0; i < 9; i++) {\n        const yy = rect.y + rect.height * (0.12 + i * 0.085);\n        helpers.line(ctx, rect.x + rect.width * 0.12, yy, rect.x + rect.width * 0.86, yy + Math.sin(i + time) * 3, \"#ffffff\", 1, 0.25 * frost);\n      }\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 5);\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y, rect.x + rect.width * 0.5, rect.y + rect.height, \"#cbd5e1\", 2, 0.65);\n      helpers.fillCircle(ctx, rect.x + rect.width * 0.58, rect.y + rect.height * 0.52, rect.width * 0.035, \"#e5e7eb\", 0.9);\n      if ((visual.glowAlpha ?? 0) > 0) helpers.strokeRect(ctx, { x: rect.x + 4, y: rect.y + 4, width: rect.width - 8, height: rect.height - 8 }, \"#bae6fd\", 3);\n      return true;\n    },\n    floorGlassFootprints: ({ ctx, rect, visual, time, helpers }) => {\n      const density = visual.density ?? 0.4;\n      const glow = visual.glowAlpha ?? 0.25;\n      const leaf = helpers.clamp01(visual.openAmount ?? 0);\n      for (let i = 0; i < 13; i++) {\n        if (i / 13 > density) continue;\n        const cx = rect.x + rect.width * (0.04 + i * 0.073);\n        const cy = rect.y + rect.height * (0.42 + (i % 2) * 0.28);\n        helpers.fillCircle(ctx, cx, cy, rect.height * 0.16, \"#e0f2fe\", 0.35 + glow * 0.35);\n        helpers.fillCircle(ctx, cx + rect.height * 0.13, cy - rect.height * 0.03, rect.height * 0.11, \"#f0f9ff\", 0.28 + glow * 0.25);\n        if (leaf > 0.05) {\n          const stem = rect.height * 0.28 * leaf;\n          helpers.line(ctx, cx, cy - 3, cx, cy - stem, \"#22c55e\", 2, leaf);\n          helpers.fillCircle(ctx, cx - stem * 0.25, cy - stem * 0.65, stem * 0.22, \"#86efac\", 0.65 * leaf);\n          helpers.fillCircle(ctx, cx + stem * 0.25, cy - stem * 0.85, stem * 0.2, \"#bbf7d0\", 0.55 * leaf);\n        }\n      }\n      return true;\n    },\n    footprintPathOnGlass: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha ?? 0;\n      const glow = visual.glowAlpha ?? 0;\n      for (let i = 0; i < 9; i++) {\n        const t = i / 8;\n        const cx = rect.x + rect.width * (0.25 + 0.5 * t + Math.sin(i) * 0.08);\n        const cy = rect.y + rect.height * (0.92 - 0.82 * t);\n        helpers.fillCircle(ctx, cx, cy, rect.width * 0.055, \"#ecfeff\", a * (0.55 + glow * 0.3));\n        helpers.fillCircle(ctx, cx + rect.width * 0.04, cy - rect.height * 0.012, rect.width * 0.04, \"#bae6fd\", a * 0.7);\n        helpers.fillCircle(ctx, cx, cy, rect.width * 0.12, \"#67e8f9\", a * glow * 0.12);\n      }\n      helpers.line(ctx, rect.x + rect.width * 0.27, rect.y + rect.height * 0.92, rect.x + rect.width * 0.76, rect.y + rect.height * 0.1, \"#a5f3fc\", 2, a * glow * 0.45);\n      return true;\n    },\n    roofWaterDrops: ({ ctx, rect, visual, time, helpers }) => {\n      const d = visual.density ?? 1;\n      for (let i = 0; i < 32; i++) {\n        const x = rect.x + rect.width * ((i + 0.5) / 32);\n        const top = rect.y + rect.height * (0.08 + (i % 5) * 0.035);\n        const len = rect.height * (0.08 + (i % 4) * 0.035) * d;\n        const pulse = 0.65 + 0.35 * helpers.yoyo((time * 0.08 + i * 0.07) % 1);\n        helpers.line(ctx, x, top, x, top + len, \"#bfdbfe\", 1.2, 0.35 * pulse);\n        helpers.fillCircle(ctx, x, top + len, 2.2 + (i % 3) * 0.6, \"#e0f2fe\", 0.45 * pulse);\n      }\n      return true;\n    },\n    greenhouseGlassRibs: ({ ctx, rect, visual, helpers }) => {\n      const seg = visual.segments ?? 8;\n      const a = visual.alpha ?? 1;\n      helpers.line(ctx, rect.x, rect.y + rect.height, rect.x + rect.width * 0.5, rect.y, \"#cbd5e1\", 3, 0.45 * a);\n      helpers.line(ctx, rect.x + rect.width, rect.y + rect.height, rect.x + rect.width * 0.5, rect.y, \"#cbd5e1\", 3, 0.45 * a);\n      for (let i = 0; i <= seg; i++) {\n        const x = rect.x + rect.width * (i / seg);\n        helpers.line(ctx, x, rect.y + rect.height, rect.x + rect.width * 0.5, rect.y, \"#e2e8f0\", 1, 0.22 * a);\n      }\n      helpers.strokeRect(ctx, rect, \"#94a3b8\", 2);\n      return true;\n    },\n    blackGardenSnowSilence: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#020617\", 1);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.63, width: rect.width, height: rect.height * 0.37 }, \"#050505\", 1);\n      for (let i = 0; i < 36; i++) {\n        const x = rect.x + rect.width * ((i * 37 % 101) / 101);\n        const y = rect.y + rect.height * ((i * 23 % 89) / 89) * 0.6;\n        helpers.fillCircle(ctx, x, y, 1.6 + (i % 3), \"#f8fafc\", 0.28);\n      }\n      return true;\n    },\n    blackGardenFootprintPath: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#020617\", 0.15);\n      for (let i = 0; i < 15; i++) {\n        const cx = rect.x + rect.width * (0.03 + i * 0.064);\n        const cy = rect.y + rect.height * (0.55 + (i % 2) * 0.22);\n        helpers.fillCircle(ctx, cx, cy, rect.height * 0.14, \"#d9f99d\", 0.55);\n        helpers.fillCircle(ctx, cx, cy, rect.height * 0.28, \"#22c55e\", 0.08 + (visual.glowAlpha ?? 0) * 0.12);\n      }\n      return true;\n    },\n    blackFlowerBed: ({ ctx, rect, visual, time, helpers }) => {\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.28 }, \"#030712\", 1);\n      for (let i = 0; i < 26; i++) {\n        const x = rect.x + rect.width * ((i + 0.5) / 26);\n        const base = rect.y + rect.height * 0.78;\n        const h = rect.height * (0.22 + (i % 5) * 0.035);\n        helpers.line(ctx, x, base, x + Math.sin(time + i) * 2, base - h, \"#14532d\", 2, 0.9);\n        helpers.fillCircle(ctx, x, base - h, 4 + (i % 4), \"#020617\", 1);\n        helpers.strokeRect(ctx, { x: x - 4, y: base - h - 4, width: 8, height: 8 }, \"#334155\", 1);\n      }\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

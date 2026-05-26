@@ -1,0 +1,391 @@
+Repair this PixelDream Runtime R4 bundle.
+
+Return only one JSON object. No markdown. No comments outside JSON.
+
+Keep the same output shape:
+{
+  "dreamScript": { "id": "r4-flowcheck-backstage-inverted-moon-gpt55", "...": "..." },
+  "extensionSource": "export const dreamCanvasExtension = { ... };\nexport default dreamCanvasExtension;\n"
+}
+
+Do not redesign the runtime. Do not output React, DOM, CSS, Phaser code, imports, timers, network calls, random sources, or global state.
+Preserve the user's dream anchors, sequence, scale, and emotion. Repair the authoring, not the dream.
+
+Fix these authoring blockers:
+- R4 spec warning: stage_curtain_street is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground
+
+Repair priorities:
+- Required progression must be triggered by visible source objects from the dream, or by visibly attached meaningful parts. Do not use invisible trigger glyphs, debug-only zones, generic controls, or right-edge exits.
+- For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
+- If a trigger is high or distant, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms.
+- If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
+- Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
+- If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
+- Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
+- If the dream relies on scale, add scale references in the same space through drawing and entity placement.
+- Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
+- Keep extension drawings deterministic and local to ctx/rect/visual/time/flags/helpers.
+
+User dream:
+后台剧场的倒挂月亮
+我梦见自己在一个空剧场的后台，舞台还没开灯，只有红色安全灯照着一排旧戏服。天花板上吊着一个倒挂的月亮道具，月亮很低，几乎碰到地面。每次我拉动一根舞台绳，月亮就轻轻摆一下，地上的影子也跟着像水一样晃开。后来一件白色戏服自己从衣架上滑下来，铺在地上变成一段很窄的布桥。我走上布桥靠近倒挂月亮时，舞台幕布慢慢打开，外面不是观众席，而是一条亮着冷光的空街
+
+Blocking validation summary:
+{
+  "authoringBlockers": [
+    "R4 spec warning: stage_curtain_street is a large foreground object; foreground should be local masks, frame edges, glass, poles, or deliberate small occluders, not a blanket layer that hides the player or midground"
+  ],
+  "dreamScriptErrors": [],
+  "r4SpecErrors": [],
+  "extensionErrors": [],
+  "extensionSyntaxStatus": "not checked"
+}
+
+Current bundle JSON:
+{
+  "dreamScript": {
+    "id": "r4-flowcheck-backstage-inverted-moon-gpt55",
+    "title": "后台剧场的倒挂月亮",
+    "initialMessage": "红色安全灯低低照着旧戏服。天花板上的倒挂月亮几乎碰到地面，一根舞台绳垂在它旁边。",
+    "world": {
+      "width": 1280,
+      "height": 540,
+      "gravity": 1800,
+      "viewport": {
+        "width": 960,
+        "height": 540
+      }
+    },
+    "player": {
+      "entityId": "player",
+      "start": {
+        "x": 120,
+        "y": 380
+      },
+      "speed": 230,
+      "jumpVelocity": 650
+    },
+    "spaces": [
+      {
+        "id": "backstage",
+        "playerStart": {
+          "x": 120,
+          "y": 380
+        },
+        "backdrop": {
+          "visual": {
+            "sky": "#08111f",
+            "ground": "#1f2937",
+            "horizon": 0.72
+          }
+        },
+        "ground": {
+          "y": 448,
+          "height": 92,
+          "visual": {
+            "color": "#111827",
+            "highlight": "#7f1d1d"
+          }
+        },
+        "entities": [
+          {
+            "id": "back_wall",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 448
+            },
+            "visual": {
+              "type": "backstageWall",
+              "alpha": 1,
+              "panels": 9,
+              "density": 0.45
+            },
+            "layer": "background",
+            "parallax": 0.12
+          },
+          {
+            "id": "red_safety_light",
+            "rect": {
+              "x": 64,
+              "y": 74,
+              "width": 460,
+              "height": 300
+            },
+            "visual": {
+              "type": "redSafetyLight",
+              "alpha": 0.75,
+              "glowAlpha": 0.55
+            },
+            "layer": "effect",
+            "parallax": 0.18
+          },
+          {
+            "id": "costume_rack",
+            "rect": {
+              "x": 166,
+              "y": 152,
+              "width": 318,
+              "height": 262
+            },
+            "visual": {
+              "type": "costumeRack",
+              "alpha": 1,
+              "density": 0.75
+            },
+            "layer": "world",
+            "parallax": 1
+          },
+          {
+            "id": "white_costume",
+            "rect": {
+              "x": 350,
+              "y": 198,
+              "width": 74,
+              "height": 190
+            },
+            "visual": {
+              "type": "whiteCostumeBridge",
+              "alpha": 1,
+              "bridgeAmount": 0,
+              "openAmount": 0
+            },
+            "body": {
+              "type": "one_way_platform",
+              "enabled": false
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "stage_rope",
+            "rect": {
+              "x": 646,
+              "y": 46,
+              "width": 26,
+              "height": 354
+            },
+            "visual": {
+              "type": "stageRope",
+              "alpha": 1,
+              "ropePull": 0,
+              "length": 1
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "moon_shadow",
+            "rect": {
+              "x": 526,
+              "y": 418,
+              "width": 244,
+              "height": 28
+            },
+            "visual": {
+              "type": "wateryShadow",
+              "alpha": 0.62,
+              "wave": 0,
+              "density": 0.5
+            },
+            "layer": "effect",
+            "parallax": 1
+          },
+          {
+            "id": "inverted_moon",
+            "rect": {
+              "x": 572,
+              "y": 286,
+              "width": 146,
+              "height": 138
+            },
+            "visual": {
+              "type": "invertedMoon",
+              "alpha": 1,
+              "glowAlpha": 0.5,
+              "swingAmp": 0
+            },
+            "layer": "actor",
+            "parallax": 1
+          },
+          {
+            "id": "stage_curtain_street",
+            "rect": {
+              "x": 760,
+              "y": 58,
+              "width": 430,
+              "height": 390
+            },
+            "visual": {
+              "type": "curtainStreetAperture",
+              "alpha": 1,
+              "openAmount": 0,
+              "glowAlpha": 0.2,
+              "density": 0.65
+            },
+            "layer": "foreground",
+            "parallax": 0.95
+          }
+        ]
+      }
+    ],
+    "beats": [
+      {
+        "id": "pull_stage_rope",
+        "spaceId": "backstage",
+        "triggerId": "stage_rope",
+        "duration": 1.6,
+        "startMessage": "你拉动舞台绳。绳子带着灰尘向下沉了一下。",
+        "doneMessage": "倒挂月亮轻轻摆过，地上的影子像水一样晃开。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "stage_rope",
+            "to": {
+              "ropePull": 1
+            },
+            "delay": 0,
+            "duration": 0.45
+          },
+          {
+            "type": "visual",
+            "entityId": "inverted_moon",
+            "to": {
+              "swingAmp": 1,
+              "glowAlpha": 0.7
+            },
+            "delay": 0.05,
+            "duration": 1.1
+          },
+          {
+            "type": "visual",
+            "entityId": "moon_shadow",
+            "to": {
+              "wave": 1,
+              "alpha": 0.9
+            },
+            "delay": 0.05,
+            "duration": 1.2
+          },
+          {
+            "type": "setFlag",
+            "flag": "moon_sway",
+            "at": 0.05
+          },
+          {
+            "type": "message",
+            "message": "旧戏服没有风也跟着抖了一下。",
+            "at": 0.9
+          }
+        ]
+      },
+      {
+        "id": "white_costume_bridge",
+        "spaceId": "backstage",
+        "triggerId": "white_costume",
+        "requiresBeatId": "pull_stage_rope",
+        "duration": 1.8,
+        "startMessage": "白色戏服从衣架上滑下来，像被看不见的手铺平。",
+        "doneMessage": "它在地上变成一段很窄的布桥，通向低垂的月亮。",
+        "changes": [
+          {
+            "type": "move",
+            "entityId": "white_costume",
+            "to": {
+              "x": 388,
+              "y": 414,
+              "width": 332,
+              "height": 24,
+              "rotation": 0
+            },
+            "delay": 0,
+            "duration": 1.25,
+            "ease": "inOutSine"
+          },
+          {
+            "type": "visual",
+            "entityId": "white_costume",
+            "to": {
+              "bridgeAmount": 1,
+              "openAmount": 1,
+              "alpha": 1
+            },
+            "delay": 0,
+            "duration": 1.25
+          },
+          {
+            "type": "enableBody",
+            "entityId": "white_costume",
+            "at": 1.18
+          },
+          {
+            "type": "setFlag",
+            "flag": "cloth_bridge_laid",
+            "at": 1.18
+          },
+          {
+            "type": "message",
+            "message": "布桥窄得只能让脚尖相信它存在。",
+            "at": 1.35
+          }
+        ]
+      },
+      {
+        "id": "curtain_opens_to_cold_street",
+        "spaceId": "backstage",
+        "triggerId": "inverted_moon",
+        "requiresBeatId": "white_costume_bridge",
+        "duration": 3,
+        "startMessage": "你沿着白布靠近倒挂月亮。厚重幕布开始慢慢分开。",
+        "doneMessage": "幕布后没有观众席，只有一条亮着冷光的空街。",
+        "changes": [
+          {
+            "type": "visual",
+            "entityId": "stage_curtain_street",
+            "to": {
+              "openAmount": 1,
+              "glowAlpha": 0.85,
+              "density": 1
+            },
+            "delay": 0,
+            "duration": 2.4
+          },
+          {
+            "type": "visual",
+            "entityId": "inverted_moon",
+            "to": {
+              "glowAlpha": 1,
+              "swingAmp": 0.4
+            },
+            "delay": 0.2,
+            "duration": 1.8
+          },
+          {
+            "type": "visual",
+            "entityId": "moon_shadow",
+            "to": {
+              "wave": 0.55,
+              "alpha": 0.55
+            },
+            "delay": 0.4,
+            "duration": 1.6
+          },
+          {
+            "type": "setFlag",
+            "flag": "curtain_opening",
+            "at": 0
+          },
+          {
+            "type": "message",
+            "message": "冷街的光沿着布桥爬进后台，却没有一个观众发出声音。",
+            "at": 2.35
+          }
+        ]
+      }
+    ]
+  },
+  "extensionSource": "export const dreamCanvasExtension = {\n  id: \"r4-flowcheck-backstage-inverted-moon-gpt55-extension\",\n  entityDrawers: {},\n  visualDrawers: {\n    backstageWall: ({ ctx, rect, visual, helpers }) => {\n      helpers.fillRect(ctx, rect, \"#08111f\", visual.alpha == null ? 1 : visual.alpha);\n      const n = Math.max(4, Math.floor(visual.panels || 8));\n      for (let i = 0; i <= n; i++) {\n        const x = rect.x + rect.width * i / n;\n        helpers.line(ctx, x, rect.y + rect.height * 0.08, x, rect.y + rect.height, \"#172033\", 1.5, 0.55);\n      }\n      for (let j = 0; j < 7; j++) {\n        const y = rect.y + rect.height * (0.18 + j * 0.105);\n        helpers.line(ctx, rect.x, y, rect.x + rect.width, y + rect.height * 0.018, \"#0f172a\", 3, 0.5);\n      }\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y + rect.height * 0.72, width: rect.width, height: rect.height * 0.28 }, \"#111827\", 0.82);\n      return true;\n    },\n    redSafetyLight: ({ ctx, rect, visual, helpers }) => {\n      const a = visual.alpha == null ? 0.65 : visual.alpha;\n      const cx = rect.x + rect.width * 0.12;\n      const cy = rect.y + rect.height * 0.04;\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.055, \"#ef4444\", 0.9);\n      for (let i = 0; i < 6; i++) {\n        const f = (i + 1) / 6;\n        helpers.fillCircle(ctx, cx, cy, rect.width * (0.12 + f * 0.62), \"#7f1d1d\", a * (0.12 / f));\n      }\n      helpers.line(ctx, cx, cy, rect.x + rect.width * 0.96, rect.y + rect.height * 0.72, \"#b91c1c\", 10, visual.glowAlpha || 0.35);\n      return true;\n    },\n    costumeRack: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const top = rect.y + rect.height * 0.12;\n      const poleY = rect.y + rect.height * 0.2;\n      helpers.line(ctx, rect.x + rect.width * 0.05, poleY, rect.x + rect.width * 0.95, poleY, \"#64748b\", 5, a);\n      helpers.line(ctx, rect.x + rect.width * 0.12, poleY, rect.x + rect.width * 0.08, rect.y + rect.height * 0.98, \"#475569\", 4, a);\n      helpers.line(ctx, rect.x + rect.width * 0.88, poleY, rect.x + rect.width * 0.92, rect.y + rect.height * 0.98, \"#475569\", 4, a);\n      const colors = [\"#4c1d95\", \"#7f1d1d\", \"#78350f\", \"#334155\", \"#581c87\", \"#1e293b\"];\n      for (let i = 0; i < colors.length; i++) {\n        const x = rect.x + rect.width * (0.14 + i * 0.12);\n        const w = rect.width * (0.11 + (i % 2) * 0.025);\n        const sway = Math.sin(time * 0.65 + i) * rect.width * 0.006;\n        helpers.line(ctx, x + w * 0.5, poleY, x + w * 0.42 + sway, top + rect.height * 0.15, \"#94a3b8\", 1, 0.45);\n        ctx.save();\n        ctx.beginPath();\n        ctx.moveTo(x + sway, poleY + rect.height * 0.04);\n        ctx.lineTo(x + w + sway, poleY + rect.height * 0.05);\n        ctx.lineTo(x + w * 0.86 + sway, rect.y + rect.height * 0.9);\n        ctx.lineTo(x + w * 0.18 + sway, rect.y + rect.height * 0.92);\n        ctx.closePath();\n        ctx.fillStyle = colors[i];\n        ctx.globalAlpha = 0.78 * a;\n        ctx.fill();\n        ctx.globalAlpha = 0.32 * a;\n        ctx.strokeStyle = \"#cbd5e1\";\n        ctx.lineWidth = 1;\n        ctx.stroke();\n        ctx.restore();\n      }\n      return true;\n    },\n    whiteCostumeBridge: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const bridge = visual.bridgeAmount || 0;\n      ctx.save();\n      if (bridge < 0.5 && rect.height > rect.width) {\n        const cx = rect.x + rect.width * 0.5;\n        const sway = Math.sin(time * 0.8) * rect.width * 0.025;\n        helpers.line(ctx, cx, rect.y, cx + sway, rect.y + rect.height * 0.12, \"#dbeafe\", 1.5, 0.8 * a);\n        ctx.beginPath();\n        ctx.moveTo(rect.x + rect.width * 0.22 + sway, rect.y + rect.height * 0.13);\n        ctx.quadraticCurveTo(cx + sway, rect.y + rect.height * 0.02, rect.x + rect.width * 0.78 + sway, rect.y + rect.height * 0.13);\n        ctx.lineTo(rect.x + rect.width * 0.86 + sway, rect.y + rect.height * 0.94);\n        ctx.quadraticCurveTo(cx + sway, rect.y + rect.height, rect.x + rect.width * 0.14 + sway, rect.y + rect.height * 0.94);\n        ctx.closePath();\n        ctx.fillStyle = \"#f8fafc\";\n        ctx.globalAlpha = 0.88 * a;\n        ctx.fill();\n        ctx.strokeStyle = \"#bfdbfe\";\n        ctx.lineWidth = 2;\n        ctx.globalAlpha = 0.6 * a;\n        ctx.stroke();\n        helpers.line(ctx, rect.x + rect.width * 0.34 + sway, rect.y + rect.height * 0.22, rect.x + rect.width * 0.29 + sway, rect.y + rect.height * 0.84, \"#cbd5e1\", 1, 0.35 * a);\n        helpers.line(ctx, rect.x + rect.width * 0.66 + sway, rect.y + rect.height * 0.22, rect.x + rect.width * 0.71 + sway, rect.y + rect.height * 0.84, \"#cbd5e1\", 1, 0.35 * a);\n      } else {\n        const ripple = flags && flags.cloth_bridge_laid ? Math.sin(time * 2.2) * rect.height * 0.08 : 0;\n        ctx.beginPath();\n        ctx.moveTo(rect.x, rect.y + rect.height * 0.22 + ripple);\n        ctx.quadraticCurveTo(rect.x + rect.width * 0.28, rect.y - rect.height * 0.08, rect.x + rect.width * 0.5, rect.y + rect.height * 0.18 - ripple);\n        ctx.quadraticCurveTo(rect.x + rect.width * 0.76, rect.y + rect.height * 0.46 + ripple, rect.x + rect.width, rect.y + rect.height * 0.25);\n        ctx.lineTo(rect.x + rect.width, rect.y + rect.height * 0.88);\n        ctx.quadraticCurveTo(rect.x + rect.width * 0.55, rect.y + rect.height * 1.08, rect.x, rect.y + rect.height * 0.82);\n        ctx.closePath();\n        ctx.fillStyle = \"#f8fafc\";\n        ctx.globalAlpha = 0.92 * a;\n        ctx.fill();\n        ctx.strokeStyle = \"#dbeafe\";\n        ctx.lineWidth = 2;\n        ctx.globalAlpha = 0.75 * a;\n        ctx.stroke();\n        for (let i = 1; i < 8; i++) {\n          const x = rect.x + rect.width * i / 8;\n          helpers.line(ctx, x, rect.y + rect.height * 0.25, x + rect.width * 0.025, rect.y + rect.height * 0.82, \"#cbd5e1\", 1, 0.3 * a);\n        }\n      }\n      ctx.restore();\n      return true;\n    },\n    stageRope: ({ ctx, rect, visual, time, helpers }) => {\n      const pull = visual.ropePull || 0;\n      const offset = Math.sin(time * 4) * rect.width * 0.05 + pull * rect.height * 0.035;\n      const x = rect.x + rect.width * 0.5;\n      helpers.line(ctx, x, rect.y, x + offset * 0.25, rect.y + rect.height * 0.72, \"#a16207\", 4, 0.95);\n      helpers.line(ctx, x + rect.width * 0.18, rect.y, x + rect.width * 0.18 + offset * 0.25, rect.y + rect.height * 0.72, \"#713f12\", 2, 0.85);\n      ctx.save();\n      ctx.beginPath();\n      ctx.ellipse(x + offset * 0.35, rect.y + rect.height * 0.83, rect.width * 0.34, rect.height * 0.085, 0, 0, Math.PI * 2);\n      ctx.strokeStyle = \"#92400e\";\n      ctx.lineWidth = 4;\n      ctx.globalAlpha = 0.9;\n      ctx.stroke();\n      ctx.restore();\n      return true;\n    },\n    invertedMoon: ({ ctx, rect, visual, time, flags, helpers }) => {\n      const p = flags && flags.moon_sway ? helpers.progress(flags, time, \"moon_sway\", 1.6, 0) : 1;\n      const amp = (1 - p) * (visual.swingAmp == null ? 1 : visual.swingAmp);\n      const swing = Math.sin(time * 5.2) * rect.width * 0.08 * amp;\n      const glow = visual.glowAlpha == null ? 0.45 : visual.glowAlpha;\n      const cx = rect.x + rect.width * 0.5 + swing;\n      const cy = rect.y + rect.height * 0.47;\n      helpers.line(ctx, rect.x + rect.width * 0.5, rect.y - rect.height * 0.5, cx, rect.y + rect.height * 0.12, \"#475569\", 3, 0.75);\n      helpers.fillCircle(ctx, cx, cy, rect.width * 0.57, \"#e0f2fe\", glow * 0.18);\n      ctx.save();\n      ctx.beginPath();\n      ctx.arc(cx, cy, rect.width * 0.38, Math.PI * 0.52, Math.PI * 1.48, false);\n      ctx.arc(cx + rect.width * 0.18, cy, rect.width * 0.34, Math.PI * 1.46, Math.PI * 0.54, true);\n      ctx.closePath();\n      ctx.fillStyle = \"#fef3c7\";\n      ctx.globalAlpha = visual.alpha == null ? 1 : visual.alpha;\n      ctx.fill();\n      ctx.strokeStyle = \"#bae6fd\";\n      ctx.lineWidth = 2;\n      ctx.globalAlpha = 0.75;\n      ctx.stroke();\n      ctx.restore();\n      helpers.fillCircle(ctx, cx - rect.width * 0.08, cy + rect.height * 0.18, rect.width * 0.018, \"#78350f\", 0.35);\n      helpers.fillCircle(ctx, cx - rect.width * 0.17, cy - rect.height * 0.05, rect.width * 0.012, \"#78350f\", 0.25);\n      helpers.line(ctx, cx - rect.width * 0.16, cy + rect.height * 0.35, cx + rect.width * 0.13, cy + rect.height * 0.28, \"#fef9c3\", 2, 0.7);\n      return true;\n    },\n    wateryShadow: ({ ctx, rect, visual, time, helpers }) => {\n      const a = visual.alpha == null ? 0.6 : visual.alpha;\n      const wave = visual.wave || 0;\n      ctx.save();\n      ctx.beginPath();\n      ctx.ellipse(rect.x + rect.width * 0.5, rect.y + rect.height * 0.54, rect.width * 0.5, rect.height * (0.35 + wave * 0.12), 0, 0, Math.PI * 2);\n      ctx.fillStyle = \"#020617\";\n      ctx.globalAlpha = a;\n      ctx.fill();\n      for (let i = 0; i < 5; i++) {\n        const yy = rect.y + rect.height * (0.28 + i * 0.12) + Math.sin(time * 2.5 + i) * rect.height * 0.08 * wave;\n        helpers.line(ctx, rect.x + rect.width * (0.12 + i * 0.03), yy, rect.x + rect.width * (0.88 - i * 0.02), yy + Math.sin(time + i) * rect.height * 0.08, \"#93c5fd\", 1.5, a * 0.24 * wave);\n      }\n      ctx.restore();\n      return true;\n    },\n    curtainStreetAperture: ({ ctx, rect, visual, time, helpers }) => {\n      const open = helpers.clamp01(visual.openAmount || 0);\n      const a = visual.alpha == null ? 1 : visual.alpha;\n      const ix = rect.x + rect.width * 0.12;\n      const iy = rect.y + rect.height * 0.08;\n      const iw = rect.width * 0.76;\n      const ih = rect.height * 0.86;\n      ctx.save();\n      ctx.beginPath();\n      ctx.rect(ix, iy, iw, ih);\n      ctx.clip();\n      helpers.fillRect(ctx, { x: ix, y: iy, width: iw, height: ih }, \"#020617\", 1);\n      const glow = visual.glowAlpha || 0.2;\n      helpers.fillRect(ctx, { x: ix, y: iy + ih * 0.48, width: iw, height: ih * 0.52 }, \"#0f2538\", 0.95);\n      helpers.fillRect(ctx, { x: ix, y: iy, width: iw, height: ih }, \"#bfdbfe\", glow * open * 0.18);\n      const vanX = ix + iw * 0.52;\n      const vanY = iy + ih * 0.52;\n      for (let i = 0; i < 7; i++) {\n        const t = i / 6;\n        const sx1 = ix + iw * (0.08 + t * 0.18);\n        const sx2 = ix + iw * (0.92 - t * 0.18);\n        helpers.line(ctx, sx1, iy + ih, vanX, vanY, \"#7dd3fc\", 1, open * 0.22);\n        helpers.line(ctx, sx2, iy + ih, vanX, vanY, \"#7dd3fc\", 1, open * 0.22);\n      }\n      for (let j = 0; j < 5; j++) {\n        const yy = iy + ih * (0.6 + j * 0.08);\n        helpers.line(ctx, ix + iw * 0.08, yy, ix + iw * 0.92, yy - ih * 0.015 * j, \"#c7d2fe\", 1, open * 0.25);\n      }\n      for (let b = 0; b < 5; b++) {\n        const bx = ix + iw * (0.08 + b * 0.2);\n        const bw = iw * 0.09;\n        const bh = ih * (0.18 + (b % 3) * 0.08);\n        helpers.fillRect(ctx, { x: bx, y: iy + ih * 0.5 - bh, width: bw, height: bh }, \"#07111f\", open * 0.85);\n        helpers.fillRect(ctx, { x: bx + bw * 0.18, y: iy + ih * 0.5 - bh * 0.75, width: bw * 0.18, height: bh * 0.12 }, \"#e0f2fe\", open * 0.45);\n      }\n      for (let l = 0; l < 3; l++) {\n        const lx = ix + iw * (0.28 + l * 0.21);\n        helpers.line(ctx, lx, iy + ih * 0.18, lx, iy + ih * 0.62, \"#dbeafe\", 2, open * 0.55);\n        helpers.fillCircle(ctx, lx, iy + ih * 0.18, iw * 0.025, \"#e0f2fe\", open * 0.65);\n      }\n      ctx.restore();\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width, height: rect.height * 0.08 }, \"#1f0a12\", a);\n      helpers.fillRect(ctx, { x: rect.x, y: rect.y, width: rect.width * 0.12, height: rect.height }, \"#260b15\", a);\n      helpers.fillRect(ctx, { x: rect.x + rect.width * 0.88, y: rect.y, width: rect.width * 0.12, height: rect.height }, \"#260b15\", a);\n      helpers.strokeRect(ctx, { x: ix, y: iy, width: iw, height: ih }, \"#4b1120\", 5);\n      const coverW = iw * 0.5 * (1 - open);\n      const fold = Math.sin(time * 0.7) * rect.width * 0.006;\n      helpers.fillRect(ctx, { x: ix, y: iy, width: coverW, height: ih }, \"#7f1d1d\", 0.98 * a);\n      helpers.fillRect(ctx, { x: ix + iw - coverW, y: iy, width: coverW, height: ih }, \"#7f1d1d\", 0.98 * a);\n      for (let k = 0; k < 8; k++) {\n        const leftX = ix + coverW * k / 8 + fold;\n        const rightX = ix + iw - coverW + coverW * k / 8 - fold;\n        if (coverW > 2) {\n          helpers.line(ctx, leftX, iy, leftX + coverW * 0.05, iy + ih, \"#450a0a\", 2, 0.45 * a);\n          helpers.line(ctx, rightX, iy, rightX - coverW * 0.05, iy + ih, \"#450a0a\", 2, 0.45 * a);\n        }\n      }\n      helpers.line(ctx, ix, iy + ih, ix + iw, iy + ih, \"#111827\", 8, 0.9);\n      return true;\n    }\n  },\n  drawEntity(context) {\n    return false;\n  }\n};\nexport default dreamCanvasExtension;\n"
+}

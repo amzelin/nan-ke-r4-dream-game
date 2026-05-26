@@ -1,0 +1,393 @@
+{
+  "id": "r4-flowcheck-rain-platform-paper-road-gpt55-retry3",
+  "title": "雨夜站台的纸带路",
+  "initialMessage": "细雨落在旧高架站台上。售票机空着，只剩吐票口泛着冷白光。",
+  "world": {
+    "width": 1280,
+    "height": 540,
+    "gravity": 1800,
+    "viewport": {
+      "width": 960,
+      "height": 540
+    }
+  },
+  "player": {
+    "entityId": "player",
+    "start": {
+      "x": 120,
+      "y": 380
+    },
+    "speed": 230,
+    "jumpVelocity": 650
+  },
+  "spaces": [
+    {
+      "id": "elevated-rain-platform",
+      "playerStart": {
+        "x": 120,
+        "y": 380
+      },
+      "backdrop": {
+        "visual": {
+          "sky": "#08111f",
+          "ground": "#1f2937",
+          "horizon": 0.72
+        }
+      },
+      "ground": {
+        "y": 448,
+        "height": 92,
+        "visual": {
+          "color": "#1f2937",
+          "highlight": "#94a3b8"
+        }
+      },
+      "entities": [
+        {
+          "id": "night-backdrop",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "oldStationBackdrop",
+            "alpha": 1
+          },
+          "layer": "background",
+          "parallax": 0
+        },
+        {
+          "id": "distant-rain-over-station",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 448
+          },
+          "visual": {
+            "type": "fineRainSheet",
+            "alpha": 0.72,
+            "density": 0.72,
+            "speed": 1.2,
+            "slant": 0.35,
+            "length": 24
+          },
+          "layer": "background",
+          "parallax": 0.82
+        },
+        {
+          "id": "black-water-under-rails",
+          "rect": {
+            "x": 0,
+            "y": 318,
+            "width": 1280,
+            "height": 130
+          },
+          "visual": {
+            "type": "blackWaterUnderRails",
+            "alpha": 1,
+            "glowAlpha": 0.35,
+            "density": 0.7
+          },
+          "layer": "far",
+          "parallax": 0.18
+        },
+        {
+          "id": "station-lamp-row",
+          "rect": {
+            "x": 70,
+            "y": 72,
+            "width": 980,
+            "height": 142
+          },
+          "visual": {
+            "type": "stationLampRow",
+            "alpha": 1,
+            "glowAlpha": 0.75,
+            "density": 1
+          },
+          "layer": "far",
+          "parallax": 0.72
+        },
+        {
+          "id": "old-roof-posts",
+          "rect": {
+            "x": 12,
+            "y": 42,
+            "width": 1180,
+            "height": 407
+          },
+          "visual": {
+            "type": "oldStationPosts",
+            "alpha": 1
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "ticket-machine",
+          "rect": {
+            "x": 92,
+            "y": 248,
+            "width": 96,
+            "height": 200
+          },
+          "visual": {
+            "type": "vendingMachineNoTickets",
+            "alpha": 1,
+            "glowAlpha": 0.15,
+            "openAmount": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "paper-road",
+          "rect": {
+            "x": 184,
+            "y": 426,
+            "width": 38,
+            "height": 13
+          },
+          "visual": {
+            "type": "paperRoadLetters",
+            "alpha": 0.08,
+            "glowAlpha": 0,
+            "density": 0.15,
+            "drillAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "waiting-bench",
+          "rect": {
+            "x": 585,
+            "y": 368,
+            "width": 178,
+            "height": 78
+          },
+          "visual": {
+            "type": "waitingBenchTurn",
+            "alpha": 1,
+            "glowAlpha": 0.05,
+            "turnAmount": 0
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "train-door-slit",
+          "rect": {
+            "x": 935,
+            "y": 214,
+            "width": 180,
+            "height": 234
+          },
+          "visual": {
+            "type": "trainDoorSlit",
+            "alpha": 1,
+            "glowAlpha": 0.18,
+            "openAmount": 0.06,
+            "drillAmount": 0
+          },
+          "body": {
+            "type": "solid",
+            "enabled": true
+          },
+          "layer": "world",
+          "parallax": 1
+        },
+        {
+          "id": "platform-edge-rain-streaks",
+          "rect": {
+            "x": 0,
+            "y": 438,
+            "width": 1280,
+            "height": 42
+          },
+          "visual": {
+            "type": "platformEdgeRainStreaks",
+            "alpha": 0.55,
+            "density": 0.75,
+            "speed": 1.2,
+            "slant": 0.35,
+            "length": 18
+          },
+          "layer": "foreground",
+          "parallax": 1.01
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "paper-from-ticket-machine",
+      "spaceId": "elevated-rain-platform",
+      "triggerId": "ticket-machine",
+      "duration": 2.1,
+      "startMessage": "售票机没有票声，只从吐票口慢慢挤出一条白纸。",
+      "doneMessage": "白色纸带贴住潮湿地面，向站台深处伸成一条窄路。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "ticket-machine",
+          "to": {
+            "glowAlpha": 0.55,
+            "openAmount": 1
+          },
+          "delay": 0,
+          "duration": 0.65
+        },
+        {
+          "type": "move",
+          "entityId": "paper-road",
+          "to": {
+            "x": 184,
+            "y": 426,
+            "width": 600,
+            "height": 13,
+            "rotation": 0
+          },
+          "delay": 0.12,
+          "duration": 1.7,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "paper-road",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.16,
+            "density": 0.35,
+            "drillAmount": 0
+          },
+          "delay": 0.12,
+          "duration": 1.7
+        },
+        {
+          "type": "setFlag",
+          "flag": "paper_issued",
+          "at": 0.2
+        },
+        {
+          "type": "message",
+          "message": "纸带很薄，却像认得路一样往前贴着雨水滑行。",
+          "at": 1.55
+        }
+      ]
+    },
+    {
+      "id": "letters-glow-and-bench-turns",
+      "spaceId": "elevated-rain-platform",
+      "triggerId": "paper-road",
+      "requiresBeatId": "paper-from-ticket-machine",
+      "duration": 2.2,
+      "startMessage": "你沿着纸带走，纸上的字被脚步唤亮。",
+      "doneMessage": "站台边的候车椅已经慢慢转向你，像在等你读完纸带。",
+      "changes": [
+        {
+          "type": "visual",
+          "entityId": "paper-road",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 0.9,
+            "density": 1,
+            "drillAmount": 0.08
+          },
+          "delay": 0,
+          "duration": 1.2
+        },
+        {
+          "type": "visual",
+          "entityId": "waiting-bench",
+          "to": {
+            "glowAlpha": 0.45,
+            "turnAmount": 1
+          },
+          "delay": 0.45,
+          "duration": 1.35
+        },
+        {
+          "type": "setFlag",
+          "flag": "letters_lit",
+          "at": 0.22
+        },
+        {
+          "type": "setFlag",
+          "flag": "bench_turning",
+          "at": 0.55
+        },
+        {
+          "type": "message",
+          "message": "黑水里有一个背后的影子跟着动，却总慢半拍。",
+          "at": 1.15
+        }
+      ]
+    },
+    {
+      "id": "paper-enters-narrow-train-door",
+      "spaceId": "elevated-rain-platform",
+      "triggerId": "train-door-slit",
+      "requiresBeatId": "letters-glow-and-bench-turns",
+      "duration": 2.4,
+      "startMessage": "纸带的尽头钻向那扇只开了一条缝的车门。",
+      "doneMessage": "门缝里没有车厢声，只有纸上的字在黑暗里继续发光。",
+      "changes": [
+        {
+          "type": "move",
+          "entityId": "paper-road",
+          "to": {
+            "x": 184,
+            "y": 426,
+            "width": 815,
+            "height": 13,
+            "rotation": 0
+          },
+          "delay": 0,
+          "duration": 1.05,
+          "ease": "outCubic"
+        },
+        {
+          "type": "visual",
+          "entityId": "paper-road",
+          "to": {
+            "alpha": 1,
+            "glowAlpha": 1,
+            "density": 1,
+            "drillAmount": 1
+          },
+          "delay": 0,
+          "duration": 1.25
+        },
+        {
+          "type": "visual",
+          "entityId": "train-door-slit",
+          "to": {
+            "glowAlpha": 0.75,
+            "openAmount": 0.34,
+            "drillAmount": 1
+          },
+          "delay": 0.55,
+          "duration": 1.35
+        },
+        {
+          "type": "setFlag",
+          "flag": "door_slit_open",
+          "at": 0.8
+        },
+        {
+          "type": "message",
+          "message": "纸带没有停下，它把自己折进门缝，像把路藏进一辆未到站的车。",
+          "at": 1.65
+        }
+      ]
+    }
+  ]
+}
