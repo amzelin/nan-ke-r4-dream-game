@@ -202,12 +202,27 @@ http://localhost:8788/play.html
 
 期望回到 `login.html`。
 
-## 7. 已知限制
+## 7. 当前状态与已知限制
 
-- `new.html` 只是输入占位，不写入 `dreams`。
-- `play.html` 只是播放占位，不运行 R4 runtime。
-- 当前 API 只读 `dreams`，不写入 dream bundle。
-- 真实生成与 `dream_jobs` 写入流程留到后续阶段。
+当前基线提交：
+
+```text
+2786bc8 feat: wire r4 web dream brief online flow
+```
+
+已具备：
+
+- `new.html` 可提交文本梦境，后端调用真实 GPT-5.5 DreamBrief，并写入 `dreams.raw_dream`、`normalized_dream`、`input_json`、`brief_json`。
+- `play.html` 可读取 `spec_json` / `extension_source`，并在前台启动 R4 canvas 播放。
+- `apps/r4-web/scripts/run-r4-online-flow.mjs` 是线上流程主入口，可把 `queued` dream 交给旧 R4 生成器并写回 bundle 字段。
+- `apps/r4-web/public/vendor/r4-runtime/` 是 build 时从 `experiments/pixel-dream-runtime-r4` 同步出的运行时镜像，不入库。
+
+仍未完成：
+
+- Cloudflare Pages Functions 内不直接运行 R4 生成器；真实 R4 生成仍由本地/后端 worker 命令执行。
+- 绘画输入尚未并入当前主链路。
+- 漂浮文字 / `insights_json` 生成尚未接入线上主链路。
+- 还没有 Cloudflare Queue / 外部常驻 worker；当前用命令行 worker 作为第一版生成执行器。
 
 ## 8. 官方依据
 

@@ -850,3 +850,20 @@ node apps/r4-web/scripts/run-r4-online-flow.mjs --limit 3 --execute
 - 未修改旧 R4 runtime 源文件。
 - 未修改已有 generated bundle。
 - 未修改 `generate-r4-bundle.mjs`、R4 prompt、validation、repair。
+
+## 2026-06-18 部署文档状态校正
+
+### 本轮目标
+
+防止部署窗口继续读取早期阶段的旧表述，误以为 `new.html`、`play.html` 和 DreamBrief 仍是占位或 mock。
+
+### 执行结果
+
+- 更新 `docs/R4_Cloudflare_Supabase联调部署步骤.md` 的当前状态与已知限制。
+- 更新 `docs/R4_Cloudflare_Supabase实施清单.md` 的当前并入基线。
+- 明确当前基线提交为 `2786bc8 feat: wire r4 web dream brief online flow`。
+
+### 边界保持
+
+- 只改文档。
+- 未改线上代码、R4 runtime、旧生成器、已有 bundle、角色形态系统、V2/V3。

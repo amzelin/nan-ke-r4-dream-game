@@ -214,25 +214,32 @@
 - 不把 Supabase service role key 放进前端。
 - 不做游客试玩、公开分享、梦境广场、评论、点赞、付费。
 
-## 9. DreamBrief 输入层当前增量
+## 9. 当前并入基线
 
-当前已先接入 DreamBrief-only 的最小写入闭环：
+当前基线提交：
 
-- `POST /api/dreams` 只负责文本输入 -> mock DreamBrief -> `dreams` 入库。
+```text
+2786bc8 feat: wire r4 web dream brief online flow
+```
+
+已完成：
+
+- `POST /api/dreams` 支持文本输入 -> 真实 GPT-5.5 DreamBrief -> `dreams` 入库。
 - 默认处理模式为 `expanded`。
 - 写入字段包括 `raw_dream`、`normalized_dream`、`input_type`、`input_json`、`brief_json`。
-- 新建 dream 的 `status` 暂定为 `queued`，表示已经进入后续生成队列，但完整 R4 生成尚未接入。
+- 新建 dream 的 `status` 为 `queued`。
+- `run-r4-online-flow.mjs` 可扫描 `queued` dream，复用旧 R4 生成器，写回 `spec_json` / `extension_source`，并创建 `dream_jobs` 的 `game` 记录。
+- `play.html` 可读取当前用户自己的 `spec_json` / `extension_source` 并启动 R4 canvas。
 
-这不是完整生成链路：
+仍未完成：
 
-- 不创建 `dream_jobs`。
-- 不调用真实 DreamBrief LLM。
-- 不调用 R4 bundle 生成。
-- 不调用漂浮文字解析。
-- 不写 `spec_json`、`extension_source`、`insights_json`。
+- 绘画输入尚未并入当前主链路。
+- 漂浮文字 / `insights_json` 生成尚未接入线上主链路。
+- Cloudflare Pages Functions 不直接运行 R4 生成器；第一版执行器是命令行 worker。
+- 还没有 Cloudflare Queue / 定时 worker / 常驻 worker。
 
 真实联调前置：
 
-- 当前 Supabase 项目需要执行 DreamBrief 字段扩展 migration。
-- Cloudflare / Wrangler 后端环境需要 server-only `SUPABASE_SERVICE_ROLE_KEY`。
+- 当前 Supabase 项目需要执行 `20260617000000_r4_cloudflare_supabase_auth.sql` 和 `20260617001000_r4_dream_brief_input.sql`。
+- Cloudflare / Wrangler 后端环境需要 server-only `SUPABASE_SERVICE_ROLE_KEY`、`R4_LLM_BASE_URL`、`R4_LLM_API_KEY`、`R4_LLM_MODEL`、`R4_LLM_API_MODE`。
 - 浏览器仍只使用 publishable key 进行 Auth 和 owner-only read。
