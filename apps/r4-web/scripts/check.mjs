@@ -19,6 +19,16 @@ const requiredFiles = [
   "public/src/new-dream.js",
   "public/src/play.js",
   "public/src/health.js",
+  "public/vendor/r4-runtime/backends/canvas/canvas-backend.js",
+  "public/vendor/r4-runtime/capabilities/visual-reactions.js",
+  "public/vendor/r4-runtime/runtime/input.js",
+  "public/vendor/r4-runtime/runtime/loop.js",
+  "public/vendor/r4-runtime/runtime/player-skin-host.js",
+  "public/vendor/r4-runtime/runtime/world.js",
+  "public/vendor/r4-runtime/schema/validate-r4.js",
+  "scripts/run-r4-generation-from-dream.mjs",
+  "scripts/run-r4-online-flow.mjs",
+  "scripts/sync-r4-runtime.mjs",
   "functions/api/config.js",
   "functions/api/health.js",
   "functions/api/me.js",
@@ -26,6 +36,9 @@ const requiredFiles = [
   "functions/api/dreams/[dreamId].js",
   "functions/_shared/http.js",
   "functions/_shared/supabase.js",
+  "functions/_shared/supabase-service.js",
+  "functions/_shared/dream-brief.js",
+  "functions/_shared/dream-brief-llm.js",
 ];
 
 for (const file of requiredFiles) {
@@ -55,6 +68,7 @@ const forbiddenBrowserPatterns = [
   /TEXT_API_KEY/iu,
   /OPENAI_API_KEY/iu,
   /DEEPSEEK_API_KEY/iu,
+  /R4_LLM_API_KEY/iu,
 ];
 
 for (const file of browserFiles) {
@@ -71,9 +85,13 @@ if (!dreamsApi.includes("user_id")) {
   throw new Error("Dream list API must query by user_id.");
 }
 
+if (!dreamsApi.includes("onRequestPost") || !dreamsApi.includes("brief_json") || !dreamsApi.includes("input_type")) {
+  throw new Error("Dream create API must support DreamBrief writes.");
+}
+
 const dreamDetailApi = readFileSync(join(root, "functions/api/dreams/[dreamId].js"), "utf8");
-if (!dreamDetailApi.includes("spec_json") || !dreamDetailApi.includes("extension_source") || !dreamDetailApi.includes("insights_json")) {
-  throw new Error("Dream detail API must expose the future R4 bundle fields.");
+if (!dreamDetailApi.includes("spec_json") || !dreamDetailApi.includes("extension_source") || !dreamDetailApi.includes("insights_json") || !dreamDetailApi.includes("brief_json") || !dreamDetailApi.includes("input_json")) {
+  throw new Error("Dream detail API must expose DreamBrief and future R4 bundle fields.");
 }
 
 const healthApi = readFileSync(join(root, "functions/api/health.js"), "utf8");

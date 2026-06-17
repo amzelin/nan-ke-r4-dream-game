@@ -1,0 +1,354 @@
+const MAX_TEXT_CHARS = 2400;
+const MIN_TEXT_CHARS = 4;
+
+const SCENE_KEYWORDS = [
+  ["学校", /学校|教室|操场|图书馆|宿舍/u],
+  ["水域", /水池|海|河|湖|雨|鱼|游泳|下水/u],
+  ["交通", /车站|公交|火车|机场|飞机|公路|地铁/u],
+  ["商业空间", /便利店|商场|饭店|食堂|照相馆|理发店/u],
+  ["荒野", /森林|荒野|峡谷|山|墓园|沙漠/u],
+  ["房间", /房间|卧室|走廊|门|窗|镜子/u],
+];
+
+const MOOD_KEYWORDS = [
+  ["紧张", /追|逃|丧尸|怪物|坠落|来不及|危险|害怕/u],
+  ["惊奇", /巨大|宇宙|星球|发光|变成|突然|不可能/u],
+  ["迷失", /找不到|迷路|不知道|回不去|远处|荒野/u],
+  ["温柔", /朋友|家|月亮|雨声|灯光|安静/u],
+  ["滑稽", /奇怪|荒唐|笑|离谱/u],
+];
+
+const SYMBOL_KEYWORDS = [
+  ["门", /门|入口|出口/u],
+  ["窗", /窗|玻璃/u],
+  ["水", /水|海|河|湖|雨|水池/u],
+  ["镜子", /镜子|倒影/u],
+  ["照片", /照片|相片|照相馆|相机/u],
+  ["星球", /星球|土星|月亮|太阳|宇宙/u],
+  ["动物", /鱼|猫|狗|鸟/u],
+  ["武器", /锤|剑|刀|枪/u],
+];
+
+export function normalizeBriefMode(value) {
+  return value === "faithful" ? "faithful" : "expanded";
+}
+
+export function normalizeDreamText(value) {
+  return String(value || "")
+    .replace(/\r\n?/gu, "\n")
+    .replace(/[ \t]+/gu, " ")
+    .replace(/\n{3,}/gu, "\n\n")
+    .trim();
+}
+
+export function validateTextDream(text) {
+  const length = countChars(text);
+  if (length < MIN_TEXT_CHARS) {
+    return `梦境内容至少需要 ${MIN_TEXT_CHARS} 个字。`;
+  }
+
+  if (length > MAX_TEXT_CHARS) {
+    return `梦境内容不能超过 ${MAX_TEXT_CHARS} 个字。`;
+  }
+
+  return "";
+}
+
+export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded" }) {
+  const rawText = normalizeDreamText(text);
+  const normalizedMode = normalizeBriefMode(mode);
+  const visualAnchors = extractAnchors(rawText);
+  const moods = extractKeywordTags(rawText, MOOD_KEYWORDS);
+  const scenes = extractKeywordTags(rawText, SCENE_KEYWORDS);
+  const symbols = extractKeywordTags(rawText, SYMBOL_KEYWORDS);
+  const generatedAt = new Date().toISOString();
+  const normalizedDream = buildNormalizedDream(rawText, normalizedMode, visualAnchors);
+
+  return {
+    schemaVersion: "r4-dream-brief-v2",
+    inputType,
+    rawInput: {
+      text: rawText,
+      drawing: null,
+      mode: normalizedMode,
+    },
+    normalizedDream,
+    reading: {
+      summary: buildSummary(visualAnchors, moods),
+      interpretationText: buildInterpretation(rawText, visualAnchors, moods, symbols),
+      emotionalTone: moods,
+      symbols: symbols.slice(0, 5).map((name) => ({
+        name,
+        possibleMeaning: "这是梦里被反复看见或推动变化的核心意象，后续解析模型会给出更细的个人化解释。",
+        sourceAnchor: findSourceAnchor(rawText, name),
+      })),
+    },
+    tags: {
+      mood: moods,
+      scene: scenes,
+      symbols,
+      themes: buildThemeTags(rawText),
+    },
+    generationHints: {
+      visualAnchors,
+      interactionSeeds: visualAnchors.slice(0, 4),
+      capabilityHints: buildCapabilityHints(rawText),
+      doNotInvent: [
+        "不要添加与原梦无关的任务目标。",
+        "不要把梦境解析文字直接写进游戏生成文本。",
+      ],
+    },
+    confidence: {
+      overall: 0.55,
+      inputClarity: rawText.length > 80 ? 0.65 : 0.48,
+      generationReadiness: normalizedMode === "expanded" ? 0.58 : 0.52,
+    },
+    provenance: {
+      mode: "mock",
+      model: "mock-dream-brief-v2",
+      generatedAt,
+    },
+  };
+}
+
+export function normalizeDreamBriefResult(candidate, { text, inputType = "text", mode = "expanded", provenance = {} }) {
+  const rawText = normalizeDreamText(text);
+  const normalizedMode = normalizeBriefMode(mode);
+  const source = candidate && typeof candidate === "object" ? candidate : {};
+  const normalizedDream = normalizeDreamText(source.normalizedDream) || buildNormalizedDream(rawText, normalizedMode, extractAnchors(rawText));
+  const reading = source.reading && typeof source.reading === "object" ? source.reading : {};
+  const tags = source.tags && typeof source.tags === "object" ? source.tags : {};
+  const hints = source.generationHints && typeof source.generationHints === "object" ? source.generationHints : {};
+  const confidence = source.confidence && typeof source.confidence === "object" ? source.confidence : {};
+  const generatedAt = provenance.generatedAt || new Date().toISOString();
+
+  return {
+    schemaVersion: "r4-dream-brief-v2",
+    inputType,
+    rawInput: {
+      text: rawText,
+      drawing: null,
+      mode: normalizedMode,
+    },
+    normalizedDream,
+    reading: {
+      summary: normalizeDreamText(reading.summary) || buildSummary(extractAnchors(rawText), []),
+      interpretationText: normalizeDreamText(reading.interpretationText) || "这段解析由 DreamBrief 输入层生成，后续游戏内漂浮文字会基于游戏锚点另行生成。",
+      emotionalTone: stringArray(reading.emotionalTone).slice(0, 8),
+      symbols: symbolArray(reading.symbols).slice(0, 8),
+    },
+    tags: {
+      mood: stringArray(tags.mood).slice(0, 8),
+      scene: stringArray(tags.scene).slice(0, 8),
+      symbols: stringArray(tags.symbols).slice(0, 8),
+      themes: stringArray(tags.themes).slice(0, 8),
+    },
+    generationHints: {
+      visualAnchors: stringArray(hints.visualAnchors).slice(0, 10),
+      interactionSeeds: stringArray(hints.interactionSeeds).slice(0, 8),
+      capabilityHints: capabilityHintArray(hints.capabilityHints).slice(0, 8),
+      doNotInvent: stringArray(hints.doNotInvent).slice(0, 8),
+    },
+    confidence: {
+      overall: clampNumber(confidence.overall, 0, 1, 0.6),
+      inputClarity: clampNumber(confidence.inputClarity, 0, 1, 0.6),
+      generationReadiness: clampNumber(confidence.generationReadiness, 0, 1, 0.6),
+    },
+    provenance: {
+      mode: provenance.mode || "llm",
+      model: provenance.model || "gpt-5.5",
+      provider: provenance.provider || "r4-llm",
+      transport: provenance.transport || "responses",
+      generatedAt,
+      durationMs: Number.isFinite(provenance.durationMs) ? provenance.durationMs : undefined,
+    },
+  };
+}
+
+export function buildDreamTitle(brief) {
+  const anchor = brief.generationHints.visualAnchors[0] || brief.tags.scene[0] || brief.tags.symbols[0] || "";
+  if (!anchor) {
+    return "未命名梦境";
+  }
+
+  const cleaned = anchor
+    .replace(/^我(梦到|梦见|看到|发现)?/u, "")
+    .replace(/[。！？.!?，,、：:；;]+$/u, "")
+    .trim();
+
+  return truncate(cleaned || anchor, 28);
+}
+
+function buildNormalizedDream(rawText, mode, anchors) {
+  const source = ensureSentence(rawText);
+  if (mode !== "expanded") {
+    return source;
+  }
+
+  if (countChars(source) >= 260) {
+    return source;
+  }
+
+  const anchorText = anchors.length ? `我能分辨出最醒目的东西是${anchors.slice(0, 3).join("、")}。` : "";
+  const consequence =
+    "这个画面没有马上结束，周围的空间因为这些东西变得更清楚，我开始顺着最异常的方向靠近，想知道它接下来会把我带到哪里。";
+
+  return `${source}${anchorText}${consequence}`;
+}
+
+function buildSummary(anchors, moods) {
+  const focus = anchors.slice(0, 2).join("、") || "一个强烈的梦中画面";
+  const tone = moods.length ? `，情绪接近${moods.slice(0, 2).join("、")}` : "";
+  return `这个梦围绕${focus}展开${tone}。`;
+}
+
+function buildInterpretation(rawText, anchors, moods, symbols) {
+  const focus = anchors.slice(0, 3).join("、") || "梦中的核心物件和空间";
+  const tone = moods.length ? moods.join("、") : "不稳定";
+  const symbolText = symbols.length ? `其中 ${symbols.slice(0, 3).join("、")} 可以作为后续解析的主要符号。` : "";
+  return `这版是输入层的临时解析：梦里最需要保留的是${focus}，它们共同形成一种${tone}的行动压力。${symbolText}`;
+}
+
+function buildCapabilityHints(rawText) {
+  const hints = [];
+
+  if (/变成|变为|成为|我是一|我变/u.test(rawText)) {
+    hints.push({
+      capability: "bodyTransformation",
+      sourceAnchor: findSourceAnchor(rawText, "变"),
+      reason: "原梦出现自我形态变化，需要后续生成器优先保留。",
+    });
+  }
+
+  if (/水池|海|河|湖|下水|鱼|游泳/u.test(rawText)) {
+    hints.push({
+      capability: "materialMotion",
+      sourceAnchor: findSourceAnchor(rawText, "水"),
+      reason: "原梦含水域或游动材料，适合产生水面、浮沉或流动反馈。",
+    });
+  }
+
+  if (/门|窗|镜子|照片|屏幕|车窗/u.test(rawText)) {
+    hints.push({
+      capability: "boundedViewReveal",
+      sourceAnchor: findSourceAnchor(rawText, "窗"),
+      reason: "原梦含边界媒介，适合通过门窗、镜面或图像展示远近空间变化。",
+    });
+  }
+
+  return hints;
+}
+
+function buildThemeTags(rawText) {
+  const tags = [];
+  if (/找不到|回不去|远|离我越来越远/u.test(rawText)) {
+    tags.push("距离变化");
+  }
+  if (/追|丧尸|怪物|逼近/u.test(rawText)) {
+    tags.push("逼近压力");
+  }
+  if (/变成|突然|不可能|巨大/u.test(rawText)) {
+    tags.push("不可能变化");
+  }
+  if (/钥匙|票|锤|伞|照片|书|门/u.test(rawText)) {
+    tags.push("物件驱动");
+  }
+  return tags.length ? tags : ["梦境片段"];
+}
+
+function extractAnchors(rawText) {
+  const chunks = rawText
+    .split(/[。！？!?；;\n，,]/u)
+    .map((item) => item.trim())
+    .filter((item) => item && countChars(item) >= 2 && !isWeakAnchor(item))
+    .map((item) => truncate(item, 24));
+
+  return unique(chunks).slice(0, 6);
+}
+
+function isWeakAnchor(value) {
+  return /^(我)?(睁开眼睛|醒来|刚醒来)$/u.test(String(value || "").trim());
+}
+
+function extractKeywordTags(text, entries) {
+  return entries.filter(([, pattern]) => pattern.test(text)).map(([tag]) => tag);
+}
+
+function findSourceAnchor(rawText, keyword) {
+  const match = rawText.match(new RegExp(`[^。！？!?；;，,\\n]{0,12}${escapeRegExp(keyword)}[^。！？!?；;，,\\n]{0,12}`, "u"));
+  return match ? match[0].trim() : truncate(rawText, 24);
+}
+
+function ensureSentence(text) {
+  if (/[。！？.!?]$/u.test(text)) {
+    return text;
+  }
+  return `${text}。`;
+}
+
+function truncate(text, maxChars) {
+  const chars = Array.from(String(text || "").trim());
+  if (chars.length <= maxChars) {
+    return chars.join("");
+  }
+  return `${chars.slice(0, maxChars - 1).join("")}…`;
+}
+
+function countChars(text) {
+  return Array.from(String(text || "")).length;
+}
+
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function stringArray(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return unique(value.map((item) => normalizeDreamText(item)).filter(Boolean));
+}
+
+function symbolArray(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      name: normalizeDreamText(item.name),
+      possibleMeaning: normalizeDreamText(item.possibleMeaning),
+      sourceAnchor: normalizeDreamText(item.sourceAnchor),
+    }))
+    .filter((item) => item.name);
+}
+
+function capabilityHintArray(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      capability: normalizeDreamText(item.capability),
+      sourceAnchor: normalizeDreamText(item.sourceAnchor),
+      reason: normalizeDreamText(item.reason),
+    }))
+    .filter((item) => item.capability);
+}
+
+function clampNumber(value, min, max, fallback) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) {
+    return fallback;
+  }
+
+  return Math.min(max, Math.max(min, number));
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+}

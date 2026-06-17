@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>记录梦境 - 南柯 R4</title>
+    <title>记录梦境 - Nan Ke R4</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -18,16 +18,38 @@
     <main class="page narrow">
       <section class="page-header">
         <div>
-          <p class="eyebrow">New Dream</p>
-          <h1>记录一个梦</h1>
+          <p class="eyebrow">DreamBrief</p>
+          <h1>写下一个梦</h1>
         </div>
       </section>
 
       <section class="panel">
-        <label for="dream-text">梦境文本</label>
-        <textarea id="dream-text" rows="10" placeholder="先把梦写在这里。生成接口会在下一阶段接入。"></textarea>
-        <button id="submit-placeholder" type="button">生成入口占位</button>
-        <p id="status" class="status">当前页面只做登录后输入占位，不会调用生成接口，也不会写入 dreams。</p>
+        <form id="dream-form" class="form">
+          <label for="dream-text">梦境文本</label>
+          <textarea
+            id="dream-text"
+            name="dream-text"
+            rows="10"
+            maxlength="2400"
+            placeholder="把你梦里的场景、人物、变化、物件写在这里。当前第一版默认走扩充模式。"
+            required
+          ></textarea>
+
+          <div class="mode-row">
+            <div>
+              <p class="field-label">处理模式</p>
+              <p class="muted">当前默认扩充，后续会再接忠实模式与绘画输入。</p>
+            </div>
+            <span class="tag">expanded</span>
+          </div>
+
+          <div class="inline-row">
+            <button type="submit">生成 DreamBrief</button>
+            <a class="ghost-link" href="./dreams.html">返回列表</a>
+          </div>
+        </form>
+
+        <p id="status" class="status" role="status"></p>
       </section>
     </main>
 

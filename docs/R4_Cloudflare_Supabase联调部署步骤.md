@@ -101,7 +101,7 @@ Build output directory: public
 Functions directory: functions
 ```
 
-Pages 环境变量只配置公开值：
+Pages 公开环境变量：
 
 ```text
 SUPABASE_URL=<your Supabase project URL>
@@ -111,17 +111,17 @@ API_BASE_URL=
 
 `API_BASE_URL` 可留空，表示前端请求同源 `/api`。
 
-不要配置或暴露：
+Pages / Functions 后端 secret：
 
 ```text
 SUPABASE_SERVICE_ROLE_KEY
-RIGHTCODE_API_KEY
-TEXT_API_KEY
-OPENAI_API_KEY
-DEEPSEEK_API_KEY
+R4_LLM_BASE_URL=https://right.codes/codex/v1
+R4_LLM_API_KEY
+R4_LLM_MODEL=gpt-5.5
+R4_LLM_API_MODE=responses
 ```
 
-这些不是本阶段需要的变量。
+这些只能作为 Cloudflare encrypted variables / secrets 或本地 `.dev.vars` 使用，不能进入浏览器代码，不能由 `/api/config` 返回。
 
 ## 5. 本地 Wrangler 联调
 
@@ -132,10 +132,20 @@ cd "E:\ai programs\Nan Ke-r4-cloudflare-supabase\apps\r4-web"
 $env:SUPABASE_URL="https://<project-ref>.supabase.co"
 $env:SUPABASE_PUBLISHABLE_KEY="<publishable-key>"
 $env:API_BASE_URL=""
-npm exec --yes wrangler@latest -- pages dev public --functions functions --compatibility-date=2026-06-17 --binding SUPABASE_URL=$env:SUPABASE_URL --binding SUPABASE_PUBLISHABLE_KEY=$env:SUPABASE_PUBLISHABLE_KEY --binding API_BASE_URL=$env:API_BASE_URL
+npm exec --yes wrangler@latest -- pages dev public --compatibility-date=2026-06-17 --binding SUPABASE_URL=$env:SUPABASE_URL --binding SUPABASE_PUBLISHABLE_KEY=$env:SUPABASE_PUBLISHABLE_KEY --binding API_BASE_URL=$env:API_BASE_URL
 ```
 
 也可以使用未提交的本地变量文件。请确保 `.dev.vars`、`.env`、`.env.local` 不进入 git。
+
+当前本地联调更推荐 `.dev.vars`，因为 `POST /api/dreams` 还需要 server-only：
+
+```text
+SUPABASE_SERVICE_ROLE_KEY=
+R4_LLM_BASE_URL=https://right.codes/codex/v1
+R4_LLM_API_KEY=
+R4_LLM_MODEL=gpt-5.5
+R4_LLM_API_MODE=responses
+```
 
 ## 6. 联调检查顺序
 

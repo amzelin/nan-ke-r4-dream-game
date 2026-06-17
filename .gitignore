@@ -25,6 +25,9 @@ storage/local/**
 # R4 local LLM draft outputs. Promote selected drafts explicitly with git add -f.
 experiments/pixel-dream-runtime-r4/generated/r4-dream-script-*/
 
+# R4 Web mirrors runtime files here during build; source of truth stays in experiments/pixel-dream-runtime-r4.
+apps/r4-web/public/vendor/r4-runtime/
+
 # Local reference binaries are not needed in source control and may exceed GitHub limits.
 reference/**/*.zip
 即梦参考文件/**/*.docx

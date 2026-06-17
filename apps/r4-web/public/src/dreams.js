@@ -31,6 +31,7 @@ function renderDreams(items) {
 function renderDreamRow(item) {
   const title = escapeHtml(item.title || "未命名梦境");
   const status = escapeHtml(item.status || "unknown");
+  const inputType = escapeHtml(item.input_type || "text");
   const createdAt = item.created_at ? new Date(item.created_at).toLocaleString("zh-CN") : "";
   const href = `./play.html?dreamId=${encodeURIComponent(item.id)}`;
   return `
@@ -38,6 +39,7 @@ function renderDreamRow(item) {
       <strong>${title}</strong>
       <span class="row-meta">
         <span class="tag">${status}</span>
+        <span class="tag">${inputType}</span>
         <span>${escapeHtml(createdAt)}</span>
       </span>
     </a>

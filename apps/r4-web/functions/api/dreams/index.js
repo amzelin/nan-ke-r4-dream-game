@@ -1,9 +1,18 @@
 import { errorJson, json } from "../../_shared/http.js";
 import { requireUser, supabaseRestGet } from "../../_shared/supabase.js";
+import {
+  buildDreamTitle,
+  normalizeBriefMode,
+  normalizeDreamText,
+  validateTextDream,
+} from "../../_shared/dream-brief.js";
+import { generateDreamBriefWithLlm, getDreamBriefLlmConfig } from "../../_shared/dream-brief-llm.js";
+import { getSupabaseServiceConfig, supabaseRestPost } from "../../_shared/supabase-service.js";
 
 const DREAM_LIST_SELECT = [
   "id",
   "title",
+  "input_type",
   "status",
   "visibility",
   "error_message",
@@ -30,5 +39,93 @@ export async function onRequestGet({ request, env }) {
     return json({ items });
   } catch (error) {
     return errorJson(502, error.message || "Failed to query dreams.");
+  }
+}
+
+export async function onRequestPost({ request, env }) {
+  const result = await requireUser(request, env);
+  if (result.response) {
+    return result.response;
+  }
+
+  const serviceConfig = getSupabaseServiceConfig(env);
+  if (!serviceConfig) {
+    return errorJson(500, "Supabase service environment is not configured.");
+  }
+
+  let llmConfig;
+  try {
+    llmConfig = getDreamBriefLlmConfig(env);
+  } catch (error) {
+    return errorJson(500, error.message || "DreamBrief LLM environment is invalid.");
+  }
+
+  if (!llmConfig) {
+    return errorJson(500, "DreamBrief LLM environment is not configured.");
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson(400, "Request body must be JSON.");
+  }
+
+  const inputType = String(body?.inputType || "text").trim();
+  if (inputType !== "text") {
+    return errorJson(400, "Only text input is supported in this phase.");
+  }
+
+  const mode = normalizeBriefMode(body?.mode);
+  const text = normalizeDreamText(body?.text);
+  const validationError = validateTextDream(text);
+  if (validationError) {
+    return errorJson(400, validationError);
+  }
+
+  let brief;
+  try {
+    brief = await generateDreamBriefWithLlm({
+      config: llmConfig,
+      inputType,
+      mode,
+      text,
+    });
+  } catch (error) {
+    return errorJson(502, error.message || "DreamBrief LLM request failed.");
+  }
+
+  const submittedAt = new Date().toISOString();
+  const inputJson = {
+    schemaVersion: "r4-dream-input-v1",
+    type: "text",
+    mode,
+    text,
+    briefProvider: {
+      mode: brief.provenance.mode,
+      model: brief.provenance.model,
+      transport: brief.provenance.transport,
+    },
+    submittedAt,
+  };
+
+  const payload = {
+    user_id: result.user.id,
+    title: buildDreamTitle(brief),
+    raw_dream: text,
+    normalized_dream: brief.normalizedDream,
+    status: "queued",
+    visibility: "private",
+    input_type: inputType,
+    input_json: inputJson,
+    brief_json: brief,
+  };
+
+  try {
+    const rows = await supabaseRestPost(serviceConfig, "dreams", payload);
+    const dream = Array.isArray(rows) ? rows[0] : rows;
+    return json({ dream }, { status: 201 });
+  } catch (error) {
+    return errorJson(502, error.message || "Failed to create dream.");
   }
 }

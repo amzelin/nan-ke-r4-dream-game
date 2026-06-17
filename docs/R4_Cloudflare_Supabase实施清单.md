@@ -213,3 +213,26 @@
 - 不把 RightCode / LLM key 放进前端。
 - 不把 Supabase service role key 放进前端。
 - 不做游客试玩、公开分享、梦境广场、评论、点赞、付费。
+
+## 9. DreamBrief 输入层当前增量
+
+当前已先接入 DreamBrief-only 的最小写入闭环：
+
+- `POST /api/dreams` 只负责文本输入 -> mock DreamBrief -> `dreams` 入库。
+- 默认处理模式为 `expanded`。
+- 写入字段包括 `raw_dream`、`normalized_dream`、`input_type`、`input_json`、`brief_json`。
+- 新建 dream 的 `status` 暂定为 `queued`，表示已经进入后续生成队列，但完整 R4 生成尚未接入。
+
+这不是完整生成链路：
+
+- 不创建 `dream_jobs`。
+- 不调用真实 DreamBrief LLM。
+- 不调用 R4 bundle 生成。
+- 不调用漂浮文字解析。
+- 不写 `spec_json`、`extension_source`、`insights_json`。
+
+真实联调前置：
+
+- 当前 Supabase 项目需要执行 DreamBrief 字段扩展 migration。
+- Cloudflare / Wrangler 后端环境需要 server-only `SUPABASE_SERVICE_ROLE_KEY`。
+- 浏览器仍只使用 publishable key 进行 Auth 和 owner-only read。

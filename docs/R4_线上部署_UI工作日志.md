@@ -490,3 +490,363 @@
 ### 当前判断
 
 账号名 + 密码闭环已从技术验证进入可作为第一版基础的状态。当前适合进入保存 / 提交前 checkpoint，由主窗口决定是否保存或提交。
+
+## 2026-06-17 DreamBrief 输入层第 1-2 步
+
+### 本轮目标
+
+在账号名 + 密码闭环基础上，先接入 DreamBrief 输入层的最小闭环：用户提交文本，系统默认按 `expanded` 模式生成 mock DreamBrief，并保存到当前用户自己的 `dreams` 记录中。
+
+### 改动范围
+
+- 新增 `docs/R4_DreamBrief输入层接入推进计划.md`，记录 DreamBrief v2 的定位、数据契约、阶段边界和验收。
+- 新增 Supabase migration：`20260617001000_r4_dream_brief_input.sql`，为 `dreams` 添加 `input_type`、`input_json`、`brief_json`。
+- 新增 server-only Supabase service helper，供 Pages Functions 写入 `dreams`。
+- 新增 mock DreamBrief helper，先产出 `normalizedDream`、`reading`、`tags`、`generationHints` 等字段。
+- `POST /api/dreams` 现在支持文本输入保存，当前只支持 `inputType = text`。
+- `new.html` / `new-dream.js` 从占位页变成文本提交页。
+- `play.html` / `play.js` 显示原始文本、整理后梦境、解读、标签、DreamBrief JSON 和未来 R4 bundle 状态。
+
+### 边界保持
+
+- 未实现绘画输入。
+- 未接真实文本 LLM。
+- 未接 RightCode / OpenAI / DeepSeek / 其他 provider。
+- 未接 R4 游戏生成。
+- 未接游戏内漂浮文字生成。
+- 未修改 R4 runtime、角色形态系统、V2/V3、R4 prompt、生成脚本、generated 样本。
+- `SUPABASE_SERVICE_ROLE_KEY` 只由 Functions 读取，不进入浏览器代码，也不由 `/api/config` 返回。
+
+### 后续真实联调前置
+
+- 需要在同一个 Supabase 项目执行新增 migration。
+- 需要在 Cloudflare / Wrangler 后端环境配置 server-only `SUPABASE_SERVICE_ROLE_KEY`。
+- 没有 service role 时，静态检查可以通过，但 `POST /api/dreams` 会安全失败并返回后端配置缺失。
+
+## 2026-06-17 DreamBrief 输入层真实联调
+
+### 本轮目标
+
+在用户完成 Supabase migration 和本地 `.dev.vars` service role 配置后，验证 DreamBrief 输入层是否能在真实 Supabase + 本地 Cloudflare Pages Functions 中跑通。
+
+### 联调结果
+
+- 直接导入 Pages Function 测试通过：真实 Supabase Auth 创建测试账号，`POST /api/dreams` 返回 `201`，详情接口返回 `200`。
+- 本地 Wrangler 新端口 `8791` 测试通过：`POST /api/dreams` 返回 `201`，`GET /api/dreams` 返回 `200`，`GET /api/dreams/:dreamId` 返回 `200`。
+- 返回的 dream 包含 `input_type = text`、`input_json`、`brief_json`、`normalized_dream`。
+- `brief_json.schemaVersion = r4-dream-brief-v2`，且包含 `reading` 与标签字段。
+- 中文 UTF-8 正常。一次 PowerShell 管道测试曾把中文转成问号，换用不破坏编码的调用方式后，标题和原文均正常。
+
+### 发现并修正的问题
+
+- `npm run dev` 使用的 `--functions functions` 参数在当前 `wrangler@latest` 中已不可用。
+- 已将 `apps/r4-web/package.json` 的 dev 脚本改为新版 Wrangler 可用形式：`pages dev public --compatibility-date=2026-06-17`。
+- Wrangler 会自动识别当前包内的 `functions/` 目录。
+
+### 验证命令
+
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build`
+- `Get-ChildItem -Path "apps/r4-web" -Recurse -Filter *.js | Where-Object { $_.FullName -notlike "*\\.wrangler\\*" } | ForEach-Object { node --check $_.FullName }`
+- 前端目录 forbidden key 扫描无命中。
+- `git diff --check` 通过。
+
+### 边界保持
+
+- 未接真实文本 LLM。
+- 未接绘画输入。
+- 未接 R4 游戏生成。
+- 未接游戏内漂浮文字生成。
+- 未修改 R4 runtime、角色形态系统、V2/V3、R4 prompt、生成脚本、generated 样本。
+- 未打印或提交真实 secret。
+
+## 2026-06-18 DreamBrief GPT-5.5 主路径接入
+
+### 本轮目标
+
+将 DreamBrief 输入层从 mock 主路径切换为真实 GPT-5.5 主路径，同时保持 R4 游戏生成、游戏引擎、角色形态系统完全不动。
+
+### 架构决策
+
+- 统一使用一条 R4 LLM 配置：`R4_LLM_BASE_URL`、`R4_LLM_API_KEY`、`R4_LLM_MODEL`、`R4_LLM_API_MODE`。
+- 当前稳定路径以 `https://right.codes/codex/v1` 为准，不使用旧 `codex-pro/v1`。
+- 默认模型统一为 `gpt-5.5`。
+- 默认传输为 `responses`。
+- `POST /api/dreams` 缺少 `R4_LLM_BASE_URL` 或 `R4_LLM_API_KEY` 时明确失败，不静默 fallback 到 mock。
+- mock DreamBrief 只保留为开发诊断能力，不作为产品主路径。
+
+### 改动内容
+
+- 新增 `apps/r4-web/functions/_shared/dream-brief-llm.js`：server-only GPT-5.5 DreamBrief 调用、responses/chat 传输、JSON 提取。
+- 扩展 `dream-brief.js`：增加 DreamBrief v2 规范化函数，把模型输出收敛为稳定结构后再入库。
+- 修改 `POST /api/dreams`：从 mock 改为真实 GPT-5.5 DreamBrief，再写入 Supabase。
+- 更新 `apps/r4-web/.env.example`、`README.md`、联调部署步骤和 DreamBrief 接入计划。
+- 更新静态检查：浏览器代码禁止出现 `R4_LLM_API_KEY`。
+- 本地 `.dev.vars` 已从旧主仓库 `.env` 复用 RightCode key，并映射为 `R4_LLM_*`；该文件已被 git ignore，不提交。
+
+### 验证结果
+
+- 真实 DreamBrief LLM 直接调用通过：`codex/v1 + gpt-5.5 + responses` 返回 `r4-dream-brief-v2`，耗时约 29 秒，`normalizedDream` 约 338 字。
+- 真实完整后端链路通过：Supabase Auth 测试账号、`POST /api/dreams`、GPT-5.5 DreamBrief、Supabase 入库、详情读取均成功。
+- 本地 Wrangler 新端口 `8792` 启动成功，日志确认 `R4_LLM_*` 作为 hidden env 读取。
+
+### 边界保持
+
+- 未接绘画输入。
+- 未接 R4 游戏生成。
+- 未接游戏内漂浮文字生成。
+- 未写 `spec_json`、`extension_source`、`insights_json`。
+- 未修改 R4 runtime、游戏引擎、角色形态系统、V2/V3、R4 prompt、生成脚本、generated 样本。
+- 未打印或提交真实 key。
+
+## 2026-06-18 DreamBrief GPT-5.5 输入质量调试
+
+### 本轮目标
+
+只测试真实 GPT-5.5 DreamBrief 输入层质量，不使用 mock，不进入 R4 游戏生成，不新增展示页。
+
+### 测试样本
+
+| 样本 | 原文字数 | DreamBrief 字数 | 耗时 | 判断 |
+| --- | ---: | ---: | ---: | --- |
+| `short-thor-zombies` | 31 | 357 | 25986ms | 短梦扩展有效，锤子、18 个丧尸、包围压力清楚；未乱加主角变形。 |
+| `saturn-bus-wilderness` | 138 | 420 | 32407ms | 公路、公交、荒野三段自然，远景土星和距离变化清楚。 |
+| `pool-fish-schoolyard` | 95 | 305 | 26638ms | 水池环境和变鱼能力判断正确，水下视角清楚。 |
+| `photo-studio-station` | 84 | 339 | 31631ms | 照片作为边界/入口处理准确，站台灯光变化可生成性强。 |
+| `library-high-door-stairs` | 85 | 335 | 29412ms | 高处小门和发光书台阶关系清楚，符合“先有台阶再够到目标”。 |
+| `forest-canyon-cemetery` | 90 | 325 | 29239ms | 非城市题材成立，树根桥、墓园、电影票、红地毯过渡自然。 |
+
+平均耗时约 29.2 秒，平均 DreamBrief 字数约 347 字。
+
+### 质量观察
+
+- `expanded` 模式已经能把短梦扩展成适合后续 R4 的可视化文本，而不是只做心理描写。
+- 大多数输出都保持一段自然梦境描述，没有变成关卡清单。
+- `generationHints` 能识别核心能力：如水池变鱼、照片边界进入、书本变台阶、远景窗口揭示。
+- 没有把所有梦都诱导成主角变形；只有水池鱼样本给出 `bodyTransformation`。
+- 非城市题材可用，森林/峡谷/墓园没有被拉回便利店、学校、医院模板。
+
+### 注意点
+
+- `doNotInvent` 目前经常列出“不要添加钥匙、门、传送门、右侧出口”等保护项，短期有利于防模板化；后续如果发现生成器被过度限制，再调整。
+- 命令行测试必须避免 PowerShell 管道破坏中文；真实产品页面不会经过该路径。
+
+## 2026-06-18 DreamBrief 到 R4 生成桥接 dry-run
+
+### 本轮目标
+
+在不修改旧 R4 生成器、不触碰游戏引擎的前提下，新增一层本地桥接脚本，把 Supabase 中的 `normalized_dream` 作为旧 `generate-r4-bundle.mjs --dream` 的输入来源。
+
+### 架构原则
+
+- 旧 R4 生成器仍只吃一段梦境文本。
+- DreamBrief 的 `normalizedDream` / `normalized_dream` 是旧扩写文本的兼容替代物。
+- `reading` 是给用户看的解析，不喂给 R4 游戏生成。
+- `tags` 和 `generationHints` 暂不喂给旧生成器，避免改变旧 prompt 行为或让生成变保守。
+- Cloudflare Pages Functions 不直接运行 R4 生成器；生成器仍在本地 Node / 后续 worker 环境运行。
+
+### 新增脚本
+
+`apps/r4-web/scripts/run-r4-generation-from-dream.mjs`
+
+默认 dry-run：
+
+```powershell
+node apps/r4-web/scripts/run-r4-generation-from-dream.mjs --dream-id <dream-id>
+```
+
+显式执行：
+
+```powershell
+node apps/r4-web/scripts/run-r4-generation-from-dream.mjs --dream-id <dream-id> --slug <slug> --execute
+```
+
+执行时会：
+
+1. 读取 Supabase `dreams`。
+2. 校验 `brief_json.schemaVersion = r4-dream-brief-v2`。
+3. 拒绝覆盖已有 `spec_json` / `extension_source` 的 dream。
+4. 调用旧 `experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs`。
+5. 读取生成后的 `spec.json` 和 `extension.js`。
+6. 写回 `dreams.spec_json`、`dreams.extension_source`，并更新状态。
+7. 创建并更新 `dream_jobs` 的 `game` 阶段记录。
+
+### 验证
+
+使用真实 Supabase dream：
+
+```text
+edfec588-6244-4d63-9229-9cf94a8ebc1b
+```
+
+dry-run 成功：
+
+- `status = queued`
+- `briefSchema = r4-dream-brief-v2`
+- `normalizedDreamChars = 338`
+- 命令预览正确指向旧 `generate-r4-bundle.mjs`
+- 未执行生成，未写回数据库，未创建 generated 样本
+
+### 边界保持
+
+- 未修改 `generate-r4-bundle.mjs`。
+- 未修改 R4 prompt、validation、repair。
+- 未修改 R4 runtime、游戏引擎、角色形态系统、V2/V3、generated 样本。
+- 未把完整 `brief_json` 喂给旧游戏生成器。
+
+## 2026-06-18 DreamBrief 到 R4 生成桥接 execute
+
+### 本轮目标
+
+验证 `normalized_dream` 是否可以真实喂给旧 R4 生成器，并把生成后的 `spec_json` / `extension_source` 写回 Supabase。
+
+### 执行结果
+
+使用真实 Supabase dream：
+
+```text
+edfec588-6244-4d63-9229-9cf94a8ebc1b
+```
+
+执行命令：
+
+```powershell
+node apps/r4-web/scripts/run-r4-generation-from-dream.mjs --dream-id edfec588-6244-4d63-9229-9cf94a8ebc1b --slug bridge-cinema-water-gpt55-20260618 --execute
+```
+
+结果：
+
+- 旧 R4 生成器实际执行成功，耗时约 239 秒。
+- 生成目录：`experiments/pixel-dream-runtime-r4/generated/bridge-cinema-water-gpt55-20260618`。
+- Supabase `dreams.status` 已写回 `ready`。
+- Supabase `dreams.spec_json` 和 `dreams.extension_source` 已写回。
+- `authoring-blockers.json` 为空数组。
+- `validation.json` 没有 errors；现有 warnings 为自定义 `visual.type` 的老校验提示，经检查这些类型已在同一份 `extension.js` 中实现 drawer。
+
+### 小修正
+
+- `run-r4-generation-from-dream.mjs` 的输出字段从 `status` 改为 `inputStatus`，避免最终成功时仍显示执行前的旧 dream 状态。
+
+### 边界保持
+
+- 未修改 `generate-r4-bundle.mjs`。
+- 未修改 R4 prompt、validation、repair。
+- 未修改 R4 runtime、游戏引擎、角色形态系统、V2/V3。
+- 未把 `reading`、`tags`、`generationHints` 喂给旧游戏生成器。
+
+## 2026-06-18 R4 Web 前台播放接线
+
+### 本轮目标
+
+让 `play.html` 不再只是 DreamBrief 详情页，而是在 `dreams.spec_json` 和 `dreams.extension_source` 已存在时直接启动 R4 canvas 试玩。
+
+### 架构边界
+
+- `play.html` / `play.js` 只负责线上前台播放接线。
+- R4 runtime 源代码仍以 `experiments/pixel-dream-runtime-r4` 为源头。
+- `apps/r4-web/public/vendor/r4-runtime` 是构建前同步出的静态镜像，用于 Cloudflare Pages 前台导入。
+- `extension_source` 只作为当前 dream 的浏览器端 ESM module 加载，不展示源码，不写回数据库。
+- `reading`、`tags`、`generationHints` 仍然只用于用户展示和后续能力，不喂给旧游戏生成器。
+
+### 改动内容
+
+- 新增 `apps/r4-web/scripts/sync-r4-runtime.mjs`，同步 R4 browser runtime 所需的 `assets/player-skins`、`backends/canvas`、`capabilities`、`runtime`、`schema`。
+- `@dream/r4-web build/test` 先执行 runtime 同步，再执行静态检查。
+- `play.html` 增加 R4 canvas 播放区、操作提示和运行状态。
+- `play.js` 读取 dream detail 后：
+  1. 渲染原始文本、整理梦境、解读、标签和 DreamBrief。
+  2. 如果没有 `spec_json`，显示等待生成。
+  3. 如果有 `spec_json`，用 `extension_source` 创建临时 ESM module。
+  4. 使用镜像 runtime 的 `CanvasBackend`、`createWorld`、`createInput`、`createGameLoop` 启动游戏。
+  5. validation warning 会过滤掉已被 extension drawer 覆盖的自定义 visual 提示。
+
+### 验证结果
+
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `apps/r4-web` 下全部 JS `node --check` 通过。
+- 本地 `Wrangler Pages dev` `/api/health` 返回 `ok:true`。
+- `/play`、`/src/play.js`、`/vendor/r4-runtime/...` 关键静态模块 HTTP 访问均返回 200。
+- 使用 `bridge-cinema-water-gpt55-20260618` 的 `spec.js` / `extension.js` 加载 r4-web 镜像 runtime，mock canvas 渲染一帧成功：`errors = 0`，`drawCalls = 2161`。
+- 本次会话 in-app Browser 没有可用实例，因此没有做真实可视截图；用 HTTP 可达性和 runtime 一帧渲染作为替代验证。
+
+### 边界保持
+
+- 未修改 `generate-r4-bundle.mjs`。
+- 未修改 R4 prompt、validation、repair。
+- 未修改 R4 runtime 源文件、游戏引擎源文件、角色形态系统、V2/V3。
+- 未修改已有 generated 样本，除本轮桥接验证创建的 `bridge-cinema-water-gpt55-20260618`。
+
+## 2026-06-18 R4 Online Flow 统一编排脚本
+
+### 本轮目标
+
+把线上生成链路收敛到一个清晰入口，避免把“调试脚本、worker脚本、队列脚本”拆散导致主线漂移。
+
+### 架构决策
+
+- 主入口：`apps/r4-web/scripts/run-r4-online-flow.mjs`。
+- 底层桥：继续复用 `run-r4-generation-from-dream.mjs`。
+- 旧 R4 生成器仍然只由底层桥调用，不复制、不改写生成逻辑。
+- Cloudflare Pages Functions 仍不运行 R4 生成器；重任务由本地/后端 worker 命令执行。
+
+### 脚本能力
+
+dry-run 最早 queued 梦：
+
+```powershell
+node apps/r4-web/scripts/run-r4-online-flow.mjs --once
+```
+
+执行最早 queued 梦：
+
+```powershell
+node apps/r4-web/scripts/run-r4-online-flow.mjs --once --execute
+```
+
+执行指定 dream：
+
+```powershell
+node apps/r4-web/scripts/run-r4-online-flow.mjs --dream-id <dream-id> --execute
+```
+
+顺序处理多条 queued 梦：
+
+```powershell
+node apps/r4-web/scripts/run-r4-online-flow.mjs --limit 3 --execute
+```
+
+默认不执行真实生成，只有显式 `--execute` 才会调用旧 R4 生成器并写回 `spec_json` / `extension_source`。
+
+### 验证结果
+
+- `node --check apps/r4-web/scripts/run-r4-online-flow.mjs` 通过。
+- `--help` 输出正常。
+- `--once` dry-run 成功找到一条 `queued` dream，并输出底层 `generate-r4-bundle.mjs` 命令预览。
+- `pnpm --filter @dream/r4-web flow:online -- --once` dry-run 入口通过。
+- dry-run 未调用旧 R4 生成器，未写数据库，未创建 generated 样本。
+
+### 边界保持
+
+- 未修改 `generate-r4-bundle.mjs`。
+- 未修改 R4 prompt、validation、repair。
+- 未修改 R4 runtime 源文件、游戏引擎源文件、角色形态系统、V2/V3。
+- 未新增第二套 R4 生成逻辑，只新增线上状态编排入口。
+
+## 2026-06-18 提交前生成物边界整理
+
+### 决策
+
+- `apps/r4-web/public/vendor/r4-runtime/` 是 build 时同步出来的 R4 Web runtime 镜像，不入库；源码仍以 `experiments/pixel-dream-runtime-r4` 为准。
+- `experiments/pixel-dream-runtime-r4/generated/bridge-cinema-water-gpt55-20260618/` 是桥接验收样本，不入库；删除后不影响线上流程。
+
+### 执行结果
+
+- 删除 `apps/r4-web/public/vendor/r4-runtime/`，随后 build 可自动重新生成。
+- 删除 `experiments/pixel-dream-runtime-r4/generated/bridge-cinema-water-gpt55-20260618/`。
+- `.gitignore` 增加 `apps/r4-web/public/vendor/r4-runtime/`。
+- 保留 `apps/r4-web/public/vendor/.gitkeep`，只保留目录占位。
+
+### 边界保持
+
+- 未修改旧 R4 runtime 源文件。
+- 未修改已有 generated bundle。
+- 未修改 `generate-r4-bundle.mjs`、R4 prompt、validation、repair。

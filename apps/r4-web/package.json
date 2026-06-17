@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx wrangler@latest pages dev public --functions functions --compatibility-date=2026-06-17",
-    "build": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs"
+    "dev": "npx wrangler@latest pages dev public --compatibility-date=2026-06-17",
+    "build": "node scripts/sync-r4-runtime.mjs && node scripts/check.mjs",
+    "flow:online": "node scripts/run-r4-online-flow.mjs",
+    "sync:r4-runtime": "node scripts/sync-r4-runtime.mjs",
+    "test": "node scripts/sync-r4-runtime.mjs && node scripts/check.mjs"
   }
 }
