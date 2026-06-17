@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 - 南柯 R4</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell auth-shell">
+      <section class="panel auth-panel">
+        <p class="eyebrow">Nan Ke R4</p>
+        <h1>登录后生成梦境</h1>
+        <p class="muted">第一版只需要账号名和密码。账号名只能使用小写字母、数字、下划线，长度 3-24。</p>
+
+        <form id="auth-form" class="form">
+          <label for="username">账号名</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            minlength="3"
+            maxlength="24"
+            pattern="[a-z0-9_]{3,24}"
+            required
+            placeholder="nanke_001"
+          />
+
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+
+          <div class="inline-row">
+            <button type="submit" data-action="sign-in">登录</button>
+            <button type="submit" data-action="sign-up" class="ghost">注册</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="./src/login.js"></script>
+  </body>
+</html>

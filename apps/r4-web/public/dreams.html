@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我的梦境 - 南柯 R4</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./dreams.html">Nan Ke R4</a>
+      <nav class="nav">
+        <a href="./new.html">记录梦境</a>
+        <button id="sign-out" type="button" class="ghost">退出</button>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="page-header">
+        <div>
+          <p class="eyebrow">My Dreams</p>
+          <h1>我的梦境</h1>
+        </div>
+        <p id="user-username" class="muted"></p>
+      </section>
+
+      <section id="dream-list" class="list" aria-live="polite">
+        <p class="muted">正在加载。</p>
+      </section>
+    </main>
+
+    <script type="module" src="./src/dreams.js"></script>
+  </body>
+</html>

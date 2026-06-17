@@ -1,0 +1,11 @@
+{
+  "name": "@dream/r4-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler@latest pages dev public --functions functions --compatibility-date=2026-06-17",
+    "build": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  }
+}

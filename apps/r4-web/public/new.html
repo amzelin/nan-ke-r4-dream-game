@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>记录梦境 - 南柯 R4</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./dreams.html">Nan Ke R4</a>
+      <nav class="nav">
+        <a href="./dreams.html">我的梦境</a>
+        <button id="sign-out" type="button" class="ghost">退出</button>
+      </nav>
+    </header>
+
+    <main class="page narrow">
+      <section class="page-header">
+        <div>
+          <p class="eyebrow">New Dream</p>
+          <h1>记录一个梦</h1>
+        </div>
+      </section>
+
+      <section class="panel">
+        <label for="dream-text">梦境文本</label>
+        <textarea id="dream-text" rows="10" placeholder="先把梦写在这里。生成接口会在下一阶段接入。"></textarea>
+        <button id="submit-placeholder" type="button">生成入口占位</button>
+        <p id="status" class="status">当前页面只做登录后输入占位，不会调用生成接口，也不会写入 dreams。</p>
+      </section>
+    </main>
+
+    <script type="module" src="./src/new-dream.js"></script>
+  </body>
+</html>

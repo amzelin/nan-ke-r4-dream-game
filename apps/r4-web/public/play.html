@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>播放梦境 - 南柯 R4</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./dreams.html">Nan Ke R4</a>
+      <nav class="nav">
+        <a href="./dreams.html">我的梦境</a>
+        <a href="./new.html">记录梦境</a>
+        <button id="sign-out" type="button" class="ghost">退出</button>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="page-header">
+        <div>
+          <p class="eyebrow">Player</p>
+          <h1 id="dream-title">梦境播放</h1>
+        </div>
+        <p id="dream-status" class="muted"></p>
+      </section>
+
+      <section class="player-placeholder">
+        <p>R4 播放器占位。</p>
+        <p class="muted">未来这里会从 `/api/dreams/:dreamId` 读取 `spec_json`、`extension_source`、`insights_json`，再交给隔离的 R4 player。</p>
+      </section>
+
+      <section class="panel">
+        <h2>Bundle 状态</h2>
+        <pre id="bundle-status">正在读取。</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./src/play.js"></script>
+  </body>
+</html>
