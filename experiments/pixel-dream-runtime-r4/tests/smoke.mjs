@@ -1,14 +1,31 @@
 import assert from "node:assert/strict";
 import { updateVisualReactions } from "../capabilities/visual-reactions.js";
 import { cameraParallaxOf, screenRectOf } from "../runtime/camera.js";
+import { initializeDreamInsights, getActiveDreamInsightTexts, updateDreamInsights } from "../runtime/insights.js";
 import { handleInteract } from "../runtime/loop.js";
 import { updatePhysics } from "../runtime/physics.js";
+import { initializePlayerFormState, updatePlayerFormState } from "../runtime/player-form-state.js";
+import { buildRenderGraph } from "../runtime/render-graph.js";
 import { startTimeline, updateTimelines } from "../runtime/timeline.js";
-import { createWorld, getEntity } from "../runtime/world.js";
+import { createWorld, getEntity, switchScene } from "../runtime/world.js";
 import { compileDreamScriptToR4Spec } from "../compiler/compile-dream-script-to-r4.js";
 import { generatedR4Spec as archivedRainBusUmbrellaPlatformSpec } from "../generated/r4q1-rain-bus-umbrella-platform-retry1/spec.js";
 import { validateR4DreamScript } from "../schema/dream-script-schema.js";
+import {
+  PLAYER_FORM_CONTRACT_FORM_IDS,
+  PLAYER_FORM_CONTRACT_MOVEMENT_PROFILE_IDS,
+  PLAYER_FORM_SCHEMA_VERSION,
+  getMovementProfileCapabilityEnvelope,
+  validatePlayerFormDeclaration,
+  validatePlayerFormDeclarations,
+} from "../schema/player-form-contract.js";
+import { validateDreamInsights } from "../schema/dream-insights-schema.js";
 import { validateR4Spec } from "../schema/validate-r4.js";
+import { listPlayerFormOptions, loadPlayerFormDefinition, resolvePlayerFormId } from "../runtime/player-form-host.js";
+import {
+  listPlayerMovementProfileOptions,
+  resolvePlayerMovementProfileId,
+} from "../runtime/player-movement-profile-host.js";
 import { listAllSamples, listSamples } from "../samples/index.js";
 import { dreamScriptCompilerSmoke } from "../samples/dream-script-compiler-smoke/dream-script.js";
 import { dreamScriptCompilerSmokeSpec } from "../samples/dream-script-compiler-smoke/spec.js";
@@ -72,6 +89,11 @@ assert.equal(
 
 const dreamScriptValidation = validateR4DreamScript(dreamScriptCompilerSmoke);
 assert.deepEqual(dreamScriptValidation.errors, [], "R4 dream script compiler smoke script must validate");
+assert.equal(
+  dreamScriptValidation.warnings.some((warning) => warning.includes("openWindow trigger high-window sits above ordinary standing reach")),
+  false,
+  "Dream Script validation should allow high targets after a required beat creates a walkable source-object approach",
+);
 const compiledFromScript = compileDreamScriptToR4Spec(dreamScriptCompilerSmoke);
 assert.deepEqual(compiledFromScript, dreamScriptCompilerSmokeSpec, "Dream Script compiler output must be deterministic");
 const dreamScriptSpecValidation = validateR4Spec(dreamScriptCompilerSmokeSpec);
@@ -135,6 +157,130 @@ for (let i = 0; i < 20; i += 1) {
 handleInteract(repeatedTriggerWorld);
 assert.equal(repeatedTriggerWorld.activeTimelines.has("ring-twice"), true, "second interaction advances to the next trigger on the same object");
 
+const lowTargetAfterApproachDreamScript = structuredClone(dreamScriptCompilerSmoke);
+const loweredHighWindow = lowTargetAfterApproachDreamScript.spaces[0].entities.find((entity) => entity.id === "high-window");
+loweredHighWindow.rect.y = 292;
+const lowTargetValidation = validateR4DreamScript(lowTargetAfterApproachDreamScript);
+assert.equal(lowTargetValidation.errors.length, 0, "lowered dependent target still validates structurally");
+assert.equal(
+  lowTargetValidation.warnings.some((warning) => warning.includes("already reachable from ordinary standing height")),
+  true,
+  "Dream Script validation should warn when a target is reachable without the source-grown approach it depends on",
+);
+
+const overlappingTriggerSpec = {
+  id: "overlapping-trigger-smoke",
+  width: 400,
+  height: 240,
+  gravity: 0,
+  viewport: { width: 400, height: 240 },
+  player: { entityId: "player", start: { x: 100, y: 100 } },
+  scenes: [
+    {
+      id: "room",
+      entities: [
+        {
+          id: "player",
+          kind: "player",
+          layer: "actor",
+          transform: { x: 100, y: 100, width: 24, height: 36 },
+          visual: { type: "player" },
+        },
+        {
+          id: "large-source-object",
+          kind: "prop",
+          layer: "world",
+          transform: { x: 80, y: 70, width: 180, height: 120 },
+          visual: { type: "rect" },
+          trigger: { action: "startTimeline", timelineId: "large-source" },
+        },
+        {
+          id: "small-specific-object",
+          kind: "prop",
+          layer: "world",
+          transform: { x: 108, y: 96, width: 20, height: 20 },
+          visual: { type: "rect" },
+          trigger: { action: "startTimeline", timelineId: "small-specific" },
+        },
+      ],
+      timelines: [
+        { id: "large-source", duration: 1, startMessage: "large" },
+        { id: "small-specific", duration: 1, startMessage: "small" },
+      ],
+    },
+  ],
+};
+const overlappingTriggerWorld = createWorld(overlappingTriggerSpec);
+handleInteract(overlappingTriggerWorld);
+assert.equal(
+  overlappingTriggerWorld.activeTimelines.has("small-specific"),
+  true,
+  "overlapping interaction should prefer the smaller specific visible object over a broad container",
+);
+
+const blockedSpecificTriggerWorld = createWorld(overlappingTriggerSpec);
+blockedSpecificTriggerWorld.completedTimelines.add("large-source");
+getEntity(blockedSpecificTriggerWorld, "small-specific-object").trigger.requiresFlag = "small_object_ready";
+handleInteract(blockedSpecificTriggerWorld);
+assert.equal(
+  blockedSpecificTriggerWorld.activeTimelines.size,
+  0,
+  "blocked specific interaction should not fall through to a completed broad container",
+);
+assert.equal(
+  blockedSpecificTriggerWorld.message,
+  "Waiting for small_object_ready.",
+  "blocked specific interaction should explain the missing prerequisite",
+);
+
+const playerSameDepthRenderSpec = {
+  id: "player-same-depth-render-smoke",
+  width: 400,
+  height: 240,
+  gravity: 0,
+  viewport: { width: 400, height: 240 },
+  player: { entityId: "player", start: { x: 100, y: 100 } },
+  scenes: [
+    {
+      id: "room",
+      entities: [
+        {
+          id: "player",
+          kind: "player",
+          layer: "actor",
+          transform: { x: 100, y: 100, width: 24, height: 36 },
+          visual: { type: "player" },
+        },
+        {
+          id: "same-depth-actor-prop",
+          kind: "prop",
+          layer: "actor",
+          transform: { x: 90, y: 92, width: 80, height: 48 },
+          visual: { type: "rect" },
+        },
+      ],
+    },
+  ],
+};
+const sameDepthActorOrder = buildRenderGraph(createWorld(playerSameDepthRenderSpec))
+  .filter((node) => node.entity.layer === "actor")
+  .map((node) => node.id);
+assert.deepEqual(
+  sameDepthActorOrder,
+  ["same-depth-actor-prop", "player"],
+  "same-depth actor props should not accidentally cover the player just because they were authored later",
+);
+const explicitDepthActorSpec = structuredClone(playerSameDepthRenderSpec);
+explicitDepthActorSpec.scenes[0].entities.find((entity) => entity.id === "same-depth-actor-prop").depth = 10;
+const explicitDepthActorOrder = buildRenderGraph(createWorld(explicitDepthActorSpec))
+  .filter((node) => node.entity.layer === "actor")
+  .map((node) => node.id);
+assert.deepEqual(
+  explicitDepthActorOrder,
+  ["player", "same-depth-actor-prop"],
+  "explicit actor depth can still place a deliberate prop in front of the player",
+);
+
 const customVisualFieldDreamScript = structuredClone(repeatedTriggerDreamScript);
 customVisualFieldDreamScript.beats[0].changes = [
   {
@@ -156,6 +302,139 @@ assert.deepEqual(
   customVisualFieldSpecValidation.errors,
   [],
   "R4 spec validator allows finite dream-specific visualTo fields",
+);
+
+assert.deepEqual(
+  listPlayerFormOptions().map((form) => form.id).sort(),
+  [...PLAYER_FORM_CONTRACT_FORM_IDS].sort(),
+  "playerForm contract ids must stay aligned with runtime form ids",
+);
+assert.deepEqual(
+  listPlayerMovementProfileOptions().map((profile) => profile.id).sort(),
+  [...PLAYER_FORM_CONTRACT_MOVEMENT_PROFILE_IDS].sort(),
+  "movementProfile contract ids must stay aligned with runtime movement profile ids",
+);
+assert.equal(
+  getMovementProfileCapabilityEnvelope("swim-zone").swim,
+  true,
+  "swim-zone capability envelope should describe water movement",
+);
+
+const playerFormDreamScript = structuredClone(repeatedTriggerDreamScript);
+playerFormDreamScript.playerForm = {
+  schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+  source: "dream-forced",
+  scope: { type: "global" },
+  formId: "fish-small",
+  movementProfileId: "swim-zone",
+  fallbackFormId: "human-default",
+};
+const playerFormDreamValidation = validateR4DreamScript(playerFormDreamScript);
+assert.deepEqual(playerFormDreamValidation.errors, [], "valid global playerForm declaration must validate");
+const playerFormSpec = compileDreamScriptToR4Spec(playerFormDreamScript);
+assert.deepEqual(
+  playerFormSpec.playerForm,
+  playerFormDreamScript.playerForm,
+  "compiler copies normalized playerForm declaration to the R4 spec",
+);
+assert.deepEqual(validateR4Spec(playerFormSpec).errors, [], "R4 spec validator accepts normalized playerForm");
+
+const forcedPreviewParams = new URLSearchParams("playerFormId=cat-small&movementProfileId=platform-light");
+const forcedFormId = resolvePlayerFormId(forcedPreviewParams, playerFormSpec.playerForm);
+assert.equal(forcedFormId, "fish-small", "dream-forced playerForm overrides URL preview form");
+assert.equal(
+  resolvePlayerMovementProfileId(forcedPreviewParams, loadPlayerFormDefinition(forcedFormId), playerFormSpec.playerForm),
+  "swim-zone",
+  "dream-forced movementProfile overrides URL preview movement",
+);
+
+const invalidPlayerFormValidation = validatePlayerFormDeclaration({
+  schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+  source: "dream-forced",
+  scope: { type: "global" },
+  formId: "bird-large",
+  movementProfileId: "platform-default",
+});
+assert.ok(
+  invalidPlayerFormValidation.errors.some((error) => error.includes("formId must be one of")),
+  "playerForm contract rejects unknown form ids",
+);
+
+const legacyDraftShapeValidation = validatePlayerFormDeclaration({
+  schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+  source: "dream-forced",
+  scope: { type: "global" },
+  id: "dream-shadow-flat",
+  bodyFamily: "shadow-flat",
+  movementProfile: "float-dream",
+});
+assert.deepEqual(legacyDraftShapeValidation.errors, [], "contract can recover formId from older bodyFamily drafts");
+assert.equal(legacyDraftShapeValidation.declaration.formId, "shadow-flat");
+
+const invalidMovementDreamScript = structuredClone(playerFormDreamScript);
+invalidMovementDreamScript.playerForm.movementProfileId = "hover-free";
+assert.ok(
+  validateR4DreamScript(invalidMovementDreamScript).errors.some((error) =>
+    error.includes("movementProfileId must be one of"),
+  ),
+  "Dream Script validator rejects unknown movementProfile ids",
+);
+
+const scopedPlayerFormsValidation = validatePlayerFormDeclarations(
+  [
+    {
+      schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+      source: "dream-forced",
+      scope: { type: "scene", sceneId: "underwater-room" },
+      formId: "fish-small",
+      movementProfileId: "swim-zone",
+      fallbackFormId: "human-default",
+    },
+    {
+      schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+      source: "dream-forced",
+      scope: { type: "flag", flag: "became_cat" },
+      formId: "cat-small",
+      movementProfileId: "platform-light",
+      fallbackFormId: "human-default",
+    },
+    {
+      schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+      source: "dream-forced",
+      scope: { type: "beat", timelineId: "openDoors" },
+      formId: "shadow-flat",
+      movementProfileId: "float-dream",
+      fallbackFormId: "human-default",
+    },
+    {
+      schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+      source: "dream-forced",
+      scope: { type: "temporary", flag: "brief_paper", duration: 0.5 },
+      formId: "paper-thin",
+      movementProfileId: "float-dream",
+      fallbackFormId: "human-default",
+    },
+  ],
+  { label: "spec.playerForms" },
+);
+assert.deepEqual(scopedPlayerFormsValidation.errors, [], "scoped playerForms declarations must validate");
+
+const invalidScopedPlayerFormsValidation = validatePlayerFormDeclarations(
+  [
+    {
+      schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+      source: "dream-forced",
+      scope: { type: "flag" },
+      formId: "fish-small",
+      movementProfileId: "swim-zone",
+      fallbackFormId: "human-default",
+    },
+  ],
+  { label: "spec.playerForms" },
+);
+assert.ok(
+  invalidScopedPlayerFormsValidation.errors.some((error) => error.includes("scope.flag is required")),
+  "flag-scoped playerForms require an explicit flag",
 );
 
 const oldHeightStartDreamScript = structuredClone(nightBusSeaWindowHybridDreamScript);
@@ -201,6 +480,90 @@ assert.equal(overlapPlatformPlayer.body.grounded, true, "player overlapping a pl
 assert.ok(
   Math.abs(overlapPlatformPlayer.transform.y - 300) < 0.001,
   "initial platform overlap resolves to the visible platform top instead of falling through",
+);
+
+const validInsights = {
+  schemaVersion: "dream-insights-v1",
+  source: "smoke-test",
+  items: [
+    {
+      id: "panel-warm-light",
+      sceneId: "elevator-room",
+      anchorEntityId: "panel",
+      beatId: "openDoors",
+      text: "The panel light explains the elevator's repeated return.",
+    },
+  ],
+};
+assert.deepEqual(validateDreamInsights(validInsights, protocolSmokeSpec).errors, [], "valid dream insights must pass");
+assert.equal(
+  validateDreamInsights(
+    {
+      schemaVersion: "dream-insights-v1",
+      items: [{ id: "missing-text", sceneId: "elevator-room", anchorEntityId: "panel", beatId: "openDoors" }],
+    },
+    protocolSmokeSpec,
+  ).errors.some((error) => error.includes(".text is required")),
+  true,
+  "dream insights require display text",
+);
+assert.equal(
+  validateDreamInsights(
+    {
+      schemaVersion: "dream-insights-v1",
+      items: [{ id: "missing-anchor", sceneId: "elevator-room", anchorEntityId: "not-here", beatId: "openDoors", text: "short" }],
+    },
+    protocolSmokeSpec,
+  ).warnings.some((warning) => warning.includes("missing entity")),
+  true,
+  "dream insights warn on missing anchor entities without breaking the game",
+);
+const insightWorld = createWorld(protocolSmokeSpec);
+initializeDreamInsights(insightWorld, validInsights);
+assert.equal(getActiveDreamInsightTexts(insightWorld).length, 0, "dream insights start inactive");
+assert.equal(startTimeline(insightWorld, "openDoors"), true, "insight smoke timeline starts");
+for (let i = 0; i < 90; i += 1) {
+  insightWorld.time += 1 / 60;
+  updateTimelines(insightWorld);
+  updateDreamInsights(insightWorld, 1 / 60);
+}
+assert.equal(getActiveDreamInsightTexts(insightWorld).length, 1, "completed beat spawns one dream insight text");
+updateDreamInsights(insightWorld, 1 / 60);
+assert.equal(getActiveDreamInsightTexts(insightWorld).length, 1, "dream insight does not respawn after being shown");
+const missingInsightWorld = createWorld(protocolSmokeSpec);
+initializeDreamInsights(missingInsightWorld, null);
+updateDreamInsights(missingInsightWorld, 1 / 60);
+assert.equal(getActiveDreamInsightTexts(missingInsightWorld).length, 0, "missing dream insights are optional");
+
+const tallSolidSideSpec = structuredClone(protocolSmokeSpec);
+tallSolidSideSpec.id = "tall-solid-side-smoke";
+tallSolidSideSpec.scenes[0].entities.find((entity) => entity.id === "player").transform = {
+  x: 186,
+  y: 220,
+  width: 34,
+  height: 68,
+};
+tallSolidSideSpec.scenes[0].entities.push({
+  id: "tall-bookcase-solid",
+  kind: "solid",
+  transform: { x: 160, y: 260, width: 120, height: 180 },
+  visual: { type: "rect", color: "#475569" },
+  body: { type: "solid", enabled: true },
+  layer: "world",
+});
+const tallSolidSideWorld = createWorld(tallSolidSideSpec);
+const tallSolidSidePlayer = getEntity(tallSolidSideWorld, "player");
+tallSolidSidePlayer.body.vy = 20;
+tallSolidSideWorld.time += 1 / 60;
+updatePhysics(tallSolidSideWorld, 1 / 60);
+assert.equal(
+  tallSolidSidePlayer.body.grounded,
+  false,
+  "player overlapping the side of a tall solid must not be pulled onto the top",
+);
+assert.ok(
+  tallSolidSidePlayer.transform.y > 220,
+  "tall side overlap should continue downward instead of snapping upward to the solid top",
 );
 
 const photoReferenceValidation = validateR4Spec(midnightPhotoStudioReferenceSpec);
@@ -330,6 +693,152 @@ sceneSwitchSpec.scenes[0].timelines[0].events.push({
 });
 const sceneSwitchValidation = validateR4Spec(sceneSwitchSpec);
 assert.deepEqual(sceneSwitchValidation.errors, [], "validator must allow switchScene events that point to real scenes");
+
+const playerFormSceneSwitchSpec = structuredClone(protocolSmokeSpec);
+const underwaterScene = structuredClone(protocolSmokeSpec.scenes[0]);
+underwaterScene.id = "underwater-room";
+underwaterScene.entities.find((entity) => entity.id === "room-bg").visual = {
+  type: "underwaterVolume",
+  color: "#031a2f",
+};
+underwaterScene.entities.find((entity) => entity.id === "player").transform.x = 150;
+underwaterScene.entities.find((entity) => entity.id === "player").transform.y = 360;
+playerFormSceneSwitchSpec.scenes.push(underwaterScene);
+const playerFormSceneWorld = createWorld(playerFormSceneSwitchSpec);
+initializePlayerFormState(playerFormSceneWorld);
+assert.equal(playerFormSceneWorld.playerFormId, "human-default", "land scene starts with default human form");
+assert.equal(
+  playerFormSceneWorld.playerMovementProfileId,
+  "platform-default",
+  "land scene starts with default platform movement",
+);
+assert.equal(switchScene(playerFormSceneWorld, "underwater-room"), true, "test scene switches into underwater room");
+updatePlayerFormState(playerFormSceneWorld);
+assert.equal(playerFormSceneWorld.playerFormId, "fish-small", "underwater scene infers fish form");
+assert.equal(
+  playerFormSceneWorld.playerMovementProfileId,
+  "swim-zone",
+  "underwater scene infers swim movement profile",
+);
+assert.equal(
+  playerFormSceneWorld.playerFormState.source,
+  "scene-inferred",
+  "underwater scene form comes from runtime scene inference",
+);
+const playerFormSwimPlayer = getEntity(playerFormSceneWorld, "player");
+playerFormSwimPlayer.body.vy = 0;
+playerFormSwimPlayer.body.grounded = false;
+playerFormSceneWorld.input = { left: false, right: false, jump: true, down: false, justDown: false };
+updatePhysics(playerFormSceneWorld, 1 / 60);
+assert.ok(playerFormSwimPlayer.body.vy < 0, "swim-zone jump input lifts the player instead of platform-only jumping");
+
+const playerFormScopedSceneSpec = structuredClone(playerFormSceneSwitchSpec);
+playerFormScopedSceneSpec.playerForms = [
+  {
+    schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+    source: "dream-forced",
+    scope: { type: "scene", sceneId: "underwater-room" },
+    formId: "paper-thin",
+    movementProfileId: "float-dream",
+    fallbackFormId: "human-default",
+  },
+];
+assert.deepEqual(
+  validateR4Spec(playerFormScopedSceneSpec).errors,
+  [],
+  "validator accepts scene-scoped playerForms declarations",
+);
+const playerFormScopedSceneWorld = createWorld(playerFormScopedSceneSpec);
+initializePlayerFormState(playerFormScopedSceneWorld);
+assert.equal(playerFormScopedSceneWorld.playerFormId, "human-default", "scene-scoped form is inactive off-scene");
+assert.equal(switchScene(playerFormScopedSceneWorld, "underwater-room"), true, "test enters scoped form scene");
+updatePlayerFormState(playerFormScopedSceneWorld);
+assert.equal(
+  playerFormScopedSceneWorld.playerFormId,
+  "paper-thin",
+  "explicit scene-scoped form overrides underwater inference",
+);
+assert.equal(playerFormScopedSceneWorld.playerMovementProfileId, "float-dream", "explicit scene-scoped movement applies");
+assert.equal(playerFormScopedSceneWorld.playerFormState.source, "dream-forced", "explicit scoped form keeps dream source");
+
+const playerFormFlagSpec = structuredClone(protocolSmokeSpec);
+playerFormFlagSpec.playerForms = [
+  {
+    schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+    source: "dream-forced",
+    scope: { type: "flag", flag: "fell_underwater" },
+    formId: "fish-small",
+    movementProfileId: "swim-zone",
+    fallbackFormId: "human-default",
+  },
+];
+assert.deepEqual(validateR4Spec(playerFormFlagSpec).errors, [], "validator accepts flag-scoped playerForms declarations");
+const playerFormFlagWorld = createWorld(playerFormFlagSpec);
+initializePlayerFormState(playerFormFlagWorld);
+assert.equal(playerFormFlagWorld.playerFormId, "human-default", "flag-scoped form is inactive before its flag");
+playerFormFlagWorld.flags.fell_underwater = playerFormFlagWorld.time;
+updatePlayerFormState(playerFormFlagWorld);
+assert.equal(playerFormFlagWorld.playerFormId, "fish-small", "flag-scoped form activates after its flag is set");
+
+const playerFormBeatSpec = structuredClone(protocolSmokeSpec);
+playerFormBeatSpec.playerForms = [
+  {
+    schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+    source: "dream-forced",
+    scope: { type: "beat", timelineId: "openDoors" },
+    formId: "cat-small",
+    movementProfileId: "platform-light",
+    fallbackFormId: "human-default",
+  },
+];
+assert.deepEqual(validateR4Spec(playerFormBeatSpec).errors, [], "validator accepts beat-scoped playerForms declarations");
+const playerFormBeatWorld = createWorld(playerFormBeatSpec);
+initializePlayerFormState(playerFormBeatWorld);
+assert.equal(playerFormBeatWorld.playerFormId, "human-default", "beat-scoped form is inactive before its beat");
+assert.equal(startTimeline(playerFormBeatWorld, "openDoors"), true, "beat-scoped test starts timeline");
+updatePlayerFormState(playerFormBeatWorld);
+assert.equal(playerFormBeatWorld.playerFormId, "cat-small", "beat-scoped form activates while its timeline is active");
+
+const playerFormTemporarySpec = structuredClone(protocolSmokeSpec);
+playerFormTemporarySpec.playerForms = [
+  {
+    schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+    source: "dream-forced",
+    scope: { type: "temporary", flag: "brief_shadow", duration: 0.25 },
+    formId: "shadow-flat",
+    movementProfileId: "float-dream",
+    fallbackFormId: "human-default",
+  },
+];
+assert.deepEqual(
+  validateR4Spec(playerFormTemporarySpec).errors,
+  [],
+  "validator accepts temporary-scoped playerForms declarations",
+);
+const playerFormTemporaryWorld = createWorld(playerFormTemporarySpec);
+initializePlayerFormState(playerFormTemporaryWorld);
+playerFormTemporaryWorld.flags.brief_shadow = playerFormTemporaryWorld.time;
+updatePlayerFormState(playerFormTemporaryWorld);
+assert.equal(playerFormTemporaryWorld.playerFormId, "shadow-flat", "temporary form activates inside its duration");
+playerFormTemporaryWorld.time += 0.4;
+updatePlayerFormState(playerFormTemporaryWorld);
+assert.equal(playerFormTemporaryWorld.playerFormId, "human-default", "temporary form falls back after its duration");
+
+const invalidPlayerFormsSpec = structuredClone(protocolSmokeSpec);
+invalidPlayerFormsSpec.playerForms = [
+  {
+    schemaVersion: PLAYER_FORM_SCHEMA_VERSION,
+    source: "dream-forced",
+    scope: { type: "scene", sceneId: "missing-room" },
+    formId: "fish-small",
+    movementProfileId: "swim-zone",
+    fallbackFormId: "human-default",
+  },
+];
+assert.ok(
+  validateR4Spec(invalidPlayerFormsSpec).errors.some((error) => error.includes("missing scene")),
+  "validator rejects scene-scoped playerForms that point to missing scenes",
+);
 
 const world = createWorld(musicClassroomSpec);
 world.camera.x = 100;

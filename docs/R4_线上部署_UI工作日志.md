@@ -867,3 +867,112 @@ node apps/r4-web/scripts/run-r4-online-flow.mjs --limit 3 --execute
 
 - 只改文档。
 - 未改线上代码、R4 runtime、旧生成器、已有 bundle、角色形态系统、V2/V3。
+
+## 2026-06-18 线上部署联调：DreamBrief 到 R4 生成执行
+
+### 本轮目标
+
+在 `codex/r4-cloudflare-supabase` 分支上，只做线上部署与真实联调验证，尝试跑通“文本输入 -> DreamBrief -> R4 生成 -> play 试玩”闭环。
+
+### 本轮环境
+
+- 使用 worktree：`E:\ai programs\Nan Ke-r4-cloudflare-supabase`
+- 分支：`codex/r4-cloudflare-supabase`
+- HEAD：`1b6142f docs: update r4 web deployment handoff status`
+- 本地 `.dev.vars` 中公开 Supabase env、`SUPABASE_SERVICE_ROLE_KEY`、`R4_LLM_*` 均已配置；日志未记录真实值。
+- 新启动 Wrangler Pages dev 端口：`8793`，确认 `.dev.vars` 中 server-only bindings 以 hidden 形式加载。
+
+### 已验证通过
+
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `apps/r4-web/**/*.js` 的 `node --check` 通过。
+- `/api/health` 返回 `ok:true`。
+- 账号名 + 密码 Auth 可创建测试用户并登录，access token 可用于 API。
+- `POST /api/dreams` 在真实 GPT-5.5 DreamBrief 路径下返回 `201`。
+- 新建 dream 写入 `raw_dream`、`normalized_dream`、`input_type = text`、`input_json`、`brief_json`，且 `brief_json.schemaVersion = r4-dream-brief-v2`。
+- `run-r4-online-flow.mjs` dry-run 可读取指定 `queued` dream，并预览旧 `generate-r4-bundle.mjs` 命令。
+- `run-r4-online-flow.mjs --execute` 能调用旧 R4 生成器，并在失败时把 dream 写为 `failed`，创建 `dream_jobs` 的 `game failed` 记录。
+
+### 未跑通的点
+
+本轮三次真实 R4 生成都进入旧生成器并完成 LLM 生成，但最终被旧生成器现有 validation 拦截，因此没有写回 `spec_json` / `extension_source`，也没有形成可试玩 bundle。
+
+失败样本：
+
+- `4b145b61-6a6e-4ef0-a1bf-c6ff2c8d3001`：`beat birds-mark-the-way has unsupported change type body`
+- `b38787d7-20c6-47d0-901f-0eadb1cdc119`：`beat-exit-sign-becomes-moon change visual.duration extends beyond beat duration`
+- `a8b6ace6-2ef8-4038-9d7a-f0150dbf51a4`：`extensionSource must not use window/global access`
+
+三条 dream 均已在 Supabase 中变为 `failed`，且 `spec_json` / `extension_source` 均为空，未产生错误的 ready 数据。
+
+### 本轮清理
+
+- 删除本轮创建的三个本地失败 generated artifact 目录：
+  - `experiments/pixel-dream-runtime-r4/generated/r4-online-20260617-4b145b61/`
+  - `experiments/pixel-dream-runtime-r4/generated/r4-online-20260617-b38787d7/`
+  - `experiments/pixel-dream-runtime-r4/generated/r4-online-20260617-a8b6ace6/`
+- 只清理本轮新生成的失败 artifact，没有删除既有 generated bundle。
+
+### 边界保持
+
+- 未接绘画输入。
+- 未接漂浮文字 / `insights_json`。
+- 未做 Cloudflare Queue。
+- 未做游客试玩、广场、分享、评论、支付。
+- 未修改 R4 runtime 源码。
+- 未修改旧 `generate-r4-bundle.mjs`。
+- 未修改 R4 prompt / validation / repair。
+- 未修改已有 generated bundle。
+- 未修改角色形态系统。
+- 未修改 V2/V3。
+- 未写入真实 key 到代码、文档或日志。
+- 未 push。
+
+### 当前判断
+
+线上部署配置、Supabase 写入、DreamBrief、online flow 调度和失败写回链路均已验证；完整 playable 闭环阻塞在旧 R4 生成器当前产物未稳定通过 validation。若主窗口要求继续推进，需要先决定是否允许调整旧 R4 生成 prompt / repair / validation，或提供一条已知稳定的 queued dream 作为线上播放验收样本。
+## 2026-06-18 R4 source-only 基线对齐
+
+### 本轮目标
+
+把部署分支使用的 R4 源码对齐到已验证稳定提交 `125b3a9`，只做源码基线同步，不修改 R4 逻辑，不放宽 validation，不调整 prompt / repair，不引入新的线上产品链路。
+
+### 执行内容
+
+- 从 `125b3a9` 恢复 R4 生成、schema、compiler、runtime、canvas backend、capabilities、player-skins、tests 相关源码。
+- 补入稳定本地流程脚本：`normalize-dream-brief.mjs`、`run-r4-flow.mjs`、`build-r4-game-summary.mjs`、`serve-dream-entry.mjs`。
+- 因 `run-r4-flow.mjs` 依赖 `generate-r4-insights.mjs`，同步补入该源码脚本，保持稳定 R4 本地流程完整；本轮没有把 insights 生成接入 `apps/r4-web` 线上流程。
+- 补入 `player-form-contract.js`、`player-form-host/state`、`player-form-renderer` 等稳定生成器/运行时依赖，只作为 R4 基线源码依赖，不在本轮新增角色形态产品能力。
+
+### 边界保持
+
+- 没有从脏工作区 `E:\ai programs\Nan Ke` 取文件，只使用提交快照 `125b3a9`。
+- 没有复制 `briefs/**`。
+- 没有修改或新增本轮 R4 generated artifact。
+- 没有修改 R4 prompt / validation / repair。
+- 没有修改线上 `POST /api/dreams`、DreamBrief、Supabase、Cloudflare 配置。
+- 没有写入真实 key。
+- 没有 push。
+
+### 验证结果
+
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `apps/r4-web/**/*.js` 的 `node --check` 通过。
+- `experiments/pixel-dream-runtime-r4` 下非 generated/briefs 的 JS/MJS `node --check` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\smoke.mjs` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\system-contract.mjs` 通过。
+- `apps/r4-web/public/vendor/r4-runtime/`、`generated/**`、`briefs/**` 没有 Git 状态变化。
+
+## 2026-06-18 R4 线上线路复核
+
+### 复核结论
+
+- 当前 RightCode 可用稳定入口以 `https://right.codes/codex/v1` 为准，不再使用旧 `codex-pro/v1`。
+- `apps/r4-web/.dev.vars` 当前 R4 游戏生成配置为 `R4_LLM_BASE_URL=https://right.codes/codex/v1`、`R4_LLM_MODEL=gpt-5.5`、`R4_LLM_API_MODE=responses`，密钥只确认存在，未记录明文。
+- `apps/r4-web/scripts/run-r4-generation-from-dream.mjs` 明确调用当前仓库的 `experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs`。
+- 当前 `generate-r4-bundle.mjs` 工作区 hash 与 `125b3a9` 对应 blob 一致，说明线上复测使用的是本轮对齐后的 R4 source。
+- 两条成功 ready dream 的 `dream_jobs.provider_path` 均为 `https://right.codes/codex/v1`，`model` 均为 `gpt-5.5`。
+
+### 说明
+
+R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `codex-pro/v1` 说明。本轮为保持 R4 source-only 对齐，不修改该 R4 README；线上部署线路以 `apps/r4-web` 配置和部署文档为准。

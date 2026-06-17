@@ -1,4 +1,5 @@
 import { validateR4DreamScript } from "../schema/dream-script-schema.js";
+import { normalizePlayerFormDeclaration, validatePlayerFormDeclarations } from "../schema/player-form-contract.js";
 
 const DEFAULT_WORLD = {
   width: 1280,
@@ -25,8 +26,10 @@ export function compileDreamScriptToR4Spec(script) {
   const world = { ...DEFAULT_WORLD, ...(script.world || {}) };
   const player = { ...DEFAULT_PLAYER, ...(script.player || {}) };
   const beatsBySpace = groupBeatsBySpace(script.beats || []);
+  const playerForm = normalizePlayerFormDeclaration(script.playerForm);
+  const playerForms = validatePlayerFormDeclarations(script.playerForms, { label: "playerForms" }).declarations;
 
-  return {
+  const spec = {
     id: script.id,
     title: script.title,
     width: world.width,
@@ -43,6 +46,13 @@ export function compileDreamScriptToR4Spec(script) {
     },
     scenes: script.spaces.map((space) => compileSpace({ beats: beatsBySpace.get(space.id) || [], player, space, world })),
   };
+  if (playerForm) {
+    spec.playerForm = playerForm;
+  }
+  if (playerForms.length > 0) {
+    spec.playerForms = playerForms;
+  }
+  return spec;
 }
 
 function compileSpace({ beats, player, space, world }) {

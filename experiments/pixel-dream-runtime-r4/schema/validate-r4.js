@@ -6,6 +6,7 @@ import {
   R4_LOW_LEVEL_VISUAL_TYPES,
   R4_SUPPORTED_VISUAL_TYPES,
 } from "./r4-game-schema.js";
+import { validatePlayerFormDeclaration, validatePlayerFormDeclarations } from "./player-form-contract.js";
 
 const R4_EVENT_TYPES = ["enableBody", "disableBody", "setFlag", "message", "switchScene"];
 const R4_REACTION_TYPES = ["playerProximityVisual"];
@@ -15,9 +16,10 @@ const LOW_LEVEL_VISUAL_TYPES = new Set(R4_LOW_LEVEL_VISUAL_TYPES);
 const AMBIENT_VISUAL_TYPES = new Set(R4_AMBIENT_VISUAL_TYPES);
 const SUPPORTED_VISUAL_TYPES = new Set(R4_SUPPORTED_VISUAL_TYPES);
 
-export function validateR4Spec(spec) {
+export function validateR4Spec(spec, options = {}) {
   const errors = [];
   const warnings = [];
+  const allowCustomVisualTypes = options?.allowCustomVisualTypes === true;
 
   if (!spec || typeof spec !== "object") {
     errors.push("spec must be an object");
@@ -28,12 +30,20 @@ export function validateR4Spec(spec) {
       errors.push(`missing required field: ${key}`);
     }
   }
+  const playerFormValidation = validatePlayerFormDeclaration(spec.playerForm, { label: "spec.playerForm" });
+  errors.push(...playerFormValidation.errors);
+  warnings.push(...playerFormValidation.warnings);
+  const playerFormsValidation = validatePlayerFormDeclarations(spec.playerForms, { label: "spec.playerForms" });
+  errors.push(...playerFormsValidation.errors);
+  warnings.push(...playerFormsValidation.warnings);
+
   if (!Array.isArray(spec.scenes) || spec.scenes.length === 0) {
     errors.push("spec.scenes must be a non-empty array");
     return { errors, warnings };
   }
 
   const sceneIds = new Set();
+  const allTimelineIds = new Set();
   for (const scene of spec.scenes) {
     if (!scene.id) {
       errors.push("scene missing id");
@@ -78,12 +88,15 @@ export function validateR4Spec(spec) {
       if (getEntityTriggers(entity).length > 0 && entity.visual?.separateTrigger === true) {
         errors.push(`${entity.id} trigger must derive from entity transform, not a separate trigger`);
       }
-      if (entity.visual?.type && !SUPPORTED_VISUAL_TYPES.has(entity.visual.type)) {
-        warnings.push(`${entity.id} uses unsupported visual type ${entity.visual.type}; canvas backend will fall back to a rectangle`);
+      if (entity.visual?.type && !SUPPORTED_VISUAL_TYPES.has(entity.visual.type) && !allowCustomVisualTypes) {
+        warnings.push(`${entity.id} uses unsupported visual type ${entity.visual.type}; canvas backend needs extension coverage or it will fall back to a rectangle`);
       }
     }
 
     const timelineIds = validateTimelineIds(scene, errors);
+    for (const timelineId of timelineIds) {
+      allTimelineIds.add(timelineId);
+    }
     validateTriggers(scene, ids, timelineIds, errors);
 
     const timelines = Array.isArray(scene.timelines) ? scene.timelines : [];
@@ -105,6 +118,8 @@ export function validateR4Spec(spec) {
     }
     validateSceneCompleteness(scene, spec, warnings);
   }
+
+  validatePlayerFormScopeReferences(playerFormsValidation.declarations, sceneIds, allTimelineIds, errors);
 
   if (spec.activeSceneId && !sceneIds.has(spec.activeSceneId)) {
     errors.push(`activeSceneId points to missing scene: ${spec.activeSceneId}`);
@@ -151,6 +166,24 @@ function validateEntityReactions(entity, errors) {
       validateNumericObject(to, `${entity.id}.reactions playerProximityVisual.to`, errors);
       validateNoTransformKeys(reaction.from, `${entity.id}.reactions playerProximityVisual.from`, errors);
       validateNoTransformKeys(to, `${entity.id}.reactions playerProximityVisual.to`, errors);
+    }
+  }
+}
+
+function validatePlayerFormScopeReferences(declarations, sceneIds, timelineIds, errors) {
+  for (const declaration of declarations || []) {
+    const scope = declaration.scope || { type: "global" };
+    if (scope.type === "scene") {
+      const sceneId = scope.sceneId || scope.spaceId;
+      if (sceneId && !sceneIds.has(sceneId)) {
+        errors.push(`spec.playerForms scope points to missing scene: ${sceneId}`);
+      }
+    }
+    if (scope.type === "beat") {
+      const timelineId = scope.timelineId || scope.beatId;
+      if (timelineId && !timelineIds.has(timelineId)) {
+        errors.push(`spec.playerForms scope points to missing timeline/beat: ${timelineId}`);
+      }
     }
   }
 }

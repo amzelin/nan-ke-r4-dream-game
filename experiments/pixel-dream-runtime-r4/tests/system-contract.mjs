@@ -228,6 +228,11 @@ assert.match(
   /provided entity rect|rect-anchored/,
   "R4 bundle generator must require dream-local extension drawings to stay anchored to entity rects",
 );
+assert.match(
+  bundleGeneratorSource,
+  /buildPlayerFormPromptBlock/,
+  "R4 bundle generator should import the isolated playerForm contract instead of inlining form rules",
+);
 for (const forbiddenPromptFragment of [
   "busShelter",
   "busBody",
@@ -238,6 +243,9 @@ for (const forbiddenPromptFragment of [
   "oldCamera",
   "piano",
   "whiteKey",
+  "cat-small",
+  "fish-small",
+  "swim-zone",
 ]) {
   assert.equal(
     bundleGeneratorSource.includes(forbiddenPromptFragment),

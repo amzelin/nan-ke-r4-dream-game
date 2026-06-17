@@ -1,7 +1,11 @@
 import { buildDebugPrimitives } from "../../runtime/debug.js";
+import { getActiveDreamInsightTexts } from "../../runtime/insights.js";
 import { screenRectOf } from "../../runtime/camera.js";
 import { buildRenderGraph } from "../../runtime/render-graph.js";
+import { drawPlayerForm } from "./player-form-renderer.js";
 import { drawPlayerSkin } from "./player-skin-renderer.js";
+
+const PLAYER_FORM_TRANSITION_SECONDS = 0.45;
 
 export class CanvasBackend {
   constructor(canvas, options = {}) {
@@ -10,6 +14,10 @@ export class CanvasBackend {
     this.extension = options.extension || null;
     this.playerSkinId = options.playerSkinId || options.playerSkinDefinition?.id || "default-dreamer";
     this.playerSkinDefinition = options.playerSkinDefinition || null;
+    this.playerFormId = options.playerFormId || options.playerFormDefinition?.id || "human-default";
+    this.playerFormDefinition = options.playerFormDefinition || null;
+    this.playerMovementProfileId = options.playerMovementProfileId || options.playerMovementProfileDefinition?.id || "platform-default";
+    this.playerMovementProfileDefinition = options.playerMovementProfileDefinition || null;
     this.playerFacing = 1;
     this.playerVisualState = createPlayerVisualState();
     this.ctx.imageSmoothingEnabled = false;
@@ -26,6 +34,7 @@ export class CanvasBackend {
       this.drawEntity(world, node.entity);
     }
 
+    this.drawDreamInsights(world);
     this.drawHud(world);
     if (world.debug) {
       this.drawDebug(world);
@@ -172,17 +181,25 @@ export class CanvasBackend {
         break;
       case "player":
         drawLocal((localRect) => {
+          const playerFormDefinition = world.playerFormDefinition || this.playerFormDefinition;
+          const playerMovementProfileDefinition =
+            world.playerMovementProfileDefinition || this.playerMovementProfileDefinition;
           this.playerFacing = resolvePlayerFacing(entity.body, this.playerFacing);
           this.playerVisualState = updatePlayerVisualState(this.playerVisualState, world, entity.body);
-          const handled = safeDrawPlayerSkin(this.ctx, localRect, {
+          const playerContext = {
             world,
             entity,
             visual,
             facing: this.playerFacing,
             visualState: this.playerVisualState,
             playerSkinId: this.playerSkinId,
+            playerFormId: playerFormDefinition?.id || this.playerFormId,
+            playerMovementProfileId: playerMovementProfileDefinition?.id || this.playerMovementProfileId,
             skin: this.playerSkinDefinition,
-          });
+            form: playerFormDefinition,
+            movementProfile: playerMovementProfileDefinition,
+          };
+          const handled = drawPlayerWithFormTransition(this.ctx, localRect, playerContext);
           if (!handled) {
             drawPlayer(this.ctx, localRect);
           }
@@ -239,6 +256,20 @@ export class CanvasBackend {
     return handled !== false;
   }
 
+  drawDreamInsights(world) {
+    const items = getActiveDreamInsightTexts(world);
+    if (items.length === 0) {
+      return;
+    }
+
+    const ctx = this.ctx;
+    ctx.save();
+    for (const item of items) {
+      drawFloatingInsightText(ctx, world, item);
+    }
+    ctx.restore();
+  }
+
   drawHud(world) {
     const ctx = this.ctx;
     ctx.save();
@@ -253,7 +284,19 @@ export class CanvasBackend {
     ctx.fillText(world.message, 24, 58);
     ctx.fillStyle = "#94a3b8";
     ctx.font = "12px monospace";
-    ctx.fillText("A/D move  W/Space jump  S/Down drop  E interact  C/G debug", 24, 522);
+    const formState = world.playerFormState;
+    const controlText =
+      formState?.movementProfileId === "swim-zone"
+        ? "A/D swim  W/Space rise  S/Down sink  E interact  C/G debug"
+        : "A/D move  W/Space jump  S/Down drop  E interact  C/G debug";
+    ctx.fillText(controlText, 24, 522);
+    if (formState) {
+      ctx.fillText(
+        `form ${formState.formId} / move ${formState.movementProfileId} / ${formState.source}`,
+        560,
+        522,
+      );
+    }
     ctx.restore();
   }
 
@@ -262,7 +305,7 @@ export class CanvasBackend {
     ctx.save();
     ctx.font = "11px monospace";
     for (const primitive of buildDebugPrimitives(world)) {
-      if (primitive.type === "timeline") {
+      if (primitive.type === "timeline" || primitive.type === "interactionFocus") {
         continue;
       }
       const rect = toScreen(world, primitive.entity || primitive.rect);
@@ -277,6 +320,11 @@ export class CanvasBackend {
     ctx.fillStyle = "#f8fafc";
     ctx.fillText("R4 DEBUG: entity transform drives visual/body/trigger", 18, y);
     y += 16;
+    for (const primitive of buildDebugPrimitives(world).filter((item) => item.type === "interactionFocus")) {
+      const suffix = primitive.message ? ` / ${primitive.message}` : "";
+      ctx.fillText(`focus ${primitive.entityId}: ${primitive.status} ${primitive.timelineId}${suffix}`, 18, y);
+      y += 14;
+    }
     for (const primitive of buildDebugPrimitives(world).filter((item) => item.type === "timeline")) {
       ctx.fillText(`timeline ${primitive.id}: ${primitive.age.toFixed(2)} / ${primitive.duration.toFixed(2)}`, 18, y);
       y += 14;
@@ -357,6 +405,248 @@ function normalizeRotation(value) {
 
 function clamp01(value) {
   return Math.max(0, Math.min(1, Number(value) || 0));
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, Number(value) || 0));
+}
+
+const INSIGHT_FONT =
+  "300 18px \"Noto Sans SC\", \"Noto Sans CJK SC\", \"Microsoft YaHei Light\", \"Microsoft YaHei UI\", \"SimHei\", sans-serif";
+const INSIGHT_LINE_HEIGHT = 22;
+const INSIGHT_WAVE_SLICE_WIDTH = 14;
+const INSIGHT_SWEEP_SPEED = 82;
+const INSIGHT_WAVE_PHASE_PER_PX = 0.018;
+
+function drawFloatingInsightText(ctx, world, item) {
+  const progress = clamp01(item.age / Math.max(0.001, item.duration));
+  const alpha = Math.min(1, progress / 0.16, (1 - progress) / 0.24);
+  if (alpha <= 0) {
+    return;
+  }
+
+  const screen = toScreen(world, { x: item.x, y: item.y, width: 0, height: 0 });
+  const lines = wrapInsightText(item.text);
+  const shimmer = 0.5 + 0.5 * Math.sin(world.time * 4.2 + item.seed * 0.001);
+  const layout = measureInsightText(ctx, lines);
+  const x = Math.round(clamp(screen.x, layout.width / 2 + 16, 960 - layout.width / 2 - 16));
+  const y = Math.round(clamp(screen.y, 104 + layout.height / 2, 480 - layout.height / 2));
+  const pixelLift = Math.round(Math.sin(world.time * 2.1 + item.seed * 0.0007));
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  drawInsightAnchorGlimmer(ctx, screen.x, screen.y + 10, shimmer);
+  drawInsightTextMaterial(ctx, lines, x, y + pixelLift, layout, world.time, item.seed, shimmer);
+  ctx.restore();
+}
+
+function measureInsightText(ctx, lines) {
+  ctx.save();
+  ctx.font = INSIGHT_FONT;
+  const textWidth = Math.max(...lines.map((line) => ctx.measureText(line).width), 1);
+  ctx.restore();
+  return {
+    height: lines.length * INSIGHT_LINE_HEIGHT + 16,
+    width: Math.ceil(textWidth + 28),
+  };
+}
+
+function drawInsightTextMaterial(ctx, lines, x, y, layout, time, seed, shimmer) {
+  const sprites = createInsightTextSprites(lines, layout, time, seed, shimmer);
+  if (!sprites) {
+    drawFallbackInsightText(ctx, lines, x, y, shimmer);
+    return;
+  }
+
+  const left = Math.round(x - layout.width / 2);
+  const top = Math.round(y - layout.height / 2);
+  drawWavedInsightSprite(ctx, sprites.material, left, top, layout, time, seed, 1, 4.15);
+}
+
+function drawWavedInsightSprite(ctx, sprite, left, top, layout, time, seed, alpha = 1, baseAmplitude = 0.8) {
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.imageSmoothingEnabled = false;
+  const phase = seed * 0.002 - time * INSIGHT_SWEEP_SPEED * INSIGHT_WAVE_PHASE_PER_PX;
+  const amplitude = baseAmplitude + 0.95 * (0.5 + 0.5 * Math.sin(time * 1.16 + seed * 0.001));
+  for (let sx = 0; sx < layout.width; sx += INSIGHT_WAVE_SLICE_WIDTH) {
+    const sw = Math.min(INSIGHT_WAVE_SLICE_WIDTH + 1, layout.width - sx);
+    const offsetY = Math.round(Math.sin(phase + sx * INSIGHT_WAVE_PHASE_PER_PX) * amplitude);
+    ctx.drawImage(sprite, sx, 0, sw, layout.height, left + sx, top + offsetY, sw, layout.height);
+  }
+  ctx.restore();
+}
+
+function createInsightTextSprites(lines, layout, time, seed, shimmer) {
+  if (typeof document === "undefined") {
+    return null;
+  }
+  const material = createInsightCanvas(layout);
+  const mask = createInsightCanvas(layout);
+  if (!material || !mask) {
+    return null;
+  }
+  const sctx = material.getContext("2d");
+  const mctx = mask.getContext("2d");
+  setupInsightTextContext(sctx);
+  setupInsightTextContext(mctx);
+
+  const centerX = layout.width / 2;
+  const firstY = layout.height / 2 - ((lines.length - 1) * INSIGHT_LINE_HEIGHT) / 2;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const lineY = firstY + index * INSIGHT_LINE_HEIGHT;
+    drawInsightLightMaskLine(mctx, line, centerX, lineY);
+  }
+  snapSpriteAlpha(mask, 128);
+  drawInsightGradientMaterial(sctx, mask, layout, time, seed);
+  return { material };
+}
+
+function createInsightCanvas(layout) {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.ceil(layout.width));
+  canvas.height = Math.max(1, Math.ceil(layout.height));
+  return canvas.getContext("2d") ? canvas : null;
+}
+
+function setupInsightTextContext(ctx) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.font = INSIGHT_FONT;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "miter";
+  ctx.miterLimit = 1;
+}
+
+function drawInsightLightMaskLine(ctx, line, x, y) {
+  const ix = Math.round(x);
+  const iy = Math.round(y);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(line, ix, iy);
+}
+
+function drawInsightGradientMaterial(ctx, mask, layout, time, seed) {
+  const phase = seed * 0.002 - time * INSIGHT_SWEEP_SPEED * INSIGHT_WAVE_PHASE_PER_PX;
+  ctx.save();
+  ctx.clearRect(0, 0, layout.width, layout.height);
+  ctx.imageSmoothingEnabled = false;
+  for (let sx = 0; sx < layout.width; sx += INSIGHT_WAVE_SLICE_WIDTH) {
+    const sw = Math.min(INSIGHT_WAVE_SLICE_WIDTH + 1, layout.width - sx);
+    const waveValue = Math.sin(phase + sx * INSIGHT_WAVE_PHASE_PER_PX);
+    const crestLight = Math.pow(clamp01((-waveValue - 0.12) / 0.88), 1.35);
+    const surfaceLight = 0.1 + 0.08 * (0.5 + 0.5 * Math.sin(sx * 0.035 + time * 0.55));
+    ctx.fillStyle = mixInsightCrestColor(clamp01(surfaceLight + crestLight * 0.9));
+    ctx.fillRect(sx, 0, sw, layout.height);
+  }
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.drawImage(mask, 0, 0);
+  ctx.restore();
+  snapSpriteAlpha(ctx.canvas, 40);
+}
+
+function mixInsightCrestColor(amount) {
+  const base = [94, 107, 112];
+  const peak = [248, 255, 255];
+  const t = clamp01(amount);
+  const r = Math.round(base[0] + (peak[0] - base[0]) * t);
+  const g = Math.round(base[1] + (peak[1] - base[1]) * t);
+  const b = Math.round(base[2] + (peak[2] - base[2]) * t);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function snapSpriteAlpha(canvas, threshold) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    return;
+  }
+  try {
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = image.data;
+    for (let index = 3; index < data.length; index += 4) {
+      data[index] = data[index] >= threshold ? 255 : 0;
+    }
+    ctx.putImageData(image, 0, 0);
+  } catch (_error) {
+    // The sprite is still usable without alpha snapping.
+  }
+}
+
+function posterizeInsightBaseSprite(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    return;
+  }
+  try {
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = image.data;
+    for (let index = 0; index < data.length; index += 4) {
+      if (data[index + 3] === 0) {
+        continue;
+      }
+      const luminance = data[index] * 0.299 + data[index + 1] * 0.587 + data[index + 2] * 0.114;
+      let color;
+      if (luminance < 48) {
+        color = [11, 16, 18];
+      } else if (luminance < 98) {
+        color = [74, 84, 88];
+      } else if (luminance < 176) {
+        color = [152, 164, 166];
+      } else {
+        color = [210, 220, 221];
+      }
+      data[index] = color[0];
+      data[index + 1] = color[1];
+      data[index + 2] = color[2];
+      data[index + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+  } catch (_error) {
+    // Color quantization is only a visual polish pass.
+  }
+}
+
+function drawFallbackInsightText(ctx, lines, x, y, shimmer) {
+  ctx.save();
+  ctx.font = INSIGHT_FONT;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const firstY = y - ((lines.length - 1) * INSIGHT_LINE_HEIGHT) / 2;
+  for (let index = 0; index < lines.length; index += 1) {
+    const lineY = firstY + index * INSIGHT_LINE_HEIGHT;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(16, 24, 29, 0.92)";
+    ctx.strokeText(lines[index], x, lineY);
+    ctx.fillStyle = "#d3dde0";
+    ctx.fillText(lines[index], x, lineY);
+    ctx.fillStyle = `rgba(247, 250, 250, ${0.3 + shimmer * 0.18})`;
+    ctx.fillText(lines[index], x - 1, lineY - 1);
+  }
+  ctx.restore();
+}
+
+function drawInsightAnchorGlimmer(ctx, fromX, fromY, shimmer) {
+  const x = Math.round(fromX);
+  const y = Math.round(fromY);
+  ctx.save();
+  ctx.fillStyle = `rgba(226, 232, 240, ${0.18 + shimmer * 0.16})`;
+  ctx.fillRect(x - 1, y - 1, 3, 2);
+  ctx.fillRect(x, y - 4, 1, 1);
+  ctx.fillRect(x + 4, y - 7, 1, 1);
+  ctx.fillStyle = `rgba(17, 24, 29, ${0.22 + shimmer * 0.12})`;
+  ctx.fillRect(x - 4, y + 2, 8, 1);
+  ctx.restore();
+}
+
+function wrapInsightText(text) {
+  const chars = Array.from(String(text || "").trim());
+  if (chars.length <= 18) {
+    return [chars.join("")];
+  }
+  if (chars.length <= 40) {
+    return [chars.slice(0, 20).join(""), chars.slice(20).join("")];
+  }
+  return [chars.slice(0, 20).join(""), chars.slice(20, 40).join(""), `${chars.slice(40, 56).join("")}...`];
 }
 
 function drawRect(ctx, rect, color, alpha = 1) {
@@ -1009,6 +1299,54 @@ function safeDrawPlayerSkin(ctx, rect, context) {
   }
 }
 
+function safeDrawPlayerForm(ctx, rect, context) {
+  try {
+    return drawPlayerForm(ctx, rect, context) !== false;
+  } catch {
+    return false;
+  }
+}
+
+function drawPlayerWithFormTransition(ctx, rect, context) {
+  const visualState = context.visualState || {};
+  const progress = Number(visualState.formTransitionProgress);
+  const fromFormDefinition = visualState.formTransitionFromDefinition;
+  const transitioning =
+    Number.isFinite(progress) &&
+    progress >= 0 &&
+    progress < 1 &&
+    fromFormDefinition &&
+    fromFormDefinition.id !== context.form?.id;
+
+  if (!transitioning) {
+    return drawPlayerLayer(ctx, rect, context, context.form, context.movementProfile, 1);
+  }
+
+  const fromMovementProfileDefinition = visualState.formTransitionFromMovementProfileDefinition;
+  const sourceHandled = drawPlayerLayer(
+    ctx,
+    rect,
+    context,
+    fromFormDefinition,
+    fromMovementProfileDefinition || context.movementProfile,
+    1 - progress,
+  );
+  const targetHandled = drawPlayerLayer(ctx, rect, context, context.form, context.movementProfile, progress);
+  return sourceHandled || targetHandled;
+}
+
+function drawPlayerLayer(ctx, rect, context, formDefinition, movementProfileDefinition, alpha) {
+  const layerContext = {
+    ...context,
+    form: formDefinition,
+    movementProfile: movementProfileDefinition,
+    playerFormId: formDefinition?.id || context.playerFormId,
+    playerMovementProfileId: movementProfileDefinition?.id || context.playerMovementProfileId,
+    renderAlpha: alpha,
+  };
+  return safeDrawPlayerForm(ctx, rect, layerContext) || safeDrawPlayerSkin(ctx, rect, layerContext);
+}
+
 function resolvePlayerFacing(body, fallback) {
   const vx = Number(body?.vx || 0);
   if (vx < -2) {
@@ -1027,17 +1365,45 @@ function createPlayerVisualState() {
     interactedAt: -Infinity,
     landAge: Infinity,
     interactAge: Infinity,
+    activeFormId: "",
+    activeFormDefinition: null,
+    activeMovementProfileDefinition: null,
+    formTransitionStartedAt: -Infinity,
+    formTransitionFromDefinition: null,
+    formTransitionFromMovementProfileDefinition: null,
+    formTransitionProgress: undefined,
   };
 }
 
 function updatePlayerVisualState(previous, world, body) {
   const time = Number(world?.time || 0);
   const grounded = body?.grounded === true;
+  const activeFormDefinition = world?.playerFormDefinition || null;
+  const activeMovementProfileDefinition = world?.playerMovementProfileDefinition || null;
+  const activeFormId = activeFormDefinition?.id || world?.playerFormId || "";
+  const previousFormId = previous.activeFormId || activeFormId;
+  const formChanged = Boolean(activeFormId && previousFormId && activeFormId !== previousFormId);
   const state = {
     ...previous,
     landAge: time - previous.landedAt,
     interactAge: time - previous.interactedAt,
   };
+  if (formChanged) {
+    state.formTransitionStartedAt = time;
+    state.formTransitionFromDefinition = previous.activeFormDefinition;
+    state.formTransitionFromMovementProfileDefinition = previous.activeMovementProfileDefinition;
+  }
+  const transitionProgress = Number.isFinite(state.formTransitionStartedAt)
+    ? clamp01((time - state.formTransitionStartedAt) / PLAYER_FORM_TRANSITION_SECONDS)
+    : 1;
+  if (transitionProgress < 1 && state.formTransitionFromDefinition) {
+    state.formTransitionProgress = transitionProgress;
+  } else {
+    state.formTransitionStartedAt = -Infinity;
+    state.formTransitionFromDefinition = null;
+    state.formTransitionFromMovementProfileDefinition = null;
+    state.formTransitionProgress = undefined;
+  }
   if (grounded && previous.wasGrounded === false) {
     state.landedAt = time;
     state.landAge = 0;
@@ -1047,6 +1413,9 @@ function updatePlayerVisualState(previous, world, body) {
     state.interactAge = 0;
   }
   state.wasGrounded = grounded;
+  state.activeFormId = activeFormId;
+  state.activeFormDefinition = activeFormDefinition;
+  state.activeMovementProfileDefinition = activeMovementProfileDefinition;
   return state;
 }
 

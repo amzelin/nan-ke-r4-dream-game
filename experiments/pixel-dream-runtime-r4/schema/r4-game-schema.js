@@ -70,6 +70,12 @@ export const R4_AUTHORING_VISUAL_TYPES = [
   "personCluster",
 ];
 
+// Renderer-only reference visuals stay available for archived samples, but new
+// generated drafts should compose dream-specific objects through extensionSource.
+export const R4_RENDERER_ONLY_VISUAL_TYPES = R4_SUPPORTED_VISUAL_TYPES.filter(
+  (type) => !R4_AUTHORING_VISUAL_TYPES.includes(type),
+);
+
 export const R4_VISUAL_NUMERIC_FIELDS = [
   "alpha",
   "innerAlpha",

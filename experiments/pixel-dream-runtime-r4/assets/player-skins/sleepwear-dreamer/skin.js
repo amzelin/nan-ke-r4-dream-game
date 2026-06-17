@@ -3,6 +3,8 @@ export const playerSkinDefinition = {
   name: "Sleepwear Dreamer",
   skeleton: "r4-dreamer-baseline-v1",
   bodyClass: "standard",
+  compatibleBodyFamilies: ["biped-standard"],
+  portableTraits: ["skinTone", "hairTone", "primaryColor", "accent", "badge"],
   parts: {
     skinTone: "soft",
     hair: "indigo-soft",

@@ -8,6 +8,8 @@ const STORAGE_KEY = "pixel-dream-r4.playerSkinId";
 const PARTS_STORAGE_KEY = "pixel-dream-r4.playerSkinParts";
 const DEFAULT_PLAYER_SKIN_ID = "default-dreamer";
 const PLAYER_SKIN_ID_PATTERN = /^[a-z0-9][a-z0-9-_]*$/u;
+const DEFAULT_COMPATIBLE_BODY_FAMILIES = ["biped-standard"];
+const DEFAULT_PORTABLE_TRAITS = ["skinTone", "hairTone", "primaryColor", "accent", "neck", "badge"];
 const EMPTY_PLAYER_SKIN_FLAGS = {
   hood: false,
   scarf: false,
@@ -23,6 +25,8 @@ export const DEFAULT_PLAYER_SKIN_DEFINITION = {
   name: "Default Dreamer",
   skeleton: "r4-dreamer-baseline-v1",
   bodyClass: "standard",
+  compatibleBodyFamilies: DEFAULT_COMPATIBLE_BODY_FAMILIES,
+  portableTraits: DEFAULT_PORTABLE_TRAITS,
   parts: DEFAULT_PLAYER_SKIN_PARTS,
   palette: {
     head: "#f3c7a2",
@@ -255,6 +259,8 @@ function normalizePlayerSkinDefinition(definition, selectedParts) {
     name: typeof definition.name === "string" && definition.name ? definition.name : definition.id,
     skeleton: typeof definition.skeleton === "string" ? definition.skeleton : DEFAULT_PLAYER_SKIN_DEFINITION.skeleton,
     bodyClass: typeof definition.bodyClass === "string" ? definition.bodyClass : DEFAULT_PLAYER_SKIN_DEFINITION.bodyClass,
+    compatibleBodyFamilies: normalizeStringList(definition.compatibleBodyFamilies, DEFAULT_COMPATIBLE_BODY_FAMILIES),
+    portableTraits: normalizeStringList(definition.portableTraits, DEFAULT_PORTABLE_TRAITS),
     parts: skinParts,
     palette: {
       ...DEFAULT_PLAYER_SKIN_DEFINITION.palette,
@@ -267,6 +273,14 @@ function normalizePlayerSkinDefinition(definition, selectedParts) {
       ...(useExplicitSkinColors ? definition.flags || {} : {}),
     },
   };
+}
+
+function normalizeStringList(values, fallback) {
+  if (!Array.isArray(values)) {
+    return fallback.slice();
+  }
+  const normalized = values.filter((value) => typeof value === "string" && value.length > 0);
+  return normalized.length > 0 ? Array.from(new Set(normalized)) : fallback.slice();
 }
 
 function composePlayerSkinParts(parts) {

@@ -60,12 +60,9 @@ export function validateR4ExtensionSource(source, spec) {
   }
 
   for (const visualType of specTokens.unsupportedVisualTypes) {
-    const handledByType = sourceMentionsToken(text, visualType);
-    const handledByEntity = specTokens.entitiesByVisualType
-      .get(visualType)
-      ?.some((entity) => sourceMentionsToken(text, entity.id));
-    if (!handledByType && !handledByEntity && !/\bdrawEntity\s*[:(]/.test(text)) {
-      warnings.push(`custom visual type ${visualType} is not visibly handled by extensionSource`);
+    const entities = specTokens.entitiesByVisualType.get(visualType) || [];
+    if (!hasVisibleCoverageForCustomVisual(text, visualType, entities)) {
+      warnings.push(`custom visual type ${visualType} is not visibly handled by extensionSource; affected entities may fall back to rectangles`);
     }
   }
 
@@ -84,6 +81,24 @@ export function validateR4ExtensionSource(source, spec) {
   }
 
   return { errors, warnings };
+}
+
+function hasVisibleCoverageForCustomVisual(source, visualType, entities) {
+  if (extractDrawerSource(source, visualType)) {
+    return true;
+  }
+  if (
+    entities.length > 0 &&
+    entities.every((entity) => entity.id && extractDrawerSource(source, entity.id))
+  ) {
+    return true;
+  }
+  const drawEntitySource = extractDrawerSource(source, "drawEntity");
+  if (!drawEntitySource) {
+    return false;
+  }
+  return sourceMentionsToken(drawEntitySource, visualType) ||
+    entities.some((entity) => entity.id && sourceMentionsToken(drawEntitySource, entity.id));
 }
 
 function collectSpecTokens(spec) {

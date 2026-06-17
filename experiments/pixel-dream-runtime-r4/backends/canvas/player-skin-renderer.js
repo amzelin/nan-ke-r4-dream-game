@@ -34,7 +34,8 @@ export function drawPlayerSkin(ctx, rect, context = {}) {
     walkCycle,
   };
   const frame = frameOf(rect);
-  const sprite = createSpritePainter(ctx, frame, facing);
+  const renderAlpha = Number.isFinite(Number(context.renderAlpha)) ? clamp01(Number(context.renderAlpha)) : 1;
+  const sprite = createSpritePainter(ctx, frame, facing, renderAlpha);
 
   drawShadow(sprite, palette, grounded, moving, airborne);
   if (flags.hood) {
@@ -107,13 +108,13 @@ function frameOf(rect) {
   };
 }
 
-function createSpritePainter(ctx, frame, facing) {
+function createSpritePainter(ctx, frame, facing, renderAlpha = 1) {
   const scaleX = frame.scaleX;
   const scaleY = frame.scaleY;
   const pixel = (x, y, width, height, color, alpha = 1) => {
     const localX = facing < 0 ? BASE_FRAME.width - x - width : x;
     ctx.save();
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = alpha * renderAlpha;
     ctx.fillStyle = color;
     ctx.fillRect(
       Math.round(frame.x + localX * scaleX),
@@ -124,6 +125,10 @@ function createSpritePainter(ctx, frame, facing) {
     ctx.restore();
   };
   return { pixel };
+}
+
+function clamp01(value) {
+  return Math.max(0, Math.min(1, Number(value) || 0));
 }
 
 function drawShadow(sprite, palette, grounded, moving, airborne) {

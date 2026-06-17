@@ -1,7 +1,9 @@
 import { updateCamera } from "./camera.js";
+import { updateDreamInsights } from "./insights.js";
 import { updatePhysics } from "./physics.js";
+import { updatePlayerFormState } from "./player-form-state.js";
 import { startTimeline, updateTimelines } from "./timeline.js";
-import { allEntities, getEntity, intersects, rectOf, setMessage } from "./world.js";
+import { allEntities, getEntity, intersects, isEntityVisible, rectOf, setMessage } from "./world.js";
 
 export function createGameLoop({ world, input, backend, systems = [] }) {
   let raf = 0;
@@ -22,12 +24,16 @@ export function createGameLoop({ world, input, backend, systems = [] }) {
       world.debug = !world.debug;
     }
 
+    updateInteractionFocus(world);
+
     if (world.input.justInteract) {
       handleInteract(world);
     }
 
     updateTimelines(world);
+    updatePlayerFormState(world);
     updatePhysics(world, dt);
+    updateDreamInsights(world, dt);
     for (const system of systems) {
       system(world, dt);
     }
@@ -50,47 +56,18 @@ export function createGameLoop({ world, input, backend, systems = [] }) {
 }
 
 export function handleInteract(world) {
-  const player = getEntity(world, world.spec.player.entityId);
-  if (!player) {
+  const focus = updateInteractionFocus(world);
+  if (!focus) {
+    setMessage(world, "No runtime trigger here. Debug shows trigger boxes and body boxes.");
     return;
   }
 
-  const playerReach = interactionReachOf(rectOf(player));
-  const triggers = allEntities(world).filter((entity) => getEntityTriggers(entity).length > 0);
-  for (const triggerEntity of triggers) {
-    if (!intersects(playerReach, rectOf(triggerEntity))) {
-      continue;
-    }
-
-    let repeatMessage = "";
-    for (const trigger of getEntityTriggers(triggerEntity)) {
-      if (trigger.requiresTimelineDone && !world.completedTimelines.has(trigger.requiresTimelineDone)) {
-        continue;
-      }
-      if (trigger.requiresFlag && typeof world.flags[trigger.requiresFlag] !== "number") {
-        continue;
-      }
-
-      if (trigger.action === "startTimeline") {
-        if (world.activeTimelines.has(trigger.timelineId) || world.completedTimelines.has(trigger.timelineId)) {
-          repeatMessage = trigger.repeatMessage || repeatMessage;
-          continue;
-        }
-        const started = startTimeline(world, trigger.timelineId);
-        if (!started && trigger.repeatMessage) {
-          setMessage(world, trigger.repeatMessage);
-        }
-        return;
-      }
-    }
-
-    if (repeatMessage) {
-      setMessage(world, repeatMessage);
-      return;
-    }
+  if (focus.status === "ready" || focus.status === "repeat") {
+    startCandidateTrigger(world, focus.trigger);
+    return;
   }
 
-  setMessage(world, "No runtime trigger here. Debug shows trigger boxes and body boxes.");
+  setMessage(world, focus.message || "This dream object is not ready yet.");
 }
 
 function getEntityTriggers(entity) {
@@ -98,6 +75,177 @@ function getEntityTriggers(entity) {
     return entity.triggers;
   }
   return entity.trigger ? [entity.trigger] : [];
+}
+
+function updateInteractionFocus(world) {
+  const focus = selectInteractionFocus(world);
+  world.interactionFocus = toInteractionFocusDebug(focus);
+  return focus;
+}
+
+function selectInteractionFocus(world) {
+  const player = getEntity(world, world.spec.player.entityId);
+  if (!player) {
+    return null;
+  }
+
+  const playerRect = rectOf(player);
+  const playerReach = interactionReachOf(playerRect);
+  const interactiveCandidates = getInteractiveCandidates(world, playerReach, playerRect);
+  if (interactiveCandidates.length === 0) {
+    return null;
+  }
+
+  const classifiedCandidates = interactiveCandidates.map((candidate) => classifyCandidate(world, candidate));
+  return (
+    classifiedCandidates.find((candidate) => candidate.status === "ready") ||
+    classifiedCandidates.find((candidate) => candidate.status === "blocked" && candidate.trigger?.action === "startTimeline") ||
+    classifiedCandidates.find((candidate) => candidate.status === "repeat") ||
+    classifiedCandidates[0]
+  );
+}
+
+function classifyCandidate(world, candidate) {
+  const blockReason = getBlockReason(world, candidate.trigger);
+  if (blockReason) {
+    return {
+      ...candidate,
+      message: blockReason,
+      status: "blocked",
+    };
+  }
+  if (isFreshTrigger(world, candidate.trigger)) {
+    return {
+      ...candidate,
+      status: "ready",
+    };
+  }
+  if (isStartedTrigger(world, candidate.trigger)) {
+    return {
+      ...candidate,
+      status: "repeat",
+    };
+  }
+  return {
+    ...candidate,
+    message: "Unsupported runtime trigger.",
+    status: "blocked",
+  };
+}
+
+function toInteractionFocusDebug(focus) {
+  if (!focus) {
+    return null;
+  }
+  return {
+    entityId: focus.entity?.id || "",
+    message: focus.message || "",
+    status: focus.status,
+    timelineId: focus.trigger?.timelineId || "",
+  };
+}
+
+function getInteractiveCandidates(world, playerReach, playerRect) {
+  const candidates = [];
+  const playerCenter = centerOf(playerRect);
+  const entities = allEntities(world);
+  for (let entityIndex = 0; entityIndex < entities.length; entityIndex += 1) {
+    const entity = entities[entityIndex];
+    if (!isEntityVisible(world, entity)) {
+      continue;
+    }
+    const triggers = getEntityTriggers(entity);
+    if (triggers.length === 0) {
+      continue;
+    }
+    const entityRect = rectOf(entity);
+    if (!intersects(playerReach, entityRect)) {
+      continue;
+    }
+    const reachDistance = distanceBetweenRects(playerReach, entityRect);
+    const centerDistance = distanceBetweenPoints(playerCenter, centerOf(entityRect));
+    const area = Math.max(1, entityRect.width * entityRect.height);
+    for (const trigger of triggers) {
+      candidates.push({
+        area,
+        centerDistance,
+        entity,
+        entityIndex,
+        reachDistance,
+        trigger,
+      });
+    }
+  }
+  candidates.sort(
+    (a, b) =>
+      a.reachDistance - b.reachDistance ||
+      a.area - b.area ||
+      a.centerDistance - b.centerDistance ||
+      a.entityIndex - b.entityIndex,
+  );
+  return candidates;
+}
+
+function getBlockReason(world, trigger) {
+  if (trigger.action !== "startTimeline") {
+    return "Unsupported runtime trigger.";
+  }
+  if (trigger.requiresTimelineDone && !world.completedTimelines.has(trigger.requiresTimelineDone)) {
+    return `Waiting for ${trigger.requiresTimelineDone} to finish.`;
+  }
+  if (trigger.requiresFlag && typeof world.flags[trigger.requiresFlag] !== "number") {
+    return `Waiting for ${trigger.requiresFlag}.`;
+  }
+  return "";
+}
+
+function startCandidateTrigger(world, trigger) {
+  if (trigger.action !== "startTimeline") {
+    return false;
+  }
+  if (world.activeTimelines.has(trigger.timelineId) || world.completedTimelines.has(trigger.timelineId)) {
+    if (trigger.repeatMessage) {
+      setMessage(world, trigger.repeatMessage);
+    }
+    return true;
+  }
+  const started = startTimeline(world, trigger.timelineId);
+  if (!started && trigger.repeatMessage) {
+    setMessage(world, trigger.repeatMessage);
+  }
+  return true;
+}
+
+function isFreshTrigger(world, trigger) {
+  return (
+    trigger.action === "startTimeline" &&
+    !world.activeTimelines.has(trigger.timelineId) &&
+    !world.completedTimelines.has(trigger.timelineId)
+  );
+}
+
+function isStartedTrigger(world, trigger) {
+  return (
+    trigger.action === "startTimeline" &&
+    (world.activeTimelines.has(trigger.timelineId) || world.completedTimelines.has(trigger.timelineId))
+  );
+}
+
+function centerOf(rect) {
+  return {
+    x: rect.x + rect.width / 2,
+    y: rect.y + rect.height / 2,
+  };
+}
+
+function distanceBetweenPoints(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function distanceBetweenRects(a, b) {
+  const dx = Math.max(a.x - (b.x + b.width), b.x - (a.x + a.width), 0);
+  const dy = Math.max(a.y - (b.y + b.height), b.y - (a.y + a.height), 0);
+  return Math.hypot(dx, dy);
 }
 
 function interactionReachOf(rect) {

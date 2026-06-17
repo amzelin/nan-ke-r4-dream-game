@@ -1,4 +1,5 @@
 import { allEntities } from "./world.js";
+import { getDreamInsightItems } from "./insights.js";
 
 export function buildDebugPrimitives(world) {
   const primitives = [];
@@ -29,6 +30,26 @@ export function buildDebugPrimitives(world) {
       id,
       age: world.time - active.startedAt,
       duration: active.timeline.duration,
+    });
+  }
+  if (world.interactionFocus) {
+    primitives.push({
+      type: "interactionFocus",
+      ...world.interactionFocus,
+    });
+  }
+  const entitiesById = new Map(allEntities(world).map((entity) => [entity.id, entity]));
+  for (const item of getDreamInsightItems(world)) {
+    const entity = entitiesById.get(item.anchorEntityId);
+    if (!entity) {
+      continue;
+    }
+    primitives.push({
+      type: "insight",
+      id: item.id,
+      rect: entity.transform,
+      entity,
+      color: "#cbd5e1",
     });
   }
   return primitives;

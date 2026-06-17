@@ -3,6 +3,8 @@ export const playerSkinDefinition = {
   name: "Raincoat Dreamer",
   skeleton: "r4-dreamer-baseline-v1",
   bodyClass: "standard",
+  compatibleBodyFamilies: ["biped-standard"],
+  portableTraits: ["skinTone", "primaryColor", "accent", "badge"],
   parts: {
     skinTone: "warm",
     hair: "midnight-short",

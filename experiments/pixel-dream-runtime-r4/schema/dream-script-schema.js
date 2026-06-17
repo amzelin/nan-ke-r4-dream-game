@@ -2,6 +2,7 @@ import {
   R4_EASINGS,
   R4_LOW_LEVEL_VISUAL_TYPES,
 } from "./r4-game-schema.js";
+import { validatePlayerFormDeclaration, validatePlayerFormDeclarations } from "./player-form-contract.js";
 
 export const R4_DREAM_SCRIPT_VERSION = "r4-dream-script-2026-05-23";
 
@@ -37,6 +38,12 @@ export function validateR4DreamScript(script) {
   }
   validateWorld(script.world, errors);
   validatePlayer(script.player, errors);
+  const playerFormValidation = validatePlayerFormDeclaration(script.playerForm, { label: "playerForm" });
+  errors.push(...playerFormValidation.errors);
+  warnings.push(...playerFormValidation.warnings);
+  const playerFormsValidation = validatePlayerFormDeclarations(script.playerForms, { label: "playerForms" });
+  errors.push(...playerFormsValidation.errors);
+  warnings.push(...playerFormsValidation.warnings);
 
   if (!Array.isArray(script.spaces) || script.spaces.length === 0) {
     errors.push("spaces must be a non-empty array");
@@ -178,8 +185,27 @@ export function validateR4DreamScript(script) {
   if (script.spaces.length > 1 && script.beats.every((beat) => !hasSwitchSpaceChange(beat))) {
     warnings.push("script has multiple spaces but no switchSpace change");
   }
+  validatePlayerFormScopeReferences(playerFormsValidation.declarations, spaceIds, beatIds, errors);
 
   return { errors, warnings };
+}
+
+function validatePlayerFormScopeReferences(declarations, spaceIds, beatIds, errors) {
+  for (const declaration of declarations || []) {
+    const scope = declaration.scope || { type: "global" };
+    if (scope.type === "scene") {
+      const spaceId = scope.spaceId || scope.sceneId;
+      if (spaceId && !spaceIds.has(spaceId)) {
+        errors.push(`playerForms scope points to missing space: ${spaceId}`);
+      }
+    }
+    if (scope.type === "beat") {
+      const beatId = scope.beatId || scope.timelineId;
+      if (beatId && !beatIds.has(beatId)) {
+        errors.push(`playerForms scope points to missing beat: ${beatId}`);
+      }
+    }
+  }
 }
 
 function hasSwitchSpaceChange(beat) {
@@ -244,20 +270,72 @@ function validateTriggerReachability(script, beat, triggerEntity, warnings) {
   const interactReach = 60;
   const standingTop = groundY - playerHeight - interactReach;
   const triggerBottom = triggerEntity.rect.y + triggerEntity.rect.height;
+  const priorBeatCanCreateApproach = beatCanUsePriorWalkableApproach(script, beat, space);
   if (triggerBottom >= standingTop) {
+    if (priorBeatCanCreateApproach && beat.changes?.some((change) => change.type === "switchSpace")) {
+      warnings.push(
+        `beat ${beat.id} trigger ${beat.triggerId} is already reachable from ordinary standing height even though a prior beat creates a walkable approach; if that approach is required by the dream, keep the target high, blocked, or otherwise unreachable until the approach forms`,
+      );
+    }
     return;
   }
 
-  const priorBeatCanCreateApproach = beat.requiresBeatId && script.beats
-    .filter((item) => item.id === beat.requiresBeatId && item.spaceId === beat.spaceId)
-    .some((item) => item.changes?.some((change) => change.type === "enableBody"));
   if (priorBeatCanCreateApproach) {
     return;
   }
 
   warnings.push(
-    `beat ${beat.id} trigger ${beat.triggerId} sits above ordinary standing reach with no prior walkable approach; extend a natural handle/rope/doorway down to the player or redesign the interaction without adding an arbitrary platform`,
+    `beat ${beat.id} trigger ${beat.triggerId} sits above ordinary standing reach with no prior walkable approach; make a reachable part of the same source object or redesign the interaction without adding an arbitrary platform`,
   );
+}
+
+function beatCanUsePriorWalkableApproach(script, beat, space) {
+  if (!beat?.requiresBeatId || !space) {
+    return false;
+  }
+  const entitiesById = new Map((space.entities || []).map((entity) => [entity.id, entity]));
+  const beatsById = new Map((script.beats || []).map((item) => [item.id, item]));
+  const visited = new Set();
+  const stack = [beat.requiresBeatId];
+  while (stack.length > 0) {
+    const beatId = stack.pop();
+    if (!beatId || visited.has(beatId)) {
+      continue;
+    }
+    visited.add(beatId);
+    const priorBeat = beatsById.get(beatId);
+    if (!priorBeat || priorBeat.spaceId !== beat.spaceId) {
+      continue;
+    }
+    if (beatCreatesWalkableApproach(priorBeat, entitiesById)) {
+      return true;
+    }
+    if (priorBeat.requiresBeatId) {
+      stack.push(priorBeat.requiresBeatId);
+    }
+  }
+  return false;
+}
+
+function beatCreatesWalkableApproach(beat, entitiesById) {
+  return (beat.changes || []).some((change) => {
+    if (!["enableBody", "move", "visual"].includes(change.type)) {
+      return false;
+    }
+    const entity = entitiesById.get(change.entityId);
+    if (!isWalkableBodyEntity(entity)) {
+      return false;
+    }
+    if (change.type === "enableBody" || change.type === "move") {
+      return true;
+    }
+    const visualTo = change.to || change.visualTo;
+    return Boolean(visualTo && ("alpha" in visualTo || "openAmount" in visualTo || "glowAlpha" in visualTo));
+  });
+}
+
+function isWalkableBodyEntity(entity) {
+  return ["solid", "one_way_platform"].includes(entity?.body?.type);
 }
 
 function validateEntityAuthoringRisk(space, entity, bodyChangeKeys, triggerKeys, warnings) {

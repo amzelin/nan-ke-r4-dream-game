@@ -20,6 +20,8 @@ export const playerSkinDefinition = {
   name: "Skin Name",
   skeleton: "r4-dreamer-baseline-v1",
   bodyClass: "standard",
+  compatibleBodyFamilies: ["biped-standard"],
+  portableTraits: ["skinTone", "hairTone", "primaryColor", "accent", "neck", "badge"],
   parts: {},
   palette: {},
   flags: {},
@@ -46,6 +48,8 @@ Allowed for a skin definition:
 - `name`
 - `skeleton: "r4-dreamer-baseline-v1"`
 - `bodyClass: "standard"`
+- `compatibleBodyFamilies`
+- `portableTraits`
 - `parts`
 - `palette`
 - `flags`
@@ -77,3 +81,18 @@ Current slots:
 Skin Lab can override individual slots. Draft Lab and Runtime Lab reuse the resolved host-layer part selection through URL query params and localStorage.
 
 Small appearance flags such as `hairClip` and `chestGlow` are allowed only as visual accents. They must not imply a new collision size or a new body class.
+
+## Forms And Portable Traits
+
+`compatibleBodyFamilies` declares where a skin can be fully applied. The first-batch skins are only fully compatible with `biped-standard`.
+
+`portableTraits` declares which identity hints can migrate onto non-human preview forms. Current allowed trait names are:
+
+- `skinTone`
+- `hairTone`
+- `primaryColor`
+- `accent`
+- `neck`
+- `badge`
+
+Portable traits are visual only. They may recolor a cat, fish, shadow, or paper form, but they must not change movement, collision, camera, or interaction reach.
