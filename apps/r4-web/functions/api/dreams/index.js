@@ -128,8 +128,33 @@ export async function onRequestPost({ request, env }) {
   try {
     const rows = await supabaseRestPost(serviceConfig, "dreams", payload);
     const dream = Array.isArray(rows) ? rows[0] : rows;
-    return json({ dream }, { status: 201 });
+    const generationQueue = await enqueueR4DreamIfConfigured(env, dream);
+    return json({ dream, generationQueue }, { status: 201 });
   } catch (error) {
     return errorJson(502, error.message || "Failed to create dream.");
+  }
+}
+
+async function enqueueR4DreamIfConfigured(env, dream) {
+  const queue = env.R4_DREAM_QUEUE;
+  if (!queue || typeof queue.send !== "function") {
+    return {
+      enqueued: false,
+      reason: "R4_DREAM_QUEUE is not configured; dream remains queued for an external runner.",
+    };
+  }
+
+  try {
+    await queue.send({
+      dreamId: dream.id,
+      enqueuedAt: new Date().toISOString(),
+      source: "r4-web-post-dreams",
+    });
+    return { enqueued: true };
+  } catch (error) {
+    return {
+      enqueued: false,
+      error: error?.message || "Failed to enqueue R4 dream.",
+    };
   }
 }

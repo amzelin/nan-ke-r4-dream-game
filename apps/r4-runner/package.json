@@ -1,0 +1,12 @@
+{
+  "name": "@dream/r4-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs",
+    "deploy:dry-run": "npx wrangler@latest deploy --dry-run",
+    "deploy": "npx wrangler@latest deploy"
+  }
+}

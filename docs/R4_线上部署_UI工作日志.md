@@ -1116,3 +1116,42 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 ### 下一步建议
 
 建议主窗口验收后保存 dry-run checkpoint。后续如进入正式 Cloudflare runner 设计，应继续调用同一份 `r4-bundle-engine.mjs`，并单独设计任务锁、重试、状态流转和长任务运行位置；不要把长 R4 生成塞进同步 Pages Function。
+
+## 2026-06-18 Cloudflare Queue Runner 最小真实闭环 Spike
+
+### 本轮目标
+
+把前一轮已验证的 Worker-safe R4 engine 接入一个最小 Cloudflare Queue runner：Pages 负责创建 dream 并可选入队，独立 Worker consumer 负责长时间 R4 生成、Supabase 状态流转和 ready/failed 写回。外部 runner 继续保留为 fallback。
+
+### 改动内容
+
+- 新增 `apps/r4-runner/`，作为 Cloudflare Worker queue consumer 包。
+- `apps/r4-runner/src/index.js` 直接 import `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`，不复制 prompt / generator / validator。
+- runner 消费 `{ dreamId }`，用 service role 读取 dream，锁定 `queued -> game_running`，调用真实 `R4_LLM_*` 配置，成功写回 `spec_json` / `extension_source` / `ready`，失败写回 `failed` 和可读错误。
+- runner 写 `dream_jobs` 的 `game running/succeeded/failed` 记录，并在 output/input metadata 中标记 `runner: cloudflare-queue-runner-v1`。
+- Cloudflare runner 暂时记录 `syntaxCheck: "skipped-cloudflare-runner-v1"`，因为 Worker 不能执行本地 Node `node --check extension.js`。
+- `apps/r4-web/functions/api/dreams/index.js` 在创建 dream 后，如果 `R4_DREAM_QUEUE` binding 存在则入队；binding 缺失时保持 dream 为 `queued`，不破坏外部 runner 路径。
+- `apps/r4-web/wrangler.toml` 记录 Pages preview 的 Queue producer binding：`R4_DREAM_QUEUE -> nanke-r4-dreams-preview`，不包含任何真实密钥。
+- `apps/r4-runner/wrangler.jsonc` 记录 preview runner 的 Worker 名称、Queue consumer、公开模型默认值和当前 checkpoint commit，用于本轮追踪。
+- `apps/r4-web/scripts/check.mjs` 增加 Queue 入队边界检查。
+
+### 边界保持
+
+- 没有修改 R4 prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 没有修改 Supabase schema。
+- 没有接绘画输入、银色飘字、游客试玩、广场、分享、评论或支付。
+- 没有提交 generated / briefs / vendor runtime / `.tmp`。
+- 没有把真实 key、token 或 service role 写入代码、文档或日志。
+
+### 待验证
+
+- 本地 `@dream/r4-web build`。
+- R4 golden compare。
+- `@dream/r4-runner build` 和 Wrangler dry-run。
+- Cloudflare preview：创建新 dream 后进入 queued，并由 queue runner 处理到 ready 或 failed。
+- 如果 ready，preview `play.html?dreamId=...` 能读取并试玩。
+
+### 当前风险
+
+- Cloudflare runner 暂时缺少 Node adapter 的 `node --check extension.js` 等价能力，正式替代外部 runner 前需要补 Worker-safe syntax parser 或等价方案。
+- R4 LLM 长任务仍可能遇到 socket closed / fetch failed，本轮先写 failed 和 dream_jobs 错误摘要，后续再设计重试/恢复策略。

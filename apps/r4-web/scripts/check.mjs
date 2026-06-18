@@ -19,6 +19,7 @@ const requiredFiles = [
   "public/src/new-dream.js",
   "public/src/play.js",
   "public/src/health.js",
+  "wrangler.toml",
   "public/vendor/r4-runtime/backends/canvas/canvas-backend.js",
   "public/vendor/r4-runtime/capabilities/visual-reactions.js",
   "public/vendor/r4-runtime/runtime/input.js",
@@ -89,6 +90,15 @@ if (!dreamsApi.includes("user_id")) {
 
 if (!dreamsApi.includes("onRequestPost") || !dreamsApi.includes("brief_json") || !dreamsApi.includes("input_type")) {
   throw new Error("Dream create API must support DreamBrief writes.");
+}
+
+if (!dreamsApi.includes("R4_DREAM_QUEUE") || !dreamsApi.includes("dream remains queued for an external runner")) {
+  throw new Error("Dream create API must enqueue to R4_DREAM_QUEUE only as an optional runner path.");
+}
+
+const wranglerConfig = readFileSync(join(root, "wrangler.toml"), "utf8");
+if (!wranglerConfig.includes("R4_DREAM_QUEUE") || !wranglerConfig.includes("nanke-r4-dreams-preview")) {
+  throw new Error("Pages Wrangler config must define the preview R4_DREAM_QUEUE producer binding.");
 }
 
 const dreamDetailApi = readFileSync(join(root, "functions/api/dreams/[dreamId].js"), "utf8");
