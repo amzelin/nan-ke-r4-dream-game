@@ -1,4 +1,5 @@
 import { json } from "../_shared/http.js";
+import { resolveDeploymentVersion } from "../_shared/version.js";
 
 export function onRequestGet({ env }) {
   const supabaseUrl = String(env.SUPABASE_URL || "").trim();
@@ -14,5 +15,6 @@ export function onRequestGet({ env }) {
   return json({
     ok: checks.supabaseUrl && checks.supabasePublishableKey,
     checks,
+    version: resolveDeploymentVersion(env),
   });
 }

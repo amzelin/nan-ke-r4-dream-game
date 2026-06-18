@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = fileURLToPath(new URL(".", import.meta.url));
@@ -41,6 +42,7 @@ async function main() {
   validateDreamForGeneration(dream, normalizedDream);
 
   const command = buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDream, repair, slug, timeoutMs });
+  const version = buildGenerationVersionMetadata({ command, dream, normalizedDream });
   const summary = {
     dreamId: dream.id,
     execute,
@@ -50,6 +52,7 @@ async function main() {
     normalizedDreamChars: Array.from(normalizedDream).length,
     briefSchema: dream.brief_json?.schemaVersion || null,
     commandPreview: redactCommand(command),
+    version,
   };
 
   if (!execute) {
@@ -62,6 +65,7 @@ async function main() {
       briefSchema: dream.brief_json?.schemaVersion || null,
       normalizedDreamChars: Array.from(normalizedDream).length,
       slug,
+      version,
     },
     model: command.model,
     provider_path: command.baseUrl,
@@ -93,6 +97,10 @@ async function main() {
     stderrTail: tail(child.stderr),
     stdoutTail: tail(child.stdout),
     status: child.status,
+    version: {
+      ...version,
+      promptHash: hashFileIfExists(join(generatedDir, "prompt.txt")),
+    },
   };
 
   if (child.status !== 0) {
@@ -228,6 +236,7 @@ async function fetchDream(supabase, id) {
       "status",
       "raw_dream",
       "normalized_dream",
+      "input_json",
       "brief_json",
       "spec_json",
       "extension_source",
@@ -263,6 +272,7 @@ function buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDrea
   const resolvedApiMode = apiMode || llm.apiMode || "responses";
   const resolvedModel = model || llm.model || "gpt-5.5";
   return {
+    apiMode: resolvedApiMode,
     args: [
       r4ScriptPath,
       "--api-mode",
@@ -281,8 +291,54 @@ function buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDrea
       normalizedDream,
     ],
     baseUrl: llm.baseUrl,
+    maxTokens,
     model: resolvedModel,
+    repair,
+    timeoutMs,
   };
+}
+
+function buildGenerationVersionMetadata({ command, dream, normalizedDream }) {
+  const commit = readGitCommit();
+  return {
+    apiMode: command.apiMode,
+    appCommit: commit,
+    dreamInputAppVersion: dream.input_json?.appVersion || null,
+    generatorCommit: commit,
+    generatorFileHash: hashFile(r4ScriptPath),
+    generatorPath: relativeFromRepo(r4ScriptPath),
+    maxTokens: command.maxTokens,
+    model: command.model,
+    normalizedDreamHash: hashText(normalizedDream),
+    providerPath: command.baseUrl,
+    repair: command.repair,
+    timeoutMs: command.timeoutMs,
+  };
+}
+
+function readGitCommit() {
+  const envCommit = String(process.env.CF_PAGES_COMMIT_SHA || process.env.APP_COMMIT || process.env.COMMIT_SHA || process.env.GITHUB_SHA || "").trim();
+  if (envCommit) {
+    return envCommit;
+  }
+
+  const result = spawnSync("git", ["-c", `safe.directory=${repoRoot}`, "rev-parse", "HEAD"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  return result.status === 0 ? result.stdout.trim() : "unknown";
+}
+
+function hashFile(path) {
+  return hashText(readFileSync(path, "utf8"));
+}
+
+function hashFileIfExists(path) {
+  return existsSync(path) ? hashFile(path) : null;
+}
+
+function hashText(value) {
+  return `sha256:${createHash("sha256").update(String(value || ""), "utf8").digest("hex")}`;
 }
 
 async function createDreamJob(supabase, dream, values) {

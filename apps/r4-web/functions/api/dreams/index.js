@@ -8,6 +8,7 @@ import {
 } from "../../_shared/dream-brief.js";
 import { generateDreamBriefWithLlm, getDreamBriefLlmConfig } from "../../_shared/dream-brief-llm.js";
 import { getSupabaseServiceConfig, supabaseRestPost } from "../../_shared/supabase-service.js";
+import { resolveDeploymentVersion } from "../../_shared/version.js";
 
 const DREAM_LIST_SELECT = [
   "id",
@@ -101,9 +102,12 @@ export async function onRequestPost({ request, env }) {
     type: "text",
     mode,
     text,
+    appVersion: resolveDeploymentVersion(env),
     briefProvider: {
+      apiMode: llmConfig.apiMode,
       mode: brief.provenance.mode,
       model: brief.provenance.model,
+      providerPath: llmConfig.baseUrl,
       transport: brief.provenance.transport,
     },
     submittedAt,

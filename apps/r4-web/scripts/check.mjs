@@ -37,6 +37,7 @@ const requiredFiles = [
   "functions/_shared/http.js",
   "functions/_shared/supabase.js",
   "functions/_shared/supabase-service.js",
+  "functions/_shared/version.js",
   "functions/_shared/dream-brief.js",
   "functions/_shared/dream-brief-llm.js",
 ];
