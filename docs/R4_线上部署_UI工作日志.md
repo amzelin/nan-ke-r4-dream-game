@@ -1008,3 +1008,35 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 ### 下一步建议
 
 后续如果抽取 Cloudflare runner / local CLI 共用的 shared core，必须先以这个 golden guard 为基线做等价性比较；只有 direct / repair 两条路径均保持 snapshot 一致时，才进入下一步。
+
+## 2026-06-18 R4 Shared Core 机械抽取第一阶段
+
+### 本轮目标
+
+从当前稳定的 `experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs` 中抽出 shared core，让本地 CLI 继续调用同一份生成核心；本轮只做机械抽取和等价验证，不改变生成行为。
+
+### 改动内容
+
+- 新增 `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-core.mjs`。
+- `r4-bundle-core.mjs` 承担原 R4 bundle 生成主流程、prompt 构建、Responses/Chat 调用、repair 路径、validation、artifact 写入和报告输出。
+- `generate-r4-bundle.mjs` 改为薄 CLI：保留 dotenv 加载、命令行参数解析、环境默认值读取、usage 输出、API config 读取、调用 shared core、设置退出码。
+
+### 等价性验证
+
+- 抽取前已执行 `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json`，通过。
+- 抽取后已执行 `node --check experiments\pixel-dream-runtime-r4\scripts\generate-r4-bundle.mjs`，通过。
+- 抽取后已执行 `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-core.mjs`，通过。
+- 抽取后已执行 `node --check experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs`，通过。
+- 抽取后已执行 `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json`，通过。
+- 已执行 `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build`，通过。
+
+### 边界保持
+
+- 没有调用真实 LLM、Supabase 或 Cloudflare。
+- 没有修改 R4 prompt 文本、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 没有接 Cloudflare Queue、绘画输入、银色飘字或 Supabase 新流程。
+- 没有提交 `generated/`、`briefs/`、`apps/r4-web/public/vendor/r4-runtime/` 或 `.tmp` artifact。
+
+### 下一步建议
+
+本轮抽取已经由 golden guard 证明 direct / repair 两条路径产物保持等价。建议主窗口验收后保存为 shared core checkpoint；后续如继续推进 Cloudflare runner 固化，应保持本地 CLI 和 runner 都调用 `r4-bundle-core.mjs`，不得复制新的 prompt / validator / generator 逻辑。
