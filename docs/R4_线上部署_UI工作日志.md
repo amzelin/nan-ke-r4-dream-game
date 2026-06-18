@@ -976,3 +976,35 @@ node apps/r4-web/scripts/run-r4-online-flow.mjs --limit 3 --execute
 ### 说明
 
 R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `codex-pro/v1` 说明。本轮为保持 R4 source-only 对齐，不修改该 R4 README；线上部署线路以 `apps/r4-web` 配置和部署文档为准。
+## 2026-06-18 R4 Golden Guard 等价性保护
+
+### 本轮目标
+
+先建立 R4 bundle 生成器的 golden-master 等价性保护，用于后续抽取 shared core 前确认“抽取前后产物完全等价”。本轮不抽 core，不提升生成质量，不修改 R4 生成逻辑。
+
+### 执行内容
+
+- 验证并修正 `experiments/pixel-dream-runtime-r4/tests/r4-bundle-golden.mjs`。
+- 测试脚本使用本地 fake Responses API，不调用真实 LLM。
+- 覆盖 direct 路径：fake LLM 直接返回有效 bundle，generator 不触发 repair。
+- 覆盖 repair 路径：fake LLM 第一次返回无效 extension，第二次返回有效 bundle，验证 repair 路径稳定。
+- baseline 写入 `.tmp/r4-bundle-golden/baseline.json`，该文件仅作本地临时比较，不进入 Git。
+
+### 验证结果
+
+- `node --check experiments/pixel-dream-runtime-r4/tests/r4-bundle-golden.mjs` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --write-baseline .tmp\r4-bundle-golden\baseline.json` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过。
+- 额外重复执行一次 compare，通过，确认结果稳定。
+
+### 边界保持
+
+- 没有调用真实 LLM、Supabase 或 Cloudflare。
+- 没有修改 `generate-r4-bundle.mjs`。
+- 没有修改 R4 prompt、validation、repair、runtime、游戏引擎。
+- 没有修改角色形态系统、V2/V3、Supabase schema。
+- 没有留下 `generated/`、`briefs/`、`apps/r4-web/public/vendor/r4-runtime/` 的 Git 污染。
+
+### 下一步建议
+
+后续如果抽取 Cloudflare runner / local CLI 共用的 shared core，必须先以这个 golden guard 为基线做等价性比较；只有 direct / repair 两条路径均保持 snapshot 一致时，才进入下一步。
