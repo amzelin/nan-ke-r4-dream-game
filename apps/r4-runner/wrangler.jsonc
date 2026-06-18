@@ -10,7 +10,7 @@
     "R4_LLM_API_MODE": "responses",
     "R4_LLM_MAX_TOKENS": "22000",
     "R4_LLM_MODEL": "gpt-5.5",
-    "R4_LLM_TIMEOUT_MS": "600000"
+    "R4_LLM_TIMEOUT_MS": "420000"
   },
   "queues": {
     "consumers": [
@@ -18,7 +18,8 @@
         "queue": "nanke-r4-dreams-preview",
         "max_batch_size": 1,
         "max_batch_timeout": 5,
-        "max_retries": 1
+        "max_retries": 1,
+        "max_concurrency": 1
       }
     ]
   }

@@ -46,9 +46,31 @@ R4_LLM_API_KEY=
 R4_LLM_MODEL=gpt-5.5
 R4_LLM_API_MODE=responses
 R4_LLM_MAX_TOKENS=22000
-R4_LLM_TIMEOUT_MS=600000
+R4_LLM_TIMEOUT_MS=420000
 APP_COMMIT=
 ```
+
+`R4_LLM_TIMEOUT_MS` is shorter than the Cloudflare Queue consumer wall-time limit so the runner can catch a timeout and write `failed` before the platform terminates the invocation. The Worker also wraps the engine call with a runner watchdog.
+
+## Queue Concurrency And Stale Recovery
+
+The preview consumer uses both `max_batch_size: 1` and `max_concurrency: 1`. Batch size only limits how many messages one invocation receives; max concurrency prevents Cloudflare Queues from scaling multiple long R4 generations at once.
+
+If a Worker is terminated after locking a dream to `game_running`, a retry can see the non-queued dream and leave it stuck. The runner now treats stale `game_running` dreams without `spec_json` / `extension_source` as recoverable failures instead of rerunning them automatically.
+
+Manual dry-run scanner:
+
+```powershell
+npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner recover:stale
+```
+
+Execute only after review:
+
+```powershell
+npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner recover:stale -- --execute
+```
+
+The default stale threshold is 12 minutes. Override with `--stale-minutes N`.
 
 ## Parity Gap
 

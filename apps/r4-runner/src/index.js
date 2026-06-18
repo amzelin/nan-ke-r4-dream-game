@@ -20,6 +20,15 @@ const DREAM_SELECT = [
   "updated_at",
 ].join(",");
 
+const RUNNER_NAME = "cloudflare-queue-runner-v1";
+const DEFAULT_R4_LLM_TIMEOUT_MS = 420000;
+const RUNNER_WATCHDOG_GRACE_MS = 30000;
+const RUNNER_WATCHDOG_MAX_MS = 780000;
+const STALE_GAME_RUNNING_MS = 12 * 60 * 1000;
+const RUNNER_TIMEOUT_MESSAGE = "R4 runner timed out before Cloudflare consumer limit";
+const STALE_RECOVERY_MESSAGE = "R4 runner stale game_running recovered";
+const RUNNER_WATCHDOG_TIMEOUT_CODE = "R4_RUNNER_WATCHDOG_TIMEOUT";
+
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname !== "/health") {
@@ -57,16 +66,30 @@ async function processMessage(message, env) {
 
   let job = null;
   let dream = null;
+  let engineStartedAt = null;
+  let llm = null;
+  let runnerTimeoutMs = null;
   let supabase = null;
   try {
     supabase = getSupabaseConfig(env);
-    const llm = getR4LlmConfig(env);
+    llm = getR4LlmConfig(env);
+    runnerTimeoutMs = resolveRunnerTimeoutMs(llm.timeoutMs);
     dream = await fetchDream(supabase, dreamId);
     const normalizedDream = getNormalizedDream(dream);
-    if (shouldSkipDream(dream)) {
-      console.log(`R4 runner skipped ${dream.id}: dream is not an eligible queued item.`);
+    const latestRunningJob = await fetchLatestRunningGameJob(supabase, dream.id);
+    const eligibility = resolveDreamEligibility(dream, latestRunningJob, Date.now());
+    if (eligibility.action === "skip") {
+      console.log(`R4 runner skipped ${dream.id}: ${eligibility.reason}`);
       return;
     }
+    if (eligibility.action === "recover-stale") {
+      await recoverStaleGameRunning(supabase, dream, latestRunningJob, {
+        durationMs: Date.now() - startedAt,
+        reason: eligibility.reason,
+      });
+      return;
+    }
+
     validateDreamInput(dream, normalizedDream);
 
     const lockedDream = await lockDreamForGeneration(supabase, dream.id);
@@ -92,7 +115,8 @@ async function processMessage(message, env) {
         normalizedDreamChars: Array.from(normalizedDream).length,
         queueMessageId: message.id || null,
         queueAttempts: message.attempts ?? null,
-        runner: "cloudflare-queue-runner-v1",
+        runner: RUNNER_NAME,
+        runnerTimeoutMs,
         slug,
         syntaxCheckEngine: SYNTAX_CHECK_ENGINE,
         version,
@@ -101,8 +125,8 @@ async function processMessage(message, env) {
       provider_path: llm.baseUrl,
     });
 
-    const engineStartedAt = Date.now();
-    const result = await runR4BundleEngine({
+    engineStartedAt = Date.now();
+    const result = await withRunnerWatchdog(() => runR4BundleEngine({
       config: {
         apiKey: llm.apiKey,
         apiMode: llm.apiMode,
@@ -115,7 +139,7 @@ async function processMessage(message, env) {
       repairMode: llm.repairMode,
       slug,
       timeoutMs: llm.timeoutMs,
-    });
+    }), runnerTimeoutMs);
     const engineDurationMs = Date.now() - engineStartedAt;
     const validation = buildValidationSummary(result.evaluation);
     const promptHash = await hashText(result.prompt);
@@ -136,6 +160,8 @@ async function processMessage(message, env) {
         engineDurationMs,
         promptHash,
         repaired: result.repaired,
+        runner: RUNNER_NAME,
+        runnerTimeoutMs,
         syntaxCheck,
         validation,
         version: { ...version, promptHash },
@@ -160,7 +186,8 @@ async function processMessage(message, env) {
         hasSpecJson: true,
         promptHash,
         repaired: result.repaired,
-        runner: "cloudflare-queue-runner-v1",
+        runner: RUNNER_NAME,
+        runnerTimeoutMs,
         syntaxCheck,
         validation,
         version: { ...version, promptHash },
@@ -185,10 +212,13 @@ async function processMessage(message, env) {
       });
     }
     if (supabase && job?.id) {
-      await markJobFailed(supabase, job.id, messageText, {
+      await markJobFailed(supabase, job.id, messageText, buildRunnerFailureOutput({
         durationMs: Date.now() - startedAt,
-        runner: "cloudflare-queue-runner-v1",
-      }).catch((patchError) => {
+        engineDurationMs: engineStartedAt ? Date.now() - engineStartedAt : null,
+        error,
+        llm,
+        runnerTimeoutMs,
+      })).catch((patchError) => {
         console.error(`Failed to mark dream job failed: ${summarizeError(patchError)}`);
       });
     }
@@ -224,12 +254,16 @@ function getR4LlmConfig(env) {
   const model = String(env.R4_LLM_MODEL || "gpt-5.5");
   const apiMode = String(env.R4_LLM_API_MODE || "responses");
   const maxTokens = parsePositiveInteger(env.R4_LLM_MAX_TOKENS, 22000);
-  const timeoutMs = parsePositiveInteger(env.R4_LLM_TIMEOUT_MS, 600000);
+  const timeoutMs = parsePositiveInteger(env.R4_LLM_TIMEOUT_MS, DEFAULT_R4_LLM_TIMEOUT_MS);
   const repairMode = String(env.R4_REPAIR_MODE || "critical");
   if (!baseUrl || !apiKey) {
     throw new Error("Missing R4_LLM_BASE_URL or R4_LLM_API_KEY.");
   }
   return { apiKey, apiMode, baseUrl, maxTokens, model, repairMode, timeoutMs };
+}
+
+function resolveRunnerTimeoutMs(llmTimeoutMs) {
+  return Math.min(llmTimeoutMs + RUNNER_WATCHDOG_GRACE_MS, RUNNER_WATCHDOG_MAX_MS);
 }
 
 function parsePositiveInteger(value, fallback) {
@@ -251,6 +285,19 @@ async function fetchDream(supabase, id) {
   return dream;
 }
 
+async function fetchLatestRunningGameJob(supabase, dreamId) {
+  const query = new URLSearchParams({
+    dream_id: `eq.${dreamId}`,
+    stage: "eq.game",
+    status: "eq.running",
+    order: "created_at.desc",
+    limit: "1",
+    select: "id,dream_id,stage,status,started_at,created_at,updated_at,input_json,output_json,error_message",
+  });
+  const rows = await supabaseRest(supabase, "GET", `dream_jobs?${query.toString()}`);
+  return rows[0] || null;
+}
+
 function getNormalizedDream(dream) {
   return String(dream.normalized_dream || dream.brief_json?.normalizedDream || "").trim();
 }
@@ -264,8 +311,78 @@ function validateDreamInput(dream, normalizedDream) {
   }
 }
 
-function shouldSkipDream(dream) {
-  return dream.status === "deleted" || dream.status !== "queued" || Boolean(dream.spec_json || dream.extension_source);
+function resolveDreamEligibility(dream, latestRunningJob, nowMs) {
+  if (dream.status === "deleted") {
+    return { action: "skip", reason: "dream is deleted." };
+  }
+  if (dream.status === "ready" || dream.spec_json || dream.extension_source) {
+    return { action: "skip", reason: "dream already has generated output." };
+  }
+  if (dream.status === "queued") {
+    return { action: "run" };
+  }
+  if (dream.status === "game_running") {
+    const stale = getGameRunningStaleness(dream, latestRunningJob, nowMs);
+    if (stale.isStale) {
+      return {
+        action: "recover-stale",
+        reason: `game_running exceeded stale threshold using ${stale.source} (${stale.ageMs}ms).`,
+      };
+    }
+    return { action: "skip", reason: `dream is already game_running and not stale (${stale.ageMs}ms).` };
+  }
+  return { action: "skip", reason: `dream status is ${dream.status || "unknown"}.` };
+}
+
+function getGameRunningStaleness(dream, latestRunningJob, nowMs) {
+  const jobStartedAt = latestRunningJob?.started_at || latestRunningJob?.created_at || "";
+  const dreamUpdatedAt = dream.updated_at || dream.created_at || "";
+  const jobAgeMs = getAgeMs(jobStartedAt, nowMs);
+  if (jobAgeMs !== null) {
+    return {
+      ageMs: jobAgeMs,
+      isStale: jobAgeMs > STALE_GAME_RUNNING_MS,
+      source: "dream_jobs.started_at",
+      timestamp: jobStartedAt,
+    };
+  }
+
+  const dreamAgeMs = getAgeMs(dreamUpdatedAt, nowMs);
+  return {
+    ageMs: dreamAgeMs ?? 0,
+    isStale: dreamAgeMs !== null && dreamAgeMs > STALE_GAME_RUNNING_MS,
+    source: "dreams.updated_at",
+    timestamp: dreamUpdatedAt,
+  };
+}
+
+function getAgeMs(timestamp, nowMs) {
+  if (!timestamp) {
+    return null;
+  }
+  const parsed = Date.parse(timestamp);
+  return Number.isFinite(parsed) ? Math.max(0, nowMs - parsed) : null;
+}
+
+async function recoverStaleGameRunning(supabase, dream, latestRunningJob, details = {}) {
+  await markDreamFailed(supabase, dream.id, STALE_RECOVERY_MESSAGE);
+  if (latestRunningJob?.id) {
+    await markJobFailed(supabase, latestRunningJob.id, STALE_RECOVERY_MESSAGE, {
+      durationMs: details.durationMs ?? null,
+      recovery: {
+        reason: details.reason || "stale game_running recovered",
+        staleThresholdMs: STALE_GAME_RUNNING_MS,
+        triggered: true,
+      },
+      runner: RUNNER_NAME,
+    });
+  }
+  console.log(JSON.stringify({
+    dreamId: dream.id,
+    jobId: latestRunningJob?.id || null,
+    recovered: true,
+    status: "failed",
+  }));
 }
 
 async function lockDreamForGeneration(supabase, id) {
@@ -296,6 +413,26 @@ async function createDreamJob(supabase, dream, values) {
     user_id: dream.user_id,
   });
   return job;
+}
+
+async function withRunnerWatchdog(operationFactory, timeoutMs) {
+  let timer = null;
+  const operation = Promise.resolve().then(operationFactory);
+  operation.catch(() => {});
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const error = new Error(RUNNER_TIMEOUT_MESSAGE);
+      error.code = RUNNER_WATCHDOG_TIMEOUT_CODE;
+      error.runnerTimeoutMs = timeoutMs;
+      reject(error);
+    }, timeoutMs);
+  });
+
+  try {
+    return await Promise.race([operation, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function markDreamFailed(supabase, id, message) {
@@ -387,6 +524,26 @@ function buildFatalProblems(validation, blockers, specJson, extensionSource, syn
   return problems;
 }
 
+function buildRunnerFailureOutput({ durationMs, engineDurationMs, error, llm, runnerTimeoutMs }) {
+  const watchdogTriggered = error?.code === RUNNER_WATCHDOG_TIMEOUT_CODE;
+  return {
+    durationMs,
+    engineDurationMs,
+    error: summarizeError(error),
+    runner: RUNNER_NAME,
+    runnerTimeoutMs,
+    timeoutMs: llm?.timeoutMs ?? null,
+    watchdog: watchdogTriggered
+      ? {
+        triggered: true,
+        message: RUNNER_TIMEOUT_MESSAGE,
+      }
+      : {
+        triggered: false,
+      },
+  };
+}
+
 async function buildGenerationVersionMetadata({ dream, env, llm, normalizedDream, repairMode, slug }) {
   return {
     apiMode: llm.apiMode,
@@ -399,7 +556,7 @@ async function buildGenerationVersionMetadata({ dream, env, llm, normalizedDream
     normalizedDreamHash: await hashText(normalizedDream),
     providerPath: llm.baseUrl,
     repair: repairMode,
-    runner: "cloudflare-queue-runner-v1",
+    runner: RUNNER_NAME,
     slug,
     syntaxCheckEngine: SYNTAX_CHECK_ENGINE,
     timeoutMs: String(llm.timeoutMs),

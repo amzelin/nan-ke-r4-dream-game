@@ -7,7 +7,8 @@
     "build": "node scripts/check.mjs && node scripts/syntax-check-parity.mjs",
     "check": "node scripts/check.mjs && node scripts/syntax-check-parity.mjs",
     "deploy:dry-run": "npx wrangler@latest deploy --dry-run",
-    "deploy": "npx wrangler@latest deploy"
+    "deploy": "npx wrangler@latest deploy",
+    "recover:stale": "node scripts/recover-stale-jobs.mjs"
   },
   "dependencies": {
     "acorn": "8.16.0"

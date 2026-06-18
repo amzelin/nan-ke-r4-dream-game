@@ -11,6 +11,7 @@ const requiredFiles = [
   "src/index.js",
   "src/syntax-check.js",
   "scripts/syntax-check-parity.mjs",
+  "scripts/recover-stale-jobs.mjs",
 ];
 
 for (const file of requiredFiles) {
@@ -23,6 +24,9 @@ const requiredSnippets = [
   "runR4BundleEngine",
   "checkExtensionSyntax",
   "syntaxCheck",
+  "R4 runner timed out before Cloudflare consumer limit",
+  "R4 runner stale game_running recovered",
+  "withRunnerWatchdog",
   "dream_jobs",
   "status: \"ready\"",
   "status: \"failed\"",
@@ -44,6 +48,13 @@ for (const forbidden of ["node:fs", "node:path", "node:child_process", "spawnSyn
   }
 }
 
+const wranglerConfig = readFileSync(join(root, "wrangler.jsonc"), "utf8");
+for (const snippet of ["\"max_concurrency\": 1", "\"R4_LLM_TIMEOUT_MS\": \"420000\""]) {
+  if (!wranglerConfig.includes(snippet)) {
+    throw new Error(`Runner Wrangler config missing snippet: ${snippet}`);
+  }
+}
+
 const syntaxSource = readFileSync(join(root, "src/syntax-check.js"), "utf8");
 for (const snippet of ["from \"acorn\"", "sourceType: \"module\"", "ecmaVersion: \"latest\"", "acorn-module-parse-v1"]) {
   if (!syntaxSource.includes(snippet)) {
@@ -54,6 +65,13 @@ for (const snippet of ["from \"acorn\"", "sourceType: \"module\"", "ecmaVersion:
 for (const forbidden of ["eval(", "new Function"]) {
   if (syntaxSource.includes(forbidden)) {
     throw new Error(`Syntax checker must not use dynamic execution: ${forbidden}`);
+  }
+}
+
+const recoverySource = readFileSync(join(root, "scripts/recover-stale-jobs.mjs"), "utf8");
+for (const snippet of ["--execute", "--stale-minutes", "R4 runner stale game_running recovered"]) {
+  if (!recoverySource.includes(snippet)) {
+    throw new Error(`Recovery script missing snippet: ${snippet}`);
   }
 }
 

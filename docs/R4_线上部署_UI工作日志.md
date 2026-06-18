@@ -1178,3 +1178,42 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 没有修改 R4 prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
 - 没有修改 Supabase schema。
 - 没有接绘画输入、银色飘字或新的产品能力。
+
+## 2026-06-18 Cloudflare Queue Runner 收口修复
+
+### 本轮目标
+
+只修 Cloudflare Queue runner 在长任务中断、并发或超时场景下缺少可靠收口的问题。旧本地 runner / 本地 R4 生成链路仍作为稳定基线，本轮不修改旧本地 runner，不修改 R4 生成器、prompt、repair、validation、runtime 或游戏引擎。
+
+### 已观察问题
+
+- 小流量真实梦测试中，1 条 ready，后续 2 条与 1 条重试卡在 `dreams.status = game_running`、`dream_jobs.status = running`。
+- 卡住任务没有 `ready`，也没有 `failed/error_message` 写回。
+- 判断问题层级为 Cloudflare Queue runner 长任务收口，不归因于 R4 生成器或旧本地流程。
+
+### 改动内容
+
+- `apps/r4-runner/wrangler.jsonc` 增加 queue consumer `max_concurrency: 1`，避免 Cloudflare Queues 自动扩并发同时运行多个长 R4 任务。
+- 将 runner 默认 `R4_LLM_TIMEOUT_MS` 调整为 `420000`，给 Cloudflare consumer 15 分钟上限前留出失败写回时间。
+- `apps/r4-runner/src/index.js` 增加 runner-level watchdog：`min(llm.timeoutMs + 30000, 780000)`。触发后写回 `failed`，错误摘要为 `R4 runner timed out before Cloudflare consumer limit`。
+- `apps/r4-runner/src/index.js` 增加 stale `game_running` 处理：无 `spec_json` / `extension_source` 且最近 running job `started_at` 或 dream `updated_at` 超过 12 分钟时，标记 dream/job failed，错误摘要为 `R4 runner stale game_running recovered`，不自动重跑。
+- 新增 `apps/r4-runner/scripts/recover-stale-jobs.mjs`，默认 dry-run 扫描 stale `game_running` dream 和 running `dream_jobs`；只有传入 `--execute` 才写回 failed。
+
+### Dry-run 验证
+
+`recover-stale-jobs.mjs` dry-run 识别到当前 3 条 stuck 任务：
+
+- `914f0d9b-4c19-4e31-bfc7-3d4715dd8062` / job `15b9e1bc-ad9d-4732-ac54-38809af143a3`
+- `474a01d8-028f-44ca-967c-fc10d614042d` / job `06b1bc63-e51c-4938-ae16-ab6f1cc062ed`
+- `3e2a9dbb-cef4-4e31-898e-0500c5103d17` / job `9c7c18f3-f8ca-4e5c-8ab5-9f79822a1d38`
+
+本轮未执行 `--execute`，没有恢复或修改线上数据。
+
+### 边界保持
+
+- 未改旧本地 runner。
+- 未改 R4 生成器、prompt、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 未改 Supabase schema。
+- 未接绘画输入或银色飘字。
+- 未删除外部 runner fallback。
+- 未写入真实 key/token/service role。
