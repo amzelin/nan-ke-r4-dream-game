@@ -1289,3 +1289,17 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Supabase schema。
 - 未引入新 secret，insights 复用现有 R4 LLM 路线；`R4_INSIGHTS_*` 只是可选模型、token 和 timeout 配置。
 - 未删除外部 runner fallback。
+
+### Preview 验证
+
+- Checkpoint commit：`4b420e2b870e6c96755efa1444ffa62404f8d969`。
+- 已推送到 `origin/codex/r4-cloudflare-supabase`。
+- Pages preview alias 和 runner preview 均已部署到该 commit。
+- Pages `/api/health` 与 runner `/health` 均返回 `version.commit = 4b420e2b870e6c96755efa1444ffa62404f8d969`。
+- 真实验证 dream：`4ece83be-da1f-4739-ac38-03a28e905e98`。
+- `POST /api/dreams` 返回 `queued`，`generationQueue.enqueued:true`。
+- 约 `79.9s` 到达 `ready`，`spec_json` 与 `extension_source` 均已写回。
+- `dream_jobs(stage=insights)` 随后进入 `running`，约 `95.9s` 时 `succeeded`。
+- `dreams.insights_json` 写回成功，`items.length = 3`。
+- game job 与 insights job 均为 `succeeded`。
+- 说明：该条自动化验证输入经过 PowerShell 管道时仍出现中文编码异常，不作为内容质量样本；本轮只验证 silver insights 数据链路。
