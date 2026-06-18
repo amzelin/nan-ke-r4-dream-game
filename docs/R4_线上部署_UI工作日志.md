@@ -1217,3 +1217,24 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未接绘画输入或银色飘字。
 - 未删除外部 runner fallback。
 - 未写入真实 key/token/service role。
+
+## 2026-06-18 DreamBrief 绘画输入 v1
+
+### 本轮目标
+
+把绘画输入并入第一层 DreamBrief，不改变后续 R4 生成链路。目标链路保持为：文本或绘画输入 -> DreamBrief -> `normalized_dream / brief_json / input_json` -> 现有 Queue runner -> R4 game -> `play.html`。
+
+### 改动内容
+
+- `apps/r4-web/functions/_shared/dream-brief.js` 增加 drawing data URL 校验和绘画元信息归一化，只允许 PNG / WebP，限制图片大小和尺寸。
+- `apps/r4-web/functions/_shared/dream-brief-llm.js` 让 DreamBrief LLM 在 drawing 模式下发送 vision payload：Responses 使用 `input_image`，Chat 兼容层使用 `image_url`。
+- `apps/r4-web/functions/api/dreams/index.js` 允许 `inputType: "drawing"`，图片只用于本次 DreamBrief 请求，入库只保存 drawing metadata，不保存 base64 图片。
+- `apps/r4-web/public/new.html` 和 `apps/r4-web/public/src/new-dream.js` 增加文本/绘画双入口、画布、画笔、橡皮、颜色、粗细、清空和可选说明。
+- `apps/r4-web/scripts/check.mjs` 增加 drawing 输入边界检查。
+
+### 边界保持
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Cloudflare runner core、旧本地 runner 或 Supabase schema。
+- 未接 Supabase Storage，第一版不保存原始绘画图片。
+- 未接银色飘字、游客试玩、广场、分享、评论或支付。

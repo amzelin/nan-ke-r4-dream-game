@@ -92,8 +92,22 @@ if (!dreamsApi.includes("onRequestPost") || !dreamsApi.includes("brief_json") ||
   throw new Error("Dream create API must support DreamBrief writes.");
 }
 
+if (!dreamsApi.includes("normalizeDrawingInput") || !dreamsApi.includes('"drawing"') || !dreamsApi.includes("drawing?.metadata")) {
+  throw new Error("Dream create API must support drawing input metadata without storing image data.");
+}
+
 if (!dreamsApi.includes("R4_DREAM_QUEUE") || !dreamsApi.includes("dream remains queued for an external runner")) {
   throw new Error("Dream create API must enqueue to R4_DREAM_QUEUE only as an optional runner path.");
+}
+
+const dreamBriefLlm = readFileSync(join(root, "functions/_shared/dream-brief-llm.js"), "utf8");
+if (!dreamBriefLlm.includes("input_image") || !dreamBriefLlm.includes("image_url") || !dreamBriefLlm.includes("Drawing input notes")) {
+  throw new Error("DreamBrief LLM must send drawing inputs as vision payloads.");
+}
+
+const newDreamJs = readFileSync(join(root, "public/src/new-dream.js"), "utf8");
+if (!newDreamJs.includes("canvas.toDataURL") || !newDreamJs.includes('inputType: "drawing"')) {
+  throw new Error("New dream page must support drawing submission.");
 }
 
 const wranglerConfig = readFileSync(join(root, "wrangler.toml"), "utf8");

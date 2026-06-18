@@ -19,26 +19,62 @@
       <section class="page-header">
         <div>
           <p class="eyebrow">DreamBrief</p>
-          <h1>写下一个梦</h1>
+          <h1>记录一个梦</h1>
         </div>
       </section>
 
       <section class="panel">
         <form id="dream-form" class="form">
-          <label for="dream-text">梦境文本</label>
-          <textarea
-            id="dream-text"
-            name="dream-text"
-            rows="10"
-            maxlength="2400"
-            placeholder="把你梦里的场景、人物、变化、物件写在这里。当前第一版默认走扩充模式。"
-            required
-          ></textarea>
+          <div class="input-tabs" role="tablist" aria-label="输入方式">
+            <button class="input-tab active" type="button" data-input-type="text" aria-pressed="true">文本</button>
+            <button class="input-tab" type="button" data-input-type="drawing" aria-pressed="false">绘画</button>
+          </div>
+
+          <div id="text-panel" class="input-panel">
+            <label for="dream-text">梦境文本</label>
+            <textarea
+              id="dream-text"
+              name="dream-text"
+              rows="10"
+              maxlength="2400"
+              placeholder="写下梦里的场景、人物、变化和物件。当前默认走扩写模式。"
+            ></textarea>
+          </div>
+
+          <div id="drawing-panel" class="input-panel hidden">
+            <label for="dream-canvas">画出梦里的画面</label>
+            <div class="drawing-canvas-wrap">
+              <canvas id="dream-canvas" width="512" height="512" aria-label="梦境绘画画布"></canvas>
+            </div>
+
+            <div class="drawing-toolbar" aria-label="绘画工具">
+              <button id="pen-tool" class="ghost active" type="button" data-tool="pen">画笔</button>
+              <button id="eraser-tool" class="ghost" type="button" data-tool="eraser">橡皮</button>
+              <label class="compact-field" for="brush-color">
+                <span>颜色</span>
+                <input id="brush-color" type="color" value="#111827" />
+              </label>
+              <label class="compact-field" for="brush-size">
+                <span>粗细</span>
+                <input id="brush-size" type="range" min="3" max="32" value="10" />
+              </label>
+              <button id="clear-canvas" class="ghost" type="button">清空</button>
+            </div>
+
+            <label for="drawing-note">补充说明</label>
+            <textarea
+              id="drawing-note"
+              name="drawing-note"
+              rows="4"
+              maxlength="800"
+              placeholder="可选：补充画里不容易看出的梦境细节。"
+            ></textarea>
+          </div>
 
           <div class="mode-row">
             <div>
               <p class="field-label">处理模式</p>
-              <p class="muted">当前默认扩充，后续会再接忠实模式与绘画输入。</p>
+              <p class="muted">文本或绘画都会先进入 DreamBrief，再交给现有 R4 生成流程。</p>
             </div>
             <span class="tag">expanded</span>
           </div>

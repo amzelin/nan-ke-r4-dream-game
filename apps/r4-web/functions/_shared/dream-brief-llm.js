@@ -34,12 +34,12 @@ export function getDreamBriefLlmConfig(env) {
   };
 }
 
-export async function generateDreamBriefWithLlm({ config, inputType = "text", mode = "expanded", text }) {
+export async function generateDreamBriefWithLlm({ config, inputType = "text", mode = "expanded", text, drawing = null }) {
   const startedAt = Date.now();
-  const prompt = buildDreamBriefPrompt({ mode, text });
+  const prompt = buildDreamBriefPrompt({ inputType, mode, text, drawing });
   const completion = config.apiMode === "responses"
-    ? await callResponses({ config, prompt })
-    : await callChat({ config, prompt });
+    ? await callResponses({ config, drawing, inputType, prompt })
+    : await callChat({ config, drawing, inputType, prompt });
 
   if (!completion.ok) {
     throw new Error(`DreamBrief LLM failed with ${completion.status || "unknown"}: ${summarizeFailure(completion.rawText)}`);
@@ -56,11 +56,25 @@ export async function generateDreamBriefWithLlm({ config, inputType = "text", mo
       provider: "r4-llm",
       transport: config.apiMode,
     },
+    drawing,
     text,
   });
 }
 
-function buildDreamBriefPrompt({ mode, text }) {
+function buildDreamBriefPrompt({ inputType, mode, text, drawing }) {
+  const drawingInstruction = inputType === "drawing"
+    ? `
+Drawing input notes:
+- The attached image is a dream seed, not final game art.
+- Infer dream material cautiously from the drawing, using the optional user note only as context.
+- Do not mention pixels, canvas, stroke quality, or image upload mechanics in normalizedDream.
+- normalizedDream must still be a natural Chinese dream paragraph suitable for the existing R4 game generator.
+- reading.summary, reading.interpretationText, tags, and generationHints should reflect both the visible drawing and the note.
+- If the drawing is ambiguous, keep confidence.inputClarity lower and avoid inventing precise story facts.
+Drawing metadata: ${JSON.stringify(drawing?.metadata || drawing || null)}
+Optional user note: ${text || "(none)"}`
+    : "";
+
   return `你是 R4 DreamBrief 输入层。你的任务是把用户原始梦境整理成后续 R4 横版互动梦境生成器可使用的稳定中间产物。
 
 边界：
@@ -117,16 +131,18 @@ normalizedDream 要求：
 }
 
 原始梦境：
-${text}`;
+${text || ""}
+${drawingInstruction}`;
 }
 
-async function callChat({ config, prompt }) {
+async function callChat({ config, inputType, prompt, drawing }) {
+  const content = buildChatContent({ drawing, inputType, prompt });
   const response = await fetchWithTimeout(`${config.baseUrl}/chat/completions`, {
     body: JSON.stringify({
       max_tokens: config.maxTokens,
       messages: [
         { role: "system", content: "Return only the requested JSON object. No markdown, no commentary." },
-        { role: "user", content: prompt },
+        { role: "user", content },
       ],
       model: config.model,
       temperature: 0.12,
@@ -149,10 +165,11 @@ async function callChat({ config, prompt }) {
   };
 }
 
-async function callResponses({ config, prompt }) {
+async function callResponses({ config, inputType, prompt, drawing }) {
+  const content = buildResponsesContent({ drawing, inputType, prompt });
   const response = await fetchWithTimeout(`${config.baseUrl}/responses`, {
     body: JSON.stringify({
-      input: [{ role: "user", content: [{ type: "input_text", text: prompt }] }],
+      input: [{ role: "user", content }],
       instructions: "Return only the requested JSON object. Do not include markdown, commentary, code fences, or tool calls.",
       max_output_tokens: config.maxTokens,
       model: config.model,
@@ -194,6 +211,25 @@ async function callResponses({ config, prompt }) {
 
   const text = state.text || state.completedText || extractResponsesTextFromJson(state.rawText);
   return { ok: Boolean(text.trim()), rawText: state.rawText, status: response.status, text };
+}
+
+function buildResponsesContent({ inputType, prompt, drawing }) {
+  const content = [{ type: "input_text", text: prompt }];
+  if (inputType === "drawing" && drawing?.imageDataUrl) {
+    content.push({ type: "input_image", image_url: drawing.imageDataUrl });
+  }
+  return content;
+}
+
+function buildChatContent({ inputType, prompt, drawing }) {
+  if (inputType !== "drawing" || !drawing?.imageDataUrl) {
+    return prompt;
+  }
+
+  return [
+    { type: "text", text: prompt },
+    { type: "image_url", image_url: { url: drawing.imageDataUrl } },
+  ];
 }
 
 async function fetchWithTimeout(url, { timeoutMs, ...init }) {

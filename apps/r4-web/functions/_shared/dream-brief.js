@@ -1,5 +1,9 @@
 const MAX_TEXT_CHARS = 2400;
 const MIN_TEXT_CHARS = 4;
+const MAX_DRAWING_NOTE_CHARS = 800;
+const MAX_DRAWING_IMAGE_BYTES = 1_500_000;
+const MAX_DRAWING_DIMENSION = 2048;
+const DRAWING_DATA_URL_PATTERN = /^data:(image\/png|image\/webp);base64,([a-z0-9+/=]+)$/iu;
 
 const SCENE_KEYWORDS = [
   ["学校", /学校|教室|操场|图书馆|宿舍/u],
@@ -54,7 +58,67 @@ export function validateTextDream(text) {
   return "";
 }
 
-export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded" }) {
+export function normalizeDrawingInput(value) {
+  const drawing = value && typeof value === "object" ? value : {};
+  const rawDataUrl = String(drawing.imageDataUrl || "").trim();
+  const compactDataUrl = rawDataUrl.replace(/\s+/gu, "");
+  const match = compactDataUrl.match(DRAWING_DATA_URL_PATTERN);
+
+  if (!match) {
+    return {
+      error: "Drawing input must include a PNG or WebP data URL.",
+      imageDataUrl: "",
+      metadata: null,
+    };
+  }
+
+  const mimeType = match[1].toLowerCase();
+  const base64 = match[2];
+  const byteLength = getBase64ByteLength(base64);
+  if (byteLength <= 0 || byteLength > MAX_DRAWING_IMAGE_BYTES) {
+    return {
+      error: `Drawing image must be smaller than ${Math.floor(MAX_DRAWING_IMAGE_BYTES / 1024)}KB.`,
+      imageDataUrl: "",
+      metadata: null,
+    };
+  }
+
+  const width = parsePositiveInteger(drawing.width, 0);
+  const height = parsePositiveInteger(drawing.height, 0);
+  if (!width || !height || width > MAX_DRAWING_DIMENSION || height > MAX_DRAWING_DIMENSION) {
+    return {
+      error: `Drawing dimensions must be between 1 and ${MAX_DRAWING_DIMENSION}px.`,
+      imageDataUrl: "",
+      metadata: null,
+    };
+  }
+
+  return {
+    error: "",
+    imageDataUrl: compactDataUrl,
+    metadata: {
+      mimeType,
+      width,
+      height,
+      byteLength,
+      hasImage: true,
+    },
+  };
+}
+
+export function validateDrawingDream({ drawing, text }) {
+  if (!drawing || !drawing.hasImage) {
+    return "Drawing input is missing an image.";
+  }
+
+  if (countChars(text) > MAX_DRAWING_NOTE_CHARS) {
+    return `Drawing note cannot exceed ${MAX_DRAWING_NOTE_CHARS} characters.`;
+  }
+
+  return "";
+}
+
+export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded", drawing = null }) {
   const rawText = normalizeDreamText(text);
   const normalizedMode = normalizeBriefMode(mode);
   const visualAnchors = extractAnchors(rawText);
@@ -69,7 +133,7 @@ export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded
     inputType,
     rawInput: {
       text: rawText,
-      drawing: null,
+      drawing: sanitizeDrawingMetadata(drawing),
       mode: normalizedMode,
     },
     normalizedDream,
@@ -111,7 +175,7 @@ export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded
   };
 }
 
-export function normalizeDreamBriefResult(candidate, { text, inputType = "text", mode = "expanded", provenance = {} }) {
+export function normalizeDreamBriefResult(candidate, { text, inputType = "text", mode = "expanded", drawing = null, provenance = {} }) {
   const rawText = normalizeDreamText(text);
   const normalizedMode = normalizeBriefMode(mode);
   const source = candidate && typeof candidate === "object" ? candidate : {};
@@ -127,7 +191,7 @@ export function normalizeDreamBriefResult(candidate, { text, inputType = "text",
     inputType,
     rawInput: {
       text: rawText,
-      drawing: null,
+      drawing: sanitizeDrawingMetadata(drawing),
       mode: normalizedMode,
     },
     normalizedDream,
@@ -296,6 +360,41 @@ function truncate(text, maxChars) {
 
 function countChars(text) {
   return Array.from(String(text || "")).length;
+}
+
+function sanitizeDrawingMetadata(value) {
+  const source = value?.metadata && typeof value.metadata === "object" ? value.metadata : value;
+  if (!source || typeof source !== "object") {
+    return null;
+  }
+
+  const mimeType = String(source.mimeType || "").toLowerCase();
+  const width = parsePositiveInteger(source.width, 0);
+  const height = parsePositiveInteger(source.height, 0);
+  const byteLength = parsePositiveInteger(source.byteLength, 0);
+
+  if (!["image/png", "image/webp"].includes(mimeType) || !width || !height || !byteLength) {
+    return null;
+  }
+
+  return {
+    mimeType,
+    width,
+    height,
+    byteLength,
+    hasImage: true,
+  };
+}
+
+function getBase64ByteLength(base64) {
+  const text = String(base64 || "");
+  const padding = text.endsWith("==") ? 2 : text.endsWith("=") ? 1 : 0;
+  return Math.max(0, Math.floor((text.length * 3) / 4) - padding);
+}
+
+function parsePositiveInteger(value, fallback) {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? Math.floor(number) : fallback;
 }
 
 function unique(values) {

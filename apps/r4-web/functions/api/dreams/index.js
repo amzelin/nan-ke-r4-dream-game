@@ -2,8 +2,10 @@ import { errorJson, json } from "../../_shared/http.js";
 import { requireUser, supabaseRestGet } from "../../_shared/supabase.js";
 import {
   buildDreamTitle,
+  normalizeDrawingInput,
   normalizeBriefMode,
   normalizeDreamText,
+  validateDrawingDream,
   validateTextDream,
 } from "../../_shared/dream-brief.js";
 import { generateDreamBriefWithLlm, getDreamBriefLlmConfig } from "../../_shared/dream-brief-llm.js";
@@ -73,13 +75,26 @@ export async function onRequestPost({ request, env }) {
   }
 
   const inputType = String(body?.inputType || "text").trim();
-  if (inputType !== "text") {
-    return errorJson(400, "Only text input is supported in this phase.");
+  if (!["text", "drawing"].includes(inputType)) {
+    return errorJson(400, "Only text and drawing input are supported.");
   }
 
   const mode = normalizeBriefMode(body?.mode);
   const text = normalizeDreamText(body?.text);
-  const validationError = validateTextDream(text);
+  let drawing = null;
+  let validationError = "";
+
+  if (inputType === "text") {
+    validationError = validateTextDream(text);
+  } else {
+    const drawingResult = normalizeDrawingInput(body?.drawing);
+    if (drawingResult.error) {
+      return errorJson(400, drawingResult.error);
+    }
+    drawing = drawingResult;
+    validationError = validateDrawingDream({ drawing: drawing.metadata, text });
+  }
+
   if (validationError) {
     return errorJson(400, validationError);
   }
@@ -90,6 +105,7 @@ export async function onRequestPost({ request, env }) {
       config: llmConfig,
       inputType,
       mode,
+      drawing,
       text,
     });
   } catch (error) {
@@ -97,11 +113,16 @@ export async function onRequestPost({ request, env }) {
   }
 
   const submittedAt = new Date().toISOString();
+  const rawDream = inputType === "drawing"
+    ? (text || brief.reading?.summary || brief.normalizedDream.slice(0, 160) || "drawing input")
+    : text;
+
   const inputJson = {
     schemaVersion: "r4-dream-input-v1",
-    type: "text",
+    type: inputType,
     mode,
     text,
+    drawing: drawing?.metadata || null,
     appVersion: resolveDeploymentVersion(env),
     briefProvider: {
       apiMode: llmConfig.apiMode,
@@ -116,7 +137,7 @@ export async function onRequestPost({ request, env }) {
   const payload = {
     user_id: result.user.id,
     title: buildDreamTitle(brief),
-    raw_dream: text,
+    raw_dream: rawDream,
     normalized_dream: brief.normalizedDream,
     status: "queued",
     visibility: "private",
