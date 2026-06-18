@@ -1155,3 +1155,26 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - Cloudflare runner 暂时缺少 Node adapter 的 `node --check extension.js` 等价能力，正式替代外部 runner 前需要补 Worker-safe syntax parser 或等价方案。
 - R4 LLM 长任务仍可能遇到 socket closed / fetch failed，本轮先写 failed 和 dream_jobs 错误摘要，后续再设计重试/恢复策略。
+
+## 2026-06-18 Worker-safe Syntax-check Parity
+
+### 本轮目标
+
+补齐 Cloudflare Queue runner 和本地外部 runner 的最大差异点：runner 在写回 `ready` 前必须对 `extension_source` 做 Worker-safe JavaScript syntax check，不再写 `syntaxCheck: "skipped-cloudflare-runner-v1"`。
+
+### 改动内容
+
+- 新增 `apps/r4-runner/src/syntax-check.js`。
+- 使用 `acorn` 做 ESM module parse：`sourceType: "module"`，`ecmaVersion: "latest"`。
+- 不使用 `eval` / `new Function`。
+- runner 在写回 `ready` 前调用 syntax checker。
+- syntax check 通过时写入 `syntaxCheck: { ok: true, engine: "acorn-module-parse-v1" }`。
+- syntax check 失败时不写 `ready`，将 dream 和 dream_job 标记为 `failed`，只写安全错误摘要。
+- 新增 `apps/r4-runner/scripts/syntax-check-parity.mjs`，同一批 valid / invalid fixture 同时跑 Acorn parser 和 Node `node --check`，确认分类一致。
+
+### 边界保持
+
+- 本地 Node adapter 的 `node --check extension.js` 保持不动。
+- 没有修改 R4 prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 没有修改 Supabase schema。
+- 没有接绘画输入、银色飘字或新的产品能力。

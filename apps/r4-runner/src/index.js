@@ -1,4 +1,9 @@
 import { runR4BundleEngine } from "../../../experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs";
+import {
+  SYNTAX_CHECK_ENGINE,
+  checkExtensionSyntax,
+  formatSyntaxCheckError,
+} from "./syntax-check.js";
 
 const DREAM_SELECT = [
   "id",
@@ -89,7 +94,7 @@ async function processMessage(message, env) {
         queueAttempts: message.attempts ?? null,
         runner: "cloudflare-queue-runner-v1",
         slug,
-        syntaxCheck: "skipped-cloudflare-runner-v1",
+        syntaxCheckEngine: SYNTAX_CHECK_ENGINE,
         version,
       },
       model: llm.model,
@@ -117,10 +122,13 @@ async function processMessage(message, env) {
     const extensionSource = String(result.evaluation.extensionSource || "").trimEnd() + "\n";
     const specJson = result.evaluation.spec;
     const blockers = result.authoringBlockers || [];
-    const fatalProblems = buildFatalProblems(validation, blockers, specJson, extensionSource);
+    const syntaxCheck = checkExtensionSyntax(extensionSource);
+    const fatalProblems = buildFatalProblems(validation, blockers, specJson, extensionSource, syntaxCheck);
 
     if (fatalProblems.length > 0) {
-      const messageText = `R4 generation validation failed: ${fatalProblems.join("; ")}`;
+      const messageText = syntaxCheck.ok
+        ? `R4 generation validation failed: ${fatalProblems.join("; ")}`
+        : `R4 extension syntax check failed: ${formatSyntaxCheckError(syntaxCheck)}`;
       await markDreamFailed(supabase, dream.id, messageText);
       await markJobFailed(supabase, job.id, messageText, {
         authoringBlockers: blockers,
@@ -128,7 +136,7 @@ async function processMessage(message, env) {
         engineDurationMs,
         promptHash,
         repaired: result.repaired,
-        syntaxCheck: "skipped-cloudflare-runner-v1",
+        syntaxCheck,
         validation,
         version: { ...version, promptHash },
       });
@@ -153,7 +161,7 @@ async function processMessage(message, env) {
         promptHash,
         repaired: result.repaired,
         runner: "cloudflare-queue-runner-v1",
-        syntaxCheck: "skipped-cloudflare-runner-v1",
+        syntaxCheck,
         validation,
         version: { ...version, promptHash },
       },
@@ -180,7 +188,6 @@ async function processMessage(message, env) {
       await markJobFailed(supabase, job.id, messageText, {
         durationMs: Date.now() - startedAt,
         runner: "cloudflare-queue-runner-v1",
-        syntaxCheck: "skipped-cloudflare-runner-v1",
       }).catch((patchError) => {
         console.error(`Failed to mark dream job failed: ${summarizeError(patchError)}`);
       });
@@ -354,7 +361,7 @@ function buildValidationSummary(evaluation) {
   };
 }
 
-function buildFatalProblems(validation, blockers, specJson, extensionSource) {
+function buildFatalProblems(validation, blockers, specJson, extensionSource, syntaxCheck) {
   const problems = [];
   if (!specJson) {
     problems.push("missing spec_json");
@@ -374,6 +381,9 @@ function buildFatalProblems(validation, blockers, specJson, extensionSource) {
   if (blockers.length > 0) {
     problems.push(`${blockers.length} authoring blockers`);
   }
+  if (syntaxCheck && !syntaxCheck.ok) {
+    problems.push(formatSyntaxCheckError(syntaxCheck));
+  }
   return problems;
 }
 
@@ -391,7 +401,7 @@ async function buildGenerationVersionMetadata({ dream, env, llm, normalizedDream
     repair: repairMode,
     runner: "cloudflare-queue-runner-v1",
     slug,
-    syntaxCheck: "skipped-cloudflare-runner-v1",
+    syntaxCheckEngine: SYNTAX_CHECK_ENGINE,
     timeoutMs: String(llm.timeoutMs),
   };
 }

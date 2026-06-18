@@ -54,10 +54,10 @@ APP_COMMIT=
 
 The local Node adapter still runs `node --check extension.js`.
 
-Cloudflare Worker cannot run that Node syntax check, so this spike records:
+Cloudflare Worker cannot run that Node syntax check directly, so the runner performs a Worker-safe Acorn module parse before writing `ready`:
 
 ```text
-syntaxCheck: "skipped-cloudflare-runner-v1"
+syntaxCheck: { ok: true, engine: "acorn-module-parse-v1" }
 ```
 
-Do not remove the local syntax check. Before fully replacing the external runner, add a Worker-safe syntax parser or equivalent validation step.
+Do not remove the local syntax check. The Worker-safe parser is the preview runner parity layer; the external runner remains the fallback path.
