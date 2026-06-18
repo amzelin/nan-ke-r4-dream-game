@@ -1040,3 +1040,45 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 ### 下一步建议
 
 本轮抽取已经由 golden guard 证明 direct / repair 两条路径产物保持等价。建议主窗口验收后保存为 shared core checkpoint；后续如继续推进 Cloudflare runner 固化，应保持本地 CLI 和 runner 都调用 `r4-bundle-core.mjs`，不得复制新的 prompt / validator / generator 逻辑。
+
+## 2026-06-18 R4 Worker-safe Engine 拆分第一阶段
+
+### 本轮目标
+
+在上一轮 shared core checkpoint 基础上，把真正的 R4 生成语义继续拆成 Worker-safe engine；本地 Node CLI 仍走原行为，未来 Cloudflare runner 可复用同一份 engine。本轮只做机械拆分和等价验证。
+
+### 改动内容
+
+- 新增 `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`。
+- `r4-bundle-engine.mjs` 承担 prompt 构建、repair prompt 构建、LLM 调用、Responses/Chat 解析、bundle parse/evaluate、validation 调用、authoring blockers 判断。
+- `r4-bundle-core.mjs` 改为 Node adapter，承担本地 artifact 写入、raw response 写入、response meta/parse error 写入、README 写入、`node --check extension.js`、console report、退出状态判断、Node env/API config 读取。
+- `generate-r4-bundle.mjs` 保持薄 CLI wrapper 职责不变。
+
+### Worker-safe 检查
+
+- `r4-bundle-engine.mjs` 不 import `node:fs`、`node:path`、`node:child_process`。
+- `r4-bundle-engine.mjs` 不读取 `process.env` 或 `process.argv`。
+- `r4-bundle-engine.mjs` 不使用 `dotenv`，不写本地文件。
+- DeepSeek thinking / reasoning env 读取保留在 Node adapter 的 `readTextApiConfig()` 中，并作为 config 参数传给 engine。
+- UTF-8 byte length 在 engine 内使用 `TextEncoder`，避免 `Buffer` 依赖。
+
+### 等价性验证
+
+- 拆分前已执行 `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json`，通过。
+- 拆分后已执行 `node --check experiments\pixel-dream-runtime-r4\scripts\generate-r4-bundle.mjs`，通过。
+- 拆分后已执行 `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-core.mjs`，通过。
+- 拆分后已执行 `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-engine.mjs`，通过。
+- 拆分后已执行 `node --check experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs`，通过。
+- 拆分后已执行 `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json`，通过。
+- 已执行 `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build`，通过。
+
+### 边界保持
+
+- 没有调用真实 LLM、Supabase 或 Cloudflare。
+- 没有修改 R4 prompt 文本、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 没有接 Cloudflare Queue、Supabase runner、绘画输入或银色飘字。
+- 没有留下 `generated/`、`briefs/`、`apps/r4-web/public/vendor/r4-runtime/` 或 `.tmp` 的 Git 污染。
+
+### 下一步建议
+
+建议主窗口验收后保存为 Worker-safe engine checkpoint。后续如开始 Cloudflare runner 固化，应直接调用 `r4-bundle-engine.mjs`，Node-only artifact 和 syntax check 继续留在 adapter 层，不复制新的 prompt / validator / generator 逻辑。
