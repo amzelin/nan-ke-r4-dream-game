@@ -23,9 +23,11 @@ const requiredFiles = [
   "public/vendor/r4-runtime/backends/canvas/canvas-backend.js",
   "public/vendor/r4-runtime/capabilities/visual-reactions.js",
   "public/vendor/r4-runtime/runtime/input.js",
+  "public/vendor/r4-runtime/runtime/insights.js",
   "public/vendor/r4-runtime/runtime/loop.js",
   "public/vendor/r4-runtime/runtime/player-skin-host.js",
   "public/vendor/r4-runtime/runtime/world.js",
+  "public/vendor/r4-runtime/schema/dream-insights-schema.js",
   "public/vendor/r4-runtime/schema/validate-r4.js",
   "scripts/run-r4-generation-from-dream.mjs",
   "scripts/run-r4-online-flow.mjs",
@@ -118,6 +120,11 @@ if (!wranglerConfig.includes("R4_DREAM_QUEUE") || !wranglerConfig.includes("nank
 const dreamDetailApi = readFileSync(join(root, "functions/api/dreams/[dreamId].js"), "utf8");
 if (!dreamDetailApi.includes("spec_json") || !dreamDetailApi.includes("extension_source") || !dreamDetailApi.includes("insights_json") || !dreamDetailApi.includes("brief_json") || !dreamDetailApi.includes("input_json")) {
   throw new Error("Dream detail API must expose DreamBrief and future R4 bundle fields.");
+}
+
+const playSource = readFileSync(join(root, "public/src/play.js"), "utf8");
+if (!playSource.includes("initializeDreamInsights") || !playSource.includes("dream.insights_json")) {
+  throw new Error("Play page must initialize optional dream insights before starting R4 runtime.");
 }
 
 const healthApi = readFileSync(join(root, "functions/api/health.js"), "utf8");

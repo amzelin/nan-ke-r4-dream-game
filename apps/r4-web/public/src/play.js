@@ -3,6 +3,7 @@ import { requireSession, signOut } from "./supabase.js";
 import { CanvasBackend } from "../vendor/r4-runtime/backends/canvas/canvas-backend.js";
 import { updateVisualReactions } from "../vendor/r4-runtime/capabilities/visual-reactions.js";
 import { createInput } from "../vendor/r4-runtime/runtime/input.js";
+import { initializeDreamInsights } from "../vendor/r4-runtime/runtime/insights.js";
 import { createGameLoop } from "../vendor/r4-runtime/runtime/loop.js";
 import {
   loadPlayerSkinDefinition,
@@ -100,6 +101,7 @@ async function startR4Dream(dream) {
   const playerSkinParts = resolvePlayerSkinParts(params);
   const playerSkinDefinition = await loadPlayerSkinDefinition(playerSkinId, cacheBust, playerSkinParts);
   const world = createWorld(spec);
+  initializeDreamInsights(world, dream.insights_json || null);
   const input = createInput(window);
   const backend = new CanvasBackend(canvas, {
     extension,

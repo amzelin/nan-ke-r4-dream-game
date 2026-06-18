@@ -9,6 +9,7 @@ const requiredFiles = [
   "wrangler.jsonc",
   ".env.example",
   "src/index.js",
+  "src/insights.js",
   "src/syntax-check.js",
   "scripts/syntax-check-parity.mjs",
   "scripts/recover-stale-jobs.mjs",
@@ -28,6 +29,9 @@ const requiredSnippets = [
   "R4 runner stale game_running recovered",
   "withRunnerWatchdog",
   "dream_jobs",
+  "stage: \"insights\"",
+  "generateDreamInsights",
+  "insights_json",
   "status: \"ready\"",
   "status: \"failed\"",
 ];
@@ -45,6 +49,19 @@ if (source.includes("skipped-cloudflare-runner-v1")) {
 for (const forbidden of ["node:fs", "node:path", "node:child_process", "spawnSync", "eval(", "new Function"]) {
   if (source.includes(forbidden)) {
     throw new Error(`Cloudflare runner must not use Node-only dependency: ${forbidden}`);
+  }
+}
+
+const insightsSource = readFileSync(join(root, "src/insights.js"), "utf8");
+for (const snippet of ["dream-insights-schema.js", "DREAM_INSIGHTS_SCHEMA_VERSION", "validateDreamInsights", "input_text"]) {
+  if (!insightsSource.includes(snippet)) {
+    throw new Error(`Insights runner source missing snippet: ${snippet}`);
+  }
+}
+
+for (const forbidden of ["node:fs", "node:path", "node:child_process", "spawnSync", "eval(", "new Function"]) {
+  if (insightsSource.includes(forbidden)) {
+    throw new Error(`Insights runner must not use Node-only dependency: ${forbidden}`);
   }
 }
 

@@ -10,7 +10,10 @@
     "R4_LLM_API_MODE": "responses",
     "R4_LLM_MAX_TOKENS": "22000",
     "R4_LLM_MODEL": "gpt-5.5",
-    "R4_LLM_TIMEOUT_MS": "420000"
+    "R4_LLM_TIMEOUT_MS": "420000",
+    "R4_INSIGHTS_MODEL": "gpt-5.5",
+    "R4_INSIGHTS_MAX_TOKENS": "1800",
+    "R4_INSIGHTS_TIMEOUT_MS": "180000"
   },
   "queues": {
     "consumers": [

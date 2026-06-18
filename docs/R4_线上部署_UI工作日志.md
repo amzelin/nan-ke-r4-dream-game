@@ -1258,3 +1258,34 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未做第二条真实绘画重试，避免无意义扩大验证成本。
 - 未修改或重部署 Cloudflare runner；runner 本轮无代码变化。
 - 未打开新的产品能力面，银色飘字仍待后续单独接入。
+
+## 2026-06-18 银色飘字 insights_json 最小接入
+
+### 本轮目标
+
+把银色飘字作为 R4 game ready 之后的可选第三段接入：`ready game bundle -> insights job -> dreams.insights_json -> play.html 初始化 runtime`。该阶段不改变 DreamBrief、R4 game generator、R4 prompt、validation、runtime、physics、renderer 或游戏引擎。
+
+### 改动内容
+
+- 新增 `apps/r4-runner/src/insights.js`：Worker-safe insights 生成模块，复用 `dream-insights-v1` schema，读取 `raw_dream`、`normalized_dream`、`brief_json` 和 R4 `spec_json` 摘要，调用同一 LLM 路线生成飘字。
+- 修改 `apps/r4-runner/src/index.js`：game 成功写回 `ready` 后，尝试创建 `dream_jobs(stage=insights)` 并写入 `dreams.insights_json`。
+- insights 失败只标记 insights job failed，不把已 ready 的 dream 改成 failed。
+- 修改 `apps/r4-web/public/src/play.js`：创建 world 后调用 `initializeDreamInsights(world, dream.insights_json || null)`，旧 dream 没有 insights 时仍正常试玩。
+- 更新 `apps/r4-runner` 的检查、README、`.env.example` 和 `wrangler.jsonc`，补充 `R4_INSIGHTS_*` 可选配置。
+- 更新 `apps/r4-web/scripts/check.mjs`，确保 player 不会漏掉 `insights_json` 初始化。
+
+### 验证
+
+- `node --check`：runner insights、runner index、web play、web/runner check 脚本均通过。
+- `@dream/r4-web build` 通过。
+- `@dream/r4-runner build` 通过。
+- fake LLM 模块检查通过：生成 `dream-insights-v1`，引用的 scene/entity/beat 来自 spec。
+- `wrangler deploy --dry-run` 通过。
+- 无 `generated/`、`briefs/`、`apps/r4-web/public/vendor/r4-runtime/` 或 `.tmp` Git 污染。
+
+### 边界保持
+
+- 未修改 R4 generator、prompt、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 未改 Supabase schema。
+- 未引入新 secret，insights 复用现有 R4 LLM 路线；`R4_INSIGHTS_*` 只是可选模型、token 和 timeout 配置。
+- 未删除外部 runner fallback。

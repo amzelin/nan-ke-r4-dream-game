@@ -1,4 +1,5 @@
 import { runR4BundleEngine } from "../../../experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs";
+import { generateDreamInsights } from "./insights.js";
 import {
   SYNTAX_CHECK_ENGINE,
   checkExtensionSyntax,
@@ -16,6 +17,7 @@ const DREAM_SELECT = [
   "brief_json",
   "spec_json",
   "extension_source",
+  "insights_json",
   "created_at",
   "updated_at",
 ].join(",");
@@ -196,10 +198,21 @@ async function processMessage(message, env) {
       status: "succeeded",
     });
 
+    const insightsSummary = await runInsightsStageIfPossible({
+      dream: { ...dream, ...updatedDream, extension_source: extensionSource, spec_json: specJson },
+      env,
+      llm,
+      slug,
+      specJson,
+      supabase,
+      version,
+    });
+
     console.log(JSON.stringify({
       dreamId: dream.id,
       durationMs: Date.now() - startedAt,
       engineDurationMs,
+      insights: insightsSummary,
       ready: true,
       status: updatedDream?.status || "ready",
     }));
@@ -407,12 +420,96 @@ async function createDreamJob(supabase, dream, values) {
     model: values.model,
     progress: 5,
     provider_path: values.provider_path,
-    stage: "game",
+    stage: values.stage || "game",
     started_at: new Date().toISOString(),
     status: "running",
     user_id: dream.user_id,
   });
   return job;
+}
+
+async function runInsightsStageIfPossible({ dream, env, llm, slug, specJson, supabase, version }) {
+  if (!specJson || !dream.extension_source) {
+    return { ok: false, skipped: true, reason: "missing game bundle" };
+  }
+  if (dream.insights_json) {
+    return { ok: true, skipped: true, reason: "insights already exist" };
+  }
+
+  const startedAt = Date.now();
+  let job = null;
+  try {
+    job = await createDreamJob(supabase, dream, {
+      input_json: {
+        briefSchema: dream.brief_json?.schemaVersion || null,
+        gameReady: true,
+        runner: RUNNER_NAME,
+        slug,
+        version,
+      },
+      model: String(env.R4_INSIGHTS_MODEL || llm.model || "gpt-5.5"),
+      provider_path: llm.baseUrl,
+      stage: "insights",
+    });
+
+    const result = await generateDreamInsights({
+      dream,
+      env,
+      llm,
+      slug,
+      spec: specJson,
+    });
+
+    await patchDream(supabase, dream.id, {
+      insights_json: result.insights,
+      status: "ready",
+    });
+    await patchDreamJob(supabase, job.id, {
+      error_message: null,
+      finished_at: new Date().toISOString(),
+      output_json: {
+        durationMs: Date.now() - startedAt,
+        hasInsightsJson: true,
+        itemCount: result.insights.items.length,
+        promptHash: result.promptHash,
+        runner: RUNNER_NAME,
+        validation: {
+          errors: result.validation.errors.length,
+          warnings: result.validation.warnings,
+        },
+        version: {
+          ...version,
+          insights: result.version,
+          promptHash: result.promptHash,
+        },
+      },
+      progress: 100,
+      status: "succeeded",
+    });
+
+    return {
+      durationMs: Date.now() - startedAt,
+      itemCount: result.insights.items.length,
+      ok: true,
+    };
+  } catch (error) {
+    const messageText = summarizeError(error);
+    console.error(`R4 insights failed for ${dream.id}: ${messageText}`);
+    if (job?.id) {
+      await markJobFailed(supabase, job.id, messageText, {
+        durationMs: Date.now() - startedAt,
+        error: messageText,
+        gameStillReady: true,
+        runner: RUNNER_NAME,
+      }).catch((patchError) => {
+        console.error(`Failed to mark insights job failed: ${summarizeError(patchError)}`);
+      });
+    }
+    return {
+      error: messageText,
+      ok: false,
+    };
+  }
 }
 
 async function withRunnerWatchdog(operationFactory, timeoutMs) {

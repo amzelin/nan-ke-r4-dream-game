@@ -9,6 +9,7 @@ This package is intentionally narrow:
 - reads and writes Supabase with server-only service role credentials
 - calls the configured R4 LLM route for real R4 bundle generation
 - writes `dreams.status` to `ready` or `failed`
+- after a game bundle is ready, tries the optional `insights` stage and writes `dreams.insights_json`
 
 It does not replace the local/external runner yet. The existing `apps/r4-web/scripts/run-r4-online-flow.mjs` remains the fallback path.
 
@@ -47,6 +48,9 @@ R4_LLM_MODEL=gpt-5.5
 R4_LLM_API_MODE=responses
 R4_LLM_MAX_TOKENS=22000
 R4_LLM_TIMEOUT_MS=420000
+R4_INSIGHTS_MODEL=gpt-5.5
+R4_INSIGHTS_MAX_TOKENS=1800
+R4_INSIGHTS_TIMEOUT_MS=180000
 APP_COMMIT=
 ```
 
@@ -83,3 +87,13 @@ syntaxCheck: { ok: true, engine: "acorn-module-parse-v1" }
 ```
 
 Do not remove the local syntax check. The Worker-safe parser is the preview runner parity layer; the external runner remains the fallback path.
+
+## Dream Insights
+
+The runner treats silver floating text as an optional stage after game generation succeeds:
+
+```text
+ready game bundle -> insights job -> dreams.insights_json
+```
+
+If insights generation fails, the `insights` job is marked failed but the dream remains `ready`. The player page initializes `insights_json` when it exists; older dreams without insights continue to play normally.
