@@ -1082,3 +1082,37 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 ### 下一步建议
 
 建议主窗口验收后保存为 Worker-safe engine checkpoint。后续如开始 Cloudflare runner 固化，应直接调用 `r4-bundle-engine.mjs`，Node-only artifact 和 syntax check 继续留在 adapter 层，不复制新的 prompt / validator / generator 逻辑。
+
+## 2026-06-18 Cloudflare R4 Engine Dry-run 探针
+
+### 本轮目标
+
+验证 Cloudflare Pages Functions 能加载并调用同一份 `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`。本轮只做 dry-run 探针，不接正式 runner，不调用真实 R4 LLM，不写回 `spec_json` / `extension_source`，不把 dream 标记为 `ready`。
+
+### 改动内容
+
+- 新增 `apps/r4-web/functions/api/internal/r4-engine-dry-run.js`。
+- 给 `runR4BundleEngine()` 增加可选 `fetchImpl` 注入；默认仍使用全局 `fetch`，CLI 不传时行为不变。
+- 在 `apps/r4-web/.env.example` 增加 `R4_RUNNER_DRY_RUN_TOKEN=` 占位，不写真实值。
+- 在 `apps/r4-web/scripts/check.mjs` 加入 dry-run endpoint 文件存在性检查。
+
+### 验证结果
+
+- `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-engine.mjs` 通过。
+- `node --check apps\r4-web\functions\api\internal\r4-engine-dry-run.js` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- Wrangler Pages dev 能编译 Functions，并确认 `R4_RUNNER_DRY_RUN_TOKEN` 以 hidden binding 形式加载。
+- 本地 Wrangler dry-run POST `/api/internal/r4-engine-dry-run` 返回 `200 OK`，`ok:true`，`repairUsed:false`，`requestCount:1`，validation error counts 均为 0，`hasSpec:true`，`hasExtensionSource:true`。
+
+### 边界保持
+
+- 没有调用真实 RightCode / GPT-5.5。
+- 没有写 Supabase，没有改 `dreams.status`，没有写 `spec_json` / `extension_source`。
+- 没有接 Cloudflare Queue、正式 runner、绘画输入或银色飘字。
+- 没有修改 R4 prompt、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 没有提交或留下 `generated/`、`briefs/`、`apps/r4-web/public/vendor/r4-runtime/` 或 `.tmp` 的 Git 污染。
+
+### 下一步建议
+
+建议主窗口验收后保存 dry-run checkpoint。后续如进入正式 Cloudflare runner 设计，应继续调用同一份 `r4-bundle-engine.mjs`，并单独设计任务锁、重试、状态流转和长任务运行位置；不要把长 R4 生成塞进同步 Pages Function。

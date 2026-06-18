@@ -10,6 +10,7 @@ const rendererOnlyVisualTypesText = R4_RENDERER_ONLY_VISUAL_TYPES.join(", ");
 export async function runR4BundleEngine({
   config,
   dream,
+  fetchImpl = fetch,
   hooks = {},
   maxTokens,
   model,
@@ -29,7 +30,7 @@ export async function runR4BundleEngine({
 
   const started = Date.now();
   const initialRequestStarted = Date.now();
-  const response = await callText({ config, maxTokens, model, prompt, timeoutMs });
+  const response = await callText({ config, fetchImpl, maxTokens, model, prompt, timeoutMs });
   hooks.onRawResponse?.("initial", response.rawText);
   if (!response.ok) {
     hooks.onResponseMeta?.("initial", {
@@ -91,7 +92,7 @@ export async function runR4BundleEngine({
     hooks.onRepairPrompt?.(repairPrompt);
 
     const repairRequestStarted = Date.now();
-    const repairResponse = await callText({ config, maxTokens, model, prompt: repairPrompt, timeoutMs });
+    const repairResponse = await callText({ config, fetchImpl, maxTokens, model, prompt: repairPrompt, timeoutMs });
     hooks.onRawResponse?.("repair", repairResponse.rawText);
     if (!repairResponse.ok) {
       hooks.onResponseMeta?.("repair", {
@@ -706,7 +707,7 @@ function buildEntityLookup(script) {
   return lookup;
 }
 
-async function callText({ config, maxTokens, model, prompt, timeoutMs }) {
+async function callText({ config, fetchImpl, maxTokens, model, prompt, timeoutMs }) {
   return config.apiMode === "responses"
     ? fetchResponsesCompletion({
         body: {
@@ -717,11 +718,13 @@ async function callText({ config, maxTokens, model, prompt, timeoutMs }) {
           stream: true,
         },
         config,
+        fetchImpl,
         timeoutMs,
       })
     : fetchChatCompletion({
         body: buildChatRequestBody({ config, maxTokens, model, prompt }),
         config,
+        fetchImpl,
         timeoutMs,
       });
 }
@@ -747,11 +750,11 @@ function buildChatRequestBody({ config, maxTokens, model, prompt }) {
   return body;
 }
 
-async function fetchChatCompletion({ body, config, timeoutMs }) {
+async function fetchChatCompletion({ body, config, fetchImpl, timeoutMs }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(`${config.baseUrl}/chat/completions`, {
+    const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
       body: JSON.stringify(body),
       headers: {
         authorization: `Bearer ${config.apiKey}`,
@@ -772,11 +775,11 @@ async function fetchChatCompletion({ body, config, timeoutMs }) {
   }
 }
 
-async function fetchResponsesCompletion({ body, config, timeoutMs }) {
+async function fetchResponsesCompletion({ body, config, fetchImpl, timeoutMs }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(`${config.baseUrl}/responses`, {
+    const response = await fetchImpl(`${config.baseUrl}/responses`, {
       body: JSON.stringify(body),
       headers: {
         authorization: `Bearer ${config.apiKey}`,

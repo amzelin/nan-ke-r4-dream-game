@@ -34,6 +34,7 @@ const requiredFiles = [
   "functions/api/me.js",
   "functions/api/dreams/index.js",
   "functions/api/dreams/[dreamId].js",
+  "functions/api/internal/r4-engine-dry-run.js",
   "functions/_shared/http.js",
   "functions/_shared/supabase.js",
   "functions/_shared/supabase-service.js",
