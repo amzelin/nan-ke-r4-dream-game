@@ -1238,3 +1238,23 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Cloudflare runner core、旧本地 runner 或 Supabase schema。
 - 未接 Supabase Storage，第一版不保存原始绘画图片。
 - 未接银色飘字、游客试玩、广场、分享、评论或支付。
+
+### Checkpoint 与 preview 验证
+
+- Checkpoint commit：`93475fb808072b6fbc234c7e13f0574b9982ec50`。
+- 已推送到 `origin/codex/r4-cloudflare-supabase`。
+- Cloudflare Pages preview alias 已部署到该 commit：`https://preview-r4-cloudflare-supaba.nanke-r4-web.pages.dev`。
+- 最新 deployment URL：`https://6c909dfb.nanke-r4-web.pages.dev`。
+- `/api/health` 返回 `ok:true`，`version.commit` 为 `93475fb808072b6fbc234c7e13f0574b9982ec50`。
+- 绘画输入真实验证 dream：`e3a3e896-0dd6-43ef-b4b2-827ccd0f5e5c`。
+- 该 dream 使用 `inputType: drawing` 创建，`generationQueue.enqueued:true`，最终状态 `ready`。
+- DreamBrief 创建耗时约 `42390ms`，总输入到 ready 约 `169368ms`。
+- 绘画元信息：`image/png`，`512x512`，`byteLength:5715`。
+- `raw_dream`、`input_json`、`brief_json` 均未包含 `data:image` / base64 图片数据。
+- 最终写回 `spec_json` 与 `extension_source`，证明现有 Queue runner 可继续消费绘画输入生成出的 `normalized_dream`。
+
+### 本轮未做
+
+- 未做第二条真实绘画重试，避免无意义扩大验证成本。
+- 未修改或重部署 Cloudflare runner；runner 本轮无代码变化。
+- 未打开新的产品能力面，银色飘字仍待后续单独接入。
