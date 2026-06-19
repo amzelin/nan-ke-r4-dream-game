@@ -123,11 +123,18 @@ if (!dreamDetailApi.includes("spec_json") || !dreamDetailApi.includes("extension
 }
 
 const playSource = readFileSync(join(root, "public/src/play.js"), "utf8");
+const playHtml = readFileSync(join(root, "public/play.html"), "utf8");
 if (!playSource.includes("initializeDreamInsights") || !playSource.includes("dream.insights_json")) {
   throw new Error("Play page must initialize optional dream insights before starting R4 runtime.");
 }
 if (!playSource.includes("DREAM_REFRESH_INTERVAL_MS") || !playSource.includes("scheduleDreamRefresh")) {
   throw new Error("Play page must auto-refresh while waiting for queued R4 bundles.");
+}
+if (!playSource.includes("R4_CONTROL_BINDINGS") || !playSource.includes("initializeTouchControls") || !playSource.includes("initializeOrientationGuide")) {
+  throw new Error("Play page must keep mobile touch controls behind the shared R4 action bridge.");
+}
+if (!playHtml.includes("data-r4-action=\"moveLeft\"") || !playHtml.includes("data-r4-action=\"moveDown\"") || !playHtml.includes("data-r4-action=\"jump\"") || !playHtml.includes("orientation-hint")) {
+  throw new Error("Play page must expose mobile landscape controls and portrait orientation guidance.");
 }
 
 const healthApi = readFileSync(join(root, "functions/api/health.js"), "utf8");

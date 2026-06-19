@@ -1311,6 +1311,7 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 问题层级为 `play.html` UX：页面只读取一次 dream，不会在 `queued/game_running` 后自动重新拉取。
 - 已在 `apps/r4-web/public/src/play.js` 增加等待轮询；未生成 bundle 且未失败时，每 10 秒重新读取 dream，ready 后自动启动现有 R4 runtime。
 - 未改 R4 generator、runner、Supabase schema、runtime 或游戏引擎。
+
 ## 2026-06-19 DreamBrief 第一层质感优化
 
 ### 背景
@@ -1346,3 +1347,45 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Cloudflare runner、Queue 配置或 Supabase schema。
 - 未提交 generated、briefs、vendor runtime 或 `.tmp`。
 
+## 2026-06-19 play.html 手机横屏游玩适配
+
+### 目标
+
+- 手机端以横屏为默认游玩姿态，竖屏时给出旋转提示。
+- 横屏时提供触屏操作按钮，且与桌面键盘使用同一套 R4 action 语义。
+- 只改页面层，不修改 R4 runtime/input、游戏引擎、生成器、runner 或 Supabase。
+
+### 改动
+
+- `apps/r4-web/public/play.html`
+  - 在 player stage 内新增竖屏旋转提示层。
+  - 新增触屏按钮：左、下、右、跳、互动。
+- `apps/r4-web/public/src/play.js`
+  - 新增 `R4_CONTROL_BINDINGS`，把页面按钮动作映射到现有键盘事件：`a/s/d/Space/e`。
+  - 新增触屏 pointer down/up/cancel 处理，并在 blur、pagehide、页面隐藏时释放所有按下状态。
+  - 新增横竖屏布局切换：触屏竖屏显示旋转提示，触屏横屏显示操作按钮。
+  - “全屏游玩”按钮 best-effort 调用 fullscreen 与 orientation lock；不支持时退回用户手动旋转。
+- `apps/r4-web/public/styles.css`
+  - 手机横屏进入精简游戏模式：隐藏顶部导航、标题和详情面板，只保留画面、运行状态和触屏按钮。
+  - 触屏按钮使用固定尺寸，避免按压状态导致布局跳动。
+  - 按用户横屏试玩反馈，缩小按钮尺寸，并把“跳”并入左侧 WASD 操作区；右侧只保留“互动”。
+- `apps/r4-web/scripts/check.mjs`
+  - 增加静态守卫，确保 play 页面保留共享 action bridge、横屏触屏按钮和竖屏提示。
+
+### 验证
+
+- `node --check apps/r4-web/public/src/play.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 使用本地 Chrome/Playwright 沙盒验证，不调用 Supabase、Cloudflare 或真实生成器：
+  - 手机竖屏 `390x844`：显示旋转提示，触屏按钮隐藏，console 无 error/warn。
+  - 手机横屏 `844x390`：旋转提示隐藏，触屏按钮显示，详情面板隐藏，stage 约 `828x352`，console 无 error/warn。
+  - 桌面 `1280x900`：触屏按钮隐藏，原桌面布局保持，console 无 error/warn。
+  - 按钮事件桥接验证通过：左/下/右/跳/互动分别发出 `a/s/d/Space/e` 的 `keydown` 与 `keyup`。
+  - 二次横屏布局验证通过：左侧为“跳 + 左/下/右”的 WASD 触屏区，右侧为互动按钮，横屏画面无遮挡。
+
+### 边界保持
+
+- 未改 R4 generator、R4 prompt、repair prompt、validation、runtime/input、physics、renderer 或游戏引擎。
+- 未改 Cloudflare runner、Queue 配置或 Supabase schema。
+- 未运行真实 R4 生成，未写线上数据。
+- 未提交 generated、briefs、vendor runtime 或 `.tmp`。

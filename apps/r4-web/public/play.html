@@ -29,6 +29,27 @@
         <div class="player-stage">
           <canvas id="game" width="960" height="540" tabindex="0" aria-label="R4 梦境游戏画面"></canvas>
           <div id="player-empty" class="player-empty">正在读取梦境…</div>
+          <div id="orientation-hint" class="orientation-hint hidden" aria-live="polite">
+            <div class="orientation-card">
+              <div class="orientation-icon" aria-hidden="true">↻</div>
+              <p class="orientation-title">请旋转手机横屏游玩</p>
+              <p class="orientation-copy">横屏后会显示触屏操作按钮，游戏会继续加载。</p>
+              <button id="fullscreen-play" type="button" class="orientation-button">全屏游玩</button>
+            </div>
+          </div>
+          <div id="touch-controls" class="touch-controls" aria-label="触屏操作" hidden>
+            <div class="touch-cluster touch-cluster--movement">
+              <button class="touch-button touch-button--jump" type="button" data-r4-action="jump" aria-label="跳跃">跳</button>
+              <div class="touch-row">
+                <button class="touch-button" type="button" data-r4-action="moveLeft" aria-label="向左移动">←</button>
+                <button class="touch-button" type="button" data-r4-action="moveDown" aria-label="向下或下落">↓</button>
+                <button class="touch-button" type="button" data-r4-action="moveRight" aria-label="向右移动">→</button>
+              </div>
+            </div>
+            <div class="touch-cluster touch-cluster--actions">
+              <button class="touch-button" type="button" data-r4-action="interact" aria-label="互动">互动</button>
+            </div>
+          </div>
         </div>
         <div class="player-meta">
           <div>

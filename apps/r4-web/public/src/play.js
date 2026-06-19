@@ -17,6 +17,15 @@ const params = new URLSearchParams(window.location.search);
 const dreamId = params.get("dreamId");
 const cacheBust = params.get("t") || String(Date.now());
 const DREAM_REFRESH_INTERVAL_MS = 10000;
+const TOUCH_DEVICE_QUERY = "(pointer: coarse)";
+const LANDSCAPE_QUERY = "(orientation: landscape)";
+const R4_CONTROL_BINDINGS = {
+  moveLeft: { key: "a", code: "KeyA" },
+  moveDown: { key: "s", code: "KeyS" },
+  moveRight: { key: "d", code: "KeyD" },
+  jump: { key: " ", code: "Space" },
+  interact: { key: "e", code: "KeyE" },
+};
 
 const canvas = document.querySelector("#game");
 const playerEmptyEl = document.querySelector("#player-empty");
@@ -30,13 +39,23 @@ const readingInterpretationEl = document.querySelector("#reading-interpretation"
 const tagListEl = document.querySelector("#tag-list");
 const briefJsonEl = document.querySelector("#brief-json");
 const bundleEl = document.querySelector("#bundle-status");
+const orientationHintEl = document.querySelector("#orientation-hint");
+const fullscreenPlayButton = document.querySelector("#fullscreen-play");
+const touchControlsEl = document.querySelector("#touch-controls");
 
 let activeLoop = null;
 let activeInput = null;
 let dreamRefreshTimer = 0;
+let touchControlsReady = false;
+const activeTouchActions = new Set();
+const touchActionButtons = new Map();
+const touchDeviceMedia = window.matchMedia(TOUCH_DEVICE_QUERY);
+const landscapeMedia = window.matchMedia(LANDSCAPE_QUERY);
 
 document.querySelector("#sign-out").addEventListener("click", signOut);
 canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
+initializeTouchControls();
+initializeOrientationGuide();
 
 const session = await requireSession();
 if (session) {
@@ -276,4 +295,155 @@ function renderError(message) {
   bundleEl.textContent = message;
   runtimeStatusEl.textContent = message;
   renderPlayerNotice(message);
+}
+
+function initializeTouchControls() {
+  if (!touchControlsEl || touchControlsReady) {
+    return;
+  }
+
+  touchControlsReady = true;
+  for (const button of touchControlsEl.querySelectorAll("[data-r4-action]")) {
+    const action = button.dataset.r4Action;
+    if (!R4_CONTROL_BINDINGS[action]) {
+      continue;
+    }
+
+    touchActionButtons.set(action, button);
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      button.setPointerCapture?.(event.pointerId);
+      pressTouchAction(action);
+    });
+    button.addEventListener("pointerup", (event) => {
+      event.preventDefault();
+      releaseTouchAction(action);
+      releaseButtonPointer(button, event.pointerId);
+    });
+    button.addEventListener("pointercancel", (event) => {
+      releaseTouchAction(action);
+      releaseButtonPointer(button, event.pointerId);
+    });
+    button.addEventListener("lostpointercapture", () => releaseTouchAction(action));
+  }
+
+  touchControlsEl.addEventListener("contextmenu", (event) => event.preventDefault());
+  window.addEventListener("blur", releaseAllTouchActions);
+  window.addEventListener("pagehide", releaseAllTouchActions);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      releaseAllTouchActions();
+    }
+  });
+}
+
+function initializeOrientationGuide() {
+  updateMobilePlayLayout();
+  addMediaChangeListener(touchDeviceMedia, updateMobilePlayLayout);
+  addMediaChangeListener(landscapeMedia, updateMobilePlayLayout);
+  window.addEventListener("resize", updateMobilePlayLayout);
+
+  fullscreenPlayButton?.addEventListener("click", async () => {
+    await enterFullscreenLandscape();
+    updateMobilePlayLayout();
+  });
+}
+
+function updateMobilePlayLayout() {
+  const isTouch = touchDeviceMedia.matches;
+  const isLandscape = landscapeMedia.matches;
+  const shouldShowOrientationHint = isTouch && !isLandscape;
+  const shouldShowTouchControls = isTouch && isLandscape;
+
+  orientationHintEl?.classList.toggle("hidden", !shouldShowOrientationHint);
+  if (touchControlsEl) {
+    touchControlsEl.hidden = !shouldShowTouchControls;
+  }
+  if (!shouldShowTouchControls) {
+    releaseAllTouchActions();
+  }
+}
+
+async function enterFullscreenLandscape() {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch {
+    // Fullscreen is a best-effort mobile affordance; manual rotation remains the stable path.
+  }
+
+  try {
+    await screen.orientation?.lock?.("landscape");
+  } catch {
+    // Some mobile browsers, especially iOS Safari, do not allow orientation lock from web pages.
+  }
+}
+
+function pressTouchAction(action) {
+  if (activeTouchActions.has(action)) {
+    return;
+  }
+
+  const binding = R4_CONTROL_BINDINGS[action];
+  if (!binding) {
+    return;
+  }
+
+  activeTouchActions.add(action);
+  setTouchButtonPressed(action, true);
+  canvas.focus({ preventScroll: true });
+  dispatchR4KeyboardEvent("keydown", binding);
+}
+
+function releaseTouchAction(action) {
+  if (!activeTouchActions.has(action)) {
+    return;
+  }
+
+  const binding = R4_CONTROL_BINDINGS[action];
+  activeTouchActions.delete(action);
+  setTouchButtonPressed(action, false);
+  if (binding) {
+    dispatchR4KeyboardEvent("keyup", binding);
+  }
+}
+
+function releaseAllTouchActions() {
+  for (const action of [...activeTouchActions]) {
+    releaseTouchAction(action);
+  }
+}
+
+function setTouchButtonPressed(action, pressed) {
+  const button = touchActionButtons.get(action);
+  if (!button) {
+    return;
+  }
+  button.classList.toggle("is-pressed", pressed);
+  button.setAttribute("aria-pressed", String(pressed));
+}
+
+function dispatchR4KeyboardEvent(type, binding) {
+  window.dispatchEvent(new KeyboardEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    code: binding.code,
+    key: binding.key,
+  }));
+}
+
+function releaseButtonPointer(button, pointerId) {
+  if (button.hasPointerCapture?.(pointerId)) {
+    button.releasePointerCapture(pointerId);
+  }
+}
+
+function addMediaChangeListener(mediaQueryList, listener) {
+  if (typeof mediaQueryList.addEventListener === "function") {
+    mediaQueryList.addEventListener("change", listener);
+    return;
+  }
+  mediaQueryList.addListener?.(listener);
 }
