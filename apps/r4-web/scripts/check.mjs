@@ -126,6 +126,9 @@ const playSource = readFileSync(join(root, "public/src/play.js"), "utf8");
 if (!playSource.includes("initializeDreamInsights") || !playSource.includes("dream.insights_json")) {
   throw new Error("Play page must initialize optional dream insights before starting R4 runtime.");
 }
+if (!playSource.includes("DREAM_REFRESH_INTERVAL_MS") || !playSource.includes("scheduleDreamRefresh")) {
+  throw new Error("Play page must auto-refresh while waiting for queued R4 bundles.");
+}
 
 const healthApi = readFileSync(join(root, "functions/api/health.js"), "utf8");
 if (healthApi.includes("SERVICE_ROLE") || healthApi.includes("RIGHTCODE") || healthApi.includes("LLM")) {

@@ -1303,3 +1303,11 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - `dreams.insights_json` 写回成功，`items.length = 3`。
 - game job 与 insights job 均为 `succeeded`。
 - 说明：该条自动化验证输入经过 PowerShell 管道时仍出现中文编码异常，不作为内容质量样本；本轮只验证 silver insights 数据链路。
+
+## 2026-06-19 play.html 等待自动刷新修正
+
+- 用户验收绘画 dream `b859596b-2917-43a1-93ae-e6fc2ec8d553` 时，页面打开较早，前端停留在等待占位。
+- 后台核查显示该 dream 已 `ready`，game job 与 insights job 均 `succeeded`，`spec_json`、`extension_source`、`insights_json` 都已写回。
+- 问题层级为 `play.html` UX：页面只读取一次 dream，不会在 `queued/game_running` 后自动重新拉取。
+- 已在 `apps/r4-web/public/src/play.js` 增加等待轮询；未生成 bundle 且未失败时，每 10 秒重新读取 dream，ready 后自动启动现有 R4 runtime。
+- 未改 R4 generator、runner、Supabase schema、runtime 或游戏引擎。

@@ -16,6 +16,7 @@ import { validateR4Spec } from "../vendor/r4-runtime/schema/validate-r4.js";
 const params = new URLSearchParams(window.location.search);
 const dreamId = params.get("dreamId");
 const cacheBust = params.get("t") || String(Date.now());
+const DREAM_REFRESH_INTERVAL_MS = 10000;
 
 const canvas = document.querySelector("#game");
 const playerEmptyEl = document.querySelector("#player-empty");
@@ -32,6 +33,7 @@ const bundleEl = document.querySelector("#bundle-status");
 
 let activeLoop = null;
 let activeInput = null;
+let dreamRefreshTimer = 0;
 
 document.querySelector("#sign-out").addEventListener("click", signOut);
 canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
@@ -41,16 +43,22 @@ if (session) {
   if (!dreamId) {
     renderError("缺少 dreamId。");
   } else {
-    try {
-      const response = await apiGet(`/api/dreams/${encodeURIComponent(dreamId)}`);
-      await renderDream(response.dream);
-    } catch (error) {
-      renderError(error.message || "读取梦境失败。");
-    }
+    await loadAndRenderDream();
+  }
+}
+
+async function loadAndRenderDream() {
+  try {
+    const response = await apiGet(`/api/dreams/${encodeURIComponent(dreamId)}`);
+    await renderDream(response.dream);
+  } catch (error) {
+    renderError(error.message || "读取梦境失败。");
   }
 }
 
 async function renderDream(dream) {
+  clearDreamRefresh();
+
   const brief = dream.brief_json && typeof dream.brief_json === "object" ? dream.brief_json : {};
   const reading = brief.reading || {};
   const tags = brief.tags || {};
@@ -67,8 +75,15 @@ async function renderDream(dream) {
   renderBundleStatus(dream);
 
   if (!dream.spec_json) {
-    renderPlayerNotice("这个梦境还没有生成 R4 游戏。");
-    runtimeStatusEl.textContent = "等待 R4 bundle。";
+    const failed = dream.status === "failed" || dream.status === "deleted";
+    const message = failed
+      ? (dream.error_message || "R4 游戏生成失败。")
+      : "这个梦境还在生成 R4 游戏。";
+    renderPlayerNotice(message);
+    runtimeStatusEl.textContent = failed ? message : "等待 R4 bundle，将自动刷新。";
+    if (!failed) {
+      scheduleDreamRefresh();
+    }
     return;
   }
 
@@ -146,6 +161,21 @@ function stopActiveRuntime() {
   if (activeInput) {
     activeInput.destroy();
     activeInput = null;
+  }
+}
+
+function scheduleDreamRefresh() {
+  clearDreamRefresh();
+  dreamRefreshTimer = window.setTimeout(async () => {
+    dreamRefreshTimer = 0;
+    await loadAndRenderDream();
+  }, DREAM_REFRESH_INTERVAL_MS);
+}
+
+function clearDreamRefresh() {
+  if (dreamRefreshTimer) {
+    window.clearTimeout(dreamRefreshTimer);
+    dreamRefreshTimer = 0;
   }
 }
 
@@ -233,6 +263,7 @@ function renderPlayerNotice(message) {
 }
 
 function renderError(message) {
+  clearDreamRefresh();
   stopActiveRuntime();
   titleEl.textContent = "读取失败";
   statusEl.textContent = "";
