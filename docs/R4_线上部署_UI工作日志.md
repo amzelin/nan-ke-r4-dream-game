@@ -1311,3 +1311,38 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 问题层级为 `play.html` UX：页面只读取一次 dream，不会在 `queued/game_running` 后自动重新拉取。
 - 已在 `apps/r4-web/public/src/play.js` 增加等待轮询；未生成 bundle 且未失败时，每 10 秒重新读取 dream，ready 后自动启动现有 R4 runtime。
 - 未改 R4 generator、runner、Supabase schema、runtime 或游戏引擎。
+## 2026-06-19 DreamBrief 第一层质感优化
+
+### 背景
+
+- 本地三条质量抽查显示：当 `normalized_dream` 足够具体时，当前 R4 生成器仍能生成可读场景；当输入层退化成“问号/无法读取”或过短时，后续游戏画面和剧情会明显变薄。
+- 本阶段只优化第一层 DreamBrief，不修改 R4 generator、R4 prompt、repair prompt、validation、runtime、physics、renderer、Cloudflare runner 或 Supabase schema。
+
+### 改动
+
+- 更新 `apps/r4-web/functions/_shared/dream-brief-llm.js` 的 DreamBrief prompt：
+  - `expanded` 模式从普通扩写改为面向 R4 的中间材料。
+  - 要求 `normalizedDream` 明确近景/中景/远景、主角起点、4-6 个视觉材质/光色锚点、2-4 个可交互物件或边界、变化过程和后果。
+  - 要求短梦自然扩展到 2-3 个空间或阶段，避免只生成单一静态画面。
+  - 绘画输入要求读取形状、颜色、空间关系、光源、路径、边界和异常物；简单图也不能直接退化为“看不清/无法读取”。
+  - 明确禁止把解梦文字、游戏制作词、无依据的怪物/钥匙/出口/身体变形混进 `normalizedDream`。
+- 更新 `apps/r4-web/functions/_shared/dream-brief.js`：
+  - 将 `generationHints.visualAnchors / interactionSeeds / capabilityHints / doNotInvent` 的归一化截断与新 prompt 数量约束对齐。
+- 更新 `apps/r4-web/scripts/check.mjs`：
+  - 静态检查改为匹配新的绘画 prompt 锚点，继续保证绘画输入走 vision payload。
+
+### 验证
+
+- `node --check` 通过：DreamBrief LLM、DreamBrief normalizer、web check 脚本。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 直接调用真实 DreamBrief LLM，不写 Supabase、不进 Queue、不跑 R4：
+  - 文本影院样本：约 `34.3s`，`normalizedDream` 约 `537` 字，`visualAnchors = 8`，LLM 原始 `interactionSeeds = 6` 且 final normalizer 会截到 `5`，`capabilityHints = 4`；未出现 `玩家/关卡/spec/extension` 等禁词。
+  - 绘画斜坡小屋样本：约 `32.0s`，`normalizedDream` 约 `430` 字，`visualAnchors = 7`，`interactionSeeds = 5`，`capabilityHints = 4`；未出现禁词。
+- 说明：测试结果写入本地 `.tmp/quality-local/dream-brief-after-optimization.json`，不进入 Git。
+
+### 边界保持
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Cloudflare runner、Queue 配置或 Supabase schema。
+- 未提交 generated、briefs、vendor runtime 或 `.tmp`。
+

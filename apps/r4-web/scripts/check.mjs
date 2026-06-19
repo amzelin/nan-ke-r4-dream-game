@@ -103,7 +103,7 @@ if (!dreamsApi.includes("R4_DREAM_QUEUE") || !dreamsApi.includes("dream remains 
 }
 
 const dreamBriefLlm = readFileSync(join(root, "functions/_shared/dream-brief-llm.js"), "utf8");
-if (!dreamBriefLlm.includes("input_image") || !dreamBriefLlm.includes("image_url") || !dreamBriefLlm.includes("Drawing input notes")) {
+if (!dreamBriefLlm.includes("input_image") || !dreamBriefLlm.includes("image_url") || !dreamBriefLlm.includes("绘画输入补充要求")) {
   throw new Error("DreamBrief LLM must send drawing inputs as vision payloads.");
 }
 

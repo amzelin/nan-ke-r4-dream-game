@@ -64,15 +64,14 @@ export async function generateDreamBriefWithLlm({ config, inputType = "text", mo
 function buildDreamBriefPrompt({ inputType, mode, text, drawing }) {
   const drawingInstruction = inputType === "drawing"
     ? `
-Drawing input notes:
-- The attached image is a dream seed, not final game art.
-- Infer dream material cautiously from the drawing, using the optional user note only as context.
-- Do not mention pixels, canvas, stroke quality, or image upload mechanics in normalizedDream.
-- normalizedDream must still be a natural Chinese dream paragraph suitable for the existing R4 game generator.
-- reading.summary, reading.interpretationText, tags, and generationHints should reflect both the visible drawing and the note.
-- If the drawing is ambiguous, keep confidence.inputClarity lower and avoid inventing precise story facts.
-Drawing metadata: ${JSON.stringify(drawing?.metadata || drawing || null)}
-Optional user note: ${text || "(none)"}`
+绘画输入补充要求：
+- 附图是梦境种子，不是最终游戏美术。请优先读取可见的形状、颜色、空间关系、光源、路径、边界和异常物。
+- 可结合用户备注，但不要让备注覆盖图像中更明确的视觉事实。
+- normalizedDream 不要提像素、画布、笔触质量、上传图片或“我画了”；要写成“我梦见……”式的自然中文梦境。
+- 如果画面简单或暧昧，也要把可见锚点整理成可生成的梦境：至少保留 3 个视觉锚点、1 条空间方向、1 个可能发生变化的物件或边界。
+- 如果无法确认具体物件，用“像……一样”的梦感描述，不要直接退化成“看不清/无法读取/一串问号”。
+绘画元数据：${JSON.stringify(drawing?.metadata || drawing || null)}
+用户备注：${text || "(none)"}`
     : "";
 
   return `你是 R4 DreamBrief 输入层。你的任务是把用户原始梦境整理成后续 R4 横版互动梦境生成器可使用的稳定中间产物。
@@ -84,11 +83,20 @@ Optional user note: ${text || "(none)"}`
 - 不强行添加变形、水池、台阶、钥匙、门、怪物、任务、传送门或右边出口。
 - 用户没有说主角身体变化时，不要为了展示能力而发明变形。
 - 如果扩充，只从原梦的物件、空间、情绪和因果自然生长。
+- 不要把清楚的文字输入误判成“无法读取”。只有当原始输入本身几乎全是问号、乱码或空白时，才允许写“无法辨认”。
 
 模式：
 - 当前 mode = ${mode}
 - faithful：澄清和补足空间关系，不添加主要新剧情。
-- expanded：在保留原梦核心的前提下，增加更适合互动梦境的场景变化、可接近物件或后果。短梦通常扩展到 300-420 个中文字，已有多场景梦可压缩整理到 380-520 个中文字。
+- expanded：在保留原梦核心的前提下，增加更适合互动梦境的空间阶段、可接近物件、变化过程和后果。短梦通常扩展到 420-620 个中文字，已有多场景梦可整理到 460-680 个中文字。
+
+R4 生成适配目标：
+- normalizedDream 要让后续游戏生成器自然得到 2-3 个可区分的空间或阶段；如果原梦只有一个空间，也要写出“靠近前 / 触发变化 / 变化后”的过程。
+- 写清近景、中景、远景和主角起点：脚边有什么，前方有什么，远处有什么，边界在哪里。
+- 写清 4-6 个画面锚点的颜色、材质、光线或运动，例如潮湿玻璃、银白灯、黑色公路、发热雨伞、透明车票、紫色短线。
+- 写清 2-4 个适合互动的可见物件或边界，以及它们被靠近、触碰、拿起、穿过后可能发生的梦中后果。
+- 优先保留用户原梦里的奇怪逻辑，不把它解释得太现实，也不要为了“像游戏”而添加普通任务目标。
+- 如果原梦有顺序，保留顺序；如果原梦只有意象，用因果很轻的梦中变化串起来。
 
 normalizedDream 要求：
 - 写成一段自然中文梦境描述，不要列表化。
@@ -96,6 +104,23 @@ normalizedDream 要求：
 - 说明角色所处位置、近处/远处关系、主要可见物、变化过程、变化后的后果。
 - 如果有场景转换，要通过梦里已有物件或边界自然过渡。
 - 信息密度稳定，画面能被后续生成器理解，但不要像关卡设计文档。
+- 不出现“关卡、玩家、触发器、碰撞体、任务、机制、renderer、canvas、spec、extension”等游戏制作词。
+- 不把 reading.interpretationText 的心理解释写进 normalizedDream。
+
+reading 和 tags 要求：
+- reading.summary 用一句话概括梦的表层画面和情绪。
+- reading.interpretationText 是给用户看的温和解梦，不做医学化、诊断化判断。
+- tags.scene / tags.symbols 必须来自输入或 normalizedDream 中真实存在的锚点。
+- generationHints.visualAnchors 写 4-8 个具体可见锚点，避免“迷茫、恐惧、未知”这类抽象词。
+- generationHints.interactionSeeds 写 2-5 个“可被靠近或改变的可见物件/边界”。
+- generationHints.capabilityHints 只给自然适合的能力；没有依据时用 none，不要硬塞 bodyTransformation。
+- generationHints.doNotInvent 写清后续生成器不该擅自添加的东西，特别是原梦没有的怪物、钥匙、出口、身体变形。
+
+返回前自检：
+- normalizedDream 是否至少包含 3 个可见物、1 个空间方向、1 个变化过程、1 个后果？
+- expanded 模式下 normalizedDream 是否足够丰富到支持 R4 生成 2-3 个阶段？
+- visualAnchors 和 interactionSeeds 是否是具体名词短语，而不是抽象情绪？
+- 是否保留了用户输入里最奇怪、最有梦感的事实？
 
 返回且只返回一个 JSON 对象，形状如下：
 {
