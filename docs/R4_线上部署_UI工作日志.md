@@ -1389,3 +1389,39 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Cloudflare runner、Queue 配置或 Supabase schema。
 - 未运行真实 R4 生成，未写线上数据。
 - 未提交 generated、briefs、vendor runtime 或 `.tmp`。
+
+## 2026-06-19 Cloudflare runner R4 生成诊断增强
+
+### 背景
+
+- 线上 preview 出现少量 dream 长时间停留在 `game_running/running`，页面只能看到等待状态。
+- 已恢复的 stuck 样本显示没有 `spec_json`、`extension_source`、`syntaxCheck` 或 `engineDurationMs`，说明任务没有走到 validation / syntax check / 写回阶段。
+- 当前判断为 Cloudflare Queue runner 执行 R4 长 LLM 请求时，可能被供应商长连接、网络或 Worker 执行环境中断；如果中断发生在更底层，catch 可能没有机会写回详细失败原因。
+
+### 改动
+
+- `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`
+  - 为 R4 engine 增加异步 hooks，不改变默认行为。
+  - 新增 `onRequestStart`、`onHttpResponse`、`onStreamProgress` 阶段回调。
+  - Responses streaming 过程中按节流频率报告 SSE 诊断信息，包括 event types、delta bytes、completed 状态、interrupted error 等摘要。
+- `apps/r4-runner/src/index.js`
+  - 新增 `r4-runner-telemetry-v1` 诊断快照。
+  - 在 `dream_jobs.output_json.telemetry` 中记录 phase、events、model、apiMode、timeout、runnerTimeout、slug、version。
+  - 记录阶段包括 `job_created`、`engine_started`、`initial_request_started`、`initial_http_response`、`initial_streaming`、`initial_response_complete`、`initial_evaluated`、`repair_*`、`syntax_check_started`、`ready_write_started`、`validation_failed` 等。
+  - 只记录状态、时间、HTTP status、字节数和 SSE 事件摘要；不记录 prompt、梦境正文、LLM 原文、真实 key/token。
+- `apps/r4-runner/scripts/check.mjs`
+  - 增加 telemetry 关键路径静态检查，防止后续误删诊断回报。
+
+### 验证
+
+- `node --check apps/r4-runner/src/index.js` 通过。
+- `node --check experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过，确认 R4 bundle prompt / repair / validation 产物等价。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+
+### 边界保持
+
+- 未改 R4 prompt、repair prompt、validation、runtime、physics、renderer、游戏引擎或 Supabase schema。
+- 未改变 R4 生成质量逻辑；本轮只增强线上 runner 可观测性。
+- 未提交 generated、briefs、vendor runtime 或 `.tmp`。

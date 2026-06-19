@@ -30,6 +30,8 @@ const STALE_GAME_RUNNING_MS = 12 * 60 * 1000;
 const RUNNER_TIMEOUT_MESSAGE = "R4 runner timed out before Cloudflare consumer limit";
 const STALE_RECOVERY_MESSAGE = "R4 runner stale game_running recovered";
 const RUNNER_WATCHDOG_TIMEOUT_CODE = "R4_RUNNER_WATCHDOG_TIMEOUT";
+const RUNNER_TELEMETRY_SCHEMA = "r4-runner-telemetry-v1";
+const RUNNER_TELEMETRY_EVENT_LIMIT = 32;
 
 export default {
   async fetch(request, env) {
@@ -72,6 +74,7 @@ async function processMessage(message, env) {
   let llm = null;
   let runnerTimeoutMs = null;
   let supabase = null;
+  let telemetry = null;
   try {
     supabase = getSupabaseConfig(env);
     llm = getR4LlmConfig(env);
@@ -126,8 +129,42 @@ async function processMessage(message, env) {
       model: llm.model,
       provider_path: llm.baseUrl,
     });
+    telemetry = createRunnerTelemetry({
+      llm,
+      runnerTimeoutMs,
+      slug,
+      startedAt,
+      version,
+    });
+    await recordRunnerTelemetry({
+      event: {
+        normalizedDreamChars: Array.from(normalizedDream).length,
+        queueAttempts: message.attempts ?? null,
+        queueMessageId: message.id || null,
+        type: "job_created",
+      },
+      jobId: job.id,
+      phase: "job_created",
+      progress: 12,
+      startedAt,
+      supabase,
+      telemetry,
+    });
 
     engineStartedAt = Date.now();
+    await recordRunnerTelemetry({
+      event: {
+        engineStartedAt: new Date(engineStartedAt).toISOString(),
+        type: "engine_started",
+      },
+      engineStartedAt,
+      jobId: job.id,
+      phase: "engine_started",
+      progress: 18,
+      startedAt,
+      supabase,
+      telemetry,
+    });
     const result = await withRunnerWatchdog(() => runR4BundleEngine({
       config: {
         apiKey: llm.apiKey,
@@ -136,6 +173,13 @@ async function processMessage(message, env) {
         provider: "text",
       },
       dream: normalizedDream,
+      hooks: buildEngineTelemetryHooks({
+        engineStartedAt,
+        jobId: job.id,
+        startedAt,
+        supabase,
+        telemetry,
+      }),
       maxTokens: llm.maxTokens,
       model: llm.model,
       repairMode: llm.repairMode,
@@ -148,6 +192,20 @@ async function processMessage(message, env) {
     const extensionSource = String(result.evaluation.extensionSource || "").trimEnd() + "\n";
     const specJson = result.evaluation.spec;
     const blockers = result.authoringBlockers || [];
+    await recordRunnerTelemetry({
+      event: {
+        extensionSourceBytes: byteLength(extensionSource),
+        hasSpecJson: Boolean(specJson),
+        type: "syntax_check_started",
+      },
+      engineStartedAt,
+      jobId: job.id,
+      phase: "syntax_check_started",
+      progress: 82,
+      startedAt,
+      supabase,
+      telemetry,
+    });
     const syntaxCheck = checkExtensionSyntax(extensionSource);
     const fatalProblems = buildFatalProblems(validation, blockers, specJson, extensionSource, syntaxCheck);
 
@@ -155,6 +213,21 @@ async function processMessage(message, env) {
       const messageText = syntaxCheck.ok
         ? `R4 generation validation failed: ${fatalProblems.join("; ")}`
         : `R4 extension syntax check failed: ${formatSyntaxCheckError(syntaxCheck)}`;
+      await recordRunnerTelemetry({
+        event: {
+          fatalProblems,
+          syntaxCheck,
+          type: "validation_failed",
+          validation,
+        },
+        engineStartedAt,
+        jobId: job.id,
+        phase: "validation_failed",
+        progress: 100,
+        startedAt,
+        supabase,
+        telemetry,
+      });
       await markDreamFailed(supabase, dream.id, messageText);
       await markJobFailed(supabase, job.id, messageText, {
         authoringBlockers: blockers,
@@ -165,12 +238,27 @@ async function processMessage(message, env) {
         runner: RUNNER_NAME,
         runnerTimeoutMs,
         syntaxCheck,
+        telemetry: buildTelemetrySnapshot(telemetry),
         validation,
         version: { ...version, promptHash },
       });
       return;
     }
 
+    await recordRunnerTelemetry({
+      event: {
+        syntaxCheck,
+        type: "ready_write_started",
+        validation,
+      },
+      engineStartedAt,
+      jobId: job.id,
+      phase: "ready_write_started",
+      progress: 90,
+      startedAt,
+      supabase,
+      telemetry,
+    });
     const [updatedDream] = await patchDream(supabase, dream.id, {
       error_message: null,
       extension_source: extensionSource,
@@ -191,6 +279,7 @@ async function processMessage(message, env) {
         runner: RUNNER_NAME,
         runnerTimeoutMs,
         syntaxCheck,
+        telemetry: buildTelemetrySnapshot(telemetry),
         validation,
         version: { ...version, promptHash },
       },
@@ -231,6 +320,7 @@ async function processMessage(message, env) {
         error,
         llm,
         runnerTimeoutMs,
+        telemetry,
       })).catch((patchError) => {
         console.error(`Failed to mark dream job failed: ${summarizeError(patchError)}`);
       });
@@ -621,7 +711,7 @@ function buildFatalProblems(validation, blockers, specJson, extensionSource, syn
   return problems;
 }
 
-function buildRunnerFailureOutput({ durationMs, engineDurationMs, error, llm, runnerTimeoutMs }) {
+function buildRunnerFailureOutput({ durationMs, engineDurationMs, error, llm, runnerTimeoutMs, telemetry }) {
   const watchdogTriggered = error?.code === RUNNER_WATCHDOG_TIMEOUT_CODE;
   return {
     durationMs,
@@ -629,6 +719,7 @@ function buildRunnerFailureOutput({ durationMs, engineDurationMs, error, llm, ru
     error: summarizeError(error),
     runner: RUNNER_NAME,
     runnerTimeoutMs,
+    telemetry: buildTelemetrySnapshot(telemetry),
     timeoutMs: llm?.timeoutMs ?? null,
     watchdog: watchdogTriggered
       ? {
@@ -639,6 +730,229 @@ function buildRunnerFailureOutput({ durationMs, engineDurationMs, error, llm, ru
         triggered: false,
       },
   };
+}
+
+function createRunnerTelemetry({ llm, runnerTimeoutMs, slug, startedAt, version }) {
+  return {
+    apiMode: llm.apiMode,
+    events: [],
+    lastEventAt: null,
+    maxTokens: llm.maxTokens,
+    model: llm.model,
+    phase: "created",
+    providerPath: llm.baseUrl,
+    repairMode: llm.repairMode,
+    runnerTimeoutMs,
+    schema: RUNNER_TELEMETRY_SCHEMA,
+    slug,
+    startedAt: new Date(startedAt).toISOString(),
+    timeoutMs: llm.timeoutMs,
+    version,
+  };
+}
+
+function buildEngineTelemetryHooks({ engineStartedAt, jobId, startedAt, supabase, telemetry }) {
+  return {
+    onAttemptEvaluation: async (label, evaluation) => {
+      await recordRunnerTelemetry({
+        event: {
+          label,
+          type: "attempt_evaluated",
+          validation: buildValidationSummary(evaluation),
+        },
+        engineStartedAt,
+        jobId,
+        phase: label === "repair" ? "repair_evaluated" : "initial_evaluated",
+        progress: label === "repair" ? 78 : 64,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+    onHttpResponse: async (label, meta) => {
+      await recordRunnerTelemetry({
+        event: {
+          hasBody: meta.hasBody,
+          label,
+          status: meta.status ?? null,
+          statusText: meta.statusText || "",
+          type: "llm_http_response",
+        },
+        engineStartedAt,
+        jobId,
+        phase: `${label}_http_response`,
+        progress: label === "repair" ? 68 : 36,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+    onParseError: async (label, error, text) => {
+      await recordRunnerTelemetry({
+        event: {
+          error: summarizeError(error),
+          label,
+          textBytes: byteLength(text),
+          type: "parse_error",
+        },
+        engineStartedAt,
+        jobId,
+        phase: `${label}_parse_error`,
+        progress: 100,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+    onRequestStart: async (label, meta) => {
+      await recordRunnerTelemetry({
+        event: {
+          apiMode: meta.apiMode,
+          label,
+          maxTokens: meta.maxTokens,
+          model: meta.model,
+          promptBytes: meta.promptBytes,
+          stream: meta.stream,
+          timeoutMs: meta.timeoutMs,
+          type: "llm_request_started",
+        },
+        engineStartedAt,
+        jobId,
+        phase: `${label}_request_started`,
+        progress: label === "repair" ? 66 : 28,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+    onResponseMeta: async (label, meta) => {
+      await recordRunnerTelemetry({
+        event: {
+          diagnostics: summarizeDiagnostics(meta.response?.diagnostics),
+          durationMs: Date.now() - meta.startedAt,
+          extractionError: meta.extractionError || null,
+          httpStatus: meta.response?.status ?? null,
+          interrupted: Boolean(meta.response?.interrupted),
+          label,
+          ok: Boolean(meta.response?.ok),
+          outputTextBytes: byteLength(meta.outputText),
+          rawTextBytes: byteLength(meta.response?.rawText),
+          type: "llm_response_complete",
+        },
+        engineStartedAt,
+        jobId,
+        phase: `${label}_response_complete`,
+        progress: label === "repair" ? 74 : 54,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+    onStreamProgress: async (label, diagnostics) => {
+      await recordRunnerTelemetry({
+        event: {
+          diagnostics: summarizeDiagnostics(diagnostics),
+          label,
+          type: "llm_stream_progress",
+        },
+        engineStartedAt,
+        jobId,
+        phase: `${label}_streaming`,
+        progress: label === "repair" ? 70 : 42,
+        startedAt,
+        supabase,
+        telemetry,
+      });
+    },
+  };
+}
+
+async function recordRunnerTelemetry({
+  engineStartedAt = null,
+  event,
+  jobId,
+  phase,
+  progress,
+  startedAt,
+  supabase,
+  telemetry,
+}) {
+  if (!telemetry || !jobId) {
+    return;
+  }
+  const now = Date.now();
+  const entry = {
+    ...event,
+    at: new Date(now).toISOString(),
+    elapsedMs: now - startedAt,
+    engineElapsedMs: engineStartedAt ? now - engineStartedAt : null,
+  };
+  telemetry.phase = phase;
+  telemetry.lastEventAt = entry.at;
+  telemetry.events.push(entry);
+  if (telemetry.events.length > RUNNER_TELEMETRY_EVENT_LIMIT) {
+    telemetry.events.splice(0, telemetry.events.length - RUNNER_TELEMETRY_EVENT_LIMIT);
+  }
+
+  try {
+    await patchDreamJob(supabase, jobId, {
+      output_json: {
+        runner: RUNNER_NAME,
+        telemetry: buildTelemetrySnapshot(telemetry),
+      },
+      progress,
+    });
+  } catch (error) {
+    console.warn(`Failed to record runner telemetry: ${summarizeError(error)}`);
+  }
+}
+
+function buildTelemetrySnapshot(telemetry) {
+  if (!telemetry) {
+    return null;
+  }
+  return {
+    apiMode: telemetry.apiMode,
+    events: telemetry.events,
+    lastEventAt: telemetry.lastEventAt,
+    maxTokens: telemetry.maxTokens,
+    model: telemetry.model,
+    phase: telemetry.phase,
+    providerPath: telemetry.providerPath,
+    repairMode: telemetry.repairMode,
+    runnerTimeoutMs: telemetry.runnerTimeoutMs,
+    schema: telemetry.schema,
+    slug: telemetry.slug,
+    startedAt: telemetry.startedAt,
+    timeoutMs: telemetry.timeoutMs,
+    version: telemetry.version,
+  };
+}
+
+function summarizeDiagnostics(diagnostics) {
+  if (!diagnostics) {
+    return null;
+  }
+  return {
+    choices: diagnostics.choices || null,
+    completedEventReceived: diagnostics.completedEventReceived ?? null,
+    completedTextBytes: diagnostics.completedTextBytes ?? null,
+    deltaTextBytes: diagnostics.deltaTextBytes ?? null,
+    errors: diagnostics.errors || null,
+    eventTypes: diagnostics.eventTypes || null,
+    incompleteDetails: diagnostics.incompleteDetails || null,
+    interruptedError: diagnostics.interruptedError || null,
+    lastEventTypes: diagnostics.lastEventTypes || null,
+    parseError: diagnostics.parseError || null,
+    parseErrorCount: diagnostics.parseErrorCount ?? null,
+    responseId: diagnostics.responseId || null,
+    responseStatus: diagnostics.responseStatus || null,
+    usage: diagnostics.usage || null,
+  };
+}
+
+function byteLength(value) {
+  return new TextEncoder().encode(String(value || "")).length;
 }
 
 async function buildGenerationVersionMetadata({ dream, env, llm, normalizedDream, repairMode, slug }) {

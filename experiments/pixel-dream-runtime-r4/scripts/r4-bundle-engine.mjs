@@ -26,14 +26,23 @@ export async function runR4BundleEngine({
   }
 
   const prompt = buildPrompt({ dream, slug });
-  hooks.onPrompt?.({ dream, prompt });
+  await callHook(hooks.onPrompt, { dream, prompt });
 
   const started = Date.now();
   const initialRequestStarted = Date.now();
-  const response = await callText({ config, fetchImpl, maxTokens, model, prompt, timeoutMs });
-  hooks.onRawResponse?.("initial", response.rawText);
+  await callHook(hooks.onRequestStart, "initial", {
+    apiMode: config.apiMode,
+    maxTokens,
+    model,
+    promptBytes: byteLength(prompt),
+    startedAt: initialRequestStarted,
+    stream: config.apiMode === "responses",
+    timeoutMs,
+  });
+  const response = await callText({ config, fetchImpl, hooks, label: "initial", maxTokens, model, prompt, timeoutMs });
+  await callHook(hooks.onRawResponse, "initial", response.rawText);
   if (!response.ok) {
-    hooks.onResponseMeta?.("initial", {
+    await callHook(hooks.onResponseMeta, "initial", {
       config,
       maxTokens,
       model,
@@ -51,7 +60,7 @@ export async function runR4BundleEngine({
   try {
     initialText = config.apiMode === "responses" ? response.text : extractChatCompletionText(response.rawText);
   } catch (error) {
-    hooks.onResponseMeta?.("initial", {
+    await callHook(hooks.onResponseMeta, "initial", {
       config,
       extractionError: formatError(error),
       maxTokens,
@@ -62,11 +71,11 @@ export async function runR4BundleEngine({
       startedAt: initialRequestStarted,
       timeoutMs,
     });
-    hooks.onParseError?.("initial", error, response.rawText);
+    await callHook(hooks.onParseError, "initial", error, response.rawText);
     throw error;
   }
-  hooks.onResponseText?.("initial", initialText);
-  hooks.onResponseMeta?.("initial", {
+  await callHook(hooks.onResponseText, "initial", initialText);
+  await callHook(hooks.onResponseMeta, "initial", {
     config,
     maxTokens,
     model,
@@ -77,8 +86,8 @@ export async function runR4BundleEngine({
     timeoutMs,
   });
 
-  let evaluation = evaluateBundleTextOrRecord("initial", initialText, hooks);
-  hooks.onAttemptEvaluation?.("initial", evaluation);
+  let evaluation = await evaluateBundleTextOrRecord("initial", initialText, hooks);
+  await callHook(hooks.onAttemptEvaluation, "initial", evaluation);
   let authoringBlockers = getBundleAuthoringBlockers(evaluation);
   let repaired = false;
 
@@ -89,13 +98,22 @@ export async function runR4BundleEngine({
       evaluation,
       slug,
     });
-    hooks.onRepairPrompt?.(repairPrompt);
+    await callHook(hooks.onRepairPrompt, repairPrompt);
 
     const repairRequestStarted = Date.now();
-    const repairResponse = await callText({ config, fetchImpl, maxTokens, model, prompt: repairPrompt, timeoutMs });
-    hooks.onRawResponse?.("repair", repairResponse.rawText);
+    await callHook(hooks.onRequestStart, "repair", {
+      apiMode: config.apiMode,
+      maxTokens,
+      model,
+      promptBytes: byteLength(repairPrompt),
+      startedAt: repairRequestStarted,
+      stream: config.apiMode === "responses",
+      timeoutMs,
+    });
+    const repairResponse = await callText({ config, fetchImpl, hooks, label: "repair", maxTokens, model, prompt: repairPrompt, timeoutMs });
+    await callHook(hooks.onRawResponse, "repair", repairResponse.rawText);
     if (!repairResponse.ok) {
-      hooks.onResponseMeta?.("repair", {
+      await callHook(hooks.onResponseMeta, "repair", {
         config,
         maxTokens,
         model,
@@ -114,7 +132,7 @@ export async function runR4BundleEngine({
         ? repairResponse.text
         : extractChatCompletionText(repairResponse.rawText);
     } catch (error) {
-      hooks.onResponseMeta?.("repair", {
+      await callHook(hooks.onResponseMeta, "repair", {
         config,
         extractionError: formatError(error),
         maxTokens,
@@ -125,11 +143,11 @@ export async function runR4BundleEngine({
         startedAt: repairRequestStarted,
         timeoutMs,
       });
-      hooks.onParseError?.("repair", error, repairResponse.rawText);
+      await callHook(hooks.onParseError, "repair", error, repairResponse.rawText);
       throw error;
     }
-    hooks.onResponseText?.("repair", repairText);
-    hooks.onResponseMeta?.("repair", {
+    await callHook(hooks.onResponseText, "repair", repairText);
+    await callHook(hooks.onResponseMeta, "repair", {
       config,
       maxTokens,
       model,
@@ -139,8 +157,8 @@ export async function runR4BundleEngine({
       startedAt: repairRequestStarted,
       timeoutMs,
     });
-    evaluation = evaluateBundleTextOrRecord("repair", repairText, hooks);
-    hooks.onAttemptEvaluation?.("repair", evaluation);
+    evaluation = await evaluateBundleTextOrRecord("repair", repairText, hooks);
+    await callHook(hooks.onAttemptEvaluation, "repair", evaluation);
     authoringBlockers = getBundleAuthoringBlockers(evaluation);
     repaired = true;
   }
@@ -153,6 +171,13 @@ export async function runR4BundleEngine({
     repairMode,
     started,
   };
+}
+
+async function callHook(callback, ...args) {
+  if (typeof callback !== "function") {
+    return;
+  }
+  await callback(...args);
 }
 
 function buildPrompt({ dream, slug }) {
@@ -389,11 +414,11 @@ function evaluateBundleText(text) {
   };
 }
 
-function evaluateBundleTextOrRecord(label, text, hooks) {
+async function evaluateBundleTextOrRecord(label, text, hooks) {
   try {
     return evaluateBundleText(text);
   } catch (error) {
-    hooks?.onParseError?.(label, error, text);
+    await callHook(hooks?.onParseError, label, error, text);
     throw error;
   }
 }
@@ -707,7 +732,7 @@ function buildEntityLookup(script) {
   return lookup;
 }
 
-async function callText({ config, fetchImpl, maxTokens, model, prompt, timeoutMs }) {
+async function callText({ config, fetchImpl, hooks, label, maxTokens, model, prompt, timeoutMs }) {
   return config.apiMode === "responses"
     ? fetchResponsesCompletion({
         body: {
@@ -719,12 +744,16 @@ async function callText({ config, fetchImpl, maxTokens, model, prompt, timeoutMs
         },
         config,
         fetchImpl,
+        hooks,
+        label,
         timeoutMs,
       })
     : fetchChatCompletion({
         body: buildChatRequestBody({ config, maxTokens, model, prompt }),
         config,
         fetchImpl,
+        hooks,
+        label,
         timeoutMs,
       });
 }
@@ -750,7 +779,7 @@ function buildChatRequestBody({ config, maxTokens, model, prompt }) {
   return body;
 }
 
-async function fetchChatCompletion({ body, config, fetchImpl, timeoutMs }) {
+async function fetchChatCompletion({ body, config, fetchImpl, hooks, label, timeoutMs }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -762,6 +791,11 @@ async function fetchChatCompletion({ body, config, fetchImpl, timeoutMs }) {
       },
       method: "POST",
       signal: controller.signal,
+    });
+    await callHook(hooks?.onHttpResponse, label, {
+      hasBody: Boolean(response.body),
+      status: response.status,
+      statusText: response.statusText || "",
     });
     const rawText = await response.text();
     return {
@@ -775,7 +809,7 @@ async function fetchChatCompletion({ body, config, fetchImpl, timeoutMs }) {
   }
 }
 
-async function fetchResponsesCompletion({ body, config, fetchImpl, timeoutMs }) {
+async function fetchResponsesCompletion({ body, config, fetchImpl, hooks, label, timeoutMs }) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -787,6 +821,11 @@ async function fetchResponsesCompletion({ body, config, fetchImpl, timeoutMs }) 
       },
       method: "POST",
       signal: controller.signal,
+    });
+    await callHook(hooks?.onHttpResponse, label, {
+      hasBody: Boolean(response.body),
+      status: response.status,
+      statusText: response.statusText || "",
     });
     if (!response.ok || !response.body) {
       const rawText = await response.text();
@@ -821,6 +860,7 @@ async function fetchResponsesCompletion({ body, config, fetchImpl, timeoutMs }) 
       usage: null,
     };
     let interruptedError = null;
+    let lastProgressAt = 0;
     try {
       while (true) {
         const { done, value } = await reader.read();
@@ -831,12 +871,18 @@ async function fetchResponsesCompletion({ body, config, fetchImpl, timeoutMs }) 
         state.rawText += chunk;
         state.buffer += chunk;
         consumeResponsesSseBuffer(state, false);
+        const now = Date.now();
+        if (now - lastProgressAt >= 15000) {
+          lastProgressAt = now;
+          await callHook(hooks?.onStreamProgress, label, buildResponsesDiagnostics(state, null));
+        }
       }
     } catch (error) {
       interruptedError = error;
     }
     state.buffer += decoder.decode();
     consumeResponsesSseBuffer(state, true);
+    await callHook(hooks?.onStreamProgress, label, buildResponsesDiagnostics(state, interruptedError));
     if (interruptedError) {
       state.rawText += `\n\n[data:stream_interrupted ${interruptedError?.code || interruptedError?.name || "error"} ${interruptedError?.message || String(interruptedError)}]\n`;
       if (state.text.trim() || state.completedText.trim()) {
