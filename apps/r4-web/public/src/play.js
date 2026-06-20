@@ -37,8 +37,20 @@ const normalizedDreamEl = document.querySelector("#normalized-dream");
 const readingSummaryEl = document.querySelector("#reading-summary");
 const readingInterpretationEl = document.querySelector("#reading-interpretation");
 const tagListEl = document.querySelector("#tag-list");
-const briefJsonEl = document.querySelector("#brief-json");
-const bundleEl = document.querySelector("#bundle-status");
+const generationProgressEl = document.querySelector("#generation-progress");
+const generationPhaseEl = document.querySelector("#generation-phase");
+const generationPercentEl = document.querySelector("#generation-percent");
+const generationRingPercentEl = document.querySelector("#generation-ring-percent");
+const generationProgressFillEl = document.querySelector("#generation-progress-fill");
+const generationLlmStatusEl = document.querySelector("#generation-llm-status");
+const generationStepEls = new Map(
+  [...document.querySelectorAll("[data-generation-step]")]
+    .map((element) => [element.dataset.generationStep, element]),
+);
+const generationRingSegmentEls = new Map(
+  [...document.querySelectorAll("[data-generation-ring-segment]")]
+    .map((element) => [element.dataset.generationRingSegment, element]),
+);
 const orientationHintEl = document.querySelector("#orientation-hint");
 const fullscreenPlayButton = document.querySelector("#fullscreen-play");
 const touchControlsEl = document.querySelector("#touch-controls");
@@ -69,13 +81,13 @@ if (session) {
 async function loadAndRenderDream() {
   try {
     const response = await apiGet(`/api/dreams/${encodeURIComponent(dreamId)}`);
-    await renderDream(response.dream);
+    await renderDream(response.dream, Array.isArray(response.jobs) ? response.jobs : []);
   } catch (error) {
     renderError(error.message || "读取梦境失败。");
   }
 }
 
-async function renderDream(dream) {
+async function renderDream(dream, jobs = []) {
   clearDreamRefresh();
 
   const brief = dream.brief_json && typeof dream.brief_json === "object" ? dream.brief_json : {};
@@ -83,23 +95,22 @@ async function renderDream(dream) {
   const tags = brief.tags || {};
 
   titleEl.textContent = dream.title || "未命名梦境";
-  statusEl.textContent = [dream.status, dream.input_type].filter(Boolean).join(" / ");
+  renderDreamStatusPills(dream.status, dream.input_type);
   rawDreamEl.textContent = dream.raw_dream || "暂无原始文本。";
   normalizedDreamEl.textContent = dream.normalized_dream || brief.normalizedDream || "暂无整理文本。";
   readingSummaryEl.textContent = reading.summary || "暂无摘要。";
   readingInterpretationEl.textContent = reading.interpretationText || "暂无解读。";
   renderTags(tags);
 
-  briefJsonEl.textContent = JSON.stringify(brief, null, 2);
-  renderBundleStatus(dream);
+  renderGenerationProgress(dream, jobs);
 
   if (!dream.spec_json) {
     const failed = dream.status === "failed" || dream.status === "deleted";
     const message = failed
-      ? (dream.error_message || "R4 游戏生成失败。")
-      : "这个梦境还在生成 R4 游戏。";
+      ? getUserFacingFailureMessage(dream.error_message)
+      : "这个梦境还在成形，完成后会自动出现。";
     renderPlayerNotice(message);
-    runtimeStatusEl.textContent = failed ? message : "等待 R4 bundle，将自动刷新。";
+    runtimeStatusEl.textContent = failed ? message : "页面会自动刷新。";
     if (!failed) {
       scheduleDreamRefresh();
     }
@@ -107,28 +118,30 @@ async function renderDream(dream) {
   }
 
   try {
-    await startR4Dream(dream);
+    await startR4Dream(dream, jobs);
   } catch (error) {
-    renderPlayerNotice(error.message || "R4 游戏启动失败。");
-    runtimeStatusEl.textContent = error.message || "R4 游戏启动失败。";
+    console.error(error);
+    const message = "梦境画面暂时没有成功打开，请稍后再试。";
+    renderPlayerNotice(message);
+    runtimeStatusEl.textContent = message;
   }
 }
 
-async function startR4Dream(dream) {
+async function startR4Dream(dream, jobs = []) {
   stopActiveRuntime();
 
   const spec = dream.spec_json;
   if (!spec || typeof spec !== "object" || Array.isArray(spec)) {
-    throw new Error("R4 spec_json 格式不正确。");
+    throw new Error("Dream spec is not a plain object.");
   }
 
   const extension = dream.extension_source ? await loadExtensionFromSource(dream.extension_source) : null;
   const validation = getDisplayValidation(spec, extension);
-  renderBundleStatus(dream, validation, extension);
 
   if (validation.errors.length > 0) {
+    console.warn("Dream validation failed", validation.errors);
     renderValidationFailure(validation);
-    throw new Error(`R4 spec validation failed: ${validation.errors[0]}`);
+    throw new Error(`Dream validation failed: ${validation.errors[0]}`);
   }
 
   const playerSkinId = resolvePlayerSkinId(params);
@@ -149,7 +162,7 @@ async function startR4Dream(dream) {
   loop.start();
 
   playerEmptyEl.classList.add("hidden");
-  runtimeStatusEl.textContent = `已启动 / ${validation.warnings.length} 条提示 / skin ${playerSkinDefinition.id}`;
+  runtimeStatusEl.textContent = "已启动。";
   canvas.focus({ preventScroll: true });
 }
 
@@ -164,7 +177,7 @@ async function loadExtensionFromSource(source) {
     const module = await import(blobUrl);
     const extension = module.dreamCanvasExtension || module.default || null;
     if (!extension || typeof extension !== "object" || Array.isArray(extension)) {
-      throw new Error("extension_source 没有导出 dreamCanvasExtension。");
+      throw new Error("Dream extension did not export an object.");
     }
     return extension;
   } finally {
@@ -220,21 +233,245 @@ function isUnsupportedVisualHandledByExtension(warning, extension) {
   return Boolean(extension.entityDrawers?.[entityId] || extension.visualDrawers?.[visualType]);
 }
 
-function renderBundleStatus(dream, validation = null, extension = null) {
-  bundleEl.textContent = JSON.stringify(
-    {
-      dreamId: dream.id,
-      status: dream.status,
-      hasSpecJson: Boolean(dream.spec_json),
-      hasExtensionSource: Boolean(dream.extension_source),
-      hasLoadedExtension: Boolean(extension),
-      hasInsightsJson: Boolean(dream.insights_json),
-      validationErrors: validation?.errors || [],
-      validationWarnings: validation?.warnings || [],
-    },
-    null,
-    2,
-  );
+function renderGenerationProgress(dream, jobs = []) {
+  if (!generationProgressEl) {
+    return;
+  }
+
+  const view = buildGenerationProgressView(dream, jobs);
+  generationProgressEl.classList.toggle("is-error", view.tone === "error");
+  generationProgressEl.classList.toggle("is-done", view.tone === "done");
+
+  generationPhaseEl.textContent = view.phase;
+  generationPercentEl.textContent = `${view.percent}%`;
+  if (generationRingPercentEl) {
+    generationRingPercentEl.textContent = `${view.percent}%`;
+  }
+  generationProgressFillEl.style.width = `${view.percent}%`;
+  generationLlmStatusEl.textContent = view.detail;
+
+  for (const [step, element] of generationStepEls) {
+    element.dataset.state = view.steps[step] || "pending";
+  }
+  for (const [step, element] of generationRingSegmentEls) {
+    element.dataset.state = view.steps[step] || "pending";
+  }
+}
+
+function buildGenerationProgressView(dream, jobs = []) {
+  const sortedJobs = [...jobs].sort((left, right) => {
+    return Date.parse(right.created_at || "") - Date.parse(left.created_at || "");
+  });
+  const latestGameJob = sortedJobs.find((job) => job.stage === "game") || null;
+  const latestInsightsJob = sortedJobs.find((job) => job.stage === "insights") || null;
+  const phase = getJobTelemetry(latestGameJob)?.phase || "";
+  const phaseText = describeTelemetryPhase(phase);
+  const steps = buildGenerationStepStates(dream, latestGameJob, latestInsightsJob);
+
+  if (dream.status === "failed" || dream.status === "deleted") {
+    const failedJob = sortedJobs.find((job) => job.status === "failed") || latestGameJob || latestInsightsJob;
+    return {
+      detail: getUserFacingFailureMessage(failedJob?.error_message || dream.error_message),
+      percent: 100,
+      phase: dream.status === "deleted" ? "梦境已删除" : "生成失败",
+      steps: markActiveStepError(steps, failedJob?.stage || "game"),
+      tone: "error",
+    };
+  }
+
+  if (dream.spec_json && dream.extension_source) {
+    if (dream.insights_json) {
+      return {
+        detail: buildLlmStatus(latestGameJob, "梦境画面和银色文字都已完成。"),
+        percent: 100,
+        phase: "生成完成",
+        steps: { brief: "done", game: "done", insights: "done", queue: "done", write: "done" },
+        tone: "done",
+      };
+    }
+
+    if (latestInsightsJob && ["queued", "running"].includes(latestInsightsJob.status)) {
+      const insightsProgress = normalizeProgress(latestInsightsJob.progress, 30);
+      return {
+        detail: buildLlmStatus(latestInsightsJob, "梦境已经可以进入，银色文字还在浮现。"),
+        percent: Math.min(99, 90 + Math.round(insightsProgress * 0.1)),
+        phase: "梦境已可进入，银色飘字正在浮现",
+        steps,
+        tone: "active",
+      };
+    }
+
+    if (latestInsightsJob?.status === "failed") {
+      return {
+        detail: "银色文字暂时没有生成成功，但梦境画面已经可以进入。",
+        percent: 96,
+        phase: "梦境已可进入，银色飘字未完成",
+        steps,
+        tone: "error",
+      };
+    }
+
+    return {
+      detail: buildLlmStatus(latestGameJob, "梦境画面已经点亮，银色文字会继续浮现。"),
+      percent: 94,
+      phase: "梦境已可进入",
+      steps,
+      tone: "done",
+    };
+  }
+
+  if (!latestGameJob) {
+    return {
+      detail: "梦境已经整理完成，正在等待进入场景生成。",
+      percent: dream.status === "queued" ? 14 : 8,
+      phase: dream.status === "queued" ? "已进入等待序列" : "等待生成",
+      steps,
+      tone: "active",
+    };
+  }
+
+  if (latestGameJob.status === "failed") {
+    return {
+      detail: getUserFacingFailureMessage(latestGameJob.error_message || dream.error_message),
+      percent: 100,
+      phase: "梦境生成失败",
+      steps: markActiveStepError(steps, "game"),
+      tone: "error",
+    };
+  }
+
+  return {
+    detail: buildLlmStatus(latestGameJob, phaseText),
+    percent: normalizeProgress(latestGameJob.progress, progressFromTelemetryPhase(phase)),
+    phase: phaseText,
+    steps,
+    tone: "active",
+  };
+}
+
+function buildGenerationStepStates(dream, gameJob, insightsJob) {
+  const steps = {
+    brief: "done",
+    queue: gameJob ? "done" : "active",
+    game: "pending",
+    write: "pending",
+    insights: "pending",
+  };
+
+  if (gameJob) {
+    steps.game = gameJob.status === "succeeded" ? "done" : "active";
+  }
+  if (gameJob?.status === "failed") {
+    steps.game = "error";
+  }
+  if (dream.spec_json && dream.extension_source) {
+    steps.queue = "done";
+    steps.game = "done";
+    steps.write = "done";
+  } else if (gameJob?.output_json?.telemetry?.phase === "ready_write_started") {
+    steps.write = "active";
+  }
+
+  if (dream.insights_json) {
+    steps.insights = "done";
+  } else if (insightsJob?.status === "running" || insightsJob?.status === "queued") {
+    steps.insights = "active";
+  } else if (insightsJob?.status === "failed") {
+    steps.insights = "error";
+  }
+
+  return steps;
+}
+
+function markActiveStepError(steps, stage) {
+  return {
+    ...steps,
+    [stage === "insights" ? "insights" : "game"]: "error",
+  };
+}
+
+function describeTelemetryPhase(phase) {
+  const descriptions = {
+    engine_started: "梦境生成已经开始",
+    initial_evaluated: "正在检查梦境结构",
+    initial_http_response: "模型服务已响应",
+    initial_parse_error: "生成内容还没有整理完整",
+    initial_request_started: "正在生成梦境场景",
+    initial_response_complete: "梦境草稿已返回，正在整理",
+    initial_streaming: "正在接收梦境草稿",
+    job_created: "已加入等待序列",
+    ready_write_started: "正在点亮可进入的画面",
+    repair_evaluated: "正在复查修正后的画面",
+    repair_http_response: "修复请求已响应",
+    repair_parse_error: "修正内容还没有整理完整",
+    repair_request_started: "正在修正梦境画面",
+    repair_response_complete: "修正结果已返回，正在整理",
+    repair_streaming: "正在接收修复结果",
+    syntax_check_started: "正在检查画面是否可以打开",
+    validation_failed: "梦境画面暂时没有通过检查",
+  };
+  return descriptions[phase] || "梦境生成中";
+}
+
+function progressFromTelemetryPhase(phase) {
+  const progressByPhase = {
+    engine_started: 18,
+    initial_evaluated: 64,
+    initial_http_response: 36,
+    initial_parse_error: 100,
+    initial_request_started: 28,
+    initial_response_complete: 54,
+    initial_streaming: 42,
+    job_created: 12,
+    ready_write_started: 90,
+    repair_evaluated: 78,
+    repair_http_response: 68,
+    repair_parse_error: 100,
+    repair_request_started: 66,
+    repair_response_complete: 74,
+    repair_streaming: 70,
+    syntax_check_started: 82,
+    validation_failed: 100,
+  };
+  return progressByPhase[phase] || 20;
+}
+
+function buildLlmStatus(job, fallbackStatus) {
+  if (!job) {
+    return fallbackStatus;
+  }
+
+  const telemetry = getJobTelemetry(job);
+  const latestEvent = Array.isArray(telemetry?.events) ? telemetry.events.at(-1) : null;
+  const parts = [fallbackStatus];
+  if (latestEvent?.elapsedMs != null) {
+    parts.push(`已用时：${formatDuration(latestEvent.elapsedMs)}`);
+  } else if (job.started_at) {
+    parts.push(`已用时：${formatDuration(Date.now() - Date.parse(job.started_at))}`);
+  }
+  return parts.join(" · ");
+}
+
+function formatDuration(ms) {
+  const safeMs = Math.max(0, Number(ms) || 0);
+  const seconds = Math.round(safeMs / 1000);
+  if (seconds < 60) {
+    return `${seconds} 秒`;
+  }
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `${minutes} 分 ${rest} 秒`;
+}
+
+function normalizeProgress(value, fallback) {
+  const numeric = Number(value);
+  const progress = Number.isFinite(numeric) ? numeric : fallback;
+  return Math.max(0, Math.min(100, Math.round(progress)));
+}
+
+function getJobTelemetry(job) {
+  const telemetry = job?.output_json?.telemetry;
+  return telemetry && typeof telemetry === "object" && !Array.isArray(telemetry) ? telemetry : null;
 }
 
 function renderTags(tags) {
@@ -263,14 +500,41 @@ function renderTags(tags) {
   }
 }
 
+function renderDreamStatusPills(status, inputType) {
+  statusEl.replaceChildren();
+  const entries = [
+    { kind: "status", text: formatDreamStatus(status), value: status },
+    { kind: "input", text: formatInputType(inputType), value: inputType },
+  ].filter((entry) => entry.text);
+
+  for (const entry of entries) {
+    const pill = document.createElement("span");
+    pill.className = "dream-status-pill";
+    pill.dataset.kind = entry.kind;
+    pill.dataset.value = entry.value || "";
+    pill.textContent = entry.text;
+    statusEl.append(pill);
+  }
+}
+
+function getUserFacingFailureMessage(errorMessage) {
+  if (errorMessage) {
+    console.warn("Dream generation failed", errorMessage);
+  }
+  return "这次梦境没有成功生成。原始记录已经保留，可以回到星图重新尝试。";
+}
+
 function renderValidationFailure(validation) {
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#020617";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#fecaca";
-  ctx.font = "16px monospace";
-  ctx.fillText("R4 spec validation failed", 24, 40);
-  validation.errors.slice(0, 8).forEach((error, index) => ctx.fillText(error.slice(0, 100), 24, 76 + index * 22));
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "20px sans-serif";
+  ctx.fillText("梦境画面暂时无法打开", 24, 44);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "15px sans-serif";
+  ctx.fillText("请稍后回到星图重新尝试。", 24, 76);
+  console.warn("Dream validation details", validation.errors);
 }
 
 function renderPlayerNotice(message) {
@@ -285,16 +549,33 @@ function renderError(message) {
   clearDreamRefresh();
   stopActiveRuntime();
   titleEl.textContent = "读取失败";
-  statusEl.textContent = "";
+  statusEl.replaceChildren();
   rawDreamEl.textContent = "";
   normalizedDreamEl.textContent = "";
   readingSummaryEl.textContent = "";
   readingInterpretationEl.textContent = "";
   tagListEl.textContent = "";
-  briefJsonEl.textContent = message;
-  bundleEl.textContent = message;
   runtimeStatusEl.textContent = message;
   renderPlayerNotice(message);
+}
+
+function formatDreamStatus(status) {
+  const labels = {
+    queued: "排队中",
+    game_running: "生成中",
+    ready: "已成形",
+    failed: "生成失败",
+    deleted: "已删除",
+  };
+  return labels[status] || status || "";
+}
+
+function formatInputType(inputType) {
+  const labels = {
+    text: "文本输入",
+    drawing: "绘画输入",
+  };
+  return labels[inputType] || inputType || "";
 }
 
 function initializeTouchControls() {

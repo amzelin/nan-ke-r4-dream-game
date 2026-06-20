@@ -30,6 +30,8 @@ const requiredFiles = [
   "public/vendor/r4-runtime/schema/dream-insights-schema.js",
   "public/vendor/r4-runtime/schema/validate-r4.js",
   "scripts/run-r4-generation-from-dream.mjs",
+  "scripts/run-r4-local-dashboard.mjs",
+  "scripts/run-r4-local-worker.mjs",
   "scripts/run-r4-online-flow.mjs",
   "scripts/sync-r4-runtime.mjs",
   "functions/api/config.js",
@@ -101,25 +103,47 @@ if (!dreamsApi.includes("normalizeDrawingInput") || !dreamsApi.includes('"drawin
 if (!dreamsApi.includes("R4_DREAM_QUEUE") || !dreamsApi.includes("dream remains queued for an external runner")) {
   throw new Error("Dream create API must enqueue to R4_DREAM_QUEUE only as an optional runner path.");
 }
+if (!dreamsApi.includes("R4_RUNNER_MODE") || !dreamsApi.includes("normalizeRunnerMode")) {
+  throw new Error("Dream create API must support external runner mode without enqueueing Cloudflare Queue.");
+}
+
+const localWorker = readFileSync(join(root, "scripts/run-r4-local-worker.mjs"), "utf8");
+if (!localWorker.includes("local-node-runner-v1") || !localWorker.includes("generateDreamInsights") || !localWorker.includes("run-r4-generation-from-dream.mjs") || !localWorker.includes("--dream-id <uuid>")) {
+  throw new Error("Local runner worker must process queued dreams through R4 game generation and insights.");
+}
+const localDashboard = readFileSync(join(root, "scripts/run-r4-local-dashboard.mjs"), "utf8");
+if (!localDashboard.includes("R4 Local Runner") || !localDashboard.includes("/api/runner/start") || !localDashboard.includes("/api/status") || !localDashboard.includes("SUPABASE_SERVICE_ROLE_KEY") || !localDashboard.includes("user_id") || !localDashboard.includes("usernameFromAuthEmail")) {
+  throw new Error("Local runner dashboard must expose a local status UI without browser-side secrets.");
+}
 
 const dreamBriefLlm = readFileSync(join(root, "functions/_shared/dream-brief-llm.js"), "utf8");
 if (!dreamBriefLlm.includes("input_image") || !dreamBriefLlm.includes("image_url") || !dreamBriefLlm.includes("绘画输入补充要求")) {
   throw new Error("DreamBrief LLM must send drawing inputs as vision payloads.");
 }
 
+const newDreamHtml = readFileSync(join(root, "public/new.html"), "utf8");
 const newDreamJs = readFileSync(join(root, "public/src/new-dream.js"), "utf8");
 if (!newDreamJs.includes("canvas.toDataURL") || !newDreamJs.includes('inputType: "drawing"')) {
   throw new Error("New dream page must support drawing submission.");
+}
+if (!newDreamHtml.includes("submit-progress") || !newDreamJs.includes("startSubmitProgress")) {
+  throw new Error("New dream page must show DreamBrief submission progress while waiting for the LLM.");
 }
 
 const wranglerConfig = readFileSync(join(root, "wrangler.toml"), "utf8");
 if (!wranglerConfig.includes("R4_DREAM_QUEUE") || !wranglerConfig.includes("nanke-r4-dreams-preview")) {
   throw new Error("Pages Wrangler config must define the preview R4_DREAM_QUEUE producer binding.");
 }
+if (!wranglerConfig.includes("R4_RUNNER_MODE") || !wranglerConfig.includes('"external"')) {
+  throw new Error("Pages preview config must keep R4_RUNNER_MODE=external for local/external runner tests.");
+}
 
 const dreamDetailApi = readFileSync(join(root, "functions/api/dreams/[dreamId].js"), "utf8");
 if (!dreamDetailApi.includes("spec_json") || !dreamDetailApi.includes("extension_source") || !dreamDetailApi.includes("insights_json") || !dreamDetailApi.includes("brief_json") || !dreamDetailApi.includes("input_json")) {
   throw new Error("Dream detail API must expose DreamBrief and future R4 bundle fields.");
+}
+if (!dreamDetailApi.includes("dream_jobs") || !dreamDetailApi.includes("output_json") || !dreamDetailApi.includes("DREAM_JOB_SELECT")) {
+  throw new Error("Dream detail API must expose owned dream job progress and telemetry.");
 }
 
 const playSource = readFileSync(join(root, "public/src/play.js"), "utf8");
@@ -129,6 +153,9 @@ if (!playSource.includes("initializeDreamInsights") || !playSource.includes("dre
 }
 if (!playSource.includes("DREAM_REFRESH_INTERVAL_MS") || !playSource.includes("scheduleDreamRefresh")) {
   throw new Error("Play page must auto-refresh while waiting for queued R4 bundles.");
+}
+if (!playHtml.includes("generation-progress") || !playSource.includes("getJobTelemetry") || !playSource.includes("describeTelemetryPhase")) {
+  throw new Error("Play page must show R4 job progress and LLM telemetry phases.");
 }
 if (!playSource.includes("R4_CONTROL_BINDINGS") || !playSource.includes("initializeTouchControls") || !playSource.includes("initializeOrientationGuide")) {
   throw new Error("Play page must keep mobile touch controls behind the shared R4 action bridge.");

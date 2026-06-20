@@ -3,17 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>登录 - 南柯 R4</title>
+    <title>进入星图 - Nan Ke R4</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body class="login-page">
     <main class="shell auth-shell">
-      <section class="panel auth-panel">
-        <p class="eyebrow">Nan Ke R4</p>
-        <h1>登录后生成梦境</h1>
-        <p class="muted">第一版只需要账号名和密码。账号名只能使用小写字母、数字、下划线，长度 3-24。</p>
+      <section class="panel auth-panel login-panel" aria-labelledby="login-title">
+        <div class="login-brand-row">
+          <span class="login-mark" aria-hidden="true"></span>
+          <span class="brand">Nan Ke R4</span>
+        </div>
+        <p class="eyebrow">梦境入口</p>
+        <h1 id="login-title">进入你的星图</h1>
+        <p class="muted login-copy">用账号名和密码回到你保存过的梦。</p>
 
-        <form id="auth-form" class="form">
+        <form id="auth-form" class="form" novalidate>
           <label for="username">账号名</label>
           <input
             id="username"
@@ -27,18 +31,28 @@
             pattern="[a-z0-9_]{3,24}"
             required
             placeholder="nanke_001"
+            aria-describedby="username-hint"
           />
+          <p id="username-hint" class="field-hint">小写字母、数字、下划线，3-24 个字符。</p>
 
           <label for="password">密码</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="6"
+            required
+            placeholder="至少 6 位"
+          />
 
-          <div class="inline-row">
-            <button type="submit" data-action="sign-in">登录</button>
-            <button type="submit" data-action="sign-up" class="ghost">注册</button>
+          <div class="inline-row auth-actions">
+            <button type="submit" data-action="sign-in">进入星图</button>
+            <button type="submit" data-action="sign-up" class="ghost">创建账号</button>
           </div>
         </form>
 
-        <p id="status" class="status" role="status"></p>
+        <p id="status" class="status auth-status" role="status"></p>
       </section>
     </main>
     <script type="module" src="./src/login.js"></script>

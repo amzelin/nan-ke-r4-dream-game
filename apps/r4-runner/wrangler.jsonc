@@ -6,7 +6,7 @@
   "workers_dev": true,
   "vars": {
     "APP_BRANCH": "codex/r4-cloudflare-supabase",
-    "APP_COMMIT": "8dd89de2c2fec829c94909e7d060e16985a54855",
+    "APP_COMMIT": "local-dev",
     "R4_LLM_API_MODE": "responses",
     "R4_LLM_MAX_TOKENS": "22000",
     "R4_LLM_MODEL": "gpt-5.5",

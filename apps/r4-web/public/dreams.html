@@ -2,30 +2,116 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>我的梦境 - 南柯 R4</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./dream-lightfield.css" />
   </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="./dreams.html">Nan Ke R4</a>
-      <nav class="nav">
-        <a href="./new.html">记录梦境</a>
-        <button id="sign-out" type="button" class="ghost">退出</button>
-      </nav>
-    </header>
+  <body class="lightfield-page">
+    <main class="app" id="app">
+      <canvas class="field-canvas" id="field" aria-label="梦境光场"></canvas>
+      <div class="grain" aria-hidden="true"></div>
 
-    <main class="page">
-      <section class="page-header">
-        <div>
-          <p class="eyebrow">My Dreams</p>
-          <h1>我的梦境</h1>
+      <section class="hud" aria-label="梦境状态">
+        <div class="lightfield-account">
+          <div>
+            <div class="lightfield-brand">Nan Ke R4</div>
+            <div class="lightfield-user" id="user-username"></div>
+          </div>
+          <button id="sign-out" class="lightfield-signout" type="button">退出</button>
         </div>
-        <p id="user-username" class="muted"></p>
+
+        <aside class="dream-label" id="dream-label" aria-live="polite">
+          <div class="dream-label-title" id="dream-label-title">梦境</div>
+          <div class="dream-label-meta" id="dream-label-meta">点按进入</div>
+          <p class="dream-label-desc" id="dream-label-desc">彩色亮点是已经记录的梦境。</p>
+        </aside>
       </section>
 
-      <section id="dream-list" class="list" aria-live="polite">
-        <p class="muted">正在加载。</p>
+      <button class="dream-drawer-toggle" id="dream-drawer-toggle" type="button" aria-label="梦境目录" aria-expanded="false"></button>
+      <aside class="dream-drawer" id="dream-drawer" aria-label="梦境目录">
+        <div class="dream-wheel" id="dream-wheel" tabindex="0"></div>
+      </aside>
+
+      <div class="bottom-control">
+        <button class="record-button" id="record" type="button" aria-label="记录梦境">
+          <span>按住记录梦境</span>
+        </button>
+      </div>
+
+      <section class="record-modal hidden" id="record-modal" aria-label="记录梦境窗口" aria-modal="true" role="dialog">
+        <div class="record-panel">
+          <div class="record-panel-header">
+            <div>
+              <h1 class="record-panel-title">记录这个梦</h1>
+              <p class="record-panel-copy">写下文字，或者画出梦里的画面。背后的新星会在提交后进入生成。</p>
+            </div>
+            <button class="record-close" id="record-close" type="button">关闭</button>
+          </div>
+
+          <form id="dream-form" class="record-form">
+            <div class="input-tabs" role="tablist" aria-label="输入方式">
+              <button class="input-tab active" type="button" data-input-type="text" aria-pressed="true">文本</button>
+              <button class="input-tab" type="button" data-input-type="drawing" aria-pressed="false">绘画</button>
+            </div>
+
+            <div id="text-panel" class="input-panel">
+              <label for="dream-text">梦境文本</label>
+              <textarea
+                id="dream-text"
+                name="dream-text"
+                rows="8"
+                maxlength="2400"
+                placeholder="写下梦里的场景、人物、变化和物件。"
+              ></textarea>
+            </div>
+
+            <div id="drawing-panel" class="input-panel hidden">
+              <label for="dream-canvas">画出梦里的画面</label>
+              <div class="drawing-canvas-wrap">
+                <canvas id="dream-canvas" width="512" height="512" aria-label="梦境绘画画布"></canvas>
+              </div>
+
+              <div class="drawing-toolbar" aria-label="绘画工具">
+                <button id="pen-tool" class="ghost active" type="button" data-tool="pen">画笔</button>
+                <button id="eraser-tool" class="ghost" type="button" data-tool="eraser">橡皮</button>
+                <label class="compact-field" for="brush-color">
+                  <span>颜色</span>
+                  <input id="brush-color" type="color" value="#111827" />
+                </label>
+                <label class="compact-field" for="brush-size">
+                  <span>粗细</span>
+                  <input id="brush-size" type="range" min="3" max="32" value="10" />
+                </label>
+                <button id="clear-canvas" class="ghost" type="button">清空</button>
+              </div>
+
+              <label for="drawing-note">补充说明</label>
+              <textarea
+                id="drawing-note"
+                name="drawing-note"
+                rows="4"
+                maxlength="800"
+                placeholder="可选：补充画里不容易看出的梦境细节。"
+              ></textarea>
+            </div>
+
+            <div class="submit-progress hidden" id="submit-progress" aria-live="polite">
+              <div class="submit-progress-header">
+                <span id="submit-progress-phase">准备提交。</span>
+                <span id="submit-progress-percent" class="submit-progress-percent">0%</span>
+              </div>
+              <div class="submit-progress-track" aria-hidden="true">
+                <div id="submit-progress-fill" class="submit-progress-fill"></div>
+              </div>
+              <p id="submit-progress-detail" class="submit-progress-detail"></p>
+            </div>
+
+            <div class="inline-row">
+              <button class="record-submit" type="submit">提交梦境</button>
+              <p id="status" class="status" role="status"></p>
+            </div>
+          </form>
+        </div>
       </section>
     </main>
 

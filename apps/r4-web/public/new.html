@@ -18,7 +18,7 @@
     <main class="page narrow">
       <section class="page-header">
         <div>
-          <p class="eyebrow">DreamBrief</p>
+          <p class="eyebrow">Dream Input</p>
           <h1>记录一个梦</h1>
         </div>
       </section>
@@ -37,7 +37,7 @@
               name="dream-text"
               rows="10"
               maxlength="2400"
-              placeholder="写下梦里的场景、人物、变化和物件。当前默认走扩写模式。"
+              placeholder="写下梦里的场景、人物、变化和物件。"
             ></textarea>
           </div>
 
@@ -74,14 +74,25 @@
           <div class="mode-row">
             <div>
               <p class="field-label">处理模式</p>
-              <p class="muted">文本或绘画都会先进入 DreamBrief，再交给现有 R4 生成流程。</p>
+              <p class="muted">文本或绘画都会先整理成一段更适合生成的梦境描述。</p>
             </div>
-            <span class="tag">expanded</span>
+            <span class="tag">默认扩写</span>
           </div>
 
           <div class="inline-row">
-            <button type="submit">生成 DreamBrief</button>
+            <button type="submit">开始生成</button>
             <a class="ghost-link" href="./dreams.html">返回列表</a>
+          </div>
+
+          <div id="submit-progress" class="submit-progress hidden" aria-live="polite">
+            <div class="submit-progress-header">
+              <span id="submit-progress-phase">准备提交。</span>
+              <span id="submit-progress-percent" class="submit-progress-percent">0%</span>
+            </div>
+            <div class="submit-progress-track" aria-hidden="true">
+              <div id="submit-progress-fill" class="submit-progress-fill"></div>
+            </div>
+            <p id="submit-progress-detail" class="submit-progress-detail"></p>
           </div>
         </form>
 

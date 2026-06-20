@@ -3,6 +3,9 @@ name = "nanke-r4-web"
 compatibility_date = "2026-06-17"
 pages_build_output_dir = "public"
 
+[env.preview.vars]
+R4_RUNNER_MODE = "external"
+
 [[env.preview.queues.producers]]
 queue = "nanke-r4-dreams-preview"
 binding = "R4_DREAM_QUEUE"

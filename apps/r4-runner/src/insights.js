@@ -8,7 +8,7 @@ const DEFAULT_INSIGHTS_MAX_TOKENS = 1800;
 const DEFAULT_INSIGHTS_TIMEOUT_MS = 180000;
 const INSIGHTS_SOURCE = "cloudflare-queue-runner-v1";
 
-export async function generateDreamInsights({ dream, env, llm, spec, slug }) {
+export async function generateDreamInsights({ dream, env, llm, source = INSIGHTS_SOURCE, spec, slug }) {
   const config = getInsightsLlmConfig(env, llm);
   const gameSummary = buildR4GameSummary({
     dreamText: getNormalizedDream(dream),
@@ -20,6 +20,7 @@ export async function generateDreamInsights({ dream, env, llm, spec, slug }) {
     gameSummary,
     normalizedDream: getNormalizedDream(dream),
     rawDream: dream.raw_dream,
+    source,
     slug,
   });
   const startedAt = Date.now();
@@ -32,7 +33,7 @@ export async function generateDreamInsights({ dream, env, llm, spec, slug }) {
   }
 
   const parsed = parseGeneratedJson(completion.text);
-  const insights = normalizeInsightOutput(parsed);
+  const insights = normalizeInsightOutput(parsed, source);
   const validation = validateDreamInsights(insights, spec);
   if (validation.errors.length > 0) {
     throw new Error(`Generated dream insights failed validation: ${validation.errors.join("; ")}`);
@@ -50,6 +51,7 @@ export async function generateDreamInsights({ dream, env, llm, spec, slug }) {
       maxTokens: String(config.maxTokens),
       model: config.model,
       providerPath: config.baseUrl,
+      source,
       slug,
       timeoutMs: String(config.timeoutMs),
     },
@@ -80,7 +82,7 @@ function getInsightsLlmConfig(env, llm) {
   };
 }
 
-function buildInsightsPrompt({ brief, gameSummary, normalizedDream, rawDream, slug }) {
+function buildInsightsPrompt({ brief, gameSummary, normalizedDream, rawDream, source, slug }) {
   const reading = brief?.reading && typeof brief.reading === "object" ? brief.reading : {};
   const tags = brief?.tags && typeof brief.tags === "object" ? brief.tags : {};
 
@@ -91,7 +93,7 @@ Return only one JSON object. No markdown. No comments outside JSON.
 Output shape:
 {
   "schemaVersion": "${DREAM_INSIGHTS_SCHEMA_VERSION}",
-  "source": "${INSIGHTS_SOURCE}",
+  "source": "${source || INSIGHTS_SOURCE}",
   "items": [
     {
       "id": "short-kebab-id",
@@ -133,7 +135,7 @@ ${JSON.stringify(gameSummary, null, 2)}
 `;
 }
 
-function normalizeInsightOutput(parsed) {
+function normalizeInsightOutput(parsed, source = INSIGHTS_SOURCE) {
   const items = normalizeDreamInsights(parsed).map((item) => ({
     id: item.id,
     sceneId: item.sceneId,
@@ -144,7 +146,7 @@ function normalizeInsightOutput(parsed) {
   }));
   return {
     schemaVersion: DREAM_INSIGHTS_SCHEMA_VERSION,
-    source: typeof parsed?.source === "string" && parsed.source.trim() ? parsed.source.trim() : INSIGHTS_SOURCE,
+    source: typeof parsed?.source === "string" && parsed.source.trim() ? parsed.source.trim() : source,
     items,
   };
 }

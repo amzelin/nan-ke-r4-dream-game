@@ -19,9 +19,20 @@ const DREAM_LIST_SELECT = [
   "status",
   "visibility",
   "error_message",
+  "input_json",
   "created_at",
   "updated_at",
 ].join(",");
+
+const LIGHTFIELD_SCHEMA_VERSION = "r4-lightfield-v1";
+const LIGHTFIELD_STAR_TYPES = new Set(["soft", "ring", "cross"]);
+const LIGHTFIELD_LANE_IDS = new Set([
+  "far-crest",
+  "upper-mist",
+  "main-ridge",
+  "foreground-swell",
+  "near-foam",
+]);
 
 export async function onRequestGet({ request, env }) {
   const result = await requireUser(request, env);
@@ -116,6 +127,7 @@ export async function onRequestPost({ request, env }) {
   const rawDream = inputType === "drawing"
     ? (text || brief.reading?.summary || brief.normalizedDream.slice(0, 160) || "drawing input")
     : text;
+  const lightfield = normalizeLightfieldInput(body?.lightfield);
 
   const inputJson = {
     schemaVersion: "r4-dream-input-v1",
@@ -133,6 +145,9 @@ export async function onRequestPost({ request, env }) {
     },
     submittedAt,
   };
+  if (lightfield) {
+    inputJson.lightfield = lightfield;
+  }
 
   const payload = {
     user_id: result.user.id,
@@ -157,6 +172,14 @@ export async function onRequestPost({ request, env }) {
 }
 
 async function enqueueR4DreamIfConfigured(env, dream) {
+  if (normalizeRunnerMode(env.R4_RUNNER_MODE) === "external") {
+    return {
+      enqueued: false,
+      mode: "external",
+      reason: "R4_RUNNER_MODE=external; dream remains queued for an external runner.",
+    };
+  }
+
   const queue = env.R4_DREAM_QUEUE;
   if (!queue || typeof queue.send !== "function") {
     return {
@@ -178,4 +201,71 @@ async function enqueueR4DreamIfConfigured(env, dream) {
       error: error?.message || "Failed to enqueue R4 dream.",
     };
   }
+}
+
+function normalizeRunnerMode(value) {
+  const mode = String(value || "").trim().toLowerCase();
+  return mode === "external" ? "external" : "cloudflare_queue";
+}
+
+function normalizeLightfieldInput(value) {
+  if (!value || typeof value !== "object") return null;
+  const x = finiteNumber(value.x);
+  const y = finiteNumber(value.y);
+  const z = finiteNumber(value.z);
+  const size = finiteNumber(value.size);
+  const phase = finiteNumber(value.phase);
+  const speed = finiteNumber(value.speed);
+  const drift = finiteNumber(value.drift);
+  const focus = finiteNumber(value.focus);
+  const blur = finiteNumber(value.blur);
+  const starType = LIGHTFIELD_STAR_TYPES.has(value.starType) ? value.starType : "";
+  const color = normalizeLightfieldColor(value.color);
+  if (
+    x === null ||
+    y === null ||
+    z === null ||
+    size === null ||
+    phase === null ||
+    speed === null ||
+    drift === null ||
+    focus === null ||
+    blur === null ||
+    !starType
+  ) {
+    return null;
+  }
+
+  const laneId = LIGHTFIELD_LANE_IDS.has(value.laneId) ? value.laneId : "main-ridge";
+  return {
+    schemaVersion: LIGHTFIELD_SCHEMA_VERSION,
+    x: clampNumber(x, -0.15, 1.15),
+    y: clampNumber(y, -0.18, 1.2),
+    z: clampNumber(z, 0.02, 1.25),
+    size: clampNumber(size, 1.2, 10),
+    starType,
+    phase: clampNumber(phase, 0, Math.PI * 2),
+    speed: clampNumber(speed, 0.02, 0.8),
+    drift: clampNumber(drift, 0, 4),
+    laneId,
+    focus: clampNumber(focus, 0, 1),
+    blur: clampNumber(blur, 0, 1.4),
+    ...(color ? { color } : {}),
+  };
+}
+
+function normalizeLightfieldColor(value) {
+  if (!Array.isArray(value) || value.length < 3) return null;
+  const color = value.slice(0, 3).map((channel) => finiteNumber(channel));
+  if (color.some((channel) => channel === null)) return null;
+  return color.map((channel) => clampNumber(Math.round(channel), 0, 255));
+}
+
+function finiteNumber(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function clampNumber(value, min, max) {
+  return Math.max(min, Math.min(max, value));
 }

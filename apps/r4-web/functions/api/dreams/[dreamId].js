@@ -20,6 +20,23 @@ const DREAM_DETAIL_SELECT = [
   "updated_at",
 ].join(",");
 
+const DREAM_JOB_SELECT = [
+  "id",
+  "dream_id",
+  "stage",
+  "status",
+  "progress",
+  "provider_path",
+  "model",
+  "input_json",
+  "output_json",
+  "error_message",
+  "started_at",
+  "finished_at",
+  "created_at",
+  "updated_at",
+].join(",");
+
 export async function onRequestGet({ request, env, params }) {
   const result = await requireUser(request, env);
   if (result.response) {
@@ -45,8 +62,26 @@ export async function onRequestGet({ request, env, params }) {
       return errorJson(404, "Dream not found.");
     }
 
-    return json({ dream });
+    const jobs = await fetchDreamJobs(result.config, result.token, dreamId, result.user.id);
+
+    return json({ dream, jobs });
   } catch (error) {
     return errorJson(502, error.message || "Failed to query dream.");
+  }
+}
+
+async function fetchDreamJobs(config, token, dreamId, userId) {
+  const query = new URLSearchParams({
+    select: DREAM_JOB_SELECT,
+    dream_id: `eq.${dreamId}`,
+    user_id: `eq.${userId}`,
+    order: "created_at.desc",
+    limit: "8",
+  });
+
+  try {
+    return await supabaseRestGet(config, token, `dream_jobs?${query.toString()}`);
+  } catch {
+    return [];
   }
 }

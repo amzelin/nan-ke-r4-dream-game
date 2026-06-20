@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>梦境详情 - Nan Ke R4</title>
+    <title>梦境回放 - Nan Ke R4</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body class="play-page">
     <header class="topbar">
-      <a class="brand" href="./dreams.html">Nan Ke R4</a>
+      <span class="brand">Nan Ke R4</span>
       <nav class="nav">
-        <a href="./dreams.html">我的梦境</a>
-        <a href="./new.html">记录梦境</a>
-        <button id="sign-out" type="button" class="ghost">退出</button>
+        <a href="./dreams.html">返回星图</a>
+        <button id="sign-out" type="button" class="ghost">退出账号</button>
       </nav>
     </header>
 
     <main class="page">
-      <section class="page-header">
+      <section class="page-header dream-hero">
         <div>
-          <p class="eyebrow">Dream Player</p>
-          <h1 id="dream-title">梦境详情</h1>
+          <p class="eyebrow">梦境回放</p>
+          <h1 id="dream-title">梦境正在醒来</h1>
+          <p class="dream-hero-copy">它仍带着刚醒时的暗光，等你重新走进去。</p>
         </div>
-        <p id="dream-status" class="muted"></p>
+        <div id="dream-status" class="dream-status-list" aria-label="梦境状态"></div>
       </section>
 
       <section class="player-panel">
@@ -51,42 +51,59 @@
             </div>
           </div>
         </div>
-        <div class="player-meta">
-          <div>
-            <p class="field-label">操作</p>
-            <p class="detail-text">A/D 移动，W/Space 跳跃，S/↓ 下落，E 交互，C/G 调试。</p>
+        <div id="generation-progress" class="generation-progress" aria-live="polite">
+          <div class="generation-progress-header">
+            <div>
+              <p class="field-label">梦境进度</p>
+              <p id="generation-phase" class="generation-phase">等待状态。</p>
+            </div>
+            <div class="generation-ring" aria-hidden="true">
+              <svg class="generation-ring-svg" viewBox="0 0 120 120">
+                <circle class="generation-ring-segment" data-generation-ring-segment="brief" cx="60" cy="60" r="48" pathLength="100"></circle>
+                <circle class="generation-ring-segment" data-generation-ring-segment="queue" cx="60" cy="60" r="48" pathLength="100"></circle>
+                <circle class="generation-ring-segment" data-generation-ring-segment="game" cx="60" cy="60" r="48" pathLength="100"></circle>
+                <circle class="generation-ring-segment" data-generation-ring-segment="write" cx="60" cy="60" r="48" pathLength="100"></circle>
+                <circle class="generation-ring-segment" data-generation-ring-segment="insights" cx="60" cy="60" r="48" pathLength="100"></circle>
+              </svg>
+              <span id="generation-ring-percent" class="generation-ring-percent">0%</span>
+            </div>
+            <span id="generation-percent" class="generation-percent">0%</span>
           </div>
-          <div>
-            <p class="field-label">运行状态</p>
+          <div class="generation-progress-track" aria-hidden="true">
+            <div id="generation-progress-fill" class="generation-progress-fill"></div>
+          </div>
+          <div class="generation-steps" aria-label="生成阶段">
+            <span data-generation-step="brief">梦境整理</span>
+            <span data-generation-step="queue">等待生成</span>
+            <span data-generation-step="game">场景生成</span>
+            <span data-generation-step="write">点亮画面</span>
+            <span data-generation-step="insights">银色飘字</span>
+          </div>
+          <p id="generation-llm-status" class="generation-llm-status"></p>
+        </div>
+        <div class="player-meta">
+          <div class="player-help">
+            <p class="field-label">键盘</p>
+            <p class="detail-text">A/D 移动，W/Space 跳跃，S/↓ 下落，E 交互。</p>
+          </div>
+          <div class="player-state">
+            <p class="field-label">画面状态</p>
             <p id="runtime-status" class="detail-text">等待加载。</p>
           </div>
         </div>
       </section>
 
-      <section class="detail-grid">
-        <article class="panel">
-          <h2>输入层</h2>
+      <section class="detail-grid dream-detail-grid">
+        <article class="panel dream-reading-panel">
+          <p class="eyebrow">梦的解读</p>
+          <h2>梦里反复出现的线索</h2>
           <div class="stack">
             <div>
-              <p class="field-label">原始文本</p>
-              <p id="raw-dream" class="detail-text"></p>
-            </div>
-            <div>
-              <p class="field-label">整理后的梦境</p>
-              <p id="normalized-dream" class="detail-text"></p>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel">
-          <h2>解读与标签</h2>
-          <div class="stack">
-            <div>
-              <p class="field-label">解读摘要</p>
+              <p class="field-label">摘要</p>
               <p id="reading-summary" class="detail-text"></p>
             </div>
             <div>
-              <p class="field-label">解读文字</p>
+              <p class="field-label">解读</p>
               <p id="reading-interpretation" class="detail-text"></p>
             </div>
             <div>
@@ -95,17 +112,23 @@
             </div>
           </div>
         </article>
+
+        <article class="panel dream-source-panel">
+          <p class="eyebrow">梦的记录</p>
+          <h2>生成前的梦境文本</h2>
+          <div class="stack">
+            <div>
+              <p class="field-label">你写下的梦</p>
+              <p id="raw-dream" class="detail-text"></p>
+            </div>
+            <div>
+              <p class="field-label">整理后的梦境</p>
+              <p id="normalized-dream" class="detail-text"></p>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section class="panel">
-        <h2>DreamBrief</h2>
-        <pre id="brief-json">正在读取…</pre>
-      </section>
-
-      <section class="panel">
-        <h2>R4 Bundle 状态</h2>
-        <pre id="bundle-status">正在读取…</pre>
-      </section>
     </main>
 
     <script type="module" src="./src/play.js"></script>

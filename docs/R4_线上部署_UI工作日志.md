@@ -1425,3 +1425,514 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 R4 prompt、repair prompt、validation、runtime、physics、renderer、游戏引擎或 Supabase schema。
 - 未改变 R4 生成质量逻辑；本轮只增强线上 runner 可观测性。
 - 未提交 generated、briefs、vendor runtime 或 `.tmp`。
+
+## 2026-06-19 生成进度与旧流光一键流程对齐检查
+
+### 旧本地流程对比
+
+- 旧“流光 / 黑色光谱”入口对应 `experiments/pixel-dream-runtime-r4/dream-entry-awesome.html` 与 `dream-entry-mobile.html`。
+- 本地服务由 `experiments/pixel-dream-runtime-r4/scripts/serve-dream-entry.mjs` 启动，提交接口为 `POST /api/user-dreams/generate`。
+- 旧一键流程实际调用：
+  - `serve-dream-entry.mjs`
+  - `run-r4-flow.mjs`
+  - `normalize-dream-brief.mjs`
+  - `generate-r4-bundle.mjs`
+  - `build-r4-game-summary.mjs`
+  - `generate-r4-insights.mjs`
+- 旧 manifest 使用 `https://www.right.codes/codex/v1`、`responses`、`gpt-5.5`、`maxTokens: 22000`、`repair: "critical"`、`includeInsights: true`。
+- 结论：旧本地流程使用的是 R4 Flow Runner 的最新本地路径；当前线上 runner 使用同源拆分后的 `r4-bundle-engine.mjs`。本轮没有改 R4 生成逻辑，只把旧流程“进度可见”的产品能力补回线上 UI。
+
+### 改动
+
+- `apps/r4-web/functions/api/dreams/[dreamId].js`
+  - 在返回 dream 详情时追加当前用户可见的最近 `dream_jobs`。
+  - 仍使用 bearer token 与 RLS，不在浏览器暴露 service role。
+- `apps/r4-web/public/new.html`、`apps/r4-web/public/src/new-dream.js`
+  - 提交 DreamBrief 时显示估算进度：整理输入、等待 DreamBrief 模型、写入队列。
+  - 因 DreamBrief POST 当前不是流式接口，所以提交页进度是等待反馈，不伪装成真实 token/stream 进度。
+- `apps/r4-web/public/play.html`、`apps/r4-web/public/src/play.js`
+  - 新增生成进度面板，展示 DreamBrief、入队、R4 游戏、校验写回、银色飘字阶段。
+  - 读取 `dream_jobs.output_json.telemetry.phase`，显示 LLM 阶段：请求开始、HTTP 响应、streaming、返回完成、校验、repair、语法检查、写回等。
+  - `R4 Bundle 状态` 调试区追加 job 摘要，便于定位 stuck 阶段。
+- `apps/r4-web/public/styles.css`
+  - 新增提交进度条和播放页生成进度样式。
+  - 手机横屏游玩时隐藏详细进度面板，避免挤压 canvas 和触屏按钮。
+- `apps/r4-web/scripts/check.mjs`
+  - 增加静态守卫，确保 DreamBrief 提交进度、dream job telemetry 暴露、play 页 LLM 阶段展示不会被误删。
+
+### 验证
+
+- `node --check apps/r4-web/public/src/new-dream.js` 通过。
+- `node --check apps/r4-web/public/src/play.js` 通过。
+- `node --check apps/r4-web/functions/api/dreams/[dreamId].js` 通过。
+- `node apps/r4-web/scripts/check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过。
+
+### 边界保持
+
+- 未改 R4 generator、prompt、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+- 未改 Cloudflare Queue runner 生成行为，未改 Supabase schema。
+- 未运行真实 R4 生成，未写线上数据，未部署。
+- 未提交 generated、briefs、vendor runtime 或 `.tmp`。
+## 2026-06-19 本地外部 runner 服务器冒烟
+
+### 背景
+
+- Cloudflare Queue runner 小流量对照中暴露长 streaming 阶段不稳定：同一批 brief 下，本地 Node runner 能稳定跑完，Cloudflare Worker runner 会出现 `initial_streaming` 悬挂。
+- 本轮目标是验证是否可以先用用户本地电脑承担外部 runner 服务器职责。
+- 只调整调度与本地 runner 入口，不修改 R4 generator、R4 prompt、repair prompt、validation、runtime、physics、renderer 或游戏引擎。
+
+### 改动
+
+- `apps/r4-web/functions/api/dreams/index.js`
+  - 新增 `R4_RUNNER_MODE=external` 开关。
+  - 当该模式启用时，`POST /api/dreams` 仍生成 DreamBrief 并写入 Supabase，但不再 enqueue Cloudflare Queue，dream 保持 `queued` 等待外部 runner。
+- `apps/r4-web/scripts/run-r4-local-worker.mjs`
+  - 新增本地常驻 worker 脚本。
+  - 读取 Supabase 中 `queued` 且已有 `brief_json / normalized_dream` 的 dream。
+  - 串行调用现有 `run-r4-generation-from-dream.mjs` 生成 R4 game bundle。
+  - game ready 后继续调用现有 `generateDreamInsights()` 生成银色飘字 `insights_json`。
+  - 默认清理自己生成的 `r4-local-worker-*` 本地 artifact，避免污染 `generated/`。
+- `apps/r4-web/package.json`
+  - 新增 `runner:local` 和 `runner:local:once` 脚本。
+- `apps/r4-web/.env.example`
+  - 增加 `R4_RUNNER_MODE=external` 示例。
+- `apps/r4-runner/src/insights.js`
+  - `generateDreamInsights()` 增加可选 `source` 参数，方便本地 runner 写入 `local-node-runner-v1` 来源。
+- `apps/r4-web/scripts/check.mjs`
+  - 增加本地 runner 与 external mode 静态守卫。
+
+### 验证
+
+- `node --check apps\r4-web\scripts\run-r4-local-worker.mjs` 通过。
+- `node --check apps\r4-web\functions\api\dreams\index.js` 通过。
+- `node --check apps\r4-runner\src\insights.js` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过，确认 R4 game 生成行为未漂移。
+- 本地 worker dry-run 成功读取 Supabase queued dream。
+- 本地 worker 真实 `--once --execute` 成功处理 dream `c1be75d6-03f3-4f9b-bf80-6cc9aef791d5`：
+  - R4 game duration 约 `219668ms`。
+  - 写回 `spec_json / extension_source`，dream status 为 `ready`。
+  - insights duration 约 `8263ms`，写回 `insights_json`，items 数量为 `4`。
+  - runner 为 `local-node-runner-v1`。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未提交 generated / briefs / vendor runtime / `.tmp`。
+- 未打印真实 key、token 或 service role。
+- 没有启动长期后台进程；本轮只完成一次本地 worker 冒烟。
+
+## 2026-06-19 Preview 入口切 external + 本地 runner 三条线上测试
+
+### 目标
+
+- 验证线上 preview 入口可以只负责提交 DreamBrief 和写入 Supabase，不再把 R4 game 任务送入 Cloudflare Queue。
+- 验证用户本地电脑运行的 `local-node-runner-v1` 可以处理线上创建的 dream，并写回 `spec_json / extension_source / insights_json`。
+
+### 调整
+
+- `apps/r4-web/wrangler.toml`
+  - 在 preview 环境增加 `R4_RUNNER_MODE = "external"`。
+  - 保留 `R4_DREAM_QUEUE` binding，但入口代码在 external mode 下不会 enqueue。
+- `apps/r4-web/scripts/run-r4-local-worker.mjs`
+  - 增加 `--dream-id <uuid>` 定向处理模式，方便在历史 queued 较多时做验收。
+- `apps/r4-web/scripts/check.mjs`
+  - 增加 preview external mode 静态检查。
+
+### 部署
+
+- 使用当前未提交工作区手动部署 Pages preview。
+- Preview alias: `https://preview-r4-cloudflare-supaba.nanke-r4-web.pages.dev`
+- Deployment URL: `https://73faef46.nanke-r4-web.pages.dev`
+- `/api/health` 返回 `ok:true`，`version.url` 指向 `73faef46`。
+- 说明：本轮未提交，`version.commit` 仍是当前 HEAD `06328482300cc475c3ef7cb032144b3459af5032`，不能作为干净发布 checkpoint。
+
+### 三条线上测试
+
+- `127c5dcc-1601-48be-b30d-0b179319c78c`
+  - title: `嵌着玻璃的木地板下方缓慢流动的黑水`
+  - 创建返回：`generationQueue.enqueued:false`，`mode:"external"`。
+  - 本地 runner game: `succeeded`，约 `323799ms`。
+  - 本地 runner insights: `succeeded`，约 `9250ms`，items `4`。
+  - dream status: `ready`，`spec_json / extension_source / insights_json` 均已写回。
+- `b3f5cba8-6d56-48e4-a840-4e863aa92520`
+  - title: `漂浮在雾湖中央的巨大玻璃厨房`
+  - 创建返回：`generationQueue.enqueued:false`，`mode:"external"`。
+  - 本地 runner game: `succeeded`，约 `276687ms`。
+  - 本地 runner insights: `succeeded`，约 `8368ms`，items `4`。
+  - dream status: `ready`，`spec_json / extension_source / insights_json` 均已写回。
+- `57ad64d0-1638-4ae0-9958-a3e935518884`
+  - title: `半埋在沙丘下的红色剧场`
+  - 创建返回：`generationQueue.enqueued:false`，`mode:"external"`。
+  - 本地 runner game: `succeeded`，约 `159325ms`。
+  - 本地 runner insights: `succeeded`，约 `10729ms`，items `5`。
+  - dream status: `ready`，`spec_json / extension_source / insights_json` 均已写回。
+
+### 清理与风险
+
+- 本轮启动过本地常驻 runner，因历史 queued 较多，后续改用 `--dream-id` 定向验收。
+- 停止常驻 runner 时曾留下 1 条历史 dream `c4006f34-386a-4703-8b2d-366fee9951b9` 的 stale `game_running`，已用 `recover-stale-jobs.mjs --execute` 收口为 failed。
+- 已删除本轮 `r4-local-worker-*` 本地 artifact 和 `.tmp/r4-bundle-generation` 对应目录。
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未提交 generated / briefs / vendor runtime / `.tmp`。
+- 未打印真实 key、token 或 service role。
+
+## 2026-06-20 本地 runner 控制台 UI
+
+### 目标
+
+- 给用户一个本地页面，用来启动/停止本地外部 runner。
+- 页面显示 Cloudflare preview、Supabase、本地 runner 进程是否连接。
+- 页面显示最近 dream 任务、game/insights job 状态、runner 来源、耗时和日志。
+
+### 改动
+
+- `apps/r4-web/scripts/run-r4-local-dashboard.mjs`
+  - 新增本地 dashboard，默认监听 `127.0.0.1:8899`。
+  - 启动时会检查是否已有 `run-r4-local-worker.mjs` 进程；若已有，则只显示现有 PID，不重复启动第二个 runner。
+  - 提供本地 API：
+    - `GET /api/status`
+    - `POST /api/runner/start`
+    - `POST /api/runner/stop`
+    - `POST /api/runner/restart`
+  - 服务端读取 `.dev.vars` / env；浏览器只看到 present/empty、连接状态、任务状态和日志尾部，不返回真实 key/token/service role。
+- `apps/r4-web/package.json`
+  - 新增 `runner:local:ui`：`node scripts/run-r4-local-dashboard.mjs --open`。
+- `apps/r4-web/scripts/check.mjs`
+  - 增加 dashboard 文件和关键接口静态守卫。
+
+### 本地验证
+
+- `node --check apps\r4-web\scripts\run-r4-local-dashboard.mjs` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- dashboard 已启动：
+  - URL: `http://127.0.0.1:8899/`
+  - PID: `18288`
+- 页面 API `GET /api/status` 验证：
+  - Cloudflare preview `/api/health` connected。
+  - Supabase REST connected。
+  - 检测到本地 runner PID `35140` 正在运行。
+  - 最近任务列表能显示 `game_running / ready / failed`、game job、insights job 和日志尾部。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未写真实 key、token 或 service role 到代码、日志或浏览器响应。
+- 本轮没有提交 generated / briefs / vendor runtime / `.tmp`。
+
+### 账号来源显示补充
+
+- `apps/r4-web/scripts/run-r4-local-dashboard.mjs`
+  - dashboard 任务列表新增账号列。
+  - 查询 `dreams.user_id` 后，在服务端通过 Supabase Auth admin user lookup 解析账号。
+  - 对 `@accounts.nanke.local` 内部伪邮箱只显示账号名，例如 `qa_r4_0617195500`，不显示伪邮箱。
+  - 若 Auth 查询失败或不是内部账号，降级显示 `user:<短 user id>`。
+- 已验证 `GET /api/status` 返回最近任务 `user.label = qa_r4_0617195500`，`user.source = account`。
+- dashboard 已重启到新代码：
+  - dashboard PID: `16580`
+  - local runner PID: `33836`
+
+## 2026-06-20 本地 runner 控制台 Supabase 数据体检
+
+### 目标
+
+- 将 Supabase 容量与状态卫生检查集成到本地 runner 管理页面。
+- 让用户可以在 `http://127.0.0.1:8899/` 直接看到数据库是否接近塞满、是否有 stale `game_running/running` 残留、Storage 是否有文件占用。
+- 只做只读统计，不提供删除或修复按钮，避免误操作线上数据。
+
+### 改动
+
+- `apps/r4-web/scripts/run-r4-local-dashboard.mjs`
+  - `GET /api/status` 新增 `supabaseAudit` 字段。
+  - 统计 `dreams / dream_jobs / dream_scores / profiles` 行数。
+  - 统计 dream/job 状态分布、input type 分布、stage 分布。
+  - 估算 `raw_dream / normalized_dream / input_json / brief_json / spec_json / extension_source / insights_json / output_json / error_message` 等大字段体积。
+  - 查询 Supabase Auth 用户数和 Storage bucket 数。
+  - 标出 `game_running` 且无 bundle 的 dream，以及仍为 `running` 的 job。
+  - 页面新增“Supabase 数据体检”面板，展示总 MB、行数、Auth/Storage、stale 残留、状态分布和最大记录。
+
+### 本轮只读检查结果
+
+- Auth users: `45`。
+- Storage buckets: `0`。
+- `dreams`: `74`，其中 `ready=55`、`failed=17`、`game_running=2`。
+- `dream_jobs`: `104`，其中 `succeeded=80`、`failed=20`、`running=4`。
+- `dream_scores`: `0`。
+- `profiles`: `0`。
+- 估算大字段总量约 `1.828 MB`，其中 dreams 约 `1.597 MB`，jobs 约 `0.231 MB`。
+- `drawing` 类型 dream 共 `5` 条，`input_json` 每条约数百 bytes，没有把大块 base64 图片塞入数据库。
+
+### 验证
+
+- `node --check apps\r4-web\scripts\run-r4-local-dashboard.mjs` 通过。
+- 临时启动 `8898` dashboard 并请求 `GET /api/status` 通过：
+  - `supabaseAudit.ok=true`
+  - `storageEstimate.totalMb=1.828`
+  - `tableCounts.dreams=74`
+  - `tableCounts.dream_jobs=104`
+  - `authUsers.count=45`
+  - `storage.bucketCount=0`
+- `node apps\r4-web\scripts\check.mjs` 通过。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未执行删除、恢复或写回线上数据。
+- 未打印真实 key、token 或 service role。
+
+## 2026-06-20 分段环形生成进度
+
+### 目标
+
+- 让用户和本地 runner 管理页都能直观看到一条 dream 当前走到哪一步。
+- 不新增后端状态机，直接复用现有 `dream.status`、`dream_jobs.stage/status/progress`、`spec_json / extension_source / insights_json`。
+
+### 改动
+
+- `apps/r4-web/public/play.html`
+  - 在生成进度区域加入 5 段环形进度：`DreamBrief / 入队 / R4 游戏 / 写回 / 银色飘字`。
+- `apps/r4-web/public/src/play.js`
+  - 环形段状态直接复用已有 `buildGenerationProgressView()` 的 `steps`。
+  - 每次自动刷新 dream 详情时同步更新线性进度、阶段标签和环形分段。
+- `apps/r4-web/public/styles.css`
+  - 新增环形分段样式：pending / active / done / error 四种状态。
+  - 原百分比保留给兼容与可读性，视觉中心改为环形中间数字。
+- `apps/r4-web/scripts/run-r4-local-dashboard.mjs`
+  - 任务表新增迷你分段环，便于管理页快速识别卡在 queue、game、write 或 insights。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\play.js` 通过。
+- `node --check apps\r4-web\scripts\run-r4-local-dashboard.mjs` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 已重启本地 dashboard：
+  - URL: `http://127.0.0.1:8899/`
+  - dashboard PID: `18656`
+  - runner PID: `34692`
+
+### 边界
+
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未新增复杂清理功能或删除动作。
+- 未打印真实 key、token 或 service role。
+
+## 2026-06-20 光场主页面接入
+
+### 目标
+
+- 将登录后的 `/dreams` 改为永久主页面：既是梦境目录，也是开始记录梦境的入口。
+- 保留光场实验页面的视觉语言，但不直接修改原始文件。
+- 只有进入 `/play?dreamId=...` 后才显示解梦、标签、银色飘字和真实 R4 游戏。
+
+### 改动
+
+- `apps/r4-web/design-sources/index.home-ui-final.copy.html`
+  - 从 `E:\ai programs\Nan Ke\experiments\dream-lightfield-ui\index.home-ui-final.html` 复制得到，作为来源副本。
+  - 原始文件未修改，副本与原始文件 SHA256 一致。
+- `apps/r4-web/public/dream-lightfield.css`
+  - 从光场页面抽取主视觉样式，并补充账号区、半透明记录窗口、文本/绘画输入和提交进度样式。
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 从光场页面抽取 canvas 光场、星点、目录滚轮、长按记录动画。
+  - 关闭 profiler console 输出。
+  - 删除运行时静态假梦名数组。
+  - 新增 `setDreams / promoteDraft / removeDraft / setDraftStatus`，由真实 `/api/dreams` 数据驱动。
+  - `openGame` 改为回调跳转真实 `/play?dreamId=...`，不使用实验页假游戏层。
+- `apps/r4-web/public/dreams.html`
+  - 改为光场主页面 DOM。
+  - 底部按钮长按生成临时新星，随后浮出半透明记录窗口。
+  - 记录窗口支持文本和绘画输入。
+- `apps/r4-web/public/src/dreams.js`
+  - 接入 `requireSession`、`/api/me`、`/api/dreams`、`POST /api/dreams`。
+  - 提交成功后将临时新星绑定为真实 dream，并定时刷新状态。
+- `apps/r4-web/public/play.html`
+  - “记录梦境”导航回到光场主页面，不再指向旧独立输入页。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `node --check apps\r4-web\public\src\dreams.js` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 本地 Pages dev `http://127.0.0.1:8798/dreams`、`dream-lightfield.css`、`src/dream-lightfield.js` 均返回 `200`。
+- 使用 Chrome + Playwright 拦截假 auth/API 做 smoke test：
+  - 光场 canvas 非空。
+  - 长按底部按钮能打开记录窗口。
+  - 文本提交后记录窗口关闭。
+  - 临时新星能变成真实 dream 星点。
+  - 未调用 Supabase 或真实 LLM。
+
+### 边界
+
+- 未修改 `E:\ai programs\Nan Ke\experiments\dream-lightfield-ui\index.home-ui-final.html` 原始文件。
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未接 runner 管理页功能到用户页面。
+- 未提交 key、token、service role。
+
+## 2026-06-20 光场星位持久化
+
+### 目标
+
+- 解决已有梦境星星每次打开 `/dreams` 都重新随机的问题。
+- 保留“新建梦境时随机生成一颗新星”的体验。
+- 新星一旦提交为真实 dream，位置、大小、形态和轻微漂移动画参数固定跟随账号。
+
+### 改动
+
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 新增 `serializeDream()`，将星点的 `x / y / z / size / starType / phase / speed / drift / laneId / focus / blur` 序列化为 `r4-lightfield-v1`。
+  - 已有 dream 优先从 `input_json.lightfield` 恢复星位。
+  - 老数据没有 `input_json.lightfield` 时，改用 `dream.id + created_at` 生成稳定伪随机位置，不再受每次页面 session seed 或列表排序影响。
+- `apps/r4-web/public/src/dreams.js`
+  - 提交梦境前将当前草稿星位放入 `POST /api/dreams` 的 `lightfield` 字段。
+  - 提交成功后即使接口返回体暂时缺少 lightfield，也在前端保留原草稿星位完成绑定。
+- `apps/r4-web/functions/api/dreams/index.js`
+  - `GET /api/dreams` 增加返回 `input_json`，供光场恢复星位。
+  - `POST /api/dreams` 对 `body.lightfield` 做轻量校验和裁剪后写入 `input_json.lightfield`。
+
+### 边界
+
+- 未改 Supabase schema，复用既有 `input_json` JSON 字段。
+- 未改 R4 generator / prompt / repair prompt / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 runner、Queue、生成状态流转或数据库清理策略。
+
+## 2026-06-20 光场记录窗口 Liquid Glass 折射
+
+### 目标
+
+- 将 `/dreams` 长按后的记录窗口从“半透明染色面板”改为更接近 Liquid Glass 的折射玻璃。
+- 保留背后光场可见，同时让面板对背景产生真实 displacement / refraction，而不是只叠颜色。
+- 保证文本输入、绘画入口和提交按钮仍然可读、可操作。
+
+### 参考
+
+- GitHub `nikdelvin/liquid-glass`：动态 SVG displacement map + `backdrop-filter: url(data:image/svg...)`，并用 RGB 分离做轻微 chromatic aberration。
+- GitHub `winaviation/liquid-glass-demo`：更完整的物理思路，使用 height profile / refraction map / specular highlight；本轮未引入其复杂拖拽 demo，只吸收“折射图驱动”的方向。
+
+### 改动
+
+- `apps/r4-web/public/dream-lightfield.css`
+  - 移除前一版偏重的颜色覆盖层。
+  - `.record-modal` 仅保留轻遮罩，不再整体模糊背景。
+  - `.record-panel` 只保留极薄 tint、边缘高光、投影和 fallback 样式。
+  - 文本输入、tab、工具栏、提交进度改为低染色内嵌玻璃槽样式。
+  - 绘画画布保留浅色纸面，只把外框处理为玻璃嵌槽，避免影响绘画可读性。
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 新增 Liquid Glass helper：按记录面板实际宽高生成 SVG displacement map。
+  - 通过 `feDisplacementMap` 使用 R/G 通道折射背景，再用 RGB 三层不同 scale 做轻微色散。
+  - 将生成的 data-uri SVG filter 写入 `.record-panel` 的 `backdrop-filter` / `-webkit-backdrop-filter`。
+  - 记录窗口打开时显式刷新 filter，避免隐藏状态下拿到 1x1 尺寸。
+  - 浏览器不支持 `backdrop-filter: url(...)` 时，截取背后的光场 canvas 到面板内，并对这张局部截图应用同一套 SVG displacement filter，避免退回纯染色透明层。
+- `apps/r4-web/public/src/dreams.js`
+  - 打开记录窗口后调用 `lightfield.refreshLiquidGlass()`，确保按真实可见尺寸生成折射 filter。
+
+### 验证
+
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 本地 `http://127.0.0.1:8798/dreams` 返回 `200`。
+- 使用 Chrome + Playwright 假 auth/API 做真实长按打开测试：
+  - 记录窗口可打开。
+  - `.record-panel` class 为 `liquid-glass-ready`。
+  - computed inline `backdrop-filter` 包含 `data:image/svg+xml` 和 `nanke-liquid-glass`。
+  - 生成的 SVG filter 尺寸为实际面板 `680x421`，不是隐藏态 1x1。
+  - Chromium 路径没有创建 fallback canvas。
+  - console error 为 0。
+
+### 边界
+
+- 仅改 `/dreams` 记录窗口视觉和工作日志。
+- 未改 `/api/dreams`、Supabase schema、R4 generator / prompt / repair / validation / runtime、runner 或生成状态流转。
+
+## 2026-06-20 Liquid Glass 弹窗性能优化
+
+### 目标
+
+- 保留 Liquid Glass 折射感觉，但降低记录弹窗打开和 resize 时的 filter 生成成本。
+- 优化范围只限记录弹窗，不触碰光场场景、星星渲染、R4 或生成链路。
+
+### 修改前备份
+
+- 已按要求在修改前保存当前版本副本：
+  - `apps/r4-web/design-sources/dream-lightfield.before-perf-20260620-132236.js`
+  - `apps/r4-web/design-sources/dreams.before-perf-20260620-132236.js`
+  - `apps/r4-web/design-sources/dream-lightfield.before-perf-20260620-132236.css`
+
+### 改动
+
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 增加 SVG filter cache，同一尺寸/参数不重复生成 data-uri filter。
+  - 弹窗隐藏时不生成 filter。
+  - `ResizeObserver` / `MutationObserver` 改为 requestAnimationFrame 调度，避免同一帧重复刷新。
+  - 原生 `backdrop-filter` 路径记录 last key，同尺寸重复刷新不再重写 style。
+  - 增加设备分级参数：移动端、窄屏、低 CPU、低内存或 reduce-motion 下自动使用 light profile。
+  - 降低 displacement strength、chromatic aberration 和 blur，减少 GPU filter 压力。
+  - 弹窗关闭后清理 inline `backdrop-filter`，重置 ready/fallback class，并取消待执行的 refresh frame。
+  - fallback canvas 的 DPR 上限限制为 `1.5`，避免高 DPR 手机生成过大的局部截图。
+- `apps/r4-web/public/src/dreams.js`
+  - 关闭记录窗口和提交成功隐藏窗口时调用 `lightfield.suspendLiquidGlass()`。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `node --check apps\r4-web\public\src\dreams.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- Chrome + Playwright 假 auth/API 真实长按打开：
+  - `.record-panel` 为 `liquid-glass-ready`。
+  - inline filter 仍包含 `data:image/svg+xml` 和 `nanke-liquid-glass`。
+  - SVG filter 尺寸仍为实际面板 `680x421`。
+  - 重复触发 resize 后 filter 保持稳定，没有产生新的 inline filter。
+  - 桌面关闭窗口后 inline filter 长度为 `0`，modal 为 hidden。
+  - 手机 390px 真实长按路径打开成功，面板尺寸 `358x427`，light profile 折射强度约 `17`。
+  - console error 为 0。
+
+### 边界
+
+- 未改光场 canvas 场景绘制、星星位置、梦境提交、R4、runner、Supabase schema 或 Cloudflare 配置。
+
+## 2026-06-20 部署前收口检查
+
+### 收口内容
+
+- 清理本地外部 runner 测试产生的两个未跟踪 generated artifact：
+  - `experiments/pixel-dream-runtime-r4/generated/r4-local-worker-20260617-6ffd08ba`
+  - `experiments/pixel-dream-runtime-r4/generated/r4-local-worker-20260617-b3a63538`
+- 确认 `generated / briefs / apps/r4-web/public/vendor/r4-runtime / .tmp` 没有 Git 污染。
+- `apps/r4-runner/wrangler.jsonc` 的 `APP_COMMIT` 从旧提交值改为 `local-dev` 占位，避免 dry-run 或本地配置误报旧版本。
+- `apps/r4-runner/README.md` 补充 runner preview 部署时必须用 `--var APP_COMMIT:<commit-hash>` 显式传入真实提交。
+
+### 验证
+
+- `node --check` 覆盖：
+  - `apps/r4-runner/src/insights.js`
+  - `apps/r4-web/functions/api/dreams/index.js`
+  - `apps/r4-web/functions/api/dreams/[dreamId].js`
+  - `apps/r4-web/public/src/dreams.js`
+  - `apps/r4-web/public/src/dream-lightfield.js`
+  - `apps/r4-web/public/src/new-dream.js`
+  - `apps/r4-web/public/src/login.js`
+  - `apps/r4-web/public/src/play.js`
+  - `apps/r4-web/scripts/run-r4-local-dashboard.mjs`
+  - `apps/r4-web/scripts/run-r4-local-worker.mjs`
+- `node apps/r4-web/scripts/check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- `node experiments/pixel-dream-runtime-r4/tests/r4-bundle-golden.mjs --compare .tmp/r4-bundle-golden/baseline.json` 通过。
+- `npm exec --yes wrangler@latest -- deploy --dry-run` 在 `apps/r4-runner` 通过，dry-run 显示 `APP_COMMIT=local-dev` 占位。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未写入真实 key/token/service role。
+- 当前仍需 checkpoint commit + push 后，再用真实 commit 部署 Cloudflare Pages preview 和 runner。

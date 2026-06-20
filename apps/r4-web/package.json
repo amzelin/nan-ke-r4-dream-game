@@ -7,6 +7,9 @@
     "dev": "npx wrangler@latest pages dev public --compatibility-date=2026-06-17",
     "build": "node scripts/sync-r4-runtime.mjs && node scripts/check.mjs",
     "flow:online": "node scripts/run-r4-online-flow.mjs",
+    "runner:local:ui": "node scripts/run-r4-local-dashboard.mjs --open",
+    "runner:local": "node scripts/run-r4-local-worker.mjs --execute",
+    "runner:local:once": "node scripts/run-r4-local-worker.mjs --once --execute",
     "sync:r4-runtime": "node scripts/sync-r4-runtime.mjs",
     "test": "node scripts/sync-r4-runtime.mjs && node scripts/check.mjs"
   }

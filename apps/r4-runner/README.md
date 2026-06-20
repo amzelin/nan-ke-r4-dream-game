@@ -54,6 +54,12 @@ R4_INSIGHTS_TIMEOUT_MS=180000
 APP_COMMIT=
 ```
 
+`wrangler.jsonc` keeps `APP_COMMIT=local-dev` as a local placeholder. For preview deployment, pass the actual Git commit explicitly so `/health` and `dream_jobs.output_json` stay traceable:
+
+```powershell
+npm exec --yes wrangler@latest -- deploy --var APP_COMMIT:<commit-hash> --var APP_BRANCH:codex/r4-cloudflare-supabase
+```
+
 `R4_LLM_TIMEOUT_MS` is shorter than the Cloudflare Queue consumer wall-time limit so the runner can catch a timeout and write `failed` before the platform terminates the invocation. The Worker also wraps the engine call with a runner watchdog.
 
 ## Queue Concurrency And Stale Recovery

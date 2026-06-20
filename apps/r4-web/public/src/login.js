@@ -7,6 +7,7 @@ const authForm = document.querySelector("#auth-form");
 const usernameInput = document.querySelector("#username");
 const passwordInput = document.querySelector("#password");
 const statusEl = document.querySelector("#status");
+const submitButtons = [...authForm.querySelectorAll("button[type='submit']")];
 
 const supabase = await getSupabaseClient();
 const existing = await supabase.auth.getSession();
@@ -34,13 +35,18 @@ authForm.addEventListener("submit", async (event) => {
   }
 
   const authEmail = toAuthEmail(username);
+  setBusy(true);
 
-  if (action === "sign-up") {
-    await signUp(authEmail, password);
-    return;
+  try {
+    if (action === "sign-up") {
+      await signUp(authEmail, password);
+      return;
+    }
+
+    await signIn(authEmail, password);
+  } finally {
+    setBusy(false);
   }
-
-  await signIn(authEmail, password);
 });
 
 function normalizeUsername(value) {
@@ -56,7 +62,7 @@ function toAuthEmail(username) {
 }
 
 async function signIn(authEmail, password) {
-  setStatus("正在登录。");
+  setStatus("正在进入星图。");
   const { error } = await supabase.auth.signInWithPassword({
     email: authEmail,
     password,
@@ -71,7 +77,7 @@ async function signIn(authEmail, password) {
 }
 
 async function signUp(authEmail, password) {
-  setStatus("正在注册。");
+  setStatus("正在创建账号。");
   const { data, error } = await supabase.auth.signUp({
     email: authEmail,
     password,
@@ -91,17 +97,15 @@ async function signUp(authEmail, password) {
 }
 
 async function signInAfterSignUp(authEmail, password) {
-  setStatus("注册已创建，正在登录。");
+  setStatus("账号已创建，正在进入星图。");
   const { error } = await supabase.auth.signInWithPassword({
     email: authEmail,
     password,
   });
 
   if (error) {
-    setStatus(
-      "注册已创建，但自动登录失败。请检查 Supabase Email password 是否开启，并确认 Confirm email 已关闭。",
-      true,
-    );
+    console.warn("Auto sign-in after sign-up failed", error);
+    setStatus("账号已创建，但这次没有自动进入。请用刚才的账号名和密码再登录一次。", true);
     return;
   }
 
@@ -111,6 +115,13 @@ async function signInAfterSignUp(authEmail, password) {
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.classList.toggle("error", isError);
+  statusEl.classList.toggle("is-empty", !message);
+}
+
+function setBusy(isBusy) {
+  for (const button of submitButtons) {
+    button.disabled = isBusy;
+  }
 }
 
 function formatAuthError(error, fallbackMessage, action) {
@@ -123,14 +134,16 @@ function formatAuthError(error, fallbackMessage, action) {
     action === "sign-up" &&
     (!message || message === "{}" || code === "unexpected_failure")
   ) {
-    return "注册暂时被 Supabase 的邮箱确认拦住了。请在控制台关闭 Confirm email 后再试。";
+    console.warn("Sign-up failed", error);
+    return "暂时无法创建账号，请稍后再试。";
   }
 
   if (
     code === "unexpected_failure" ||
     /confirmation email|confirm your email|email confirmation/iu.test(message)
   ) {
-    return "注册暂时被 Supabase 的邮箱确认拦住了。请在控制台关闭 Confirm email 后再试。";
+    console.warn("Auth confirmation blocked", error);
+    return "账号还没有准备好，请稍后再试。";
   }
 
   return message || fallbackMessage;

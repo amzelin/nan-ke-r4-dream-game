@@ -5,6 +5,11 @@ const form = document.querySelector("#dream-form");
 const textInput = document.querySelector("#dream-text");
 const drawingNoteInput = document.querySelector("#drawing-note");
 const statusEl = document.querySelector("#status");
+const submitProgressEl = document.querySelector("#submit-progress");
+const submitProgressPhaseEl = document.querySelector("#submit-progress-phase");
+const submitProgressPercentEl = document.querySelector("#submit-progress-percent");
+const submitProgressFillEl = document.querySelector("#submit-progress-fill");
+const submitProgressDetailEl = document.querySelector("#submit-progress-detail");
 const signOutButton = document.querySelector("#sign-out");
 const submitButton = form.querySelector("button[type='submit']");
 const tabButtons = [...document.querySelectorAll("[data-input-type]")];
@@ -22,6 +27,8 @@ let activeTool = "pen";
 let isDrawing = false;
 let hasDrawing = false;
 let lastPoint = null;
+let submitProgressTimer = 0;
+let submitProgressStartedAt = 0;
 
 await requireSession();
 
@@ -57,8 +64,10 @@ form.addEventListener("submit", async (event) => {
   }
 
   submitButton.disabled = true;
+  startSubmitProgress(inputType);
   setStatus(inputType === "drawing" ? "正在理解绘画里的梦境。" : "正在整理梦境文本。");
 
+  let redirecting = false;
   try {
     const response = await apiPost("/api/dreams", payload.body);
     const dreamId = response?.dream?.id;
@@ -66,11 +75,17 @@ form.addEventListener("submit", async (event) => {
       throw new Error("接口没有返回 dreamId。");
     }
 
+    setSubmitProgress(100, "DreamBrief 已完成", "已写入生成队列，正在进入播放页。");
+    redirecting = true;
     window.location.href = `./play.html?dreamId=${encodeURIComponent(dreamId)}`;
   } catch (error) {
+    clearSubmitProgressTimer();
+    setSubmitProgress(100, "提交失败", error.message || "梦境提交失败。", true);
     setStatus(error.message || "梦境提交失败。", true);
   } finally {
-    submitButton.disabled = false;
+    if (!redirecting) {
+      submitButton.disabled = false;
+    }
   }
 });
 
@@ -193,4 +208,58 @@ function getCanvasPoint(event) {
 function setStatus(message, isError = false) {
   statusEl.textContent = message;
   statusEl.classList.toggle("error", isError);
+}
+
+function startSubmitProgress(type) {
+  clearSubmitProgressTimer();
+  submitProgressStartedAt = Date.now();
+  submitProgressEl?.classList.remove("hidden", "is-error");
+  setSubmitProgress(
+    8,
+    type === "drawing" ? "整理绘画输入" : "整理文本输入",
+    type === "drawing" ? "正在把画面和补充说明交给 DreamBrief。" : "正在把梦境文本交给 DreamBrief。",
+  );
+  submitProgressTimer = window.setInterval(updateEstimatedSubmitProgress, 900);
+}
+
+function updateEstimatedSubmitProgress() {
+  const elapsedMs = Date.now() - submitProgressStartedAt;
+  if (elapsedMs < 7000) {
+    const percent = 8 + Math.round((elapsedMs / 7000) * 18);
+    setSubmitProgress(percent, "整理输入", "正在准备 DreamBrief 请求。");
+    return;
+  }
+
+  if (elapsedMs < 52000) {
+    const percent = 26 + Math.round(((elapsedMs - 7000) / 45000) * 56);
+    setSubmitProgress(percent, "DreamBrief 模型正在生成", "正在生成整理后的梦境、解读和标签。");
+    return;
+  }
+
+  const percent = Math.min(92, 82 + Math.round(((elapsedMs - 52000) / 60000) * 10));
+  setSubmitProgress(percent, "等待 DreamBrief 返回", "如果模型响应较慢，请保持页面打开。");
+}
+
+function setSubmitProgress(percent, phase, detail, isError = false) {
+  const safePercent = Math.max(0, Math.min(100, Math.round(percent)));
+  if (submitProgressPhaseEl) {
+    submitProgressPhaseEl.textContent = phase;
+  }
+  if (submitProgressPercentEl) {
+    submitProgressPercentEl.textContent = `${safePercent}%`;
+  }
+  if (submitProgressFillEl) {
+    submitProgressFillEl.style.width = `${safePercent}%`;
+  }
+  if (submitProgressDetailEl) {
+    submitProgressDetailEl.textContent = detail;
+  }
+  submitProgressEl?.classList.toggle("is-error", isError);
+}
+
+function clearSubmitProgressTimer() {
+  if (submitProgressTimer) {
+    window.clearInterval(submitProgressTimer);
+    submitProgressTimer = 0;
+  }
 }
