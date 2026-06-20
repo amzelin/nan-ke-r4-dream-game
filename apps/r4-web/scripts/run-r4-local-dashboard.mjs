@@ -2,12 +2,14 @@ import { createServer } from "node:http";
 import { createWriteStream, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const RUNNER_NAME = "local-node-runner-v1";
 const ACCOUNT_EMAIL_DOMAIN = "@accounts.nanke.local";
 const DEFAULT_PORT = 8899;
 const DEFAULT_POLL_SECONDS = 20;
+const DEFAULT_RUNNER_CONCURRENCY = 3;
 const PREVIEW_URL = "https://preview-r4-cloudflare-supaba.nanke-r4-web.pages.dev";
 
 const scriptDir = fileURLToPath(new URL(".", import.meta.url));
@@ -15,6 +17,9 @@ const appRoot = resolve(scriptDir, "..");
 const repoRoot = resolve(appRoot, "..", "..");
 const tmpRoot = join(repoRoot, ".tmp");
 const runnerScriptPath = join(appRoot, "scripts/run-r4-local-worker.mjs");
+const repoR4ScriptPath = join(repoRoot, "experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs");
+const oldStableR4ScriptPath = "E:\\ai programs\\Nan Ke\\experiments\\pixel-dream-runtime-r4\\scripts\\generate-r4-bundle.mjs";
+const oldStableR4ScriptHash = "sha256:6e38902057ab386d1c6e41518875c0b559d5bbe271a32202b0da72840b4a555c";
 
 const args = parseArgs(process.argv.slice(2));
 const port = parsePositiveInteger(args.port, DEFAULT_PORT);
@@ -22,6 +27,10 @@ const pollSeconds = parsePositiveInteger(args["poll-seconds"], DEFAULT_POLL_SECO
 const autoStart = !args["no-auto-start"];
 const shouldOpen = Boolean(args.open);
 const env = readLocalEnv();
+const runnerConcurrency = parsePositiveInteger(
+  args.concurrency || env.R4_LOCAL_RUNNER_CONCURRENCY,
+  DEFAULT_RUNNER_CONCURRENCY,
+);
 const supabase = getSupabaseConfig(env);
 
 let managedRunner = null;
@@ -89,16 +98,35 @@ async function buildStatus() {
     env: {
       r4LlmApiKey: Boolean(env.R4_LLM_API_KEY || env.TEXT_API_KEY),
       r4LlmBaseUrl: Boolean(env.R4_LLM_BASE_URL || env.TEXT_BASE_URL),
+      r4LocalRunnerConcurrency: runnerConcurrency,
       r4RunnerMode: env.R4_RUNNER_MODE || "",
       supabasePublishableKey: Boolean(env.SUPABASE_PUBLISHABLE_KEY),
       supabaseServiceRoleKey: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
       supabaseUrl: Boolean(env.SUPABASE_URL),
     },
+    generator: getLocalGeneratorStatus(),
     logTail,
     runner,
     supabase: supabaseStatus,
     supabaseAudit,
     tasks,
+  };
+}
+
+function getLocalGeneratorStatus() {
+  const configuredPath = String(env.R4_LOCAL_GENERATOR_SCRIPT || env.R4_GENERATOR_SCRIPT || "").trim();
+  const scriptPath = configuredPath
+    ? resolve(configuredPath)
+    : (existsSync(oldStableR4ScriptPath) ? oldStableR4ScriptPath : repoR4ScriptPath);
+  const hash = existsSync(scriptPath) ? hashFile(scriptPath) : "";
+  const matchesOldStable = hash === oldStableR4ScriptHash;
+  return {
+    expectedHash: matchesOldStable ? oldStableR4ScriptHash : "",
+    hash,
+    matchesOldStable,
+    mode: matchesOldStable ? "old-stable-local-generator" : "repo-generator",
+    ok: Boolean(hash),
+    path: displayPath(scriptPath),
   };
 }
 
@@ -480,7 +508,8 @@ async function getRunnerStatus() {
   const processes = await findRunnerProcesses();
   const managedPid = managedRunner?.child?.pid || null;
   return {
-    command: `node apps/r4-web/scripts/run-r4-local-worker.mjs --execute --poll-seconds ${pollSeconds} --continue-on-error`,
+    command: `node apps/r4-web/scripts/run-r4-local-worker.mjs --execute --poll-seconds ${pollSeconds} --concurrency ${runnerConcurrency} --limit ${runnerConcurrency} --backfill-insights --insights-backfill-hours 6 --continue-on-error`,
+    concurrency: runnerConcurrency,
     managed: managedPid ? {
       pid: managedPid,
       startedAt: managedRunner.startedAt,
@@ -511,6 +540,13 @@ async function startRunner() {
     "--execute",
     "--poll-seconds",
     String(pollSeconds),
+    "--concurrency",
+    String(runnerConcurrency),
+    "--limit",
+    String(runnerConcurrency),
+    "--backfill-insights",
+    "--insights-backfill-hours",
+    "6",
     "--continue-on-error",
   ], {
     cwd: repoRoot,
@@ -1058,12 +1094,15 @@ function renderDashboardHtml() {
       </div>
     </header>
     <section class="grid">
-      <article class="panel">
-        <h2>Runner</h2>
-        <div class="metric"><span>状态</span><span class="value" id="runnerState">-</span></div>
-        <div class="metric"><span>PID</span><span class="value" id="runnerPid">-</span></div>
-        <div class="metric"><span>模式</span><span class="value" id="runnerMode">-</span></div>
-      </article>
+    <article class="panel">
+      <h2>Runner</h2>
+      <div class="metric"><span>状态</span><span class="value" id="runnerState">-</span></div>
+      <div class="metric"><span>PID</span><span class="value" id="runnerPid">-</span></div>
+      <div class="metric"><span>并行</span><span class="value" id="runnerConcurrency">-</span></div>
+      <div class="metric"><span>生成器</span><span class="value" id="generatorMode">-</span></div>
+      <div class="metric"><span>hash</span><span class="value" id="generatorHash">-</span></div>
+      <div class="metric"><span>模式</span><span class="value" id="runnerMode">-</span></div>
+    </article>
       <article class="panel">
         <h2>Cloudflare</h2>
         <div class="metric"><span>连接</span><span class="value" id="cloudflareState">-</span></div>
@@ -1167,8 +1206,11 @@ function renderDashboardHtml() {
       countRunning: document.querySelector("#countRunning"),
       logs: document.querySelector("#logs"),
       refresh: document.querySelector("#refresh"),
+      generatorHash: document.querySelector("#generatorHash"),
+      generatorMode: document.querySelector("#generatorMode"),
       restart: document.querySelector("#restart"),
       runnerMode: document.querySelector("#runnerMode"),
+      runnerConcurrency: document.querySelector("#runnerConcurrency"),
       runnerPid: document.querySelector("#runnerPid"),
       runnerState: document.querySelector("#runnerState"),
       serviceRole: document.querySelector("#serviceRole"),
@@ -1206,6 +1248,7 @@ function renderDashboardHtml() {
 
     function render(data) {
       const runner = data.runner || {};
+      const generator = data.generator || {};
       const cloudflare = data.cloudflare || {};
       const supabase = data.supabase || {};
       const audit = data.supabaseAudit || {};
@@ -1215,6 +1258,10 @@ function renderDashboardHtml() {
       els.updated.textContent = "最后刷新 " + new Date().toLocaleTimeString();
       els.runnerState.innerHTML = statusText(runner.running);
       els.runnerPid.textContent = (runner.processes || []).map((item) => item.pid).join(", ") || "-";
+      els.runnerConcurrency.textContent = String(runner.concurrency || data.env?.r4LocalRunnerConcurrency || "-");
+      els.generatorMode.innerHTML = generator.matchesOldStable ? '<span class="ok">old-stable</span>' : '<span class="warn">' + escapeHtml(generator.mode || "-") + "</span>";
+      els.generatorHash.textContent = generator.hash ? generator.hash.replace("sha256:", "").slice(0, 12) : "-";
+      els.generatorHash.title = generator.path || "";
       els.runnerMode.textContent = data.env?.r4RunnerMode || "local";
       els.cloudflareState.innerHTML = statusText(cloudflare.ok);
       els.cloudflareCommit.textContent = cloudflare.version?.commit ? cloudflare.version.commit.slice(0, 8) : "-";
@@ -1451,6 +1498,16 @@ function renderDashboardHtml() {
   </script>
 </body>
 </html>`;
+}
+
+function hashFile(path) {
+  return `sha256:${createHash("sha256").update(readFileSync(path, "utf8"), "utf8").digest("hex")}`;
+}
+
+function displayPath(path) {
+  return path.startsWith(repoRoot + "\\")
+    ? path.replace(repoRoot + "\\", "").replace(/\\/gu, "/")
+    : path.replace(/\\/gu, "/");
 }
 
 function parsePositiveInteger(value, fallback) {

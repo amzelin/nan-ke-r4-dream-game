@@ -24,6 +24,10 @@ storage/local/**
 
 # R4 local LLM draft outputs. Promote selected drafts explicitly with git add -f.
 experiments/pixel-dream-runtime-r4/generated/r4-dream-script-*/
+experiments/pixel-dream-runtime-r4/generated/ab*/
+experiments/pixel-dream-runtime-r4/scripts/*-quality-proposal.mjs
+experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle-detemplate-recovered-experiment.mjs
+experiments/pixel-dream-runtime-r4/scripts/run-r4-quality-ab3.mjs
 
 # R4 Web mirrors runtime files here during build; source of truth stays in experiments/pixel-dream-runtime-r4.
 apps/r4-web/public/vendor/r4-runtime/

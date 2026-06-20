@@ -111,9 +111,28 @@ const localWorker = readFileSync(join(root, "scripts/run-r4-local-worker.mjs"), 
 if (!localWorker.includes("local-node-runner-v1") || !localWorker.includes("generateDreamInsights") || !localWorker.includes("run-r4-generation-from-dream.mjs") || !localWorker.includes("--dream-id <uuid>")) {
   throw new Error("Local runner worker must process queued dreams through R4 game generation and insights.");
 }
+if (!localWorker.includes("DEFAULT_CONCURRENCY = 3") || !localWorker.includes("mapWithConcurrency") || !localWorker.includes("--concurrency 3 --limit 3")) {
+  throw new Error("Local runner worker must default to bounded parallel generation with concurrency 3.");
+}
+if (!localWorker.includes("--backfill-insights") || !localWorker.includes("fetchReadyDreamsMissingInsights") || !localWorker.includes("insights_json: \"is.null\"")) {
+  throw new Error("Local runner worker must backfill recent ready dreams that are missing silver text insights.");
+}
+const localGeneration = readFileSync(join(root, "scripts/run-r4-generation-from-dream.mjs"), "utf8");
+if (!localGeneration.includes("old-stable-local-generator") || !localGeneration.includes("6e38902057ab386d1c6e41518875c0b559d5bbe271a32202b0da72840b4a555c") || !localGeneration.includes("R4_LOCAL_GENERATOR_SCRIPT")) {
+  throw new Error("Local runner generation bridge must prefer the old stable 6E3890 R4 generator without touching Cloudflare runner code.");
+}
 const localDashboard = readFileSync(join(root, "scripts/run-r4-local-dashboard.mjs"), "utf8");
 if (!localDashboard.includes("R4 Local Runner") || !localDashboard.includes("/api/runner/start") || !localDashboard.includes("/api/status") || !localDashboard.includes("SUPABASE_SERVICE_ROLE_KEY") || !localDashboard.includes("user_id") || !localDashboard.includes("usernameFromAuthEmail")) {
   throw new Error("Local runner dashboard must expose a local status UI without browser-side secrets.");
+}
+if (!localDashboard.includes("DEFAULT_RUNNER_CONCURRENCY = 3") || !localDashboard.includes("--concurrency") || !localDashboard.includes("runnerConcurrency")) {
+  throw new Error("Local runner dashboard must start and display the bounded concurrency 3 worker.");
+}
+if (!localDashboard.includes("--backfill-insights") || !localDashboard.includes("--insights-backfill-hours")) {
+  throw new Error("Local runner dashboard must start the worker with recent silver text backfill enabled.");
+}
+if (!localDashboard.includes("oldStableR4ScriptHash") || !localDashboard.includes("generatorMode") || !localDashboard.includes("generatorHash")) {
+  throw new Error("Local runner dashboard must show the active local R4 generator source and hash.");
 }
 
 const dreamBriefLlm = readFileSync(join(root, "functions/_shared/dream-brief-llm.js"), "utf8");

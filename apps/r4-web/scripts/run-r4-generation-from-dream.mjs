@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
 const scriptDir = fileURLToPath(new URL(".", import.meta.url));
 const appRoot = resolve(scriptDir, "..");
 const repoRoot = resolve(appRoot, "..", "..");
-const r4ScriptPath = join(repoRoot, "experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs");
-const r4GeneratedRoot = join(repoRoot, "experiments/pixel-dream-runtime-r4/generated");
+const repoR4ScriptPath = join(repoRoot, "experiments/pixel-dream-runtime-r4/scripts/generate-r4-bundle.mjs");
+const oldStableR4ScriptPath = "E:\\ai programs\\Nan Ke\\experiments\\pixel-dream-runtime-r4\\scripts\\generate-r4-bundle.mjs";
+const oldStableR4ScriptHash = "sha256:6e38902057ab386d1c6e41518875c0b559d5bbe271a32202b0da72840b4a555c";
 
 const args = parseArgs(process.argv.slice(2));
 
@@ -36,13 +37,14 @@ async function main() {
   const env = readLocalEnv();
   const supabase = getSupabaseConfig(env);
   const llm = getR4LlmConfig(env);
+  const generator = resolveLocalGenerator(env);
   const dream = await fetchDream(supabase, dreamId);
   const normalizedDream = String(dream.normalized_dream || dream.brief_json?.normalizedDream || "").trim();
 
   validateDreamForGeneration(dream, normalizedDream);
 
-  const command = buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDream, repair, slug, timeoutMs });
-  const version = buildGenerationVersionMetadata({ command, dream, normalizedDream });
+  const command = buildGenerationCommand({ apiMode, generator, llm, maxTokens, model, normalizedDream, repair, slug, timeoutMs });
+  const version = buildGenerationVersionMetadata({ command, dream, generator, normalizedDream });
   const summary = {
     dreamId: dream.id,
     execute,
@@ -89,7 +91,7 @@ async function main() {
     maxBuffer: 1024 * 1024 * 16,
   });
 
-  const generatedDir = join(r4GeneratedRoot, slug);
+  const generatedDir = join(generator.generatedRoot, slug);
   const outputJson = {
     durationMs: Date.now() - startedAt,
     generatedDir: relativeFromRepo(generatedDir),
@@ -292,13 +294,36 @@ function validateDreamForGeneration(dream, normalizedDream) {
   }
 }
 
-function buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDream, repair, slug, timeoutMs }) {
+function resolveLocalGenerator(env) {
+  const configuredPath = String(env.R4_LOCAL_GENERATOR_SCRIPT || env.R4_GENERATOR_SCRIPT || "").trim();
+  const scriptPath = configuredPath
+    ? resolve(configuredPath)
+    : (existsSync(oldStableR4ScriptPath) ? oldStableR4ScriptPath : repoR4ScriptPath);
+
+  if (!existsSync(scriptPath)) {
+    throw new Error(`R4 generator script not found: ${scriptPath}`);
+  }
+
+  const generatedRoot = join(resolve(dirname(scriptPath), ".."), "generated");
+  const hash = hashFile(scriptPath);
+  const isOldStable = hash === oldStableR4ScriptHash;
+  return {
+    expectedHash: isOldStable ? oldStableR4ScriptHash : null,
+    generatedRoot,
+    hash,
+    mode: isOldStable ? "old-stable-local-generator" : "repo-generator",
+    repoRoot: resolve(dirname(scriptPath), "..", "..", ".."),
+    scriptPath,
+  };
+}
+
+function buildGenerationCommand({ apiMode, generator, llm, maxTokens, model, normalizedDream, repair, slug, timeoutMs }) {
   const resolvedApiMode = apiMode || llm.apiMode || "responses";
   const resolvedModel = model || llm.model || "gpt-5.5";
   return {
     apiMode: resolvedApiMode,
     args: [
-      r4ScriptPath,
+      generator.scriptPath,
       "--api-mode",
       resolvedApiMode,
       "--model",
@@ -322,15 +347,18 @@ function buildGenerationCommand({ apiMode, llm, maxTokens, model, normalizedDrea
   };
 }
 
-function buildGenerationVersionMetadata({ command, dream, normalizedDream }) {
-  const commit = readGitCommit();
+function buildGenerationVersionMetadata({ command, dream, generator, normalizedDream }) {
+  const appCommit = readGitCommit(repoRoot);
+  const generatorCommit = readGitCommit(generator.repoRoot);
   return {
     apiMode: command.apiMode,
-    appCommit: commit,
+    appCommit,
     dreamInputAppVersion: dream.input_json?.appVersion || null,
-    generatorCommit: commit,
-    generatorFileHash: hashFile(r4ScriptPath),
-    generatorPath: relativeFromRepo(r4ScriptPath),
+    generatorCommit,
+    generatorExpectedHash: generator.expectedHash,
+    generatorFileHash: generator.hash,
+    generatorMode: generator.mode,
+    generatorPath: displayPath(generator.scriptPath),
     maxTokens: command.maxTokens,
     model: command.model,
     normalizedDreamHash: hashText(normalizedDream),
@@ -340,14 +368,16 @@ function buildGenerationVersionMetadata({ command, dream, normalizedDream }) {
   };
 }
 
-function readGitCommit() {
-  const envCommit = String(process.env.CF_PAGES_COMMIT_SHA || process.env.APP_COMMIT || process.env.COMMIT_SHA || process.env.GITHUB_SHA || "").trim();
+function readGitCommit(root = repoRoot) {
+  const envCommit = root === repoRoot
+    ? String(process.env.CF_PAGES_COMMIT_SHA || process.env.APP_COMMIT || process.env.COMMIT_SHA || process.env.GITHUB_SHA || "").trim()
+    : "";
   if (envCommit) {
     return envCommit;
   }
 
-  const result = spawnSync("git", ["-c", `safe.directory=${repoRoot}`, "rev-parse", "HEAD"], {
-    cwd: repoRoot,
+  const result = spawnSync("git", ["-c", `safe.directory=${root}`, "rev-parse", "HEAD"], {
+    cwd: root,
     encoding: "utf8",
   });
   return result.status === 0 ? result.stdout.trim() : "unknown";
@@ -427,7 +457,7 @@ function sanitizeSlug(value) {
 function redactCommand(command) {
   return [
     "node",
-    relativeFromRepo(r4ScriptPath),
+    displayPath(command.args[0]),
     "--api-mode",
     command.args[command.args.indexOf("--api-mode") + 1],
     "--model",
@@ -447,6 +477,10 @@ function redactCommand(command) {
 
 function relativeFromRepo(path) {
   return path.replace(repoRoot + "\\", "").replace(/\\/gu, "/");
+}
+
+function displayPath(path) {
+  return path.startsWith(repoRoot + "\\") ? relativeFromRepo(path) : path.replace(/\\/gu, "/");
 }
 
 function tail(value) {
