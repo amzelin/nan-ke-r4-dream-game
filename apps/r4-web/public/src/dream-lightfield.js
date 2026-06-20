@@ -49,6 +49,13 @@ export function initializeDreamLightfield(options = {}) {
         [180, 130, 255],
         [255, 142, 88],
         [156, 248, 255],
+        [255, 104, 104],
+        [255, 174, 94],
+        [185, 255, 122],
+        [90, 232, 214],
+        [118, 212, 255],
+        [208, 126, 255],
+        [255, 154, 214],
       ];
 
       const opticalTints = [
@@ -66,6 +73,8 @@ export function initializeDreamLightfield(options = {}) {
       const LIGHT_BOKEH_SCALE = 0.9;
       const DREAM_CORE_SCALE = 1;
       const DREAM_HALO_SCALE = 0.98;
+      const DREAM_VISUAL_SCALE = 1.3;
+      const DREAM_BRIGHTNESS_SCALE = 1.3;
       const LIGHTFIELD_SCHEMA_VERSION = "r4-lightfield-v1";
       const STAR_TYPES = ["soft", "ring", "cross"];
       const DIRECTORY_DRAG_THRESHOLD_PX = 8;
@@ -1751,12 +1760,12 @@ export function initializeDreamLightfield(options = {}) {
         const selectedPulse = isSelectedDream ? (Math.sin(time * 2.15 + dream.phase * 0.7) + 1) * 0.5 : 0.5;
         const selectedBrightness = isSelectedDream ? lerp(0.62, 1.22, selectedPulse) : 1;
         const selectedGlow = isSelectedDream ? lerp(0.94, 1.12, selectedPulse) : 1;
-        const core = Math.max(shapedStar ? 1 : 2, Math.round(dream.size * state.dpr * perspective * (0.62 + birth * 0.38) * lerp(1, 1.22, blur) * DREAM_CORE_SCALE));
-        const glowFloor = (shapedStar ? 13 : 18) * state.dpr * lerp(0.68, 1.08, depthT);
+        const core = Math.max(shapedStar ? 1 : 2, Math.round(dream.size * state.dpr * perspective * (0.62 + birth * 0.38) * lerp(1, 1.22, blur) * DREAM_CORE_SCALE * DREAM_VISUAL_SCALE));
+        const glowFloor = (shapedStar ? 13 : 18) * state.dpr * lerp(0.68, 1.08, depthT) * DREAM_VISUAL_SCALE;
         const glow = Math.max(glowFloor, core * lerp(8.1, 11.3, blur) * lerp(1, 1.18, nearBoost) * DREAM_HALO_SCALE) * (0.82 + birth * 0.28) * pulse * selectedGlow * (shapedStar ? 0.72 : 1);
         if (isOutsideViewport(p, glow)) return;
-        const inner = Math.max(5 * state.dpr * lerp(0.7, 1.08, depthT), core * lerp(1.9, 2.9, blur));
-        const alpha = dream.alpha * (0.58 + birth * 0.42) * lerp(0.82, 1.14, light) * selectedBrightness;
+        const inner = Math.max(5 * state.dpr * lerp(0.7, 1.08, depthT) * DREAM_VISUAL_SCALE, core * lerp(1.9, 2.9, blur));
+        const alpha = clamp(dream.alpha * (0.58 + birth * 0.42) * lerp(0.82, 1.14, light) * selectedBrightness * DREAM_BRIGHTNESS_SCALE, 0, 1);
         const auraAlpha = shapedStar ? alpha * 0.48 : alpha;
 
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glow);
@@ -2166,11 +2175,17 @@ export function initializeDreamLightfield(options = {}) {
       function randomDreamColor(rng) {
         const colorRandom = typeof rng === "function" ? rng : random;
         const base = dreamPalettes[Math.floor(colorRandom() * dreamPalettes.length)] || dreamPalettes[0];
+        const accent = dreamPalettes[Math.floor(colorRandom() * dreamPalettes.length)] || base;
+        const mix = lerp(0.08, 0.36, colorRandom());
         const warmth = colorRandom() - 0.5;
-        const lift = lerp(0.9, 1.14, colorRandom());
-        return base.map((channel, index) => {
-          const tint = index === 0 ? warmth * 18 : index === 1 ? -warmth * 8 : -warmth * 14;
-          return clamp(Math.round(channel * lift + tint), 88, 255);
+        const lift = lerp(0.96, 1.24, colorRandom());
+        const saturation = lerp(1.08, 1.34, colorRandom());
+        const mixed = base.map((channel, index) => lerp(channel, accent[index], mix));
+        const grey = (mixed[0] + mixed[1] + mixed[2]) / 3;
+        return mixed.map((channel, index) => {
+          const tint = index === 0 ? warmth * 28 : index === 1 ? -warmth * 10 : -warmth * 24;
+          const saturated = grey + (channel - grey) * saturation;
+          return clamp(Math.round(saturated * lift + tint), 72, 255);
         });
       }
 
@@ -2184,7 +2199,7 @@ export function initializeDreamLightfield(options = {}) {
 
       function applyDreamItem(point, item, index) {
         const savedMetadata = lightfieldMetadataFromItem(item);
-        const visualColor = point.visualColor || savedMetadata?.color || null;
+        const visualColor = point.visualColor || savedMetadata?.color || randomDreamColor(randomForDream(item, "color"));
         const statusColor = colorForDream(item, index);
         point.id = item.id;
         point.sourceId = item.id;
@@ -2206,7 +2221,7 @@ export function initializeDreamLightfield(options = {}) {
         const savedMetadata = lightfieldMetadataFromItem(item);
         const shapeRandom = anchorOverride ? random : randomForDream(item, "shape");
         const anchor = savedMetadata || anchorOverride || stableDreamAnchor(item);
-        const visualColor = savedMetadata?.color || (anchorOverride ? randomDreamColor(shapeRandom) : null);
+        const visualColor = savedMetadata?.color || (anchorOverride ? randomDreamColor(shapeRandom) : randomDreamColor(randomForDream(item, "color")));
         const point = {
           id: item.id,
           sourceId: item.id,
@@ -2352,8 +2367,8 @@ export function initializeDreamLightfield(options = {}) {
           y: center.y,
           start: time,
           duration: 1.35,
-          radius: 170,
-          alpha: 0.66,
+          radius: 220,
+          alpha: 0.78,
           color: dream.color,
         });
         showDreamLabel(dream, 1600);
