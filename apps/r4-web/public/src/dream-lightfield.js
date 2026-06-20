@@ -69,6 +69,12 @@ export function initializeDreamLightfield(options = {}) {
       const LIGHTFIELD_SCHEMA_VERSION = "r4-lightfield-v1";
       const STAR_TYPES = ["soft", "ring", "cross"];
       const DIRECTORY_DRAG_THRESHOLD_PX = 8;
+      const TRANSIENT_ANCHOR_BOUNDS = {
+        xMin: 0.14,
+        xMax: 0.86,
+        yMin: 0.32,
+        yMax: 0.84,
+      };
       const PROFILER_ENABLED = false;
       const PROFILER_REPORT_FRAMES = 120;
       const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
@@ -265,11 +271,11 @@ export function initializeDreamLightfield(options = {}) {
         if (coarsePointer || narrowViewport || lowCpu || lowMemory) {
           return {
             name: "light",
-            maxDpr: coarsePointer || narrowViewport ? 1.12 : 1.28,
-            blurScale: coarsePointer || narrowViewport ? 0.34 : 0.42,
+            maxDpr: coarsePointer || narrowViewport ? 1.22 : 1.36,
+            blurScale: coarsePointer || narrowViewport ? 0.38 : 0.46,
             softBlur: false,
             frameIntervalMs: 33,
-            liquidGlassMode: lowCpu || lowMemory ? "simple" : "native",
+            liquidGlassMode: "native",
           };
         }
         return {
@@ -297,10 +303,10 @@ export function initializeDreamLightfield(options = {}) {
             strengthMin: 0,
             strengthMax: 0,
             chromaticAberration: 0,
-            firstBlur: reducedMotion ? 0.35 : 1.35,
-            secondBlur: reducedMotion ? 0.7 : 3.2,
-            brightness: 1.08,
-            saturate: 1.34,
+            firstBlur: reducedMotion ? 0.35 : 1.65,
+            secondBlur: reducedMotion ? 0.7 : 4.2,
+            brightness: 1.12,
+            saturate: 1.52,
             fallbackDpr: 1,
             simple: true,
           };
@@ -308,28 +314,28 @@ export function initializeDreamLightfield(options = {}) {
         if (light) {
           return {
             name: "light",
-            strengthRatio: 0.064,
-            strengthMin: 18,
-            strengthMax: 48,
-            chromaticAberration: reducedMotion ? 0 : 3.5,
-            firstBlur: 0.55,
-            secondBlur: 1.7,
-            brightness: 1.08,
-            saturate: 1.34,
-            fallbackDpr: 1.2,
+            strengthRatio: 0.084,
+            strengthMin: 24,
+            strengthMax: 72,
+            chromaticAberration: reducedMotion ? 0 : 5.25,
+            firstBlur: 0.78,
+            secondBlur: 2.7,
+            brightness: 1.12,
+            saturate: 1.52,
+            fallbackDpr: 1.35,
           };
         }
         return {
           name: "standard",
-          strengthRatio: 0.072,
-          strengthMin: 18,
-          strengthMax: 58,
-          chromaticAberration: 5,
-          firstBlur: 0.45,
-          secondBlur: 1.45,
-          brightness: 1.06,
-          saturate: 1.28,
-          fallbackDpr: 1.5,
+          strengthRatio: 0.096,
+          strengthMin: 28,
+          strengthMax: 90,
+          chromaticAberration: 7,
+          firstBlur: 0.72,
+          secondBlur: 2.35,
+          brightness: 1.1,
+          saturate: 1.46,
+          fallbackDpr: 1.65,
         };
       }
 
@@ -679,20 +685,36 @@ export function initializeDreamLightfield(options = {}) {
         const distance = anchorDistance(anchor, state.lastTransientAnchor);
         const nearDepthPenalty = Math.max(0, anchor.z - 1.02) * 3.4;
         const farDepthPenalty = Math.max(0, 0.34 - anchor.z) * 3.6;
-        const verticalPenalty = Math.max(0, 0.32 - anchor.y) * 2.2 + Math.max(0, anchor.y - 0.9) * 2.8;
+        const horizontalPenalty = Math.max(0, TRANSIENT_ANCHOR_BOUNDS.xMin - anchor.x) * 4.4
+          + Math.max(0, anchor.x - TRANSIENT_ANCHOR_BOUNDS.xMax) * 4.4;
+        const verticalPenalty = Math.max(0, TRANSIENT_ANCHOR_BOUNDS.yMin - anchor.y) * 3.2
+          + Math.max(0, anchor.y - TRANSIENT_ANCHOR_BOUNDS.yMax) * 3.8;
         const repeatPenalty = distance < 0.18 ? (0.18 - distance) * 3.2 : 0;
         const focusBonus = anchor.focus * 1.25;
         const edgeBonus = anchor.z >= 0.38 && anchor.z <= 1.02 ? 0.28 : 0;
-        return focusBonus + edgeBonus - anchor.blur * 1.45 - nearDepthPenalty - farDepthPenalty - verticalPenalty - repeatPenalty;
+        return focusBonus + edgeBonus - anchor.blur * 1.45 - nearDepthPenalty - farDepthPenalty - horizontalPenalty - verticalPenalty - repeatPenalty;
       }
 
       function isReadableTransientAnchor(anchor) {
         if (!anchor) return false;
+        if (anchor.x < TRANSIENT_ANCHOR_BOUNDS.xMin || anchor.x > TRANSIENT_ANCHOR_BOUNDS.xMax) return false;
         if (anchor.z < 0.34 || anchor.z > 1.02) return false;
-        if (anchor.y < 0.32 || anchor.y > 0.9) return false;
+        if (anchor.y < TRANSIENT_ANCHOR_BOUNDS.yMin || anchor.y > TRANSIENT_ANCHOR_BOUNDS.yMax) return false;
         if (anchor.blur > 0.58) return false;
         if (anchor.focus < 0.26) return false;
         return anchorDistance(anchor, state.lastTransientAnchor) > 0.18;
+      }
+
+      function constrainTransientAnchor(anchor) {
+        if (!anchor) return anchor;
+        const x = clamp(anchor.x, TRANSIENT_ANCHOR_BOUNDS.xMin, TRANSIENT_ANCHOR_BOUNDS.xMax);
+        const y = clamp(anchor.y, TRANSIENT_ANCHOR_BOUNDS.yMin, TRANSIENT_ANCHOR_BOUNDS.yMax);
+        return {
+          ...anchor,
+          x,
+          y,
+          blur: macroDefocus({ x, y, z: anchor.z, focus: anchor.focus }),
+        };
       }
 
       function createTransientDreamAnchor() {
@@ -714,11 +736,11 @@ export function initializeDreamLightfield(options = {}) {
             bestScore = score;
           }
         }
-        state.lastTransientAnchor = best || dreamAnchor(
+        state.lastTransientAnchor = constrainTransientAnchor(best || dreamAnchor(
           Math.floor(random() * 4096),
           random,
           Math.floor(random() * 4096),
-        );
+        ));
         return state.lastTransientAnchor;
       }
 

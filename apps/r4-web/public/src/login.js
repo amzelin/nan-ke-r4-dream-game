@@ -62,7 +62,7 @@ function toAuthEmail(username) {
 }
 
 async function signIn(authEmail, password) {
-  setStatus("正在进入星图。");
+  setStatus("正在入梦。");
   const { error } = await supabase.auth.signInWithPassword({
     email: authEmail,
     password,
@@ -97,7 +97,7 @@ async function signUp(authEmail, password) {
 }
 
 async function signInAfterSignUp(authEmail, password) {
-  setStatus("账号已创建，正在进入星图。");
+  setStatus("账号已创建，正在入梦。");
   const { error } = await supabase.auth.signInWithPassword({
     email: authEmail,
     password,

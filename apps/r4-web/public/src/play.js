@@ -138,7 +138,7 @@ async function renderDream(dream, jobs = []) {
 
 async function deleteCurrentDream() {
   if (!dreamId || !deleteDreamButton) return;
-  const confirmed = window.confirm("删除后，这个梦会从星图里移除。确定删除吗？");
+  const confirmed = window.confirm("删除后，这个梦会从入梦中移除。确定删除吗？");
   if (!confirmed) return;
 
   deleteDreamButton.disabled = true;
@@ -549,7 +549,7 @@ function getUserFacingFailureMessage(errorMessage) {
   if (errorMessage) {
     console.warn("Dream generation failed", errorMessage);
   }
-  return "这次梦境没有成功生成。原始记录已经保留，可以回到星图重新尝试。";
+  return "这次梦境没有成功生成。原始记录已经保留，可以回到入梦重新尝试。";
 }
 
 function renderValidationFailure(validation) {
@@ -561,7 +561,7 @@ function renderValidationFailure(validation) {
   ctx.fillText("梦境画面暂时无法打开", 24, 44);
   ctx.fillStyle = "#94a3b8";
   ctx.font = "15px sans-serif";
-  ctx.fillText("请稍后回到星图重新尝试。", 24, 76);
+  ctx.fillText("请稍后回到入梦重新尝试。", 24, 76);
   console.warn("Dream validation details", validation.errors);
 }
 

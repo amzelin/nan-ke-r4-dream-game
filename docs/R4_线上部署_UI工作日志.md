@@ -1990,3 +1990,40 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Supabase schema。
 - 未改角色形态系统、生成质量核心或旧 R4 source baseline。
 - 未提交 generated / briefs / vendor runtime / `.tmp`。
+
+## 2026-06-20 入梦命名、落点边距与玻璃眩光调整
+
+### 目标
+
+- 将用户可见品牌从 `Nan Ke R4` 统一改为“南柯一梦”。
+- 将登录/返回入口表达收敛为“入梦”，不再使用“星图”或“梦境光场”作为产品入口词。
+- 新建梦境星星生成位置离屏幕边缘更远，避免贴边和落入明显虚化区。
+- 放宽记录弹窗玻璃性能保护，加强 Liquid Glass 的眩光、折射、色散和边缘高光。
+
+### 改动
+
+- `apps/r4-web/public/*.html`
+  - 登录、入口、回放、健康页、新建页和梦境页的用户可见品牌改为“南柯一梦”。
+  - 登录标题和按钮压缩为“入梦”。
+  - 回放页返回入口改为“入梦”。
+- `apps/r4-web/public/src/login.js` / `apps/r4-web/public/src/play.js`
+  - 状态提示和删除/失败提示里的入口词改为“入梦”。
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 新增临时新星安全边界，只影响长按新建梦的星星落点，不重排已有梦。
+  - 移动端/窄屏玻璃继续使用 native Liquid Glass，不再因低 CPU/低内存直接退回 simple；保留 reduce-motion 保护。
+  - 增强玻璃位移强度、色散、blur、brightness、saturate 和 fallback DPR 上限。
+- `apps/r4-web/public/dream-lightfield.css`
+  - 增强记录弹窗边框高光、外发光、顶部眩光和边缘反射。
+
+### 验证
+
+- `rg` 确认 `apps/r4-web/public` 中无 `梦境光场 / 如梦 / 星图 / Nan Ke R4` 残留。
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `node --check apps\r4-web\public\src\login.js` 通过。
+- `node --check apps\r4-web\public\src\play.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema、runner、角色系统或生成质量核心。
