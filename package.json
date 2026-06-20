@@ -1,30 +1,18 @@
 {
-  "name": "dream-recorder-app",
+  "name": "nan-ke-r4-cloudflare-supabase",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.33.2",
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
-    "dev:api": "pnpm --filter @dream/api dev",
-    "dev:worker": "pnpm --filter @dream/worker dev",
-    "dev:mobile": "pnpm --filter @dream/mobile dev",
+    "dev:r4-web": "pnpm --filter @dream/r4-web dev",
+    "runner:local:ui": "pnpm --filter @dream/r4-web runner:local:ui",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "db:generate": "pnpm prisma generate",
-    "db:migrate": "pnpm prisma migrate dev",
-    "db:deploy": "pnpm prisma migrate deploy",
-    "db:status": "pnpm prisma migrate status",
-    "db:studio": "pnpm prisma studio",
-    "demo:smoke": "powershell -ExecutionPolicy Bypass -File \"./scripts/smoke-basic-demo.ps1\"",
-    "demo:file:smoke": "node scripts/smoke-file-demo.mjs",
-    "demo:file:web": "node scripts/start-file-demo.mjs",
-    "video:probe": "tsx scripts/probe-veo-video.ts"
+    "build:r4-web": "pnpm --filter @dream/r4-web build",
+    "build:r4-runner": "pnpm --filter @dream/r4-runner build",
+    "test:r4-golden": "node experiments/pixel-dream-runtime-r4/tests/r4-bundle-golden.mjs --compare .tmp/r4-bundle-golden/baseline.json"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
-    "dotenv": "^17.4.2",
-    "prisma": "^7.8.0",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "dotenv": "^17.4.2"
   }
 }
