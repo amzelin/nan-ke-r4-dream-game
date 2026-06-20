@@ -361,6 +361,26 @@ export function initializeDreamLightfield(options = {}) {
       <stop offset="0%" stop-color="#00ff00"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
+    <linearGradient id="center-x" x1="10%" x2="90%" y1="0" y2="0">
+      <stop offset="0%" stop-color="#708080"/>
+      <stop offset="46%" stop-color="#808080"/>
+      <stop offset="54%" stop-color="#808080"/>
+      <stop offset="100%" stop-color="#908080"/>
+    </linearGradient>
+    <linearGradient id="center-y" x1="0" x2="0" y1="12%" y2="88%">
+      <stop offset="0%" stop-color="#807080"/>
+      <stop offset="48%" stop-color="#808080"/>
+      <stop offset="56%" stop-color="#808080"/>
+      <stop offset="100%" stop-color="#809080"/>
+    </linearGradient>
+    <radialGradient id="center-lens" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#888888"/>
+      <stop offset="62%" stop-color="#808080"/>
+      <stop offset="100%" stop-color="#787878"/>
+    </radialGradient>
+    <clipPath id="inner">
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" rx="${safeRadius}" ry="${safeRadius}"/>
+    </clipPath>
   </defs>
   <rect width="${width}" height="${height}" fill="#808080"/>
   <g filter="blur(2px)">
@@ -368,6 +388,11 @@ export function initializeDreamLightfield(options = {}) {
     <rect width="${width}" height="${height}" fill="url(#liquid-y)" class="mix"/>
     <rect width="${width}" height="${height}" fill="url(#liquid-x)" class="mix"/>
     <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" rx="${safeRadius}" ry="${safeRadius}" fill="#808080" filter="blur(${safeDepth}px)"/>
+    <g clip-path="url(#inner)">
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-lens)" opacity="0.22"/>
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-x)" opacity="0.32"/>
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-y)" opacity="0.32"/>
+    </g>
   </g>
 </svg>`);
       }

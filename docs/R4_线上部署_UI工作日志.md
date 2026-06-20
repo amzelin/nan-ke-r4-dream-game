@@ -2028,6 +2028,34 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
 - 未改 Supabase schema、runner、角色系统或生成质量核心。
 
+## 2026-06-20 Liquid Glass 中心折射与控件材质修正
+
+### 目标
+
+- 修正“只有边缘有色散，中间不明显”的问题。
+- 修正记录窗口顶部和内部按钮像高光凸起按钮的问题。
+- 方向保持为苹果式通透玻璃：不追求全透明，也不靠大面积高光，而是靠背景折射、轻微色散、薄 tint 和细边缘。
+
+### 改动
+
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - displacement map 内圈新增轻微 `center-x / center-y / center-lens` 透镜梯度。
+  - 中心区域不再完全中性，背后光场在面板中部也会产生细微位移。
+- `apps/r4-web/public/dream-lightfield.css`
+  - 关闭按钮、文本/绘画切换、绘画工具、补充字段和提交按钮改为薄玻璃控件。
+  - 撤掉提交按钮的白色凸起面和外发光。
+  - 输入框和控件统一为低 tint、细边缘、轻微 backdrop blur，减少“鼓起来的按钮”感。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema、runner、角色系统或生成质量核心。
+
 ## 2026-06-20 Liquid Glass 透明折射修正
 
 ### 目标
