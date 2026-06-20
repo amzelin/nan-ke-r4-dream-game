@@ -2027,3 +2027,36 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
 - 未改 Supabase schema、runner、角色系统或生成质量核心。
+
+## 2026-06-20 Liquid Glass 透明折射修正
+
+### 目标
+
+- 修正上一版“高光过多、像发光面板”的问题。
+- 保持真正的 Liquid Glass 方向：面板尽量透明，视觉主体来自背后场景的折射、轻微 blur 和 RGB 色散。
+
+### 参考
+
+- `nikdelvin/liquid-glass`：中性灰 displacement map、红/绿方向梯度、RGB 分离 displacement。
+- `winaviation/liquid-glass-demo`：强调折射形变和极薄 specular，而不是大面积高光或外发光。
+
+### 改动
+
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - displacement map 改为更接近参考结构：`#808080` 中性底、`#000080` 底层、红/绿方向梯度、内圈中性区域。
+  - RGB 色散比例改为 R 最大、G 次之、B 原始，贴近参考中的 chromatic aberration 逻辑。
+  - 降低 brightness/saturate/blur，避免把玻璃做成发亮面板。
+- `apps/r4-web/public/dream-lightfield.css`
+  - 大幅降低弹窗白色高光、青色外发光和 radial glow。
+  - 面板主体 tint 更薄，保留极细边缘反射和轻微色散边。
+  - fallback canvas opacity 提高，让背后光场折射成为主视觉。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema、runner、角色系统或生成质量核心。

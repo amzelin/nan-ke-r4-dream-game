@@ -303,10 +303,10 @@ export function initializeDreamLightfield(options = {}) {
             strengthMin: 0,
             strengthMax: 0,
             chromaticAberration: 0,
-            firstBlur: reducedMotion ? 0.35 : 1.65,
-            secondBlur: reducedMotion ? 0.7 : 4.2,
-            brightness: 1.12,
-            saturate: 1.52,
+            firstBlur: reducedMotion ? 0.3 : 0.85,
+            secondBlur: reducedMotion ? 0.55 : 2.6,
+            brightness: 1.04,
+            saturate: 1.22,
             fallbackDpr: 1,
             simple: true,
           };
@@ -314,27 +314,27 @@ export function initializeDreamLightfield(options = {}) {
         if (light) {
           return {
             name: "light",
-            strengthRatio: 0.084,
+            strengthRatio: 0.082,
             strengthMin: 24,
-            strengthMax: 72,
-            chromaticAberration: reducedMotion ? 0 : 5.25,
-            firstBlur: 0.78,
-            secondBlur: 2.7,
-            brightness: 1.12,
-            saturate: 1.52,
+            strengthMax: 70,
+            chromaticAberration: reducedMotion ? 0 : 8,
+            firstBlur: 0.38,
+            secondBlur: 1.85,
+            brightness: 1.04,
+            saturate: 1.3,
             fallbackDpr: 1.35,
           };
         }
         return {
           name: "standard",
-          strengthRatio: 0.096,
+          strengthRatio: 0.092,
           strengthMin: 28,
-          strengthMax: 90,
-          chromaticAberration: 7,
-          firstBlur: 0.72,
-          secondBlur: 2.35,
-          brightness: 1.1,
-          saturate: 1.46,
+          strengthMax: 86,
+          chromaticAberration: 10,
+          firstBlur: 0.42,
+          secondBlur: 1.65,
+          brightness: 1.035,
+          saturate: 1.26,
           fallbackDpr: 1.65,
         };
       }
@@ -348,25 +348,25 @@ export function initializeDreamLightfield(options = {}) {
         const safeDepth = Math.max(2, depth);
         const insetWidth = Math.max(1, width - safeDepth * 2);
         const insetHeight = Math.max(1, height - safeDepth * 2);
-        const xEdge = clamp((safeRadius / Math.max(1, width)) * 28, 2, 18);
-        const yEdge = clamp((safeRadius / Math.max(1, height)) * 28, 2, 18);
+        const xEdge = clamp(Math.ceil((safeRadius / Math.max(1, width)) * 15), 1, 18);
+        const yEdge = clamp(Math.ceil((safeRadius / Math.max(1, height)) * 15), 1, 18);
         return encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  <style>.mix{mix-blend-mode:screen}</style>
   <defs>
     <linearGradient id="liquid-x" x1="${xEdge}%" x2="${100 - xEdge}%" y1="0" y2="0">
       <stop offset="0%" stop-color="#ff0000"/>
-      <stop offset="50%" stop-color="#808080"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
     <linearGradient id="liquid-y" x1="0" x2="0" y1="${yEdge}%" y2="${100 - yEdge}%">
       <stop offset="0%" stop-color="#00ff00"/>
-      <stop offset="50%" stop-color="#808080"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
   </defs>
   <rect width="${width}" height="${height}" fill="#808080"/>
-  <g style="mix-blend-mode:screen" filter="blur(2px)">
-    <rect width="${width}" height="${height}" fill="url(#liquid-x)" opacity="0.78"/>
-    <rect width="${width}" height="${height}" fill="url(#liquid-y)" opacity="0.78"/>
+  <g filter="blur(2px)">
+    <rect width="${width}" height="${height}" fill="#000080"/>
+    <rect width="${width}" height="${height}" fill="url(#liquid-y)" class="mix"/>
+    <rect width="${width}" height="${height}" fill="url(#liquid-x)" class="mix"/>
     <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" rx="${safeRadius}" ry="${safeRadius}" fill="#808080" filter="blur(${safeDepth}px)"/>
   </g>
 </svg>`);
@@ -380,8 +380,8 @@ export function initializeDreamLightfield(options = {}) {
           liquidGlassState.filterCache.clear();
         }
         const map = buildLiquidGlassMap({ width, height, radius, depth });
-        const redScale = strength + chromaticAberration * 1.4;
-        const greenScale = strength + chromaticAberration * 0.7;
+        const redScale = strength + chromaticAberration * 2;
+        const greenScale = strength + chromaticAberration;
         const blueScale = strength;
         const filterUrl = encodeSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs>
