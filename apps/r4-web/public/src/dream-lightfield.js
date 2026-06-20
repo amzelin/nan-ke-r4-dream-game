@@ -68,6 +68,7 @@ export function initializeDreamLightfield(options = {}) {
       const DREAM_HALO_SCALE = 0.98;
       const LIGHTFIELD_SCHEMA_VERSION = "r4-lightfield-v1";
       const STAR_TYPES = ["soft", "ring", "cross"];
+      const DIRECTORY_DRAG_THRESHOLD_PX = 8;
       const PROFILER_ENABLED = false;
       const PROFILER_REPORT_FRAMES = 120;
       const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
@@ -118,9 +119,11 @@ export function initializeDreamLightfield(options = {}) {
           pointerId: null,
           startY: 0,
           startScrollTop: 0,
+          startEntryIndex: null,
           moved: false,
           suppressClick: false,
         },
+        directoryToggleHandledAt: 0,
         pointer: { x: 0, y: 0, down: false },
         lens: { active: false, visible: false, x: 0, y: 0 },
         holdTimer: null,
@@ -266,7 +269,7 @@ export function initializeDreamLightfield(options = {}) {
             blurScale: coarsePointer || narrowViewport ? 0.34 : 0.42,
             softBlur: false,
             frameIntervalMs: 33,
-            liquidGlassMode: "simple",
+            liquidGlassMode: lowCpu || lowMemory ? "simple" : "native",
           };
         }
         return {
@@ -294,10 +297,10 @@ export function initializeDreamLightfield(options = {}) {
             strengthMin: 0,
             strengthMax: 0,
             chromaticAberration: 0,
-            firstBlur: reducedMotion ? 0.2 : 0.55,
-            secondBlur: reducedMotion ? 0.45 : 1.1,
-            brightness: 1.03,
-            saturate: 1.1,
+            firstBlur: reducedMotion ? 0.35 : 1.35,
+            secondBlur: reducedMotion ? 0.7 : 3.2,
+            brightness: 1.08,
+            saturate: 1.34,
             fallbackDpr: 1,
             simple: true,
           };
@@ -305,15 +308,15 @@ export function initializeDreamLightfield(options = {}) {
         if (light) {
           return {
             name: "light",
-            strengthRatio: 0.048,
-            strengthMin: 14,
-            strengthMax: 38,
-            chromaticAberration: reducedMotion ? 0 : 2,
-            firstBlur: 0.25,
-            secondBlur: 0.9,
-            brightness: 1.04,
-            saturate: 1.18,
-            fallbackDpr: 1.15,
+            strengthRatio: 0.064,
+            strengthMin: 18,
+            strengthMax: 48,
+            chromaticAberration: reducedMotion ? 0 : 3.5,
+            firstBlur: 0.55,
+            secondBlur: 1.7,
+            brightness: 1.08,
+            saturate: 1.34,
+            fallbackDpr: 1.2,
           };
         }
         return {
@@ -2383,14 +2386,34 @@ export function initializeDreamLightfield(options = {}) {
         }, 260);
       }
 
+      function handleDirectoryTogglePointer(event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        event.preventDefault();
+        event.stopPropagation();
+        state.directoryToggleHandledAt = performance.now();
+        if (event.pointerType === "mouse") {
+          setDirectoryOpen(true);
+          return;
+        }
+        setDirectoryOpen(true);
+      }
+
+      function handleDirectoryToggleFallback(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (performance.now() - state.directoryToggleHandledAt < 450) return;
+        state.directoryToggleHandledAt = performance.now();
+        setDirectoryOpen(true);
+      }
+
       function beginDirectoryDrag(event) {
-        if (event.pointerType === "touch") return;
         if (event.button !== undefined && event.button !== 0) return;
         clearDirectoryCloseTimer();
         state.directoryDrag.active = true;
         state.directoryDrag.pointerId = event.pointerId;
         state.directoryDrag.startY = event.clientY;
         state.directoryDrag.startScrollTop = dreamWheel.scrollTop;
+        state.directoryDrag.startEntryIndex = event.target?.closest?.(".dream-entry")?.dataset.index ?? null;
         state.directoryDrag.moved = false;
         dreamWheel.classList.add("is-dragging");
         if (dreamWheel.setPointerCapture) {
@@ -2407,9 +2430,11 @@ export function initializeDreamLightfield(options = {}) {
       function moveDirectoryDrag(event) {
         if (!state.directoryDrag.active || event.pointerId !== state.directoryDrag.pointerId) return;
         const deltaY = event.clientY - state.directoryDrag.startY;
-        if (Math.abs(deltaY) > 2) state.directoryDrag.moved = true;
-        dreamWheel.scrollTop = state.directoryDrag.startScrollTop - deltaY;
-        scheduleDirectorySelection();
+        if (Math.abs(deltaY) > DIRECTORY_DRAG_THRESHOLD_PX) state.directoryDrag.moved = true;
+        if (state.directoryDrag.moved) {
+          dreamWheel.scrollTop = state.directoryDrag.startScrollTop - deltaY;
+          scheduleDirectorySelection();
+        }
         event.preventDefault();
         event.stopPropagation();
       }
@@ -2417,8 +2442,10 @@ export function initializeDreamLightfield(options = {}) {
       function endDirectoryDrag(event) {
         if (!state.directoryDrag.active || event.pointerId !== state.directoryDrag.pointerId) return;
         const moved = state.directoryDrag.moved;
+        const tappedEntryIndex = !moved ? state.directoryDrag.startEntryIndex : null;
         state.directoryDrag.active = false;
         state.directoryDrag.pointerId = null;
+        state.directoryDrag.startEntryIndex = null;
         dreamWheel.classList.remove("is-dragging");
         if (dreamWheel.releasePointerCapture) {
           try {
@@ -2434,6 +2461,9 @@ export function initializeDreamLightfield(options = {}) {
             state.directoryDrag.suppressClick = false;
             if (state.directoryOpen && state.selected) centerDreamInDirectory(state.selected, "smooth");
           }, 40);
+        } else if (tappedEntryIndex !== null) {
+          const dream = state.dreams[Number(tappedEntryIndex)];
+          if (dream) centerDreamInDirectory(dream, "smooth");
         }
         event.preventDefault();
         event.stopPropagation();
@@ -2582,21 +2612,24 @@ export function initializeDreamLightfield(options = {}) {
         if (!state.recordHold.completed) state.recordHold.target = null;
       }
 
-      drawerToggle.addEventListener("pointerenter", () => setDirectoryOpen(true));
-      drawerToggle.addEventListener("pointerleave", closeDirectorySoon);
-      drawerToggle.addEventListener("focus", () => setDirectoryOpen(true));
-      drawerToggle.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
+      drawerToggle.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") setDirectoryOpen(true);
-        else setDirectoryOpen(!state.directoryOpen);
       });
-      drawerToggle.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
+      drawerToggle.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") closeDirectorySoon();
       });
-      dreamDrawer.addEventListener("pointerenter", clearDirectoryCloseTimer);
-      dreamDrawer.addEventListener("pointerleave", closeDirectorySoon);
+      drawerToggle.addEventListener("focus", () => {
+        if (!hasCoarsePointer()) setDirectoryOpen(true);
+      });
+      drawerToggle.addEventListener("pointerdown", handleDirectoryTogglePointer);
+      drawerToggle.addEventListener("touchstart", handleDirectoryToggleFallback, { passive: false });
+      drawerToggle.addEventListener("click", handleDirectoryToggleFallback);
+      dreamDrawer.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") clearDirectoryCloseTimer();
+      });
+      dreamDrawer.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") closeDirectorySoon();
+      });
       dreamDrawer.addEventListener("pointerdown", (event) => event.stopPropagation());
       dreamWheel.addEventListener("pointerdown", beginDirectoryDrag);
       dreamWheel.addEventListener("pointermove", moveDirectoryDrag);
@@ -2617,6 +2650,9 @@ export function initializeDreamLightfield(options = {}) {
       recordButton.addEventListener("pointermove", moveRecordHold);
       recordButton.addEventListener("pointerup", endRecordHold);
       recordButton.addEventListener("pointercancel", endRecordHold);
+      recordButton.addEventListener("contextmenu", (event) => event.preventDefault());
+      recordButton.addEventListener("selectstart", (event) => event.preventDefault());
+      recordButton.addEventListener("dragstart", (event) => event.preventDefault());
       recordButton.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopPropagation();

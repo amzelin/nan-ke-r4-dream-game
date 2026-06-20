@@ -1,5 +1,6 @@
 import { errorJson, json } from "../../_shared/http.js";
 import { requireUser, supabaseRestGet } from "../../_shared/supabase.js";
+import { getSupabaseServiceConfig, supabaseRestPatch } from "../../_shared/supabase-service.js";
 
 const DREAM_DETAIL_SELECT = [
   "id",
@@ -67,6 +68,45 @@ export async function onRequestGet({ request, env, params }) {
     return json({ dream, jobs });
   } catch (error) {
     return errorJson(502, error.message || "Failed to query dream.");
+  }
+}
+
+export async function onRequestDelete({ request, env, params }) {
+  const result = await requireUser(request, env);
+  if (result.response) {
+    return result.response;
+  }
+
+  const dreamId = String(params.dreamId || "").trim();
+  if (!dreamId) {
+    return errorJson(400, "Missing dream id.");
+  }
+
+  const serviceConfig = getSupabaseServiceConfig(env);
+  if (!serviceConfig) {
+    return errorJson(500, "Supabase service environment is not configured.");
+  }
+
+  const query = new URLSearchParams({
+    id: `eq.${dreamId}`,
+    user_id: `eq.${result.user.id}`,
+    select: DREAM_DETAIL_SELECT,
+    limit: "1",
+  });
+
+  try {
+    const rows = await supabaseRestPatch(serviceConfig, `dreams?${query.toString()}`, {
+      error_message: "用户已删除梦境。",
+      status: "deleted",
+      updated_at: new Date().toISOString(),
+    });
+    const dream = Array.isArray(rows) ? rows[0] : rows;
+    if (!dream) {
+      return errorJson(404, "Dream not found.");
+    }
+    return json({ dream });
+  } catch (error) {
+    return errorJson(502, error.message || "Failed to delete dream.");
   }
 }
 

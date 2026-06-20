@@ -38,12 +38,25 @@
         letter-spacing: 0;
         touch-action: pan-y;
         user-select: none;
+        -webkit-user-select: none;
       }
 
       button {
         border-radius: 8px;
         font: inherit;
         letter-spacing: 0;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+      }
+
+      canvas,
+      img,
+      svg {
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
       }
 
       .app {
@@ -64,6 +77,7 @@
         image-rendering: pixelated;
         inset: 0;
         position: absolute;
+        touch-action: none;
         width: 100%;
         z-index: 0;
       }
@@ -133,6 +147,9 @@
         position: relative;
         text-align: center;
         touch-action: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
         transition:
           border-color 180ms ease,
           box-shadow 180ms ease,
@@ -164,6 +181,9 @@
 
       .record-button span {
         position: relative;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
         z-index: 1;
       }
 
@@ -267,14 +287,24 @@
         padding: 0;
         pointer-events: auto;
         position: absolute;
-        right: 0;
+        right: max(0px, env(safe-area-inset-right));
         top: max(16px, env(safe-area-inset-top));
+        touch-action: manipulation;
         transition:
           opacity 160ms ease,
           transform 180ms ease,
           border-color 180ms ease;
-        width: 24px;
-        z-index: 8;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        width: 34px;
+        z-index: 10;
+      }
+
+      .dream-drawer-toggle::after {
+        content: "";
+        inset: -14px -8px -14px -24px;
+        position: absolute;
       }
 
       .dream-drawer-toggle::before {
@@ -308,11 +338,11 @@
         perspective: 300px;
         pointer-events: none;
         position: absolute;
-        right: 0;
+        right: max(0px, env(safe-area-inset-right));
         top: max(64px, calc(env(safe-area-inset-top) + 64px));
         transition: opacity 150ms ease;
         width: min(128px, calc(100vw - 44px));
-        z-index: 7;
+        z-index: 9;
       }
 
       .dream-drawer.is-open {
@@ -330,8 +360,9 @@
         overflow-y: auto;
         padding: calc((var(--wheel-height) - var(--wheel-row)) / 2) 6px;
         scrollbar-width: none;
-        touch-action: pan-y;
+        touch-action: none;
         user-select: none;
+        -webkit-user-select: none;
       }
 
       .dream-wheel.is-dragging {
@@ -502,7 +533,25 @@
         }
 
         .dream-drawer {
-          width: min(124px, calc(100vw - 42px));
+          --wheel-height: 156px;
+          --wheel-row: 34px;
+          top: max(62px, calc(env(safe-area-inset-top) + 62px));
+          width: min(174px, calc(100vw - 38px));
+        }
+
+        .dream-drawer-toggle {
+          height: 54px;
+          right: max(8px, env(safe-area-inset-right));
+          width: 54px;
+        }
+
+        .dream-entry {
+          grid-template-columns: 12px 1fr;
+          padding-right: 8px;
+        }
+
+        .dream-entry-title {
+          font-size: 12px;
         }
       }
 
@@ -513,8 +562,8 @@
         }
 
         .record-panel.liquid-glass-ready {
-          backdrop-filter: blur(1.1px) brightness(1.03) saturate(1.1);
-          -webkit-backdrop-filter: blur(1.1px) brightness(1.03) saturate(1.1);
+          backdrop-filter: blur(3.2px) brightness(1.08) saturate(1.34);
+          -webkit-backdrop-filter: blur(3.2px) brightness(1.08) saturate(1.34);
         }
       }
 
@@ -581,15 +630,15 @@
 
 .record-panel {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(0, 0, 0, 0.04)),
-    rgba(255, 255, 255, 0.012);
-  border: 1px solid rgba(248, 250, 252, 0.26);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.018) 35%, rgba(0, 0, 0, 0.028)),
+    rgba(255, 255, 255, 0.004);
+  border: 1px solid rgba(248, 250, 252, 0.34);
   border-radius: 8px;
   box-shadow:
-    0 30px 120px rgba(0, 0, 0, 0.52),
-    0 0 68px rgba(156, 248, 255, 0.075),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+    0 34px 130px rgba(0, 0, 0, 0.48),
+    0 0 82px rgba(156, 248, 255, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
   display: grid;
   gap: 16px;
   max-height: min(760px, calc(100svh - 36px));
@@ -599,6 +648,21 @@
   width: min(680px, 100%);
 }
 
+.record-panel::before {
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.22), transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(156, 248, 255, 0.12), transparent 30%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.14), transparent 24%, transparent 72%, rgba(255, 255, 255, 0.07));
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
 .record-panel > :not(.liquid-glass-backdrop-canvas) {
   position: relative;
   z-index: 1;
@@ -606,8 +670,8 @@
 
 .record-panel.liquid-glass-ready {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.006) 48%, rgba(0, 0, 0, 0.02)),
-    rgba(255, 255, 255, 0.006);
+    linear-gradient(145deg, rgba(255, 255, 255, 0.155), rgba(255, 255, 255, 0.01) 48%, rgba(0, 0, 0, 0.014)),
+    rgba(255, 255, 255, 0.002);
 }
 
 .record-panel.liquid-glass-fallback {
@@ -666,7 +730,8 @@
 .record-form {
   display: grid;
   gap: 12px;
-  user-select: text;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .record-form label,
@@ -693,6 +758,8 @@
   resize: vertical;
   width: 100%;
   user-select: text;
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
 }
 
 .record-form textarea:focus,
@@ -781,6 +848,9 @@
   display: block;
   height: 100%;
   touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   width: 100%;
 }
 

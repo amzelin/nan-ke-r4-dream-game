@@ -1936,3 +1936,57 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 - 未改 Supabase schema。
 - 未写入真实 key/token/service role。
 - 当前仍需 checkpoint commit + push 后，再用真实 commit 部署 Cloudflare Pages preview 和 runner。
+
+## 2026-06-20 用户界面移动端与删除收口
+
+### 目标
+
+- 修复手机端星图右侧梦境滚轮不易打开/点选的问题。
+- 加强记录弹窗 Liquid Glass 质感，但不触碰光场场景和 R4 生成核心。
+- 在梦境回放页加入用户侧删除入口，并避免本地 runner 在删除后继续写回 ready。
+- 防止手机游玩时误选中游戏框、触屏按钮或页面 UI。
+
+### 改动
+
+- `apps/r4-web/public/dream-lightfield.css`
+  - 右侧梦境目录按钮扩大命中区并离屏幕边缘稍退，避免被系统边缘手势抢走。
+  - 记录按钮、画布、目录、绘画画布禁用长按选中/拖拽。
+  - 记录弹窗玻璃高光和边缘反射增强；表单仅允许真正的输入框选中文本。
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - 触屏点击目录按钮改为稳定打开，避免 `pointerenter` 打开后又被 `pointerdown` 取反关闭。
+  - 目录滚轮支持触屏拖动和点选；轻点阈值调宽，避免手机 tap 抖动被误判为拖动。
+  - 长按记录梦境时阻止选中、拖拽和系统上下文菜单。
+- `apps/r4-web/public/play.html` / `apps/r4-web/public/src/play.js` / `apps/r4-web/public/styles.css`
+  - 梦境回放页增加删除按钮。
+  - 游戏舞台、canvas、方向提示、触屏按钮禁用误选中/拖拽/长按菜单。
+  - 手机横屏触控按钮保持统一键位映射，跳跃合并到左侧移动区。
+- `apps/r4-web/functions/_shared/supabase-service.js`
+  - 增加 service role PATCH helper。
+- `apps/r4-web/functions/api/dreams/[dreamId].js`
+  - 增加 scoped soft delete：只允许删除当前用户自己的 dream，写入 `status=deleted`。
+- `apps/r4-web/functions/api/dreams/index.js`
+  - 梦境列表过滤 `deleted`。
+- `apps/r4-web/public/src/api.js`
+  - 增加 `apiDelete()`。
+- `apps/r4-web/scripts/run-r4-generation-from-dream.mjs`
+  - 本地 runner 写回 ready 前复查 dream；若用户已删除，则 job 标记 canceled，不写回 bundle。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `node --check apps\r4-web\public\src\play.js` 通过。
+- `node --check apps\r4-web\functions\api\dreams\[dreamId].js` 通过。
+- `node --check apps\r4-web\scripts\run-r4-generation-from-dream.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- Chrome + Playwright 手机视口临时页验证：
+  - 点击右侧目录按钮后目录打开，`pointer-events:auto`。
+  - 点选第二条梦后标签切换到对应梦境。
+  - console error 为 0。
+- `generated / briefs / apps/r4-web/public/vendor/r4-runtime / .tmp` 无 Git 污染。
+
+### 边界
+
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema。
+- 未改角色形态系统、生成质量核心或旧 R4 source baseline。
+- 未提交 generated / briefs / vendor runtime / `.tmp`。

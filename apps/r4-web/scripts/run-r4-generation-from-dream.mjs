@@ -137,6 +137,30 @@ async function main() {
     throw new Error(message);
   }
 
+  const latestDream = await fetchDream(supabase, dream.id);
+  if (latestDream.status === "deleted") {
+    await patchDreamJob(supabase, job.id, {
+      error_message: null,
+      finished_at: new Date().toISOString(),
+      output_json: {
+        ...outputJson,
+        canceledBecauseDreamDeleted: true,
+      },
+      progress: 100,
+      status: "canceled",
+    });
+    console.log(JSON.stringify({
+      ...summary,
+      canceledBecauseDreamDeleted: true,
+      durationMs: Date.now() - startedAt,
+      dreamStatus: "deleted",
+      generatedDir: relativeFromRepo(generatedDir),
+      jobId: job.id,
+      ready: false,
+    }, null, 2));
+    return;
+  }
+
   const specJson = JSON.parse(readFileSync(specJsonPath, "utf8"));
   const extensionSource = readFileSync(extensionPath, "utf8");
   const [updatedDream] = await patchDream(supabase, dream.id, {

@@ -44,6 +44,7 @@ export async function onRequestGet({ request, env }) {
   const query = new URLSearchParams({
     select: DREAM_LIST_SELECT,
     user_id: `eq.${userId}`,
+    status: "neq.deleted",
     order: "created_at.desc",
     limit: "50",
   });

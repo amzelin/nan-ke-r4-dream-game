@@ -1,4 +1,4 @@
-import { apiGet } from "./api.js";
+import { apiDelete, apiGet } from "./api.js";
 import { requireSession, signOut } from "./supabase.js";
 import { CanvasBackend } from "../vendor/r4-runtime/backends/canvas/canvas-backend.js";
 import { updateVisualReactions } from "../vendor/r4-runtime/capabilities/visual-reactions.js";
@@ -28,10 +28,12 @@ const R4_CONTROL_BINDINGS = {
 };
 
 const canvas = document.querySelector("#game");
+const playerStageEl = document.querySelector(".player-stage");
 const playerEmptyEl = document.querySelector("#player-empty");
 const runtimeStatusEl = document.querySelector("#runtime-status");
 const titleEl = document.querySelector("#dream-title");
 const statusEl = document.querySelector("#dream-status");
+const deleteDreamButton = document.querySelector("#delete-dream");
 const rawDreamEl = document.querySelector("#raw-dream");
 const normalizedDreamEl = document.querySelector("#normalized-dream");
 const readingSummaryEl = document.querySelector("#reading-summary");
@@ -65,7 +67,9 @@ const touchDeviceMedia = window.matchMedia(TOUCH_DEVICE_QUERY);
 const landscapeMedia = window.matchMedia(LANDSCAPE_QUERY);
 
 document.querySelector("#sign-out").addEventListener("click", signOut);
+deleteDreamButton?.addEventListener("click", deleteCurrentDream);
 canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
+initializePlaySelectionGuards();
 initializeTouchControls();
 initializeOrientationGuide();
 
@@ -103,17 +107,22 @@ async function renderDream(dream, jobs = []) {
   renderTags(tags);
 
   renderGenerationProgress(dream, jobs);
+  deleteDreamButton.disabled = dream.status === "deleted";
+
+  if (dream.status === "failed" || dream.status === "deleted") {
+    const message = dream.status === "deleted"
+      ? "这个梦境已经被删除。"
+      : getUserFacingFailureMessage(dream.error_message);
+    renderPlayerNotice(message);
+    runtimeStatusEl.textContent = message;
+    return;
+  }
 
   if (!dream.spec_json) {
-    const failed = dream.status === "failed" || dream.status === "deleted";
-    const message = failed
-      ? getUserFacingFailureMessage(dream.error_message)
-      : "这个梦境还在成形，完成后会自动出现。";
+    const message = "这个梦境还在成形，完成后会自动出现。";
     renderPlayerNotice(message);
-    runtimeStatusEl.textContent = failed ? message : "页面会自动刷新。";
-    if (!failed) {
-      scheduleDreamRefresh();
-    }
+    runtimeStatusEl.textContent = "页面会自动刷新。";
+    scheduleDreamRefresh();
     return;
   }
 
@@ -124,6 +133,25 @@ async function renderDream(dream, jobs = []) {
     const message = "梦境画面暂时没有成功打开，请稍后再试。";
     renderPlayerNotice(message);
     runtimeStatusEl.textContent = message;
+  }
+}
+
+async function deleteCurrentDream() {
+  if (!dreamId || !deleteDreamButton) return;
+  const confirmed = window.confirm("删除后，这个梦会从星图里移除。确定删除吗？");
+  if (!confirmed) return;
+
+  deleteDreamButton.disabled = true;
+  const previousText = deleteDreamButton.textContent;
+  deleteDreamButton.textContent = "删除中";
+  try {
+    stopActiveRuntime();
+    await apiDelete(`/api/dreams/${encodeURIComponent(dreamId)}`);
+    window.location.href = "./dreams.html";
+  } catch (error) {
+    deleteDreamButton.disabled = false;
+    deleteDreamButton.textContent = previousText;
+    renderError(error.message || "删除梦境失败。");
   }
 }
 
@@ -610,6 +638,8 @@ function initializeTouchControls() {
   }
 
   touchControlsEl.addEventListener("contextmenu", (event) => event.preventDefault());
+  touchControlsEl.addEventListener("selectstart", (event) => event.preventDefault());
+  touchControlsEl.addEventListener("dragstart", (event) => event.preventDefault());
   window.addEventListener("blur", releaseAllTouchActions);
   window.addEventListener("pagehide", releaseAllTouchActions);
   document.addEventListener("visibilitychange", () => {
@@ -617,6 +647,21 @@ function initializeTouchControls() {
       releaseAllTouchActions();
     }
   });
+}
+
+function initializePlaySelectionGuards() {
+  const guardedElements = [
+    playerStageEl,
+    canvas,
+    playerEmptyEl,
+    orientationHintEl,
+  ].filter(Boolean);
+
+  for (const element of guardedElements) {
+    element.addEventListener("contextmenu", (event) => event.preventDefault());
+    element.addEventListener("selectstart", (event) => event.preventDefault());
+    element.addEventListener("dragstart", (event) => event.preventDefault());
+  }
 }
 
 function initializeOrientationGuide() {

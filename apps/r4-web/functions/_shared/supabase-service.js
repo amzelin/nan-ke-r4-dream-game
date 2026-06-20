@@ -32,3 +32,24 @@ export async function supabaseRestPost(config, path, payload) {
 
   return response.json();
 }
+
+export async function supabaseRestPatch(config, path, payload) {
+  const response = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+    method: "PATCH",
+    headers: {
+      apikey: config.serviceRoleKey,
+      authorization: `Bearer ${config.serviceRoleKey}`,
+      "content-type": "application/json",
+      accept: "application/json",
+      prefer: "return=representation",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const details = await response.text().catch(() => "");
+    throw new Error(details || `Supabase REST request failed with ${response.status}`);
+  }
+
+  return response.json();
+}
