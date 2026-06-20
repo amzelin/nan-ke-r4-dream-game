@@ -40,12 +40,15 @@ export function updatePhysics(world, dt) {
     applySwimVerticalControl(world, body, input, dt);
   }
 
-  if (input.justDown && body.groundedOnOneWay) {
+  if (input.justDown && canDropThroughCurrentSurface(world, player, body)) {
     world.dropThroughUntil = world.time + 0.35;
+    world.dropThroughEntityId = body.groundedOnEntityId || "";
     player.transform.y += 8;
     body.vy = 160;
     body.grounded = false;
-    setMessage(world, "Drop-through uses the same one-way platform collider as the visible key.");
+    body.groundedOnOneWay = false;
+    body.groundedOnEntityId = "";
+    setMessage(world, "Drop through the current thin surface.");
   }
 
   const previous = { ...player.transform };
@@ -61,6 +64,7 @@ export function updatePhysics(world, dt) {
 
   body.grounded = false;
   body.groundedOnOneWay = false;
+  body.groundedOnEntityId = "";
 
   for (const solid of getCollisionEntities(world)) {
     resolveVerticalCollision(world, player, previous, solid);
@@ -72,6 +76,34 @@ export function updatePhysics(world, dt) {
     body.vx = 0;
     body.vy = 0;
   }
+}
+
+function canDropThroughCurrentSurface(world, player, body) {
+  if (!body.grounded) {
+    return false;
+  }
+  if (body.groundedOnOneWay) {
+    return true;
+  }
+  const surface = body.groundedOnEntityId ? getEntity(world, body.groundedOnEntityId) : null;
+  return isThinDropThroughSolid(world, player, surface);
+}
+
+function isThinDropThroughSolid(world, player, entity) {
+  if (!entity || entity.body?.type !== "solid") {
+    return false;
+  }
+  const surfaceRect = rectOf(entity);
+  const playerHeight = Number(player.transform?.height || 0);
+  const thinHeightLimit = Math.max(24, Math.min(36, playerHeight * 0.65 || 36));
+  const isThinSurface = surfaceRect.height <= thinHeightLimit;
+  if (!isThinSurface) {
+    return false;
+  }
+  const sceneBottom = Number(world.spec?.height || 540);
+  const surfaceBottom = surfaceRect.y + surfaceRect.height;
+  const isBottomGround = surfaceBottom >= sceneBottom - Math.max(18, surfaceRect.height * 0.5);
+  return !isBottomGround;
 }
 
 function applySwimVerticalControl(world, body, input, dt) {
@@ -116,6 +148,10 @@ function getCollisionEntities(world) {
 }
 
 function resolveVerticalCollision(world, player, previous, solid) {
+  if (isDropThroughIgnored(world, solid)) {
+    return;
+  }
+
   const playerRect = rectOf(player);
   const solidRect = rectOf(solid);
   if (!intersects(playerRect, solidRect)) {
@@ -130,9 +166,6 @@ function resolveVerticalCollision(world, player, previous, solid) {
   const crossedTop = previousBottom <= top + 10;
 
   if (solid.body.type === "one_way_platform") {
-    if (world.time < world.dropThroughUntil) {
-      return;
-    }
     if (!falling || previousBottom > top + 8) {
       return;
     }
@@ -150,5 +183,16 @@ function resolveVerticalCollision(world, player, previous, solid) {
     body.vy = 0;
     body.grounded = true;
     body.groundedOnOneWay = solid.body.type === "one_way_platform";
+    body.groundedOnEntityId = solid.id || "";
   }
+}
+
+function isDropThroughIgnored(world, entity) {
+  if (world.time >= world.dropThroughUntil) {
+    return false;
+  }
+  if (!world.dropThroughEntityId) {
+    return entity.body?.type === "one_way_platform";
+  }
+  return entity.id === world.dropThroughEntityId;
 }

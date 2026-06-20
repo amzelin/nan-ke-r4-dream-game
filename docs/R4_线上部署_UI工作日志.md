@@ -2088,3 +2088,112 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
 - 未改 Supabase schema、runner、角色系统或生成质量核心。
+
+## 2026-06-20 Liquid Glass 中心透镜重采样
+
+### 目标
+
+- 继续修正记录窗口“边缘有色散，但中间不够像玻璃”的问题。
+- 避免回到高光堆叠路线，让质感主要来自背后光场的真实折射、轻微色散和极薄材料边界。
+- 让顶部关闭按钮、文本/绘画切换和提交按钮不再像独立鼓起的小按钮，而更像嵌在同一块玻璃里的低填充分隔控件。
+
+### 改动
+
+- `apps/r4-web/public/src/dream-lightfield.js`
+  - fallback 路径从“截取光场 canvas 后套 CSS SVG filter”升级为对局部像素做中心透镜重采样。
+  - 增加中心弯折、边缘反向弯折和 RGB 轻微分离，让面板中部也能看到背景被折弯。
+  - 桌面 standard profile 也优先使用 canvas fallback 重采样，避免不同浏览器对 `backdrop-filter: url(...)` 的支持差异影响玻璃质感。
+- `apps/r4-web/public/dream-lightfield.css`
+  - 进一步降低面板和控件的白色填充、高光和凸起阴影。
+  - 保留极薄 tint、细边缘、轻微中心材料层和左右边缘色散，不再用大面积发光制造质感。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\dream-lightfield.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `generated / briefs / apps/r4-web/public/vendor/r4-runtime / .tmp` 无 Git 污染。
+
+### 边界
+
+- 仅改 `/dreams` 记录弹窗 Liquid Glass 视觉。
+- 未改 R4 generator / prompt / repair / validation / runtime / physics / renderer / 游戏引擎。
+- 未改 Supabase schema、runner、角色系统或生成质量核心。
+
+## 2026-06-20 向下操作与平台碰撞语义修正
+
+### 目标
+
+- 修正手机横屏 `↓` / 键盘 `S` 在普通梦境中经常“看起来没效果”的问题。
+- 处理生成结果中上层可走表面被误写成 `solid`，导致玩家无法向下进入下层空间的问题。
+- 修正方式必须保持非模板化：只描述碰撞语义，不引导固定梦境结构、固定道具或固定关卡套路。
+
+### 改动
+
+- `experiments/pixel-dream-runtime-r4/runtime/world.js`
+  - 增加 `dropThroughEntityId`，用于记录本次按下 `↓` 临时忽略的脚下实体。
+- `experiments/pixel-dream-runtime-r4/runtime/physics.js`
+  - 继续保留原有 one-way platform 下穿逻辑。
+  - 新增保守兜底：玩家站在当前脚下的薄 `solid` 表面时，按 `↓` 可短时间只穿过这一块实体。
+  - 真正的底部地面、厚墙、厚障碍不会因为按 `↓` 变成可穿。
+  - 落地时记录 `groundedOnEntityId`，避免把全场所有 `solid` 或所有平台一起忽略。
+- `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`
+  - 主生成 prompt 增加非模板化碰撞语义边界：
+    - `solid` 只用于永久阻挡玩家的真实底部地面、墙、封闭障碍。
+    - `one_way_platform` 用于上方可站立、下方仍应可读或可达的上层表面。
+    - 装饰性分隔物、细线、边框、阴影带等默认不加 body，除非它确实是玩家要使用的支撑或障碍。
+  - repair prompt 增加同类修正要求：如果碰撞封死了有意义的下层空间，应修正 body 语义，而不是添加新路线。
+
+### 验证
+
+- `node --check experiments\pixel-dream-runtime-r4\runtime\physics.js` 通过。
+- `node --check experiments\pixel-dream-runtime-r4\runtime\world.js` 通过。
+- `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-engine.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- 旧 golden compare 首次按预期失败，差异仅为 `prompt.txt`、`repair-prompt.txt` 和 request body hash；spec、extension、validation hash 未变。
+- 已刷新本地 ignored baseline：`.tmp\r4-bundle-golden\baseline.json`。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过。
+- 物理小模拟通过：玩家站在上层薄 `solid` 时按 `↓` 能穿过该实体并落到底部地面。
+- 物理小模拟通过：玩家站在底部 `solid` ground 时按 `↓` 不会穿透底部地面。
+
+### 边界
+
+- 未改 Supabase schema、Cloudflare runner 队列逻辑、账号系统、角色系统。
+- 未提交 generated / briefs / vendor runtime / `.tmp`。
+- 本轮 R4 改动是输入语义和碰撞语义修正，不是新增固定关卡模板。
+
+## 2026-06-20 R4 层级运行时体现 prompt 补充
+
+### 目标
+
+- 让生成 LLM 明确理解 `layer / parallax / depth / body` 最终在游戏中如何体现。
+- 减少“下层空间看似存在但被后绘制的大块 world/foreground 盖住”“foreground 遮住玩家”“误用 depth 修错 layer”等问题。
+- 继续保持非模板化：只说明 runtime 绘制事实，不要求固定场景结构或固定道具。
+
+### 改动
+
+- `experiments/pixel-dream-runtime-r4/scripts/r4-bundle-engine.mjs`
+  - 在主 prompt 的 `Layer and camera contract` 后新增 `Runtime layer manifestation`：
+    - canvas 绘制顺序是 `background -> far -> world -> actor -> effect -> foreground -> ui`。
+    - 后绘制 layer 会盖住先绘制 layer。
+    - layer 不产生碰撞，body 才产生碰撞。
+    - parallax 只影响镜头响应，不改变碰撞或绘制顺序。
+    - depth 只用于同层微调，不能用来补救错误 layer。
+    - 如果下层内容应该可见或可达，不能用不透明 world/foreground 大矩形盖住它。
+  - repair prompt 增加同类提醒：如果 lower content、player 或 boundary view 消失，应修正后绘制 layer / opaque drawer，而不是再加 foreground cover 掩盖问题。
+
+### 验证
+
+- `node --check experiments\pixel-dream-runtime-r4\scripts\r4-bundle-engine.mjs` 通过。
+- `node --check experiments\pixel-dream-runtime-r4\runtime\physics.js` 通过。
+- `node --check experiments\pixel-dream-runtime-r4\runtime\world.js` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-runner build` 通过。
+- 旧 golden compare 按预期失败，差异仅为 `prompt.txt`、`repair-prompt.txt` 和 request body hash；spec、extension、validation hash 未变。
+- 已刷新本地 ignored baseline：`.tmp\r4-bundle-golden\baseline.json`。
+- `node experiments\pixel-dream-runtime-r4\tests\r4-bundle-golden.mjs --compare .tmp\r4-bundle-golden\baseline.json` 通过。
+
+### 边界
+
+- 未改 runtime、physics、renderer、schema 或 Supabase。
+- 这是 prompt 里的引擎事实说明，不是梦境模板。

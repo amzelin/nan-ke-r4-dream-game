@@ -34,6 +34,7 @@ export function createWorld(spec) {
     debug: false,
     message: spec.initialMessage || "",
     dropThroughUntil: 0,
+    dropThroughEntityId: "",
     playerStart: {
       x: player?.transform?.x ?? spec.player.start.x,
       y: player?.transform?.y ?? spec.player.start.y,

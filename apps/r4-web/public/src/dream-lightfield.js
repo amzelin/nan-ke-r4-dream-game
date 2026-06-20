@@ -252,6 +252,12 @@ export function initializeDreamLightfield(options = {}) {
         );
       }
 
+      function prefersLiquidGlassFallback() {
+        const ua = navigator.userAgent || "";
+        const isiOS = /iPad|iPhone|iPod/u.test(ua);
+        return isiOS || hasCoarsePointer() || Math.min(window.innerWidth || 0, window.innerHeight || 0) < 700;
+      }
+
       function getLightfieldPerformanceProfile() {
         const coarsePointer = hasCoarsePointer();
         const narrowViewport = Math.min(window.innerWidth || 0, window.innerHeight || 0) < 700;
@@ -308,34 +314,46 @@ export function initializeDreamLightfield(options = {}) {
             brightness: 1.04,
             saturate: 1.22,
             fallbackDpr: 1,
+            fallbackPreferred: true,
+            fallbackCenterBend: 0,
+            fallbackRimBend: 0,
+            fallbackChromaPx: 0,
             simple: true,
           };
         }
         if (light) {
           return {
             name: "light",
-            strengthRatio: 0.082,
-            strengthMin: 24,
-            strengthMax: 70,
-            chromaticAberration: reducedMotion ? 0 : 8,
-            firstBlur: 0.38,
-            secondBlur: 1.85,
-            brightness: 1.04,
-            saturate: 1.3,
-            fallbackDpr: 1.35,
+            strengthRatio: 0.115,
+            strengthMin: 34,
+            strengthMax: 112,
+            chromaticAberration: reducedMotion ? 0 : 14,
+            firstBlur: 0.18,
+            secondBlur: 1.2,
+            brightness: 1.025,
+            saturate: 1.18,
+            fallbackDpr: 1.55,
+            fallbackPreferred: prefersLiquidGlassFallback(),
+            fallbackCenterBend: 0.11,
+            fallbackRimBend: 0.044,
+            fallbackChromaPx: 1.7,
           };
         }
         return {
           name: "standard",
-          strengthRatio: 0.092,
-          strengthMin: 28,
-          strengthMax: 86,
-          chromaticAberration: 10,
-          firstBlur: 0.42,
-          secondBlur: 1.65,
-          brightness: 1.035,
-          saturate: 1.26,
-          fallbackDpr: 1.65,
+          strengthRatio: 0.12,
+          strengthMin: 38,
+          strengthMax: 124,
+          chromaticAberration: 16,
+          firstBlur: 0.2,
+          secondBlur: 1.18,
+          brightness: 1.025,
+          saturate: 1.2,
+          fallbackDpr: 1.8,
+          fallbackPreferred: true,
+          fallbackCenterBend: 0.13,
+          fallbackRimBend: 0.05,
+          fallbackChromaPx: 2.2,
         };
       }
 
@@ -361,22 +379,22 @@ export function initializeDreamLightfield(options = {}) {
       <stop offset="0%" stop-color="#00ff00"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="center-x" x1="10%" x2="90%" y1="0" y2="0">
-      <stop offset="0%" stop-color="#708080"/>
-      <stop offset="46%" stop-color="#808080"/>
-      <stop offset="54%" stop-color="#808080"/>
-      <stop offset="100%" stop-color="#908080"/>
+    <linearGradient id="center-x" x1="7%" x2="93%" y1="0" y2="0">
+      <stop offset="0%" stop-color="#5c8080"/>
+      <stop offset="42%" stop-color="#7b8080"/>
+      <stop offset="58%" stop-color="#858080"/>
+      <stop offset="100%" stop-color="#a48080"/>
     </linearGradient>
-    <linearGradient id="center-y" x1="0" x2="0" y1="12%" y2="88%">
-      <stop offset="0%" stop-color="#807080"/>
-      <stop offset="48%" stop-color="#808080"/>
-      <stop offset="56%" stop-color="#808080"/>
-      <stop offset="100%" stop-color="#809080"/>
+    <linearGradient id="center-y" x1="0" x2="0" y1="8%" y2="92%">
+      <stop offset="0%" stop-color="#805c80"/>
+      <stop offset="44%" stop-color="#807a80"/>
+      <stop offset="60%" stop-color="#808680"/>
+      <stop offset="100%" stop-color="#80a480"/>
     </linearGradient>
     <radialGradient id="center-lens" cx="50%" cy="45%" r="72%">
-      <stop offset="0%" stop-color="#888888"/>
-      <stop offset="62%" stop-color="#808080"/>
-      <stop offset="100%" stop-color="#787878"/>
+      <stop offset="0%" stop-color="#949494"/>
+      <stop offset="48%" stop-color="#818181"/>
+      <stop offset="100%" stop-color="#6c6c6c"/>
     </radialGradient>
     <clipPath id="inner">
       <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" rx="${safeRadius}" ry="${safeRadius}"/>
@@ -389,9 +407,9 @@ export function initializeDreamLightfield(options = {}) {
     <rect width="${width}" height="${height}" fill="url(#liquid-x)" class="mix"/>
     <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" rx="${safeRadius}" ry="${safeRadius}" fill="#808080" filter="blur(${safeDepth}px)"/>
     <g clip-path="url(#inner)">
-      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-lens)" opacity="0.22"/>
-      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-x)" opacity="0.32"/>
-      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-y)" opacity="0.32"/>
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-lens)" opacity="0.4"/>
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-x)" opacity="0.52"/>
+      <rect x="${safeDepth}" y="${safeDepth}" width="${insetWidth}" height="${insetHeight}" fill="url(#center-y)" opacity="0.52"/>
     </g>
   </g>
 </svg>`);
@@ -451,6 +469,15 @@ export function initializeDreamLightfield(options = {}) {
           profile.strengthMin,
           profile.strengthMax,
         );
+        const useFallback = profile.fallbackPreferred || !supportsBackdropFilterUrl;
+        if (useFallback) {
+          renderLiquidGlassFallback(element, rect, width, height, profile);
+          element.classList.add("liquid-glass-fallback");
+          element.classList.remove("liquid-glass-ready");
+          element.style.backdropFilter = `blur(${profile.firstBlur}px) brightness(${profile.brightness}) saturate(${profile.saturate})`;
+          element.style.webkitBackdropFilter = element.style.backdropFilter;
+          return;
+        }
         const filterUrl = buildLiquidGlassFilter({
           width,
           height,
@@ -460,12 +487,6 @@ export function initializeDreamLightfield(options = {}) {
           chromaticAberration: profile.chromaticAberration,
         });
         const filterValue = `blur(${profile.firstBlur}px) url("${filterUrl}") blur(${profile.secondBlur}px) brightness(${profile.brightness}) saturate(${profile.saturate})`;
-        if (!supportsBackdropFilterUrl) {
-          renderLiquidGlassFallback(element, rect, width, height, filterUrl, profile);
-          element.classList.add("liquid-glass-fallback");
-          element.classList.remove("liquid-glass-ready");
-          return;
-        }
         const nativeKey = [profile.name, width, height, radius, strength, profile.chromaticAberration, filterValue.length].join(":");
         if (liquidGlassState.lastNativeKey === nativeKey && element.classList.contains("liquid-glass-ready")) {
           return;
@@ -486,11 +507,67 @@ export function initializeDreamLightfield(options = {}) {
         return liquidGlassFallbackCanvas;
       }
 
-      function renderLiquidGlassFallback(element, rect, width, height, filterUrl, profile) {
+      function sampleLiquidGlassChannel(data, width, height, x, y, channel) {
+        const sx = clamp(Math.round(x), 0, width - 1);
+        const sy = clamp(Math.round(y), 0, height - 1);
+        return data[(sy * width + sx) * 4 + channel];
+      }
+
+      function warpLiquidGlassFallbackPixels(ctx, width, height, profile, dpr) {
+        if (!profile.fallbackCenterBend && !profile.fallbackRimBend) return;
+        const input = ctx.getImageData(0, 0, width, height);
+        const source = input.data;
+        const output = ctx.createImageData(width, height);
+        const target = output.data;
+        const cx = width * 0.5;
+        const cy = height * 0.43;
+        const radius = Math.max(width, height) * 0.64;
+        const centerBend = profile.fallbackCenterBend || 0;
+        const rimBend = profile.fallbackRimBend || 0;
+        const chroma = (profile.fallbackChromaPx || 0) * dpr;
+        for (let y = 0; y < height; y += 1) {
+          const dy = y - cy;
+          for (let x = 0; x < width; x += 1) {
+            const dx = x - cx;
+            const nx = dx / radius;
+            const ny = dy / radius;
+            const r2 = nx * nx + ny * ny;
+            const r = Math.sqrt(r2);
+            const centerWeight = Math.pow(Math.max(0, 1 - r2), 2.4);
+            const rimDelta = r - 0.78;
+            const rimWeight = Math.exp(-rimDelta * rimDelta * 34);
+            const bend = centerWeight * centerBend - rimWeight * rimBend;
+            const sourceX = x - dx * bend + Math.sin((ny * 3.2 + nx * 1.1) * Math.PI) * centerWeight * 1.4 * dpr;
+            const sourceY = y - dy * bend + Math.cos((nx * 2.7 - ny * 0.9) * Math.PI) * centerWeight * 1.1 * dpr;
+            const chromaWeight = centerWeight * 0.62 + rimWeight * 0.95;
+            const unitX = r > 0.001 ? nx / r : 0;
+            const unitY = r > 0.001 ? ny / r : 0;
+            const chromaX = unitX * chroma * chromaWeight;
+            const chromaY = unitY * chroma * chromaWeight;
+            const index = (y * width + x) * 4;
+            target[index] = sampleLiquidGlassChannel(source, width, height, sourceX + chromaX, sourceY + chromaY, 0);
+            target[index + 1] = sampleLiquidGlassChannel(source, width, height, sourceX, sourceY, 1);
+            target[index + 2] = sampleLiquidGlassChannel(source, width, height, sourceX - chromaX, sourceY - chromaY, 2);
+            target[index + 3] = source[index + 3];
+          }
+        }
+        ctx.putImageData(output, 0, 0);
+      }
+
+      function renderLiquidGlassFallback(element, rect, width, height, profile) {
         const canvas = ensureLiquidGlassFallbackCanvas(element);
         if (!liquidGlassFallbackCtx || !fieldCanvas) return;
         const dpr = Math.min(window.devicePixelRatio || 1, profile.fallbackDpr);
-        const fallbackKey = [profile.name, width, height, Math.round(rect.left), Math.round(rect.top), filterUrl.length].join(":");
+        const fallbackKey = [
+          profile.name,
+          width,
+          height,
+          Math.round(rect.left),
+          Math.round(rect.top),
+          profile.fallbackCenterBend,
+          profile.fallbackRimBend,
+          profile.fallbackChromaPx,
+        ].join(":");
         if (liquidGlassState.lastFallbackKey === fallbackKey) return;
         liquidGlassState.lastFallbackKey = fallbackKey;
         const fieldRect = fieldCanvas.getBoundingClientRect();
@@ -517,8 +594,9 @@ export function initializeDreamLightfield(options = {}) {
             outputWidth,
             outputHeight,
           );
+          warpLiquidGlassFallbackPixels(liquidGlassFallbackCtx, outputWidth, outputHeight, profile, dpr);
         }
-        canvas.style.filter = `url("${filterUrl}") blur(${profile.secondBlur}px) brightness(${profile.brightness}) saturate(${profile.saturate})`;
+        canvas.style.filter = `blur(${profile.secondBlur}px) brightness(${profile.brightness}) saturate(${profile.saturate})`;
       }
 
       function initializeLiquidGlass() {

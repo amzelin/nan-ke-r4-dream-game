@@ -287,6 +287,8 @@ Timeline numeric contract:
 - Do not put transform fields x, y, width, height, or rotation inside visual.to.
 - Do not put strings, enum labels, arrays, or objects inside visual.to. For variants such as courier/grandma/destination, use separate visible entities, setFlag events, alpha/openAmount changes, or numeric progress fields that extensionSource reads.
 - Omit body on decorative, background, light, particle, window, frame, and effect entities unless the player must collide with them, stand on them, or a beat later enables/disables that exact body.
+- Choose body.type by physical meaning, not by the object's visual label. Use solid only for surfaces that should permanently block the player, such as the true bottom ground, walls, or sealed obstacles. Use one_way_platform for upper walkable surfaces where the player should be able to stand on top while the space below remains readable or reachable. If a layered scene shows meaningful space below an upper surface, do not seal that lower space with a solid body.
+- Do not give body to narrow rails, strings, wires, trim, frame edges, shadow bands, or other visual separators unless they are the actual support or barrier the player must use. If such a visual cue needs collision, make the collider match the playable surface, not the whole decorative object.
 
 Layer and camera contract:
 - background is fixed or almost fixed sky/backdrop, default parallax 0.
@@ -297,6 +299,14 @@ Layer and camera contract:
 - foreground is only for near masks, frame edges, glass, posts, curtains, branches, and deliberate local occluders. It must not be a blanket shell that hides the player or the midground.
 - ui is screen-fixed interface only, default parallax 0. Do not put dream scenery in ui.
 - You may set entity.parallax when the dream needs a stronger or weaker camera response. Smaller parallax means farther away; larger means nearer. This is a spatial cue, not a required template.
+
+Runtime layer manifestation:
+- The canvas draws layers in this exact visual order: background, far, world, actor, effect, foreground, ui. Later layers cover earlier layers on screen.
+- The player must remain readable in the playable plane. Large foreground entities will visibly cover the player and midground; use foreground only when that occlusion is local and intentional.
+- Layer does not create collision. Body creates collision. Use layer for visual depth and body for physical standing/blocking.
+- Parallax changes camera response only. Smaller parallax looks farther away; it does not make an entity non-colliding or automatically move it behind another layer.
+- depth is only a small ordering adjustment inside the same layer. Do not use depth to compensate for choosing the wrong layer.
+- If lower-space content should remain visible or reachable, do not draw an opaque world/foreground rectangle over it. Split the shell/frame into local pieces, draw the lower content inside the same compositor, or place that content on a visible plane that later layers do not cover.
 
 Design target:
 - Source fidelity first. Express the dream's literal anchors, sequence, scale, emotion, and ambiguity.
@@ -310,6 +320,7 @@ Design target:
 - If an object becomes walkable or blocking, first move/draw the same visible object into place, then enable its body after visual alignment.
 - If the dream says a changed object becomes the way to reach a high door, window, bell, latch, vent, or other target, keep that target actually dependent on the new path. Do not lower the entrance or place an alternate ground-level trigger that makes the changed path decorative.
 - R4 collision surfaces are axis-aligned. If the player must stand on a transformed object, break that visible source object into readable axis-aligned surface pieces that still look like the object. Do not invent stairs, steps, or platforms as a generic reachability fix.
+- When an axis-aligned support is an upper layer rather than the true floor, prefer a one_way_platform body so S/Down can intentionally drop through it. Reserve solid for barriers that should remain closed from every direction.
 - Base visual primitives such as rect, circle, line, sceneBackdrop, roomInterior, framedOpening, walkableSurface, waterSurface, particleField, and lightBeam are material vocabulary, not story templates.
 - Do not use renderer-only reference visual types as shortcuts in new drafts: ${rendererOnlyVisualTypesText}. If the dream needs one of these ideas, create a dream-specific custom visual type and draw it in extensionSource.
 - You may create custom visual.type strings for dream-specific objects, but extensionSource must draw them through visualDrawers, entityDrawers, or drawEntity.
@@ -361,10 +372,12 @@ Repair priorities:
 - For every beat, make the source object or its containing space visibly respond. Messages and flags are not enough.
 - If a trigger is high or distant with no prior path, redesign the interaction around a reachable part of the same visible object system; do not add arbitrary platforms. If a prior beat creates a source-grown walkable path, keep the later target dependent on that path instead of moving it to the ground.
 - If an object becomes walkable, blocking, open, or enterable, animate that same visible object first and enable its body only after the visible surface aligns.
+- If collision bodies are sealing off meaningful lower space, correct the physical meaning rather than adding a new route: upper walkable surfaces that should allow intentional downward passage must use one_way_platform, while true bottom ground, walls, and sealed barriers remain solid. Decorative separators should usually have no body.
 - If the dream uses a boundary such as a door, frame, window, room, screen, vehicle interior, gap, or mirror, draw the boundary, inside/outside relation, and occlusion in extensionSource.
 - Do not repair a boundary scene by drawing one opaque full-scene foreground rectangle. If an interior shell needs a dark fill, draw it on a background/world entity, or draw cutout-free local parts around the opening. The foreground entity should be a frame/occluder, not a blanket.
 - If the repair involves custom extension drawing, anchor every custom drawer to the provided rect. Do not use fixed viewport/world coordinates for scenery; derive local windows, frames, bodies, particles, and masks from rect.
 - Use foreground only for local masks/edges/occluders. Put room shells, floors, seats, large walls, and player-readable midground forms in world or background so the player is not accidentally hidden.
+- Remember the runtime draw order is background, far, world, actor, effect, foreground, ui. If lower content, the player, or a boundary view disappears, fix the offending later layer or opaque drawer; do not hide the problem behind an extra foreground cover.
 - Use far/parallax < 1 for distant scenery when the dream needs depth. Do not force parallax into dreams that do not need it.
 - If the dream relies on scale, add scale references in the same space through drawing and entity placement.
 - Use custom visual types freely, but extensionSource must draw them. Avoid custom visual names that are just invisible triggers or debug markers.
