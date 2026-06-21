@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>我的梦境 - 南柯一梦</title>
     <link rel="stylesheet" href="./dream-lightfield.css" />
+    <link rel="stylesheet" href="./user-guide.css" />
   </head>
   <body class="lightfield-page">
     <main class="app" id="app">
@@ -12,7 +13,7 @@
       <div class="grain" aria-hidden="true"></div>
 
       <section class="hud" aria-label="梦境状态">
-        <div class="lightfield-account">
+        <div class="lightfield-account" data-guide="dream-home">
           <div>
             <div class="lightfield-brand" data-prism-title>南柯一梦</div>
             <div class="lightfield-user" id="user-username"></div>
@@ -20,25 +21,25 @@
           <button id="sign-out" class="lightfield-signout" type="button">退出</button>
         </div>
 
-        <aside class="dream-label" id="dream-label" aria-live="polite">
+        <aside class="dream-label" id="dream-label" aria-live="polite" data-guide="dream-label">
           <div class="dream-label-title" id="dream-label-title" data-prism-title>梦境</div>
           <div class="dream-label-meta" id="dream-label-meta">点按进入</div>
           <p class="dream-label-desc" id="dream-label-desc">彩色亮点是已经记录的梦境。</p>
         </aside>
       </section>
 
-      <button class="dream-drawer-toggle" id="dream-drawer-toggle" type="button" aria-label="入梦目录" aria-expanded="false"></button>
+      <button class="dream-drawer-toggle" id="dream-drawer-toggle" type="button" aria-label="入梦目录" aria-expanded="false" data-guide="dream-drawer"></button>
       <aside class="dream-drawer" id="dream-drawer" aria-label="入梦目录">
         <div class="dream-wheel" id="dream-wheel" tabindex="0"></div>
       </aside>
 
       <div class="bottom-control">
-        <button class="record-button" id="record" type="button" aria-label="记录梦境">
+        <button class="record-button" id="record" type="button" aria-label="记录梦境" data-guide="record-dream">
           <span>按住记录梦境</span>
         </button>
       </div>
 
-      <section class="record-modal hidden" id="record-modal" aria-label="记录梦境窗口" aria-modal="true" role="dialog">
+      <section class="record-modal hidden" id="record-modal" aria-label="记录梦境窗口" aria-modal="true" role="dialog" data-guide="record-modal">
         <div class="record-panel">
           <div class="record-panel-header">
             <div>
@@ -66,6 +67,7 @@
                 rows="8"
                 maxlength="2400"
                 placeholder="写下梦里的场景、人物、变化和物件。"
+                data-guide="dream-input"
               ></textarea>
             </div>
 
@@ -120,5 +122,6 @@
     </main>
 
     <script type="module" src="./src/dreams.js"></script>
+    <script type="module" src="./src/user-guide.js"></script>
   </body>
 </html>

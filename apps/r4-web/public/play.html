@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>梦境回放 - 南柯一梦</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./user-guide.css" />
   </head>
   <body class="play-page">
     <header class="topbar">
@@ -16,7 +17,7 @@
     </header>
 
     <main class="page">
-      <section class="page-header dream-hero">
+      <section class="page-header dream-hero" data-guide="play-header">
         <div>
           <p class="eyebrow">梦境回放</p>
           <h1 id="dream-title" data-prism-title>梦境正在醒来</h1>
@@ -28,7 +29,7 @@
         </div>
       </section>
 
-      <aside id="dream-switcher" class="dream-switcher" aria-label="切换梦境">
+      <aside id="dream-switcher" class="dream-switcher" aria-label="切换梦境" data-guide="play-switcher">
         <button id="dream-switcher-toggle" class="dream-switcher-toggle" type="button" aria-expanded="false" aria-controls="dream-switcher-panel">
           梦序
         </button>
@@ -44,9 +45,9 @@
         </div>
       </aside>
 
-      <section class="player-panel">
+      <section class="player-panel" data-guide="play-panel">
         <div class="player-stage">
-          <canvas id="game" width="960" height="540" tabindex="0" aria-label="梦境游戏画面"></canvas>
+          <canvas id="game" width="960" height="540" tabindex="0" aria-label="梦境游戏画面" data-guide="play-canvas"></canvas>
           <div id="player-empty" class="player-empty">正在读取梦境…</div>
           <div id="orientation-hint" class="orientation-hint hidden" aria-live="polite">
             <div class="orientation-card">
@@ -70,7 +71,7 @@
             </div>
           </div>
         </div>
-        <div id="generation-progress" class="generation-progress generation-dock" aria-live="polite">
+        <div id="generation-progress" class="generation-progress generation-dock" aria-live="polite" data-guide="play-progress">
           <div class="generation-dock-row">
             <div class="generation-dock-copy">
               <p class="field-label">梦境状态</p>
@@ -116,7 +117,7 @@
       </section>
 
       <section class="dream-reading-section dream-showcase" aria-labelledby="dream-reading-title">
-        <article id="dream-poster" class="dream-reading-panel dream-poster">
+        <article id="dream-poster" class="dream-reading-panel dream-poster" data-guide="play-reading">
           <div id="dream-poster-backdrop" class="dream-poster-backdrop" aria-hidden="true"></div>
           <div class="dream-poster-grain" aria-hidden="true"></div>
           <div class="reading-spotlight">
@@ -137,13 +138,13 @@
             </section>
           </div>
           <div class="dream-poster-actions">
-            <button id="save-dream-poster" class="poster-save-button" type="button">保存海报</button>
+            <button id="save-dream-poster" class="poster-save-button" type="button" data-guide="play-poster">保存海报</button>
             <p id="dream-poster-status" class="poster-save-status" role="status"></p>
           </div>
         </article>
 
         <aside class="dream-reading-side" aria-label="梦境记录">
-          <details class="dream-negative-panel dream-negative-details">
+          <details class="dream-negative-panel dream-negative-details" data-guide="play-negative">
             <summary>
               <span class="negative-title">梦的底片</span>
               <span class="source-summary-hint">展开查看原文与整理文本</span>
@@ -166,5 +167,6 @@
     </main>
 
     <script type="module" src="./src/play.js"></script>
+    <script type="module" src="./src/user-guide.js"></script>
   </body>
 </html>
