@@ -287,6 +287,11 @@ export class CanvasBackend {
       ctx.shadowColor = "rgba(0, 0, 0, 0.82)";
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 2;
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "15px monospace";
+      ctx.fillText(world.message, 24, 34);
+      ctx.restore();
+      return;
     }
     ctx.fillStyle = "#f8fafc";
     ctx.font = "18px monospace";
@@ -294,10 +299,6 @@ export class CanvasBackend {
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "14px monospace";
     ctx.fillText(world.message, 24, 58);
-    if (textOnly) {
-      ctx.restore();
-      return;
-    }
     ctx.fillStyle = "#94a3b8";
     ctx.font = "12px monospace";
     const formState = world.playerFormState;
