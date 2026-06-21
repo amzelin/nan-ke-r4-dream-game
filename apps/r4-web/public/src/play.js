@@ -20,6 +20,7 @@ const cacheBust = params.get("t") || String(Date.now());
 const DREAM_REFRESH_INTERVAL_MS = 10000;
 const TOUCH_DEVICE_QUERY = "(pointer: coarse)";
 const LANDSCAPE_QUERY = "(orientation: landscape)";
+const DREAM_SWITCHER_DOCK_QUERY = "(min-width: 1680px) and (pointer: fine)";
 const R4_CONTROL_BINDINGS = {
   moveLeft: { key: "a", code: "KeyA" },
   moveDown: { key: "s", code: "KeyS" },
@@ -78,6 +79,7 @@ const activeTouchActions = new Set();
 const touchActionButtons = new Map();
 const touchDeviceMedia = window.matchMedia(TOUCH_DEVICE_QUERY);
 const landscapeMedia = window.matchMedia(LANDSCAPE_QUERY);
+const dreamSwitcherDockMedia = window.matchMedia(DREAM_SWITCHER_DOCK_QUERY);
 let dreamSwitcherLoaded = false;
 
 document.querySelector("#sign-out").addEventListener("click", signOut);
@@ -161,6 +163,10 @@ function initializeDreamSwitcher() {
   }
 
   dreamSwitcherToggle.addEventListener("click", () => {
+    if (isDreamSwitcherDocked()) {
+      syncDreamSwitcherDock();
+      return;
+    }
     const isOpen = dreamSwitcherEl.classList.toggle("is-open");
     dreamSwitcherToggle.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) {
@@ -186,10 +192,13 @@ function initializeDreamSwitcher() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !isDreamSwitcherDocked()) {
       closeDreamSwitcher();
     }
   });
+
+  addMediaChangeListener(dreamSwitcherDockMedia, syncDreamSwitcherDock);
+  syncDreamSwitcherDock();
 }
 
 async function loadDreamSwitcher(currentDream) {
@@ -343,8 +352,31 @@ function closeDreamSwitcher() {
   if (!dreamSwitcherEl || !dreamSwitcherToggle) {
     return;
   }
+  if (isDreamSwitcherDocked()) {
+    syncDreamSwitcherDock();
+    return;
+  }
   dreamSwitcherEl.classList.remove("is-open");
   dreamSwitcherToggle.setAttribute("aria-expanded", "false");
+}
+
+function isDreamSwitcherDocked() {
+  return Boolean(dreamSwitcherDockMedia?.matches);
+}
+
+function syncDreamSwitcherDock() {
+  if (!dreamSwitcherEl || !dreamSwitcherToggle) {
+    return;
+  }
+  dreamSwitcherEl.classList.toggle("is-docked", isDreamSwitcherDocked());
+  if (isDreamSwitcherDocked()) {
+    dreamSwitcherEl.classList.add("is-open");
+    dreamSwitcherToggle.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => {
+      centerActiveDreamSwitcherItem();
+      updateDreamSwitcherWheel();
+    });
+  }
 }
 
 function navigateToDream(nextDreamId) {
@@ -411,6 +443,7 @@ async function startR4Dream(dream, jobs = []) {
   initializeDreamInsights(world, dream.insights_json || null);
   const input = createInput(window);
   const backend = new CanvasBackend(canvas, {
+    chromeMode: "text",
     extension,
     playerSkinDefinition,
     playerSkinId: playerSkinDefinition.id,

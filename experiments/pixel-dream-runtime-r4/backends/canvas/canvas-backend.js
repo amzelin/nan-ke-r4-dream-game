@@ -12,6 +12,8 @@ export class CanvasBackend {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.extension = options.extension || null;
+    this.showChrome = options.showChrome !== false;
+    this.chromeMode = options.chromeMode || (this.showChrome ? "full" : "none");
     this.playerSkinId = options.playerSkinId || options.playerSkinDefinition?.id || "default-dreamer";
     this.playerSkinDefinition = options.playerSkinDefinition || null;
     this.playerFormId = options.playerFormId || options.playerFormDefinition?.id || "human-default";
@@ -35,7 +37,9 @@ export class CanvasBackend {
     }
 
     this.drawDreamInsights(world);
-    this.drawHud(world);
+    if (this.chromeMode !== "none") {
+      this.drawHud(world);
+    }
     if (world.debug) {
       this.drawDebug(world);
     }
@@ -273,15 +277,27 @@ export class CanvasBackend {
   drawHud(world) {
     const ctx = this.ctx;
     ctx.save();
-    ctx.fillStyle = "rgba(2, 6, 23, 0.78)";
-    ctx.fillRect(0, 0, 960, 82);
-    ctx.fillRect(0, 494, 960, 46);
+    const textOnly = this.chromeMode === "text";
+    if (!textOnly) {
+      ctx.fillStyle = "rgba(2, 6, 23, 0.78)";
+      ctx.fillRect(0, 0, 960, 82);
+      ctx.fillRect(0, 494, 960, 46);
+    }
+    if (textOnly) {
+      ctx.shadowColor = "rgba(0, 0, 0, 0.82)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 2;
+    }
     ctx.fillStyle = "#f8fafc";
     ctx.font = "18px monospace";
     ctx.fillText(world.spec.title, 24, 30);
     ctx.fillStyle = "#cbd5e1";
     ctx.font = "14px monospace";
     ctx.fillText(world.message, 24, 58);
+    if (textOnly) {
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle = "#94a3b8";
     ctx.font = "12px monospace";
     const formState = world.playerFormState;

@@ -1091,18 +1091,23 @@ h2 {
   text-align: center;
 }
 
-@media (min-width: 1800px) {
-  .dream-switcher {
-    right: max(24px, calc((100vw - 1180px) / 2 - 320px));
+@media (min-width: 1680px) {
+  .dream-switcher.is-docked {
+    right: max(18px, calc((100vw - 1180px) / 2 - 260px));
     top: max(118px, calc(env(safe-area-inset-top) + 104px));
+    width: 238px;
   }
 
-  .dream-switcher-toggle {
+  .dream-switcher.is-docked .dream-switcher-toggle {
     display: none;
   }
 
-  .dream-switcher-panel {
+  .dream-switcher.is-docked .dream-switcher-panel {
     display: block;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-list {
+    max-height: min(58vh, 520px);
   }
 }
 
@@ -2066,6 +2071,42 @@ h2 {
 
 .generation-progress.is-expanded .generation-llm-status {
   white-space: normal;
+}
+
+.play-page .generation-progress {
+  gap: 5px;
+  padding: 7px 10px 8px;
+  background:
+    linear-gradient(180deg, rgba(244, 244, 239, 0.028), rgba(244, 244, 239, 0.006)),
+    rgba(3, 3, 4, 0.58);
+}
+
+.play-page .generation-dock-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.play-page .generation-dock .field-label,
+.play-page .generation-ring,
+.play-page .generation-progress-toggle,
+.play-page .generation-progress-details,
+.play-page .generation-llm-status {
+  display: none;
+}
+
+.play-page .generation-phase {
+  color: rgba(244, 244, 239, 0.72);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.play-page .generation-progress-track {
+  height: 2px;
+  background: rgba(244, 244, 239, 0.08);
+}
+
+.play-page .generation-progress-fill {
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
 }
 
 .player-placeholder {
