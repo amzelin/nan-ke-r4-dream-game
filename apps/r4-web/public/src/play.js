@@ -30,6 +30,7 @@ const R4_CONTROL_BINDINGS = {
 };
 
 const canvas = document.querySelector("#game");
+const pageEl = document.querySelector(".page");
 const playerStageEl = document.querySelector(".player-stage");
 const playerEmptyEl = document.querySelector("#player-empty");
 const runtimeStatusEl = document.querySelector("#runtime-status");
@@ -198,6 +199,9 @@ function initializeDreamSwitcher() {
   });
 
   addMediaChangeListener(dreamSwitcherDockMedia, syncDreamSwitcherDock);
+  window.addEventListener("resize", () => {
+    window.requestAnimationFrame(syncDreamSwitcherDock);
+  }, { passive: true });
   syncDreamSwitcherDock();
 }
 
@@ -315,6 +319,7 @@ function renderDreamSwitcherItems(items) {
   }
 
   requestAnimationFrame(() => {
+    syncDreamSwitcherDock();
     centerActiveDreamSwitcherItem();
     updateDreamSwitcherWheel();
   });
@@ -372,11 +377,28 @@ function syncDreamSwitcherDock() {
   if (isDreamSwitcherDocked()) {
     dreamSwitcherEl.classList.add("is-open");
     dreamSwitcherToggle.setAttribute("aria-expanded", "true");
+    updateDreamSwitcherDockPosition();
     requestAnimationFrame(() => {
+      updateDreamSwitcherDockPosition();
       centerActiveDreamSwitcherItem();
       updateDreamSwitcherWheel();
     });
+  } else {
+    dreamSwitcherEl.style.removeProperty("--dream-switcher-left");
+    dreamSwitcherEl.style.removeProperty("--dream-switcher-top");
+    dreamSwitcherEl.style.removeProperty("--dream-switcher-height");
   }
+}
+
+function updateDreamSwitcherDockPosition() {
+  if (!dreamSwitcherEl || !pageEl || !playerStageEl || !isDreamSwitcherDocked()) {
+    return;
+  }
+  const pageRect = pageEl.getBoundingClientRect();
+  const stageRect = playerStageEl.getBoundingClientRect();
+  dreamSwitcherEl.style.setProperty("--dream-switcher-left", `${Math.round(stageRect.right - pageRect.left + 18)}px`);
+  dreamSwitcherEl.style.setProperty("--dream-switcher-top", `${Math.round(stageRect.top - pageRect.top)}px`);
+  dreamSwitcherEl.style.setProperty("--dream-switcher-height", `${Math.round(stageRect.height)}px`);
 }
 
 function navigateToDream(nextDreamId) {

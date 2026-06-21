@@ -840,6 +840,7 @@ h2 {
 
 .play-page .page {
   width: min(1180px, calc(100% - 32px));
+  position: relative;
 }
 
 .dream-hero {
@@ -1093,9 +1094,12 @@ h2 {
 
 @media (min-width: 1680px) {
   .dream-switcher.is-docked {
-    right: max(18px, calc((100vw - 1180px) / 2 - 260px));
-    top: max(118px, calc(env(safe-area-inset-top) + 104px));
-    width: 238px;
+    position: absolute;
+    top: var(--dream-switcher-top, 210px);
+    right: auto;
+    left: var(--dream-switcher-left, calc(100% + 18px));
+    width: 220px;
+    z-index: 2;
   }
 
   .dream-switcher.is-docked .dream-switcher-toggle {
@@ -1104,10 +1108,67 @@ h2 {
 
   .dream-switcher.is-docked .dream-switcher-panel {
     display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-heading {
+    margin-bottom: 12px;
+    padding: 0 0 0 2px;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-copy {
+    display: none;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-count {
+    border-color: transparent;
+    background: transparent;
+    color: rgba(244, 244, 239, 0.36);
+    min-width: auto;
+    padding: 0;
   }
 
   .dream-switcher.is-docked .dream-switcher-list {
-    max-height: min(58vh, 520px);
+    max-height: var(--dream-switcher-height, min(58vh, 520px));
+    padding: 20px 0;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-item {
+    min-height: 48px;
+    padding: 8px 0 8px 2px;
+    border: 0;
+    border-left: 1px solid rgba(244, 244, 239, 0.075);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    grid-template-columns: 12px minmax(0, 1fr);
+  }
+
+  .dream-switcher.is-docked .dream-switcher-item:hover,
+  .dream-switcher.is-docked .dream-switcher-item:focus-visible {
+    border-color: rgba(244, 244, 239, 0.16);
+    background: transparent;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-item.is-active {
+    border-color: rgba(244, 244, 239, 0.34);
+    background: transparent;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-title {
+    font-size: 11px;
+    font-weight: 760;
+  }
+
+  .dream-switcher.is-docked .dream-switcher-meta {
+    color: rgba(244, 244, 239, 0.34);
   }
 }
 
