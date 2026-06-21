@@ -1,6 +1,8 @@
 import { apiGet, apiPost } from "./api.js";
 import { initializeDreamLightfield } from "./dream-lightfield.js";
+import { initializePrismTitles } from "./prism-title.js";
 import { requireSession, signOut } from "./supabase.js";
+import { initializeVoiceInput } from "./voice-input.js";
 
 const POLL_INTERVAL_MS = 12000;
 
@@ -38,7 +40,9 @@ let submitProgressTimer = 0;
 let submitProgressStartedAt = 0;
 let activeDraft = null;
 let lastDreamItems = [];
+let voiceInput = null;
 
+initializePrismTitles();
 const session = await requireSession();
 
 const lightfield = initializeDreamLightfield({
@@ -70,6 +74,7 @@ if (session) {
 
   initializeCanvas();
   initializeInputControls();
+  voiceInput = initializeVoiceInput({ root: form });
   await loadDreams();
   window.setInterval(loadDreams, POLL_INTERVAL_MS);
 }
@@ -123,6 +128,7 @@ function openRecordModal(draft) {
 }
 
 function closeRecordModal({ removeDraft = false } = {}) {
+  voiceInput?.stop();
   if (removeDraft && activeDraft?.draft) {
     lightfield.removeDraft(activeDraft.id);
   }
@@ -137,6 +143,7 @@ function closeRecordModal({ removeDraft = false } = {}) {
 
 async function submitDream(event) {
   event.preventDefault();
+  voiceInput?.stop();
 
   const payload = buildPayload();
   if (payload.error) {
@@ -201,6 +208,9 @@ function attachLightfieldPlacement(dream, lightfieldPlacement) {
 
 function setInputType(nextType) {
   inputType = nextType === "drawing" ? "drawing" : "text";
+  if (inputType !== "text") {
+    voiceInput?.stop();
+  }
   textPanel.classList.toggle("hidden", inputType !== "text");
   drawingPanel.classList.toggle("hidden", inputType !== "drawing");
 

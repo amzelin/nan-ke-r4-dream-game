@@ -1,4 +1,8 @@
+import { initializePrismTitles } from "./prism-title.js";
+
 const output = document.querySelector("#health-output");
+
+initializePrismTitles();
 
 try {
   const response = await fetch("/api/health", { cache: "no-store" });

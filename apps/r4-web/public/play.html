@@ -19,7 +19,7 @@
       <section class="page-header dream-hero">
         <div>
           <p class="eyebrow">梦境回放</p>
-          <h1 id="dream-title">梦境正在醒来</h1>
+          <h1 id="dream-title" data-prism-title>梦境正在醒来</h1>
           <p class="dream-hero-copy">它仍带着刚醒时的暗光，等你重新走进去。</p>
         </div>
         <div class="dream-hero-actions">
@@ -27,6 +27,22 @@
           <button id="delete-dream" class="danger-button" type="button">删除梦境</button>
         </div>
       </section>
+
+      <aside id="dream-switcher" class="dream-switcher" aria-label="切换梦境">
+        <button id="dream-switcher-toggle" class="dream-switcher-toggle" type="button" aria-expanded="false" aria-controls="dream-switcher-panel">
+          梦序
+        </button>
+        <div id="dream-switcher-panel" class="dream-switcher-panel">
+          <div class="dream-switcher-heading">
+            <div>
+              <p class="field-label">梦序</p>
+              <p class="dream-switcher-copy">滚动切换最近的梦。</p>
+            </div>
+            <span id="dream-switcher-count" class="dream-switcher-count">0</span>
+          </div>
+          <div id="dream-switcher-list" class="dream-switcher-list" tabindex="0" role="listbox" aria-label="最近梦境"></div>
+        </div>
+      </aside>
 
       <section class="player-panel">
         <div class="player-stage">
@@ -54,11 +70,12 @@
             </div>
           </div>
         </div>
-        <div id="generation-progress" class="generation-progress" aria-live="polite">
-          <div class="generation-progress-header">
-            <div>
-              <p class="field-label">梦境进度</p>
+        <div id="generation-progress" class="generation-progress generation-dock" aria-live="polite">
+          <div class="generation-dock-row">
+            <div class="generation-dock-copy">
+              <p class="field-label">梦境状态</p>
               <p id="generation-phase" class="generation-phase">等待状态。</p>
+              <p id="generation-llm-status" class="generation-llm-status"></p>
             </div>
             <div class="generation-ring" aria-hidden="true">
               <svg class="generation-ring-svg" viewBox="0 0 120 120">
@@ -71,18 +88,20 @@
               <span id="generation-ring-percent" class="generation-ring-percent">0%</span>
             </div>
             <span id="generation-percent" class="generation-percent">0%</span>
+            <button id="generation-progress-toggle" class="generation-progress-toggle" type="button" aria-expanded="false" aria-controls="generation-progress-details">细节</button>
           </div>
           <div class="generation-progress-track" aria-hidden="true">
             <div id="generation-progress-fill" class="generation-progress-fill"></div>
           </div>
-          <div class="generation-steps" aria-label="生成阶段">
-            <span data-generation-step="brief">梦境整理</span>
-            <span data-generation-step="queue">等待生成</span>
-            <span data-generation-step="game">场景生成</span>
-            <span data-generation-step="write">点亮画面</span>
-            <span data-generation-step="insights">银色飘字</span>
+          <div id="generation-progress-details" class="generation-progress-details" hidden>
+            <div class="generation-steps" aria-label="生成阶段">
+              <span data-generation-step="brief">梦境整理</span>
+              <span data-generation-step="queue">等待生成</span>
+              <span data-generation-step="game">场景生成</span>
+              <span data-generation-step="write">点亮画面</span>
+              <span data-generation-step="insights">银色飘字</span>
+            </div>
           </div>
-          <p id="generation-llm-status" class="generation-llm-status"></p>
         </div>
         <div class="player-meta">
           <div class="player-help">
@@ -96,40 +115,52 @@
         </div>
       </section>
 
-      <section class="detail-grid dream-detail-grid">
-        <article class="panel dream-reading-panel">
-          <p class="eyebrow">梦的解读</p>
-          <h2>梦里反复出现的线索</h2>
-          <div class="stack">
-            <div>
-              <p class="field-label">摘要</p>
-              <p id="reading-summary" class="detail-text"></p>
-            </div>
-            <div>
-              <p class="field-label">解读</p>
-              <p id="reading-interpretation" class="detail-text"></p>
-            </div>
-            <div>
-              <p class="field-label">标签</p>
-              <div id="tag-list" class="tag-list"></div>
-            </div>
+      <section class="dream-reading-section dream-showcase" aria-labelledby="dream-reading-title">
+        <article id="dream-poster" class="dream-reading-panel dream-poster">
+          <div id="dream-poster-backdrop" class="dream-poster-backdrop" aria-hidden="true"></div>
+          <div class="dream-poster-grain" aria-hidden="true"></div>
+          <div class="reading-spotlight">
+            <p class="eyebrow">梦的解读</p>
+            <h2 id="dream-reading-title" data-prism-title>梦醒后留下的回声</h2>
+            <p id="reading-summary" class="reading-lead"></p>
+          </div>
+          <div class="reading-cinema-grid" aria-label="梦境解读片段">
+            <section class="reading-frame reading-frame-symbols">
+              <span class="reading-frame-index">01</span>
+              <p class="reading-frame-title">画面意象</p>
+              <div id="tag-list" class="tag-list dream-symbol-list"></div>
+            </section>
+            <section class="reading-frame reading-frame-emotion">
+              <span class="reading-frame-index">02</span>
+              <p class="reading-frame-title">情绪暗流</p>
+              <p id="reading-interpretation" class="reading-text"></p>
+            </section>
+          </div>
+          <div class="dream-poster-actions">
+            <button id="save-dream-poster" class="poster-save-button" type="button">保存海报</button>
+            <p id="dream-poster-status" class="poster-save-status" role="status"></p>
           </div>
         </article>
 
-        <article class="panel dream-source-panel">
-          <p class="eyebrow">梦的记录</p>
-          <h2>生成前的梦境文本</h2>
-          <div class="stack">
-            <div>
-              <p class="field-label">你写下的梦</p>
-              <p id="raw-dream" class="detail-text"></p>
+        <aside class="dream-reading-side" aria-label="梦境记录">
+          <details class="dream-negative-panel dream-negative-details">
+            <summary>
+              <span class="negative-title">梦的底片</span>
+              <span class="source-summary-hint">展开查看原文与整理文本</span>
+              <span class="negative-copy">这里保留生成前的文字痕迹。游玩与解读优先呈现，原稿只在需要追溯时展开。</span>
+            </summary>
+            <div class="dream-source-stack">
+              <div>
+                <p class="field-label">你写下的梦</p>
+                <p id="raw-dream" class="detail-text"></p>
+              </div>
+              <div>
+                <p class="field-label">整理后的梦境</p>
+                <p id="normalized-dream" class="detail-text"></p>
+              </div>
             </div>
-            <div>
-              <p class="field-label">整理后的梦境</p>
-              <p id="normalized-dream" class="detail-text"></p>
-            </div>
-          </div>
-        </article>
+          </details>
+        </aside>
       </section>
 
     </main>

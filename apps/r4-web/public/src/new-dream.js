@@ -1,5 +1,7 @@
 import { apiPost } from "./api.js";
+import { initializePrismTitles } from "./prism-title.js";
 import { requireSession, signOut } from "./supabase.js";
+import { initializeVoiceInput } from "./voice-input.js";
 
 const form = document.querySelector("#dream-form");
 const textInput = document.querySelector("#dream-text");
@@ -29,9 +31,11 @@ let hasDrawing = false;
 let lastPoint = null;
 let submitProgressTimer = 0;
 let submitProgressStartedAt = 0;
+const voiceInput = initializeVoiceInput({ root: form });
 
 await requireSession();
 
+initializePrismTitles();
 signOutButton.addEventListener("click", signOut);
 initializeCanvas();
 
@@ -56,6 +60,7 @@ canvas.addEventListener("pointerleave", stopDrawing);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  voiceInput.stop();
 
   const payload = buildPayload();
   if (payload.error) {
@@ -91,6 +96,9 @@ form.addEventListener("submit", async (event) => {
 
 function setInputType(nextType) {
   inputType = nextType === "drawing" ? "drawing" : "text";
+  if (inputType !== "text") {
+    voiceInput.stop();
+  }
   textPanel.classList.toggle("hidden", inputType !== "text");
   drawingPanel.classList.toggle("hidden", inputType !== "drawing");
 

@@ -1,4 +1,5 @@
 import { apiDelete, apiGet } from "./api.js";
+import { getPrismTitleText, initializePrismTitles, setPrismTitle } from "./prism-title.js";
 import { requireSession, signOut } from "./supabase.js";
 import { CanvasBackend } from "../vendor/r4-runtime/backends/canvas/canvas-backend.js";
 import { updateVisualReactions } from "../vendor/r4-runtime/capabilities/visual-reactions.js";
@@ -39,12 +40,18 @@ const normalizedDreamEl = document.querySelector("#normalized-dream");
 const readingSummaryEl = document.querySelector("#reading-summary");
 const readingInterpretationEl = document.querySelector("#reading-interpretation");
 const tagListEl = document.querySelector("#tag-list");
+const dreamPosterEl = document.querySelector("#dream-poster");
+const dreamPosterBackdropEl = document.querySelector("#dream-poster-backdrop");
+const saveDreamPosterButton = document.querySelector("#save-dream-poster");
+const dreamPosterStatusEl = document.querySelector("#dream-poster-status");
 const generationProgressEl = document.querySelector("#generation-progress");
 const generationPhaseEl = document.querySelector("#generation-phase");
 const generationPercentEl = document.querySelector("#generation-percent");
 const generationRingPercentEl = document.querySelector("#generation-ring-percent");
 const generationProgressFillEl = document.querySelector("#generation-progress-fill");
 const generationLlmStatusEl = document.querySelector("#generation-llm-status");
+const generationProgressToggle = document.querySelector("#generation-progress-toggle");
+const generationProgressDetails = document.querySelector("#generation-progress-details");
 const generationStepEls = new Map(
   [...document.querySelectorAll("[data-generation-step]")]
     .map((element) => [element.dataset.generationStep, element]),
@@ -53,6 +60,11 @@ const generationRingSegmentEls = new Map(
   [...document.querySelectorAll("[data-generation-ring-segment]")]
     .map((element) => [element.dataset.generationRingSegment, element]),
 );
+const dreamSwitcherEl = document.querySelector("#dream-switcher");
+const dreamSwitcherToggle = document.querySelector("#dream-switcher-toggle");
+const dreamSwitcherPanel = document.querySelector("#dream-switcher-panel");
+const dreamSwitcherList = document.querySelector("#dream-switcher-list");
+const dreamSwitcherCount = document.querySelector("#dream-switcher-count");
 const orientationHintEl = document.querySelector("#orientation-hint");
 const fullscreenPlayButton = document.querySelector("#fullscreen-play");
 const touchControlsEl = document.querySelector("#touch-controls");
@@ -61,17 +73,23 @@ let activeLoop = null;
 let activeInput = null;
 let dreamRefreshTimer = 0;
 let touchControlsReady = false;
+let generationProgressExpanded = false;
 const activeTouchActions = new Set();
 const touchActionButtons = new Map();
 const touchDeviceMedia = window.matchMedia(TOUCH_DEVICE_QUERY);
 const landscapeMedia = window.matchMedia(LANDSCAPE_QUERY);
+let dreamSwitcherLoaded = false;
 
 document.querySelector("#sign-out").addEventListener("click", signOut);
 deleteDreamButton?.addEventListener("click", deleteCurrentDream);
+saveDreamPosterButton?.addEventListener("click", saveDreamPoster);
 canvas.addEventListener("pointerdown", () => canvas.focus({ preventScroll: true }));
+initializeDreamSwitcher();
+initializeGenerationProgressDock();
 initializePlaySelectionGuards();
 initializeTouchControls();
 initializeOrientationGuide();
+initializePrismTitles();
 
 const session = await requireSession();
 if (session) {
@@ -98,7 +116,7 @@ async function renderDream(dream, jobs = []) {
   const reading = brief.reading || {};
   const tags = brief.tags || {};
 
-  titleEl.textContent = dream.title || "未命名梦境";
+  setPrismTitle(titleEl, dream.title || "未命名梦境");
   renderDreamStatusPills(dream.status, dream.input_type);
   rawDreamEl.textContent = dream.raw_dream || "暂无原始文本。";
   normalizedDreamEl.textContent = dream.normalized_dream || brief.normalizedDream || "暂无整理文本。";
@@ -107,6 +125,7 @@ async function renderDream(dream, jobs = []) {
   renderTags(tags);
 
   renderGenerationProgress(dream, jobs);
+  void loadDreamSwitcher(dream);
   deleteDreamButton.disabled = dream.status === "deleted";
 
   if (dream.status === "failed" || dream.status === "deleted") {
@@ -134,6 +153,219 @@ async function renderDream(dream, jobs = []) {
     renderPlayerNotice(message);
     runtimeStatusEl.textContent = message;
   }
+}
+
+function initializeDreamSwitcher() {
+  if (!dreamSwitcherEl || !dreamSwitcherToggle || !dreamSwitcherList) {
+    return;
+  }
+
+  dreamSwitcherToggle.addEventListener("click", () => {
+    const isOpen = dreamSwitcherEl.classList.toggle("is-open");
+    dreamSwitcherToggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      requestAnimationFrame(() => {
+        centerActiveDreamSwitcherItem();
+        dreamSwitcherList.focus({ preventScroll: true });
+      });
+    }
+  });
+
+  dreamSwitcherList.addEventListener("scroll", () => {
+    updateDreamSwitcherWheel();
+  }, { passive: true });
+
+  dreamSwitcherList.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
+      return;
+    }
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    const row = dreamSwitcherList.querySelector(".dream-switcher-item");
+    dreamSwitcherList.scrollBy({ top: direction * ((row?.offsetHeight || 54) + 8), behavior: "smooth" });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeDreamSwitcher();
+    }
+  });
+}
+
+async function loadDreamSwitcher(currentDream) {
+  if (!dreamSwitcherEl || !dreamSwitcherList || dreamSwitcherLoaded) {
+    return;
+  }
+
+  dreamSwitcherLoaded = true;
+  renderDreamSwitcherLoading();
+
+  try {
+    const response = await apiGet("/api/dreams");
+    const items = Array.isArray(response.items) ? response.items : [];
+    renderDreamSwitcherItems(mergeCurrentDreamIntoSwitcher(items, currentDream));
+  } catch (error) {
+    console.warn("Failed to load dream switcher", error);
+    renderDreamSwitcherMessage("暂时无法读取梦序。");
+  }
+}
+
+function mergeCurrentDreamIntoSwitcher(items, currentDream) {
+  const normalized = items
+    .filter((item) => item && item.id)
+    .map((item) => ({ ...item }));
+
+  if (currentDream?.id && !normalized.some((item) => item.id === currentDream.id)) {
+    normalized.unshift({
+      id: currentDream.id,
+      title: currentDream.title,
+      input_type: currentDream.input_type,
+      status: currentDream.status,
+      created_at: currentDream.created_at,
+      updated_at: currentDream.updated_at,
+    });
+  }
+
+  return normalized.slice(0, 50);
+}
+
+function renderDreamSwitcherLoading() {
+  if (!dreamSwitcherList) return;
+  renderDreamSwitcherMessage("正在读取梦序…");
+}
+
+function renderDreamSwitcherMessage(message) {
+  if (!dreamSwitcherList) return;
+  dreamSwitcherList.replaceChildren();
+  const empty = document.createElement("p");
+  empty.className = "dream-switcher-empty";
+  empty.textContent = message;
+  dreamSwitcherList.append(empty);
+  if (dreamSwitcherCount) {
+    dreamSwitcherCount.textContent = "0";
+  }
+}
+
+function renderDreamSwitcherItems(items) {
+  if (!dreamSwitcherList) {
+    return;
+  }
+
+  dreamSwitcherList.replaceChildren();
+  if (dreamSwitcherCount) {
+    dreamSwitcherCount.textContent = String(items.length);
+  }
+
+  if (!items.length) {
+    renderDreamSwitcherMessage("还没有可以切换的梦。");
+    return;
+  }
+
+  for (const item of items) {
+    const button = document.createElement("button");
+    const isActive = item.id === dreamId;
+    button.className = "dream-switcher-item";
+    button.type = "button";
+    button.dataset.dreamId = item.id;
+    button.dataset.status = item.status || "";
+    button.setAttribute("role", "option");
+    button.setAttribute("aria-selected", String(isActive));
+    if (isActive) {
+      button.classList.add("is-active");
+    }
+
+    const point = document.createElement("span");
+    point.className = "dream-switcher-point";
+    point.setAttribute("aria-hidden", "true");
+
+    const text = document.createElement("span");
+    text.className = "dream-switcher-text";
+
+    const title = document.createElement("span");
+    title.className = "dream-switcher-title";
+    title.textContent = item.title || "未命名梦境";
+
+    const meta = document.createElement("span");
+    meta.className = "dream-switcher-meta";
+    meta.textContent = [
+      formatDreamStatus(item.status),
+      formatInputType(item.input_type),
+      formatSwitcherDate(item.created_at || item.updated_at),
+    ].filter(Boolean).join(" / ");
+
+    text.append(title, meta);
+    button.append(point, text);
+    button.addEventListener("click", () => {
+      if (item.id === dreamId) {
+        closeDreamSwitcher();
+        return;
+      }
+      navigateToDream(item.id);
+    });
+    dreamSwitcherList.append(button);
+  }
+
+  requestAnimationFrame(() => {
+    centerActiveDreamSwitcherItem();
+    updateDreamSwitcherWheel();
+  });
+}
+
+function centerActiveDreamSwitcherItem() {
+  if (!dreamSwitcherList) {
+    return;
+  }
+  const active = dreamSwitcherList.querySelector(".dream-switcher-item.is-active");
+  if (!active) {
+    return;
+  }
+  const top = active.offsetTop - (dreamSwitcherList.clientHeight - active.offsetHeight) / 2;
+  dreamSwitcherList.scrollTop = Math.max(0, top);
+}
+
+function updateDreamSwitcherWheel() {
+  if (!dreamSwitcherList) {
+    return;
+  }
+  const listRect = dreamSwitcherList.getBoundingClientRect();
+  const centerY = listRect.top + listRect.height / 2;
+  const maxDistance = Math.max(1, listRect.height * 0.55);
+  for (const item of dreamSwitcherList.querySelectorAll(".dream-switcher-item")) {
+    const itemRect = item.getBoundingClientRect();
+    const itemCenterY = itemRect.top + itemRect.height / 2;
+    const distance = Math.min(1, Math.abs(itemCenterY - centerY) / maxDistance);
+    item.style.setProperty("--switcher-opacity", String(Math.max(0.38, 1 - distance * 0.58)));
+    item.style.setProperty("--switcher-scale", String(Math.max(0.9, 1 - distance * 0.08)));
+  }
+}
+
+function closeDreamSwitcher() {
+  if (!dreamSwitcherEl || !dreamSwitcherToggle) {
+    return;
+  }
+  dreamSwitcherEl.classList.remove("is-open");
+  dreamSwitcherToggle.setAttribute("aria-expanded", "false");
+}
+
+function navigateToDream(nextDreamId) {
+  if (!nextDreamId) {
+    return;
+  }
+  stopActiveRuntime();
+  const url = new URL("./play.html", window.location.href);
+  url.searchParams.set("dreamId", nextDreamId);
+  window.location.href = url.pathname + url.search;
+}
+
+function formatSwitcherDate(value) {
+  if (!value) {
+    return "";
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+  return `${date.getMonth() + 1}.${date.getDate()}`;
 }
 
 async function deleteCurrentDream() {
@@ -188,10 +420,337 @@ async function startR4Dream(dream, jobs = []) {
   activeInput = input;
   activeLoop = loop;
   loop.start();
+  queueDreamPosterCapture();
 
   playerEmptyEl.classList.add("hidden");
   runtimeStatusEl.textContent = "已启动。";
   canvas.focus({ preventScroll: true });
+}
+
+function queueDreamPosterCapture() {
+  if (!dreamPosterBackdropEl || !canvas) {
+    return;
+  }
+
+  let frames = 0;
+  const capture = () => {
+    frames += 1;
+    if (frames < 6) {
+      requestAnimationFrame(capture);
+      return;
+    }
+    try {
+      const imageUrl = canvas.toDataURL("image/jpeg", 0.82);
+      dreamPosterBackdropEl.style.backgroundImage = `url("${imageUrl}")`;
+      dreamPosterEl?.classList.add("has-poster-backdrop");
+    } catch (error) {
+      console.warn("Failed to capture dream poster backdrop", error);
+    }
+  };
+  requestAnimationFrame(capture);
+}
+
+async function saveDreamPoster() {
+  if (!saveDreamPosterButton) {
+    return;
+  }
+
+  const previousText = saveDreamPosterButton.textContent;
+  saveDreamPosterButton.disabled = true;
+  saveDreamPosterButton.textContent = "生成中";
+  setPosterStatus("正在生成海报。");
+  try {
+    const posterCanvas = buildDreamPosterCanvas();
+    const blob = await canvasToBlob(posterCanvas);
+    const title = getPrismTitleText(titleEl) || "南柯一梦";
+    const filename = `${sanitizeFilename(title)}-dream-poster.png`;
+    const file = new File([blob], filename, { type: "image/png" });
+
+    const preferSystemShare = window.matchMedia("(pointer: coarse)").matches;
+    if (preferSystemShare && navigator.canShare?.({ files: [file] })) {
+      setPosterStatus("正在打开系统分享。");
+      await navigator.share({
+        files: [file],
+        title,
+        text: "南柯一梦",
+      });
+      setPosterStatus("海报已交给系统分享。");
+    } else {
+      downloadPosterBlob(blob, filename);
+      if (preferSystemShare) {
+        showPosterPreview(blob, filename);
+        setPosterStatus("已打开海报预览，可长按保存。");
+      } else {
+        setPosterStatus("海报已开始下载。");
+      }
+    }
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      setPosterStatus("已取消分享。");
+    } else {
+      console.error(error);
+      setPosterStatus("海报生成失败。");
+      window.alert("海报暂时没有生成成功，请稍后再试。");
+    }
+  } finally {
+    saveDreamPosterButton.disabled = false;
+    saveDreamPosterButton.textContent = previousText;
+  }
+}
+
+function downloadPosterBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.rel = "noopener";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function showPosterPreview(blob, filename) {
+  const previous = document.querySelector("#dream-poster-preview");
+  previous?.remove();
+
+  const url = URL.createObjectURL(blob);
+  const overlay = document.createElement("div");
+  overlay.id = "dream-poster-preview";
+  overlay.className = "poster-preview";
+
+  const panel = document.createElement("div");
+  panel.className = "poster-preview-panel";
+
+  const image = document.createElement("img");
+  image.className = "poster-preview-image";
+  image.alt = "梦境海报预览";
+  image.src = url;
+
+  const actions = document.createElement("div");
+  actions.className = "poster-preview-actions";
+
+  const hint = document.createElement("p");
+  hint.className = "poster-preview-hint";
+  hint.textContent = "如果浏览器没有自动保存，可以长按图片保存到手机。";
+
+  const download = document.createElement("a");
+  download.className = "poster-preview-download";
+  download.href = url;
+  download.download = filename;
+  download.textContent = "下载图片";
+
+  const close = document.createElement("button");
+  close.className = "poster-preview-close";
+  close.type = "button";
+  close.textContent = "关闭";
+
+  const cleanup = () => {
+    overlay.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  close.addEventListener("click", cleanup);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+      cleanup();
+    }
+  });
+
+  actions.append(hint, download, close);
+  panel.append(image, actions);
+  overlay.append(panel);
+  document.body.append(overlay);
+}
+
+function setPosterStatus(message) {
+  if (dreamPosterStatusEl) {
+    dreamPosterStatusEl.textContent = message;
+  }
+}
+
+function buildDreamPosterCanvas() {
+  const poster = document.createElement("canvas");
+  poster.width = 1200;
+  poster.height = 1680;
+  const ctx = poster.getContext("2d");
+  const title = getPrismTitleText(titleEl) || "未命名梦境";
+  const summary = readingSummaryEl.textContent || "";
+  const interpretation = readingInterpretationEl.textContent || "";
+  const tags = [...tagListEl.querySelectorAll(".tag")]
+    .map((tag) => tag.textContent.trim())
+    .filter(Boolean)
+    .slice(0, 14);
+
+  drawPosterBackdrop(ctx, poster.width, poster.height);
+  drawPosterCopy(ctx, { title, summary, interpretation, tags }, poster.width, poster.height);
+  return poster;
+}
+
+function drawPosterBackdrop(ctx, width, height) {
+  ctx.fillStyle = "#030304";
+  ctx.fillRect(0, 0, width, height);
+
+  try {
+    ctx.save();
+    ctx.filter = "blur(28px) saturate(1.22) contrast(1.05)";
+    drawImageCover(ctx, canvas, -70, -70, width + 140, height + 140);
+    ctx.restore();
+  } catch {
+    ctx.restore?.();
+  }
+
+  const vignette = ctx.createRadialGradient(width * 0.5, height * 0.28, 80, width * 0.5, height * 0.48, height * 0.82);
+  vignette.addColorStop(0, "rgba(12, 16, 24, 0.22)");
+  vignette.addColorStop(0.55, "rgba(0, 0, 0, 0.58)");
+  vignette.addColorStop(1, "rgba(0, 0, 0, 0.92)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, width, height);
+
+  const wash = ctx.createLinearGradient(0, 0, width, height);
+  wash.addColorStop(0, "rgba(244, 244, 239, 0.13)");
+  wash.addColorStop(0.34, "rgba(56, 189, 248, 0.08)");
+  wash.addColorStop(1, "rgba(0, 0, 0, 0.3)");
+  ctx.fillStyle = wash;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.strokeStyle = "rgba(244, 244, 239, 0.24)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(58, 58, width - 116, height - 116);
+}
+
+function drawPosterCopy(ctx, content, width, height) {
+  ctx.fillStyle = "rgba(244, 244, 239, 0.62)";
+  ctx.font = "700 28px system-ui, sans-serif";
+  ctx.fillText("南柯一梦", 92, 118);
+
+  ctx.fillStyle = "rgba(244, 244, 239, 0.46)";
+  ctx.font = "700 22px system-ui, sans-serif";
+  ctx.fillText("DREAM REPORT", 92, 170);
+
+  ctx.fillStyle = "#f4f4ef";
+  ctx.font = "900 70px system-ui, sans-serif";
+  let y = drawWrappedText(ctx, content.title, 92, 300, width - 184, 84, 3);
+
+  ctx.fillStyle = "rgba(244, 244, 239, 0.9)";
+  ctx.font = "760 42px system-ui, sans-serif";
+  y = drawWrappedText(ctx, content.summary, 92, y + 74, width - 184, 62, 5);
+
+  ctx.strokeStyle = "rgba(244, 244, 239, 0.24)";
+  ctx.beginPath();
+  ctx.moveTo(92, y + 58);
+  ctx.lineTo(width - 92, y + 58);
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(244, 244, 239, 0.58)";
+  ctx.font = "800 24px system-ui, sans-serif";
+  ctx.fillText("画面意象", 92, y + 124);
+  drawPosterTags(ctx, content.tags, 92, y + 154, width - 184);
+
+  ctx.fillStyle = "rgba(244, 244, 239, 0.58)";
+  ctx.font = "800 24px system-ui, sans-serif";
+  const interpretationTop = Math.min(height - 430, y + 370);
+  ctx.fillText("情绪暗流", 92, interpretationTop);
+  ctx.fillStyle = "rgba(244, 244, 239, 0.78)";
+  ctx.font = "520 28px system-ui, sans-serif";
+  drawWrappedText(ctx, content.interpretation, 92, interpretationTop + 54, width - 184, 44, 8);
+
+  ctx.fillStyle = "rgba(244, 244, 239, 0.5)";
+  ctx.font = "700 22px system-ui, sans-serif";
+  ctx.fillText("保存自梦境回放", 92, height - 98);
+}
+
+function drawImageCover(ctx, image, x, y, width, height) {
+  const sourceWidth = image.width || image.videoWidth || 1;
+  const sourceHeight = image.height || image.videoHeight || 1;
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const drawnWidth = sourceWidth * scale;
+  const drawnHeight = sourceHeight * scale;
+  ctx.drawImage(image, x + (width - drawnWidth) / 2, y + (height - drawnHeight) / 2, drawnWidth, drawnHeight);
+}
+
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 99) {
+  const source = String(text || "").replace(/\s+/gu, " ").trim();
+  if (!source) {
+    return y;
+  }
+
+  const chars = [...source];
+  let line = "";
+  let lines = 0;
+  for (const char of chars) {
+    const next = line + char;
+    if (ctx.measureText(next).width > maxWidth && line) {
+      ctx.fillText(lines === maxLines - 1 ? `${line.slice(0, Math.max(1, line.length - 1))}…` : line, x, y);
+      y += lineHeight;
+      lines += 1;
+      if (lines >= maxLines) return y;
+      line = char;
+    } else {
+      line = next;
+    }
+  }
+  if (line && lines < maxLines) {
+    ctx.fillText(line, x, y);
+    y += lineHeight;
+  }
+  return y;
+}
+
+function drawPosterTags(ctx, tags, x, y, maxWidth) {
+  ctx.font = "760 23px system-ui, sans-serif";
+  let cursorX = x;
+  let cursorY = y;
+  const rowHeight = 48;
+  for (const value of tags) {
+    const label = String(value || "").slice(0, 16);
+    const width = Math.ceil(ctx.measureText(label).width) + 34;
+    if (cursorX + width > x + maxWidth) {
+      cursorX = x;
+      cursorY += rowHeight;
+    }
+    ctx.fillStyle = "rgba(244, 244, 239, 0.12)";
+    ctx.strokeStyle = "rgba(244, 244, 239, 0.34)";
+    roundRect(ctx, cursorX, cursorY - 30, width, 38, 19);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "rgba(244, 244, 239, 0.82)";
+    ctx.fillText(label, cursorX + 17, cursorY - 5);
+    cursorX += width + 10;
+  }
+}
+
+function roundRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+function canvasToBlob(sourceCanvas) {
+  return new Promise((resolve, reject) => {
+    sourceCanvas.toBlob((blob) => {
+      if (blob) {
+        resolve(blob);
+      } else {
+        reject(new Error("Poster canvas did not produce a blob."));
+      }
+    }, "image/png");
+  });
+}
+
+function sanitizeFilename(value) {
+  return String(value || "dream")
+    .replace(/[\\/:*?"<>|]+/gu, "")
+    .replace(/\s+/gu, "-")
+    .slice(0, 48) || "dream";
 }
 
 async function loadExtensionFromSource(source) {
@@ -269,6 +828,7 @@ function renderGenerationProgress(dream, jobs = []) {
   const view = buildGenerationProgressView(dream, jobs);
   generationProgressEl.classList.toggle("is-error", view.tone === "error");
   generationProgressEl.classList.toggle("is-done", view.tone === "done");
+  generationProgressEl.dataset.tone = view.tone;
 
   generationPhaseEl.textContent = view.phase;
   generationPercentEl.textContent = `${view.percent}%`;
@@ -284,6 +844,32 @@ function renderGenerationProgress(dream, jobs = []) {
   for (const [step, element] of generationRingSegmentEls) {
     element.dataset.state = view.steps[step] || "pending";
   }
+
+  syncGenerationProgressDetails();
+}
+
+function initializeGenerationProgressDock() {
+  if (!generationProgressToggle || !generationProgressDetails) {
+    return;
+  }
+
+  generationProgressToggle.addEventListener("click", () => {
+    generationProgressExpanded = !generationProgressExpanded;
+    syncGenerationProgressDetails();
+  });
+
+  syncGenerationProgressDetails();
+}
+
+function syncGenerationProgressDetails() {
+  if (!generationProgressEl || !generationProgressToggle || !generationProgressDetails) {
+    return;
+  }
+
+  generationProgressEl.classList.toggle("is-expanded", generationProgressExpanded);
+  generationProgressDetails.hidden = !generationProgressExpanded;
+  generationProgressToggle.textContent = generationProgressExpanded ? "收起" : "细节";
+  generationProgressToggle.setAttribute("aria-expanded", String(generationProgressExpanded));
 }
 
 function buildGenerationProgressView(dream, jobs = []) {
@@ -310,7 +896,7 @@ function buildGenerationProgressView(dream, jobs = []) {
   if (dream.spec_json && dream.extension_source) {
     if (dream.insights_json) {
       return {
-        detail: buildLlmStatus(latestGameJob, "梦境画面和银色文字都已完成。"),
+        detail: "已点亮 · 银色飘字完成 · 可进入游玩",
         percent: 100,
         phase: "生成完成",
         steps: { brief: "done", game: "done", insights: "done", queue: "done", write: "done" },
@@ -331,7 +917,7 @@ function buildGenerationProgressView(dream, jobs = []) {
 
     if (latestInsightsJob?.status === "failed") {
       return {
-        detail: "银色文字暂时没有生成成功，但梦境画面已经可以进入。",
+        detail: "画面已点亮 · 银色飘字暂未完成",
         percent: 96,
         phase: "梦境已可进入，银色飘字未完成",
         steps,
@@ -340,7 +926,7 @@ function buildGenerationProgressView(dream, jobs = []) {
     }
 
     return {
-      detail: buildLlmStatus(latestGameJob, "梦境画面已经点亮，银色文字会继续浮现。"),
+      detail: "画面已点亮 · 银色飘字会继续浮现",
       percent: 94,
       phase: "梦境已可进入",
       steps,
@@ -576,7 +1162,7 @@ function renderPlayerNotice(message) {
 function renderError(message) {
   clearDreamRefresh();
   stopActiveRuntime();
-  titleEl.textContent = "读取失败";
+  setPrismTitle(titleEl, "读取失败");
   statusEl.replaceChildren();
   rawDreamEl.textContent = "";
   normalizedDreamEl.textContent = "";

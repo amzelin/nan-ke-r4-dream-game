@@ -1,3 +1,5 @@
+import { setPrismTitle } from "./prism-title.js";
+
 export function initializeDreamLightfield(options = {}) {
       const onRecordRequest = typeof options.onRecordRequest === "function" ? options.onRecordRequest : null;
       const onDreamOpen = typeof options.onDreamOpen === "function" ? options.onDreamOpen : null;
@@ -2127,7 +2129,7 @@ export function initializeDreamLightfield(options = {}) {
         if (!dream) return;
         window.clearTimeout(state.labelTimer);
         state.selected = dream;
-        dreamLabelTitle.textContent = dream.title;
+        setPrismTitle(dreamLabelTitle, dream.title);
         dreamLabelMeta.textContent = "已锁定 · 点标题进入";
         dreamLabelDesc.textContent = dream.desc;
         dreamLabel.classList.add("is-visible");

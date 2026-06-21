@@ -591,6 +591,74 @@
   line-height: 1;
 }
 
+.prism-title {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: rgba(255, 255, 255, 0.96);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.98;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.38),
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(255, 255, 255, 0.08);
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.96);
+  -webkit-text-stroke: 0.36px rgba(255, 255, 255, 0.48);
+}
+
+.prism-title-main {
+  position: relative;
+  z-index: 3;
+}
+
+.prism-title-spectrum {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  filter: saturate(1.32);
+  mix-blend-mode: screen;
+  -webkit-text-fill-color: transparent;
+}
+
+.spectrum-red {
+  opacity: 0.84;
+  transform: translate(2.45px, -0.62px);
+  -webkit-text-stroke: 1.16px rgba(255, 54, 105, 0.76);
+}
+
+.spectrum-amber {
+  opacity: 0.72;
+  transform: translate(1.95px, 1.34px);
+  -webkit-text-stroke: 1.02px rgba(255, 198, 52, 0.68);
+}
+
+.spectrum-green {
+  opacity: 0.64;
+  transform: translate(-0.28px, 1.96px);
+  -webkit-text-stroke: 0.9px rgba(73, 255, 166, 0.62);
+}
+
+.spectrum-cyan {
+  opacity: 0.88;
+  transform: translate(-2.35px, 0.54px);
+  -webkit-text-stroke: 1.16px rgba(46, 232, 255, 0.78);
+}
+
+.spectrum-blue {
+  opacity: 0.74;
+  transform: translate(-1.86px, -1.42px);
+  -webkit-text-stroke: 1.02px rgba(69, 132, 255, 0.7);
+}
+
+.spectrum-violet {
+  opacity: 0.7;
+  transform: translate(1.12px, -1.82px);
+  -webkit-text-stroke: 0.96px rgba(181, 88, 255, 0.68);
+}
+
 .lightfield-user {
   color: rgba(226, 232, 240, 0.52);
   font-size: 11px;
@@ -826,6 +894,37 @@
 .record-form .input-panel {
   display: grid;
   gap: 10px;
+}
+
+.record-form .voice-input-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: -2px;
+}
+
+.record-form .voice-input-button {
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.record-form .voice-input-button.is-listening {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(56, 189, 248, 0.44);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.12),
+    0 0 24px rgba(56, 189, 248, 0.16);
+  color: rgba(224, 242, 254, 0.96);
+}
+
+.record-form .voice-input-status {
+  color: rgba(148, 163, 184, 0.7);
+  flex: 1 1 180px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
 }
 
 .record-form .input-panel.hidden,

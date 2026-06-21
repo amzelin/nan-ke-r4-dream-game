@@ -14,14 +14,14 @@
       <section class="hud" aria-label="梦境状态">
         <div class="lightfield-account">
           <div>
-            <div class="lightfield-brand">南柯一梦</div>
+            <div class="lightfield-brand" data-prism-title>南柯一梦</div>
             <div class="lightfield-user" id="user-username"></div>
           </div>
           <button id="sign-out" class="lightfield-signout" type="button">退出</button>
         </div>
 
         <aside class="dream-label" id="dream-label" aria-live="polite">
-          <div class="dream-label-title" id="dream-label-title">梦境</div>
+          <div class="dream-label-title" id="dream-label-title" data-prism-title>梦境</div>
           <div class="dream-label-meta" id="dream-label-meta">点按进入</div>
           <p class="dream-label-desc" id="dream-label-desc">彩色亮点是已经记录的梦境。</p>
         </aside>
@@ -42,7 +42,7 @@
         <div class="record-panel">
           <div class="record-panel-header">
             <div>
-              <h1 class="record-panel-title">记录这个梦</h1>
+              <h1 class="record-panel-title" data-prism-title>记录这个梦</h1>
               <p class="record-panel-copy">写下文字，或者画出梦里的画面。背后的新星会在提交后进入生成。</p>
             </div>
             <button class="record-close" id="record-close" type="button">关闭</button>
@@ -56,6 +56,10 @@
 
             <div id="text-panel" class="input-panel">
               <label for="dream-text">梦境文本</label>
+              <div class="voice-input-row" data-voice-control>
+                <button class="voice-input-button ghost" type="button" data-voice-target="dream-text" aria-pressed="false">语音输入</button>
+                <p class="voice-input-status" data-voice-status>可以说出梦里的片段，文字会写入下方文本框。</p>
+              </div>
               <textarea
                 id="dream-text"
                 name="dream-text"

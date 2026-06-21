@@ -9,15 +9,17 @@
   <body class="login-page">
     <main class="shell auth-shell">
       <section class="panel auth-panel login-panel" aria-labelledby="login-title">
-        <div class="login-brand-row">
-          <span class="login-mark" aria-hidden="true"></span>
-          <span class="brand">南柯一梦</span>
+        <div class="login-hero">
+          <h1 id="login-title" class="login-title" data-prism-title>南柯一梦</h1>
         </div>
-        <p class="eyebrow">梦境入口</p>
-        <h1 id="login-title">入梦</h1>
-        <p class="muted login-copy">用账号名和密码回到你保存过的梦。</p>
+        <div class="login-entry">
+          <p>刚醒怕忘了？先记下来。</p>
+          <button id="open-record" type="button">先记下来</button>
+        </div>
 
         <form id="auth-form" class="form" novalidate>
+          <p class="muted login-copy">用账号名和密码回到你保存过的梦。</p>
+
           <label for="username">账号名</label>
           <input
             id="username"
@@ -51,10 +53,127 @@
             <button type="submit" data-action="sign-up" class="ghost">创建账号</button>
           </div>
         </form>
-
         <p id="status" class="status auth-status" role="status"></p>
       </section>
     </main>
+
+    <section id="record-modal" class="login-record-modal hidden" aria-label="记录梦境窗口" aria-modal="true" role="dialog">
+      <div class="login-record-panel">
+        <div class="record-panel-header">
+          <div>
+            <h2 class="record-panel-title" data-prism-title>记录这个梦</h2>
+            <p class="record-panel-copy">先把梦留住。提交时再填写账号密码，它会保存到你的梦境里。</p>
+          </div>
+          <button id="record-close" class="record-close ghost" type="button">关闭</button>
+        </div>
+
+        <form id="dream-form" class="form login-record-form" novalidate>
+          <div class="input-tabs" role="tablist" aria-label="输入方式">
+            <button class="input-tab active" type="button" data-input-type="text" aria-pressed="true">文本</button>
+            <button class="input-tab" type="button" data-input-type="drawing" aria-pressed="false">绘画</button>
+          </div>
+
+          <div id="text-panel" class="input-panel">
+            <label for="dream-text">梦境文本</label>
+            <div class="voice-input-row" data-voice-control>
+              <button class="voice-input-button ghost" type="button" data-voice-target="dream-text" aria-pressed="false">语音输入</button>
+              <p class="voice-input-status" data-voice-status>可以直接说出梦里的片段。</p>
+            </div>
+            <textarea
+              id="dream-text"
+              name="dream-text"
+              rows="8"
+              maxlength="2400"
+              placeholder="写下梦里的场景、人物、变化和物件。"
+            ></textarea>
+          </div>
+
+          <div id="drawing-panel" class="input-panel hidden">
+            <label for="dream-canvas">画出梦里的画面</label>
+            <div class="drawing-canvas-wrap">
+              <canvas id="dream-canvas" width="512" height="512" aria-label="梦境绘画画布"></canvas>
+            </div>
+
+            <div class="drawing-toolbar" aria-label="绘画工具">
+              <button id="pen-tool" class="ghost active" type="button" data-tool="pen">画笔</button>
+              <button id="eraser-tool" class="ghost" type="button" data-tool="eraser">橡皮</button>
+              <label class="compact-field" for="brush-color">
+                <span>颜色</span>
+                <input id="brush-color" type="color" value="#111827" />
+              </label>
+              <label class="compact-field" for="brush-size">
+                <span>粗细</span>
+                <input id="brush-size" type="range" min="3" max="32" value="10" />
+              </label>
+              <button id="clear-canvas" class="ghost" type="button">清空</button>
+            </div>
+
+            <label for="drawing-note">补充说明</label>
+            <textarea
+              id="drawing-note"
+              name="drawing-note"
+              rows="4"
+              maxlength="800"
+              placeholder="可选：补充画里不容易看出的梦境细节。"
+            ></textarea>
+          </div>
+
+          <div class="login-auth-fields">
+            <p class="field-label">保存到账号</p>
+            <div class="login-auth-grid">
+              <div>
+                <label for="record-username">账号名</label>
+                <input
+                  id="record-username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  minlength="3"
+                  maxlength="24"
+                  pattern="[a-z0-9_]{3,24}"
+                  required
+                  placeholder="nanke_001"
+                  aria-describedby="record-username-hint"
+                />
+              </div>
+              <div>
+                <label for="record-password">密码</label>
+                <input
+                  id="record-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                  placeholder="至少 6 位"
+                />
+              </div>
+            </div>
+            <p id="record-username-hint" class="field-hint">小写字母、数字、下划线，3-24 个字符。提交时会先登录或创建账号。</p>
+          </div>
+
+          <div id="submit-progress" class="submit-progress hidden" aria-live="polite">
+            <div class="submit-progress-header">
+              <span id="submit-progress-phase">准备提交。</span>
+              <span id="submit-progress-percent" class="submit-progress-percent">0%</span>
+            </div>
+            <div class="submit-progress-track" aria-hidden="true">
+              <div id="submit-progress-fill" class="submit-progress-fill"></div>
+            </div>
+            <p id="submit-progress-detail" class="submit-progress-detail"></p>
+          </div>
+
+          <div class="inline-row auth-actions login-record-actions">
+            <button type="submit" data-action="sign-in">入梦并提交</button>
+            <button type="submit" data-action="sign-up" class="ghost">创建账号并提交</button>
+          </div>
+          <p id="record-status" class="status auth-status is-empty" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <script type="module" src="./src/login.js"></script>
   </body>
 </html>
