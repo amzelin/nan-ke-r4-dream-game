@@ -22,6 +22,9 @@ const DREAM_REFRESH_INTERVAL_MS = 10000;
 const TOUCH_DEVICE_QUERY = "(pointer: coarse)";
 const LANDSCAPE_QUERY = "(orientation: landscape)";
 const DREAM_SWITCHER_DOCK_QUERY = "(min-width: 1680px) and (pointer: fine)";
+const PLAY_STAGE_ASPECT = 16 / 9;
+const MOBILE_STAGE_HORIZONTAL_MARGIN = 16;
+const MOBILE_STAGE_VERTICAL_RESERVE = 38;
 const R4_CONTROL_BINDINGS = {
   moveLeft: { key: "a", code: "KeyA" },
   moveDown: { key: "s", code: "KeyS" },
@@ -1311,8 +1314,17 @@ function initializeOrientationGuide() {
   addMediaChangeListener(touchDeviceMedia, updateMobilePlayLayout);
   addMediaChangeListener(landscapeMedia, updateMobilePlayLayout);
   window.addEventListener("resize", updateMobilePlayLayout);
+  window.visualViewport?.addEventListener?.("resize", updateMobilePlayLayout);
+  window.visualViewport?.addEventListener?.("scroll", updateMobilePlayLayout);
 
   fullscreenPlayButton?.addEventListener("click", async () => {
+    await enterFullscreenLandscape();
+    updateMobilePlayLayout();
+  });
+  orientationHintEl?.addEventListener("click", async (event) => {
+    if (event.target?.closest?.("button, a")) {
+      return;
+    }
     await enterFullscreenLandscape();
     updateMobilePlayLayout();
   });
@@ -1324,6 +1336,7 @@ function updateMobilePlayLayout() {
   const shouldShowOrientationHint = isTouch && !isLandscape;
   const shouldShowTouchControls = isTouch && isLandscape;
 
+  updateMobileStageMetrics({ isTouch, isLandscape });
   orientationHintEl?.classList.toggle("hidden", !shouldShowOrientationHint);
   if (touchControlsEl) {
     touchControlsEl.hidden = !shouldShowTouchControls;
@@ -1331,6 +1344,48 @@ function updateMobilePlayLayout() {
   if (!shouldShowTouchControls) {
     releaseAllTouchActions();
   }
+}
+
+function updateMobileStageMetrics({ isTouch, isLandscape }) {
+  if (!playerStageEl) {
+    return;
+  }
+
+  if (!isTouch || !isLandscape) {
+    playerStageEl.style.removeProperty("--play-stage-width");
+    playerStageEl.style.removeProperty("--touch-button-size");
+    playerStageEl.style.removeProperty("--touch-action-width");
+    playerStageEl.style.removeProperty("--touch-font-size");
+    playerStageEl.style.removeProperty("--touch-cluster-gap");
+    playerStageEl.style.removeProperty("--touch-bottom-gap");
+    return;
+  }
+
+  const viewport = window.visualViewport || window;
+  const viewportWidth = Math.max(0, Number(viewport.width || window.innerWidth) || 0);
+  const viewportHeight = Math.max(0, Number(viewport.height || window.innerHeight) || 0);
+  const maxStageWidth = Math.max(320, viewportWidth - MOBILE_STAGE_HORIZONTAL_MARGIN);
+  const maxStageHeight = Math.max(180, viewportHeight - MOBILE_STAGE_VERTICAL_RESERVE);
+  let stageWidth = Math.min(maxStageWidth, maxStageHeight * PLAY_STAGE_ASPECT);
+  let stageHeight = stageWidth / PLAY_STAGE_ASPECT;
+
+  if (stageHeight > maxStageHeight) {
+    stageHeight = maxStageHeight;
+    stageWidth = stageHeight * PLAY_STAGE_ASPECT;
+  }
+
+  const buttonSize = clampNumber(stageWidth * 0.064, 38, 50);
+  const actionWidth = clampNumber(buttonSize * 1.54, 58, 78);
+  const gap = clampNumber(stageWidth * 0.012, 5, 10);
+  const bottomGap = clampNumber(stageHeight * 0.035, 8, 15);
+  const fontSize = clampNumber(buttonSize * 0.36, 14, 17);
+
+  playerStageEl.style.setProperty("--play-stage-width", `${Math.round(stageWidth)}px`);
+  playerStageEl.style.setProperty("--touch-button-size", `${Math.round(buttonSize)}px`);
+  playerStageEl.style.setProperty("--touch-action-width", `${Math.round(actionWidth)}px`);
+  playerStageEl.style.setProperty("--touch-font-size", `${fontSize.toFixed(1)}px`);
+  playerStageEl.style.setProperty("--touch-cluster-gap", `${Math.round(gap)}px`);
+  playerStageEl.style.setProperty("--touch-bottom-gap", `${Math.round(bottomGap)}px`);
 }
 
 async function enterFullscreenLandscape() {
@@ -1414,4 +1469,12 @@ function addMediaChangeListener(mediaQueryList, listener) {
     return;
   }
   mediaQueryList.addListener?.(listener);
+}
+
+function clampNumber(value, min, max) {
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) {
+    return min;
+  }
+  return Math.max(min, Math.min(max, numeric));
 }

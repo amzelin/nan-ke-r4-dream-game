@@ -2197,3 +2197,46 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - 未改 runtime、physics、renderer、schema 或 Supabase。
 - 这是 prompt 里的引擎事实说明，不是梦境模板。
+
+## 2026-06-24 手机横屏试玩与梦名生成本地优化
+
+### 目标
+
+- 修正手机横屏试玩时用户引导按钮与右侧梦序浮窗重合的问题。
+- 让点击“旋转屏幕开始游戏”提示区域也能尝试进入全屏横屏，降低部分手机无法自然横屏时的操作门槛。
+- 固定触屏操作按钮与 16:9 游戏画框的比例关系，避免不同手机横屏下按钮过大或过小。
+- 优化 dream title 来源，减少有效中文输入被命名为“未命名梦境”的情况。
+
+### 改动
+
+- `apps/r4-web/public/src/play.js`
+  - 新增移动横屏画框尺寸计算，保持 16:9，并根据画框宽度写入触屏按钮尺寸、动作按钮宽度、间距和底部留白 CSS 变量。
+  - `orientationHint` 增加点击进入全屏横屏逻辑，并监听 `visualViewport` 尺寸变化以适配移动浏览器地址栏变化。
+- `apps/r4-web/public/styles.css`
+  - 触屏按钮改为由 CSS 变量控制的稳定尺寸，移动横屏时画框按 16:9 收束，不再任意拉伸。
+  - 旋转提示卡片允许点击，非文本区域继续禁止选中。
+- `apps/r4-web/public/user-guide.css`
+  - 手机横屏下将用户引导入口移动到左上角，避开右侧梦序浮窗。
+- `apps/r4-web/functions/_shared/dream-brief.js`
+  - DreamBrief 归一化结果保留 `title` 字段。
+  - `buildDreamTitle()` 优先使用 DreamBrief 显式标题；标题弱或缺失时，从视觉锚点、场景标签、符号标签、normalizedDream、原文和 summary 逐级兜底。
+  - 对“未命名梦境”“我的梦”“一个梦”“无法辨认”等弱标题做过滤，真正不可读时才保留“未命名梦境”。
+- `apps/r4-web/functions/_shared/dream-brief-llm.js`
+  - 在 DreamBrief prompt 中补充用户可见梦名的生成要求：短、具体、有画面感、来自真实输入锚点，不做心理解释，不写泛化标题。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\play.js` 通过。
+- `node --check apps\r4-web\functions\_shared\dream-brief.js` 通过。
+- `node --check apps\r4-web\functions\_shared\dream-brief-llm.js` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- build 后确认 `experiments/pixel-dream-runtime-r4`、`apps/r4-runner`、`apps/r4-web/public/vendor/r4-runtime` 没有 Git diff。
+- 本地 `http://127.0.0.1:8798` 使用 headless Chrome 按用户路径登录 `nanke/000000` 后进入 play 页，检查 844x390、932x430、740x360、1024x600 四组移动横屏尺寸：画框均保持 16:9，触屏按钮随画框缩放，左上用户引导入口与右侧梦序浮窗不重叠。
+- 本地直接调用 DreamBrief LLM 层一次，不创建 Supabase dream、不触发 R4 runner：输入“关门的海边水族馆 / 贴着水面开的小火车 / 湿票根 / 银色鲸影”，`gpt-5.5` 返回 `brief.title = 银鲸走廊`，`buildDreamTitle(brief) = 银鲸走廊`，耗时约 37 秒。
+
+### 边界
+
+- 本轮未改 R4 generator / bundle engine / prompt / repair / validation / runtime / physics / renderer。
+- 本轮未改 Cloudflare runner、Supabase schema、队列配置或账号系统。
+- 本轮未部署 Cloudflare、未 push、未提交；只完成本地代码与本地验证，等待一起 checkpoint。

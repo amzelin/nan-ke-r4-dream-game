@@ -77,6 +77,7 @@ function buildDreamBriefPrompt({ inputType, mode, text, drawing }) {
   return `你是 R4 DreamBrief 输入层。你的任务是把用户原始梦境整理成一段可直接喂给 R4 的高质量梦境稿。
 
 目标文本气质：
+- title 是给用户看到的梦名，应该像一条短作品名：6-14 个中文字符，具体、有画面、有梦感。优先使用梦里最醒目的场所、物件、光色或异常关系；不要写“未命名梦境”“我的梦”“一个关于……的梦”“无法辨认”。
 - normalizedDream 要像早期高分 R4 梦稿：第一人称、自然中文、连续镜头、梦里逻辑清楚但不解释过度。
 - 它不是摘要，也不是关卡设计说明；它应该像用户醒来后认真复述的一段梦。
 - 好的文本通常有一个明确起点、一个可被靠近的异常物、一两次空间或物质变化、一个留下余味的后果。
@@ -120,6 +121,8 @@ normalizedDream 要求：
 - 不把 normalizedDream 写成“一个空间里摆了很多物件”的静态陈列；至少要有一个物件状态改变，并让这个改变影响空间或主角能看到的范围。
 
 reading 和 tags 要求：
+- title 要从输入或 normalizedDream 中真实存在的画面锚点生成，不能为了好听发明新场景或新物件。
+- title 不要解释心理含义，不要写成摘要句，不要包含“我梦见/梦到/看到/发现”这类起句。
 - reading.summary 用一句话概括梦的表层画面和情绪。
 - reading.interpretationText 是给用户看的温和解梦，不做医学化、诊断化判断。
 - tags.scene / tags.symbols 必须来自输入或 normalizedDream 中真实存在的锚点。
@@ -139,6 +142,7 @@ reading 和 tags 要求：
 返回且只返回一个 JSON 对象，形状如下：
 {
   "schemaVersion": "r4-dream-brief-v2",
+  "title": "6-14字的具体梦名",
   "normalizedDream": "一段自然中文梦境描述",
   "reading": {
     "summary": "一句话概括梦的核心",

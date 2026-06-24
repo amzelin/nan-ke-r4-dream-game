@@ -231,6 +231,19 @@
   }
 }
 
+@media (pointer: coarse) and (orientation: landscape) {
+  .play-page .nanke-guide-launcher {
+    top: max(8px, env(safe-area-inset-top));
+    right: auto;
+    left: max(8px, env(safe-area-inset-left));
+    min-width: 50px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    z-index: 26;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nanke-guide-highlight {
     transition: none;

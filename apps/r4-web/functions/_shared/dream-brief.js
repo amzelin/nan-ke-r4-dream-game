@@ -130,6 +130,14 @@ export function buildMockDreamBrief({ text, inputType = "text", mode = "expanded
 
   return {
     schemaVersion: "r4-dream-brief-v2",
+    title: buildFallbackDreamTitle({
+      normalizedDream,
+      rawText,
+      visualAnchors,
+      sceneTags: scenes,
+      symbolTags: symbols,
+      summary: buildSummary(visualAnchors, moods),
+    }),
     inputType,
     rawInput: {
       text: rawText,
@@ -185,9 +193,26 @@ export function normalizeDreamBriefResult(candidate, { text, inputType = "text",
   const hints = source.generationHints && typeof source.generationHints === "object" ? source.generationHints : {};
   const confidence = source.confidence && typeof source.confidence === "object" ? source.confidence : {};
   const generatedAt = provenance.generatedAt || new Date().toISOString();
+  const visualAnchors = stringArray(hints.visualAnchors).slice(0, 8);
+  const interactionSeeds = stringArray(hints.interactionSeeds).slice(0, 5);
+  const capabilityHints = capabilityHintArray(hints.capabilityHints).slice(0, 5);
+  const doNotInvent = stringArray(hints.doNotInvent).slice(0, 6);
+  const moodTags = stringArray(tags.mood).slice(0, 8);
+  const sceneTags = stringArray(tags.scene).slice(0, 8);
+  const symbolTags = stringArray(tags.symbols).slice(0, 8);
+  const themeTags = stringArray(tags.themes).slice(0, 8);
+  const summary = normalizeDreamText(reading.summary) || buildSummary(extractAnchors(rawText), []);
 
   return {
     schemaVersion: "r4-dream-brief-v2",
+    title: normalizeDreamTitle(source.title) || buildFallbackDreamTitle({
+      normalizedDream,
+      rawText,
+      visualAnchors,
+      sceneTags,
+      symbolTags,
+      summary,
+    }),
     inputType,
     rawInput: {
       text: rawText,
@@ -196,22 +221,22 @@ export function normalizeDreamBriefResult(candidate, { text, inputType = "text",
     },
     normalizedDream,
     reading: {
-      summary: normalizeDreamText(reading.summary) || buildSummary(extractAnchors(rawText), []),
+      summary,
       interpretationText: normalizeDreamText(reading.interpretationText) || "这段解析由 DreamBrief 输入层生成，后续游戏内漂浮文字会基于游戏锚点另行生成。",
       emotionalTone: stringArray(reading.emotionalTone).slice(0, 8),
       symbols: symbolArray(reading.symbols).slice(0, 8),
     },
     tags: {
-      mood: stringArray(tags.mood).slice(0, 8),
-      scene: stringArray(tags.scene).slice(0, 8),
-      symbols: stringArray(tags.symbols).slice(0, 8),
-      themes: stringArray(tags.themes).slice(0, 8),
+      mood: moodTags,
+      scene: sceneTags,
+      symbols: symbolTags,
+      themes: themeTags,
     },
     generationHints: {
-      visualAnchors: stringArray(hints.visualAnchors).slice(0, 8),
-      interactionSeeds: stringArray(hints.interactionSeeds).slice(0, 5),
-      capabilityHints: capabilityHintArray(hints.capabilityHints).slice(0, 5),
-      doNotInvent: stringArray(hints.doNotInvent).slice(0, 6),
+      visualAnchors,
+      interactionSeeds,
+      capabilityHints,
+      doNotInvent,
     },
     confidence: {
       overall: clampNumber(confidence.overall, 0, 1, 0.6),
@@ -230,17 +255,75 @@ export function normalizeDreamBriefResult(candidate, { text, inputType = "text",
 }
 
 export function buildDreamTitle(brief) {
-  const anchor = brief.generationHints.visualAnchors[0] || brief.tags.scene[0] || brief.tags.symbols[0] || "";
-  if (!anchor) {
-    return "未命名梦境";
+  const explicitTitle = normalizeDreamTitle(brief?.title);
+  if (explicitTitle) {
+    return explicitTitle;
   }
 
-  const cleaned = anchor
-    .replace(/^我(梦到|梦见|看到|发现)?/u, "")
+  return buildFallbackDreamTitle({
+    normalizedDream: brief?.normalizedDream || "",
+    rawText: brief?.rawInput?.text || "",
+    visualAnchors: brief?.generationHints?.visualAnchors || [],
+    sceneTags: brief?.tags?.scene || [],
+    symbolTags: brief?.tags?.symbols || [],
+    summary: brief?.reading?.summary || "",
+  });
+}
+
+function buildFallbackDreamTitle({ normalizedDream = "", rawText = "", visualAnchors = [], sceneTags = [], symbolTags = [], summary = "" }) {
+  const generatedAnchors = [
+    ...stringArray(visualAnchors),
+    ...stringArray(sceneTags),
+    ...stringArray(symbolTags),
+    extractAnchors(normalizedDream)[0],
+    extractAnchors(rawText)[0],
+    summary,
+  ];
+
+  for (const candidate of generatedAnchors) {
+    const title = normalizeDreamTitle(candidate);
+    if (title) {
+      return title;
+    }
+  }
+
+  return "未命名梦境";
+}
+
+function normalizeDreamTitle(value) {
+  const cleaned = normalizeDreamText(value)
+    .replace(/^["'“”‘’「」『』《》]+|["'“”‘’「」『』《》]+$/gu, "")
+    .replace(/^我(梦到|梦见|看到|发现|回到|走进|站在|拿着)?/u, "")
+    .replace(/^(梦到|梦见|看到|发现|一个|一片|一间|一座|一条|一辆|一只|一张|一扇)/u, "")
     .replace(/[。！？.!?，,、：:；;]+$/u, "")
+    .replace(/\s+/gu, "")
     .trim();
 
-  return truncate(cleaned || anchor, 28);
+  if (!cleaned || isWeakDreamTitle(cleaned)) {
+    return "";
+  }
+
+  return truncate(cleaned, 18);
+}
+
+function isWeakDreamTitle(value) {
+  const title = String(value || "").trim();
+  if (!title) {
+    return true;
+  }
+  if (/^(未命名梦境|无标题|新的梦境|我的梦|梦境|一个梦|梦)$/u.test(title)) {
+    return true;
+  }
+  if (/^(无法辨认|无法读取|看不清|原始输入无法)/u.test(title)) {
+    return true;
+  }
+  if (/^这个梦围绕/u.test(title)) {
+    return true;
+  }
+  if (/^\?+$/u.test(title) || /^？+$/u.test(title)) {
+    return true;
+  }
+  return false;
 }
 
 function buildNormalizedDream(rawText, mode, anchors) {
