@@ -2239,4 +2239,25 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - 本轮未改 R4 generator / bundle engine / prompt / repair / validation / runtime / physics / renderer。
 - 本轮未改 Cloudflare runner、Supabase schema、队列配置或账号系统。
-- 本轮未部署 Cloudflare、未 push、未提交；只完成本地代码与本地验证，等待一起 checkpoint。
+- 本地验证阶段未部署 Cloudflare、未 push、未提交；后续同步结果见下方 checkpoint 记录。
+
+## 2026-06-24 手机横屏试玩与梦名生成同步 checkpoint
+
+### 同步内容
+
+- 提交并同步上一节的手机横屏试玩 UI、梦名生成逻辑和工作日志。
+- GitHub 分支：`codex/r4-cloudflare-supabase`。
+- Pages preview 分支：`preview-r4-cloudflare-supabase`。
+
+### 同步流程记录
+
+- 代码 checkpoint：`04e0dd4de328ce8413a1bb1c7fe88185ef5ccf04`。
+- `git push origin codex/r4-cloudflare-supabase` 首次因本地 Git 代理端口 `7897` 不通失败；随后使用单次代理覆盖 `127.0.0.1:7890` 推送成功。
+- Cloudflare Pages preview 使用 `preview-r4-cloudflare-supabase` 分支部署。
+- 最终 deployment URL 与 `/api/health version.commit` 以部署完成后的验收结果为准，避免每次 docs-only 日志补记造成 URL 循环变化。
+- 线上 `src/play.js` 已确认包含 `PLAY_STAGE_ASPECT`、`updateMobileStageMetrics` 和 orientation hint 点击逻辑。
+
+### 边界
+
+- 本次同步未改 Cloudflare runner，也未重新部署 runner。
+- 本次同步未改 Supabase schema、R4 generator / bundle engine / prompt / repair / validation / runtime / physics / renderer。
