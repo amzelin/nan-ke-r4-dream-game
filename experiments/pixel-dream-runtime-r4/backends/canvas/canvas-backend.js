@@ -54,11 +54,12 @@ export class CanvasBackend {
     if (rect.x > 1000 || rect.x + rect.width < -80) {
       return;
     }
+    const effect = getInteractionHintEffect(world, entity);
     const drawLocal = (drawer) => {
       drawWithEntityRotation(this.ctx, rect, entity.transform.rotation, drawer);
     };
 
-    if (this.drawExtensionEntity(world, entity, rect, visual)) {
+    if (this.drawExtensionEntity(world, entity, rect, visual, effect)) {
       return;
     }
 
@@ -82,79 +83,130 @@ export class CanvasBackend {
         drawWaterGround(this.ctx, rect, visual);
         break;
       case "lightBeam":
-        drawLocal((localRect) => drawLightBeam(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawLightBeam(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "roomInterior":
         drawRoomInterior(this.ctx, rect, visual);
         break;
       case "framedOpening":
-        drawLocal((localRect) => drawFramedOpening(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawFramedOpening(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "walkableSurface":
-        drawLocal((localRect) => drawWalkableSurface(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawWalkableSurface(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "streetLamp":
-        drawLocal((localRect) => drawStreetLamp(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawStreetLamp(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "personCluster":
-        drawLocal((localRect) => drawPersonCluster(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawPersonCluster(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "busShelter":
-        drawLocal((localRect) => drawBusShelter(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawBusShelter(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "busBody":
-        drawLocal((localRect) => drawBusBody(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawBusBody(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "busInterior":
         drawBusInterior(this.ctx, rect, visual);
         break;
       case "umbrellaCanopy":
-        drawLocal((localRect) => drawUmbrellaCanopy(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawUmbrellaCanopy(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "umbrellaCluster":
-        drawLocal((localRect) => drawUmbrellaCluster(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawUmbrellaCluster(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "signPost":
-        drawLocal((localRect) => drawSignPost(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawSignPost(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "ticket":
-        drawLocal((localRect) => drawTicket(this.ctx, localRect, visual));
+        drawLocal((localRect) => drawTicket(this.ctx, localRect, visual, effect));
         break;
       case "hangingBell":
-        drawLocal((localRect) => drawHangingBell(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawHangingBell(this.ctx, localRect, visual);
+          drawEllipseMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "rainWindow":
         drawLocal((localRect) => drawRainWindow(this.ctx, world, entity, localRect, visual));
         break;
       case "photoWall":
-        drawLocal((localRect) => drawPhotoWall(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawPhotoWall(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "studioCounter":
-        drawLocal((localRect) => drawStudioCounter(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawStudioCounter(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "oldCamera":
-        drawLocal((localRect) => drawOldCamera(this.ctx, localRect, visual));
+        drawLocal((localRect) => drawOldCamera(this.ctx, localRect, visual, effect));
         break;
       case "darkroomDoor":
-        drawLocal((localRect) => drawDarkroomDoor(this.ctx, localRect, visual));
+        drawLocal((localRect) => drawDarkroomDoor(this.ctx, localRect, visual, effect));
         break;
       case "darkroomBackdrop":
         drawDarkroomBackdrop(this.ctx, world, entity, visual);
         break;
       case "chemicalTrays":
-        drawLocal((localRect) => drawChemicalTrays(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawChemicalTrays(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "hangingPhotoStrips":
-        drawLocal((localRect) => drawHangingPhotoStrips(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawHangingPhotoStrips(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "developingRope":
-        drawLocal((localRect) => drawDevelopingRope(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawDevelopingRope(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "photoPaper":
-        drawLocal((localRect) => drawPhotoPaper(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawPhotoPaper(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "photoDoor":
-        drawLocal((localRect) => drawPhotoDoor(this.ctx, localRect, visual));
+        drawLocal((localRect) => drawPhotoDoor(this.ctx, localRect, visual, effect));
         break;
       case "filmEdges":
         drawFilmEdges(this.ctx, rect, visual);
@@ -163,19 +215,34 @@ export class CanvasBackend {
         drawClassroom(this.ctx, world);
         break;
       case "piano":
-        drawLocal((localRect) => drawPiano(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawPiano(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "whiteKey":
-        drawLocal((localRect) => drawWhiteKey(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawWhiteKey(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "blackKey":
-        drawLocal((localRect) => drawRect(this.ctx, localRect, visual.color || "#15161a", visual.alpha));
+        drawLocal((localRect) => {
+          drawRect(this.ctx, localRect, visual.color || "#15161a", visual.alpha);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "window":
-        drawLocal((localRect) => drawWindow(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawWindow(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "yard":
-        drawLocal((localRect) => drawYard(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawYard(this.ctx, localRect, visual);
+          drawRectMaterialHint(this.ctx, localRect, effect);
+        });
         break;
       case "moteField":
         drawMotes(this.ctx, world, entity);
@@ -215,13 +282,17 @@ export class CanvasBackend {
           if (visual.stroke) {
             strokeRect(this.ctx, localRect, visual.stroke, visual.strokeWidth || 2);
           }
+          drawRectMaterialHint(this.ctx, localRect, effect);
         });
         break;
       case "circle":
-        drawLocal((localRect) => drawCircle(this.ctx, localRect, visual));
+        drawLocal((localRect) => drawCircle(this.ctx, localRect, visual, effect));
         break;
       case "line":
-        drawLocal((localRect) => drawLine(this.ctx, localRect, visual));
+        drawLocal((localRect) => {
+          drawLine(this.ctx, localRect, visual);
+          drawLineMaterialHint(this.ctx, localRect, effect, visual.strokeWidth || 2);
+        });
         break;
       default:
         drawLocal((localRect) => {
@@ -229,12 +300,13 @@ export class CanvasBackend {
           if (visual.stroke) {
             strokeRect(this.ctx, localRect, visual.stroke, visual.strokeWidth || 2);
           }
+          drawRectMaterialHint(this.ctx, localRect, effect);
         });
         break;
     }
   }
 
-  drawExtensionEntity(world, entity, rect, visual) {
+  drawExtensionEntity(world, entity, rect, visual, effect) {
     const extension = this.extension;
     if (!extension) {
       return false;
@@ -252,7 +324,8 @@ export class CanvasBackend {
       time: world.time,
       flags: world.flags,
       camera: world.camera,
-      helpers: CANVAS_EXTENSION_HELPERS,
+      helpers: createCanvasExtensionHelpers(effect),
+      interactionHint: effect,
     };
     this.ctx.save();
     const handled = drawer ? drawer(context) : extension.drawEntity(context);
@@ -391,6 +464,36 @@ const CANVAS_EXTENSION_HELPERS = {
   clamp01,
 };
 
+function createCanvasExtensionHelpers(effect) {
+  if (!effect?.active) {
+    return CANVAS_EXTENSION_HELPERS;
+  }
+  return {
+    ...CANVAS_EXTENSION_HELPERS,
+    fillRect(ctx, rect, color, alpha = 1) {
+      CANVAS_EXTENSION_HELPERS.fillRect(ctx, rect, color, alpha);
+      drawRectMaterialHint(ctx, rect, effect);
+    },
+    fillCircle(ctx, cx, cy, radius, color, alpha = 1) {
+      CANVAS_EXTENSION_HELPERS.fillCircle(ctx, cx, cy, radius, color, alpha);
+      drawEllipseMaterialHint(
+        ctx,
+        {
+          x: cx - radius,
+          y: cy - radius,
+          width: radius * 2,
+          height: radius * 2,
+        },
+        effect,
+      );
+    },
+    line(ctx, x1, y1, x2, y2, color, width = 1, alpha = 1) {
+      CANVAS_EXTENSION_HELPERS.line(ctx, x1, y1, x2, y2, color, width, alpha);
+      drawLineMaterialHint(ctx, { x: x1, y: y1, width: x2 - x1, height: y2 - y1 }, effect, width);
+    },
+  };
+}
+
 function toScreen(world, transform) {
   return screenRectOf(world, transform);
 }
@@ -426,6 +529,138 @@ function clamp01(value) {
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, Number(value) || 0));
+}
+
+const INTERACTION_HINT_SWEEP_SECONDS = 2.6;
+
+function getInteractionHintEffect(world, entity) {
+  const state = world.interactionHints;
+  if (!state?.active || !Array.isArray(state.targets)) {
+    return null;
+  }
+  const target = state.targets.find((item) => item.entityId === entity.id);
+  if (!target) {
+    return null;
+  }
+  return {
+    active: true,
+    activeAge: state.activeAge || 0,
+    revealAmount: state.revealAmount || 0,
+    seed: target.seed || 0,
+    time: world.time,
+  };
+}
+
+function drawRectMaterialHint(ctx, rect, effect) {
+  drawSilverMaterialSweep(ctx, rect, effect, (pathCtx, bounds) => {
+    pathCtx.rect(bounds.x, bounds.y, bounds.width, bounds.height);
+  });
+}
+
+function drawEllipseMaterialHint(ctx, rect, effect) {
+  drawSilverMaterialSweep(ctx, rect, effect, (pathCtx, bounds) => {
+    pathCtx.ellipse(
+      bounds.x + bounds.width / 2,
+      bounds.y + bounds.height / 2,
+      Math.max(0, bounds.width / 2),
+      Math.max(0, bounds.height / 2),
+      0,
+      0,
+      Math.PI * 2,
+    );
+  });
+}
+
+function drawLineMaterialHint(ctx, rect, effect, width = 2) {
+  if (!effect?.active) {
+    return;
+  }
+  const reveal = clamp01(effect.revealAmount);
+  if (reveal <= 0) {
+    return;
+  }
+
+  const minX = Math.min(rect.x, rect.x + rect.width);
+  const minY = Math.min(rect.y, rect.y + rect.height);
+  const maxX = Math.max(rect.x, rect.x + rect.width);
+  const maxY = Math.max(rect.y, rect.y + rect.height);
+  const phase = (0.5 + (effect.activeAge || 0) / INTERACTION_HINT_SWEEP_SECONDS) % 1;
+  const sweepX = minX - 20 + phase * ((maxX - minX) + 40);
+  const band = ctx.createLinearGradient(sweepX - 18, minY, sweepX + 18, maxY);
+  band.addColorStop(0, "rgba(255, 255, 255, 0)");
+  band.addColorStop(0.46, `rgba(174, 186, 188, ${0.2 * reveal})`);
+  band.addColorStop(0.5, `rgba(248, 255, 255, ${0.58 * reveal})`);
+  band.addColorStop(0.54, `rgba(174, 186, 188, ${0.18 * reveal})`);
+  band.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  ctx.strokeStyle = band;
+  ctx.lineWidth = Math.max(2, Number(width) || 2) + 3;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(Math.round(rect.x), Math.round(rect.y));
+  ctx.lineTo(Math.round(rect.x + rect.width), Math.round(rect.y + rect.height));
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSilverMaterialSweep(ctx, rect, effect, clipPath) {
+  if (!effect?.active) {
+    return;
+  }
+  const reveal = clamp01(effect.revealAmount);
+  if (reveal <= 0 || rect.width <= 0 || rect.height <= 0) {
+    return;
+  }
+  const bounds = {
+    x: Math.round(rect.x),
+    y: Math.round(rect.y),
+    width: Math.round(rect.width),
+    height: Math.round(rect.height),
+  };
+  const phase = (0.5 + (effect.activeAge || 0) / INTERACTION_HINT_SWEEP_SECONDS) % 1;
+  const sweepWidth = clamp(Math.min(bounds.width, bounds.height) * 0.28, 10, 34);
+  const sweepX = -bounds.width * 0.5 + phase * bounds.width * 2;
+  const shimmer = 0.5 + 0.5 * Math.sin((effect.time || 0) * 3.1 + (effect.seed || 0) * 0.011);
+
+  ctx.save();
+  ctx.beginPath();
+  clipPath(ctx, bounds);
+  ctx.clip();
+  ctx.globalCompositeOperation = "screen";
+
+  ctx.save();
+  ctx.translate(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  ctx.rotate(-Math.PI / 9);
+  ctx.translate(-bounds.width / 2, -bounds.height / 2);
+
+  const band = ctx.createLinearGradient(sweepX - sweepWidth, 0, sweepX + sweepWidth, 0);
+  band.addColorStop(0, "rgba(255, 255, 255, 0)");
+  band.addColorStop(0.24, `rgba(94, 107, 112, ${0.08 * reveal})`);
+  band.addColorStop(0.42, `rgba(152, 164, 166, ${0.22 * reveal})`);
+  band.addColorStop(0.5, `rgba(248, 255, 255, ${(0.46 + shimmer * 0.1) * reveal})`);
+  band.addColorStop(0.58, `rgba(176, 188, 190, ${0.2 * reveal})`);
+  band.addColorStop(0.76, `rgba(94, 107, 112, ${0.06 * reveal})`);
+  band.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = band;
+  ctx.fillRect(sweepX - sweepWidth, -bounds.height, sweepWidth * 2, bounds.height * 3);
+
+  ctx.globalAlpha = reveal * 0.16;
+  ctx.fillStyle = mixHintSilver(1);
+  ctx.fillRect(Math.round(sweepX), -bounds.height, 1, bounds.height * 3);
+  ctx.restore();
+  ctx.restore();
+}
+
+function mixHintSilver(amount) {
+  const base = [94, 107, 112];
+  const peak = [248, 255, 255];
+  const t = clamp01(amount);
+  const r = Math.round(base[0] + (peak[0] - base[0]) * t);
+  const g = Math.round(base[1] + (peak[1] - base[1]) * t);
+  const b = Math.round(base[2] + (peak[2] - base[2]) * t);
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 const INSIGHT_FONT =
@@ -995,11 +1230,12 @@ function drawSignPost(ctx, rect, visual) {
   drawRect(ctx, { x: rect.x + 14, y: rect.y + 12, width: rect.width - 28, height: 5 }, visual.ink || "#1e40af", 1);
 }
 
-function drawTicket(ctx, rect, visual) {
+function drawTicket(ctx, rect, visual, effect) {
   drawRect(ctx, rect, visual.color || "#f5deb3", visual.alpha ?? 1);
   strokeRect(ctx, rect, visual.stroke || "#7c5c2e", 2);
   drawRect(ctx, { x: rect.x + 8, y: rect.y + 8, width: rect.width - 16, height: 3 }, visual.ink || "#7c5c2e", 0.6);
   drawRect(ctx, { x: rect.x + 8, y: rect.y + rect.height - 12, width: rect.width * 0.42, height: 3 }, visual.ink || "#7c5c2e", 0.4);
+  drawRectMaterialHint(ctx, rect, effect);
 }
 
 function drawHangingBell(ctx, rect, visual) {
@@ -1087,16 +1323,23 @@ function drawStudioCounter(ctx, rect, visual) {
   }
 }
 
-function drawOldCamera(ctx, rect, visual) {
+function drawOldCamera(ctx, rect, visual, effect) {
   const lensGlow = Math.max(visual.lensGlow || 0, visual.flashAlpha || 0, visual.glowAlpha || 0);
-  drawRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.26, width: rect.width * 0.62, height: rect.height * 0.44 }, visual.body || "#1d1519", 1);
-  strokeRect(ctx, { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.26, width: rect.width * 0.62, height: rect.height * 0.44 }, visual.trim || "#d8a85f", 3);
-  drawRect(ctx, { x: rect.x + rect.width * 0.22, y: rect.y + rect.height * 0.12, width: rect.width * 0.2, height: rect.height * 0.14 }, visual.trim || "#d8a85f", 1);
-  drawCircle(ctx, { x: rect.x + rect.width * 0.52, y: rect.y + rect.height * 0.22, width: rect.width * 0.38, height: rect.width * 0.38 }, {
+  const body = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.26, width: rect.width * 0.62, height: rect.height * 0.44 };
+  const top = { x: rect.x + rect.width * 0.22, y: rect.y + rect.height * 0.12, width: rect.width * 0.2, height: rect.height * 0.14 };
+  const lens = { x: rect.x + rect.width * 0.52, y: rect.y + rect.height * 0.22, width: rect.width * 0.38, height: rect.width * 0.38 };
+  const stand = { x: rect.x + rect.width * 0.43, y: rect.y + rect.height * 0.7, width: rect.width * 0.08, height: rect.height * 0.26 };
+
+  drawRect(ctx, body, visual.body || "#1d1519", 1);
+  strokeRect(ctx, body, visual.trim || "#d8a85f", 3);
+  drawRectMaterialHint(ctx, body, effect);
+  drawRect(ctx, top, visual.trim || "#d8a85f", 1);
+  drawRectMaterialHint(ctx, top, effect);
+  drawCircle(ctx, lens, {
     color: visual.lens || "#111827",
     stroke: visual.glow || "#ff6b7a",
     strokeWidth: 3,
-  });
+  }, effect);
   drawCircle(ctx, { x: rect.x + rect.width * 0.64, y: rect.y + rect.height * 0.34, width: rect.width * 0.12, height: rect.width * 0.12 }, {
     color: visual.glow || "#ff6b7a",
     alpha: 0.45 + lensGlow * 0.55,
@@ -1107,14 +1350,16 @@ function drawOldCamera(ctx, rect, visual) {
       alpha: 0.12 * lensGlow,
     });
   }
-  drawRect(ctx, { x: rect.x + rect.width * 0.43, y: rect.y + rect.height * 0.7, width: rect.width * 0.08, height: rect.height * 0.26 }, visual.stand || "#09070d", 1);
+  drawRect(ctx, stand, visual.stand || "#09070d", 1);
+  drawRectMaterialHint(ctx, stand, effect);
 }
 
-function drawDarkroomDoor(ctx, rect, visual) {
+function drawDarkroomDoor(ctx, rect, visual, effect) {
   const redGlowAlpha = Math.max(visual.redGlowAlpha || 0, typeof visual.redGlow === "number" ? visual.redGlow : 0, visual.glowAlpha || 0);
   drawRect(ctx, rect, visual.frame || "#5b3542", 1);
   const inner = { x: rect.x + rect.width * 0.12, y: rect.y + rect.height * 0.08, width: rect.width * 0.76, height: rect.height * 0.88 };
   drawRect(ctx, inner, visual.inner || "#13070d", 1);
+  drawRectMaterialHint(ctx, inner, effect);
   drawRect(ctx, { x: inner.x + inner.width * 0.72, y: inner.y, width: 6, height: inner.height }, visual.glow || (typeof visual.redGlow === "string" ? visual.redGlow : "#ff405a"), redGlowAlpha || 0.75);
   drawRect(ctx, { x: inner.x + inner.width * 0.24, y: inner.y + inner.height * 0.52, width: 8, height: 8 }, visual.knob || "#f2d27e", 1);
   strokeRect(ctx, rect, visual.stroke || "#09070d", 3);
@@ -1184,13 +1429,14 @@ function drawPhotoPaper(ctx, rect, visual) {
   }
 }
 
-function drawPhotoDoor(ctx, rect, visual) {
+function drawPhotoDoor(ctx, rect, visual, effect) {
   const frameDepth = Math.max(visual.frameDepth || 0, visual.frameThickness || 0);
   const innerSelfAlpha = Math.max(visual.innerSelfAlpha || 0, visual.doorImageAmount || 0);
   drawRect(ctx, rect, visual.paper || "#fbf0dc", visual.alpha ?? 1);
   strokeRect(ctx, rect, visual.frame || "#f2d27e", 4 + frameDepth * 5);
   const inner = { x: rect.x + rect.width * 0.1, y: rect.y + rect.height * 0.1, width: rect.width * 0.8, height: rect.height * 0.78 };
   drawRect(ctx, inner, visual.inner || "#150f17", 1);
+  drawRectMaterialHint(ctx, inner, effect);
   const glowAlpha = visual.glowAlpha ?? 0.24;
   drawRect(ctx, { x: inner.x + inner.width * 0.48, y: inner.y, width: inner.width * 0.08, height: inner.height }, visual.glow || "#fff7d6", glowAlpha);
   if ((visual.openAmount || innerSelfAlpha) > 0.05) {
@@ -1214,7 +1460,7 @@ function drawFilmEdges(ctx, rect, visual) {
   }
 }
 
-function drawCircle(ctx, rect, visual) {
+function drawCircle(ctx, rect, visual, effect) {
   ctx.save();
   ctx.globalAlpha = visual.alpha ?? 1;
   ctx.fillStyle = visual.color || "#ffffff";
@@ -1235,6 +1481,7 @@ function drawCircle(ctx, rect, visual) {
     ctx.stroke();
   }
   ctx.restore();
+  drawEllipseMaterialHint(ctx, rect, effect);
 }
 
 function drawLine(ctx, rect, visual) {

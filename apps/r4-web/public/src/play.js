@@ -2,6 +2,7 @@ import { apiDelete, apiGet } from "./api.js";
 import { getPrismTitleText, initializePrismTitles, setPrismTitle } from "./prism-title.js";
 import { requireSession, signOut } from "./supabase.js";
 import { CanvasBackend } from "../vendor/r4-runtime/backends/canvas/canvas-backend.js";
+import { updateInteractionHints } from "../vendor/r4-runtime/capabilities/interaction-hints.js";
 import { updateVisualReactions } from "../vendor/r4-runtime/capabilities/visual-reactions.js";
 import { createInput } from "../vendor/r4-runtime/runtime/input.js";
 import { initializeDreamInsights } from "../vendor/r4-runtime/runtime/insights.js";
@@ -470,7 +471,7 @@ async function startR4Dream(dream, jobs = []) {
     playerSkinDefinition,
     playerSkinId: playerSkinDefinition.id,
   });
-  const loop = createGameLoop({ world, input, backend, systems: [updateVisualReactions] });
+  const loop = createGameLoop({ world, input, backend, systems: [updateVisualReactions, updateInteractionHints] });
 
   activeInput = input;
   activeLoop = loop;

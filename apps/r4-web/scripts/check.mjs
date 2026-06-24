@@ -21,6 +21,7 @@ const requiredFiles = [
   "public/src/health.js",
   "wrangler.toml",
   "public/vendor/r4-runtime/backends/canvas/canvas-backend.js",
+  "public/vendor/r4-runtime/capabilities/interaction-hints.js",
   "public/vendor/r4-runtime/capabilities/visual-reactions.js",
   "public/vendor/r4-runtime/runtime/input.js",
   "public/vendor/r4-runtime/runtime/insights.js",
@@ -169,6 +170,9 @@ const playSource = readFileSync(join(root, "public/src/play.js"), "utf8");
 const playHtml = readFileSync(join(root, "public/play.html"), "utf8");
 if (!playSource.includes("initializeDreamInsights") || !playSource.includes("dream.insights_json")) {
   throw new Error("Play page must initialize optional dream insights before starting R4 runtime.");
+}
+if (!playSource.includes("updateInteractionHints") || !playSource.includes("capabilities/interaction-hints.js")) {
+  throw new Error("Play page must run R4 interaction hint material sweeps through the mirrored runtime.");
 }
 if (!playSource.includes("DREAM_REFRESH_INTERVAL_MS") || !playSource.includes("scheduleDreamRefresh")) {
   throw new Error("Play page must auto-refresh while waiting for queued R4 bundles.");
