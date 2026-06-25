@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>游戏运行实验 - 南柯实验室</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell lab-shell-tool">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Nan Ke Lab / Play</p>
+          <h1>游戏运行实验</h1>
+          <p class="summary">
+            这里只保留一个用途：打开本地 generated bundle，检查一条梦境是否能正常运行和试玩。
+          </p>
+        </div>
+        <a class="status-panel status-link" href="./index.html">
+          <span>返回</span>
+          <strong>实验室首页</strong>
+        </a>
+      </header>
+
+      <section class="control-bar" aria-label="游戏运行控制">
+        <div class="control-group">
+          <label for="sampleInput">generated slug</label>
+          <div class="inline-controls">
+            <input id="sampleInput" type="text" placeholder="例如 r4-local-worker-..." autocomplete="off" />
+            <button id="loadSampleButton" type="button">加载</button>
+            <button id="clearSampleButton" type="button">默认</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="viewer-section">
+        <div class="viewer-meta">
+          <div>
+            <p id="viewerLabel">本地游戏运行页</p>
+            <strong id="viewerPath">./r4-play-runtime/draft-lab.html</strong>
+          </div>
+          <p id="viewerNote">输入 generated slug 后会打开对应本地梦境产物；不输入则打开默认 draft 页面。</p>
+        </div>
+        <iframe id="toolFrame" title="游戏运行实验视图" src="./r4-play-runtime/draft-lab.html"></iframe>
+      </section>
+
+      <section class="boundary-note">
+        <h2>边界</h2>
+        <p>
+          这个页面只作为本地游戏运行入口，不复制 R4 generator，不修改 DreamBrief，不修改底层运行代码。
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./play-lab.js?v=20260623-single"></script>
+  </body>
+</html>

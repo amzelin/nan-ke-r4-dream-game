@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>南柯实验室</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell lab-home">
+      <header class="lab-header lab-header-home">
+        <div>
+          <p class="eyebrow">Nan Ke Local Lab</p>
+          <h1>南柯实验室</h1>
+          <p class="summary">
+            以后本地实验只从这里进入。旧页面保留为内部来源，但日常只记住两个入口：运行游戏，或查看角色形象。
+          </p>
+        </div>
+        <div class="status-panel" aria-label="实验室边界说明">
+          <span>本地实验入口</span>
+          <strong>不部署到 Cloudflare</strong>
+        </div>
+      </header>
+
+      <section class="portal-grid" aria-label="实验室入口">
+        <a class="portal-card portal-card-primary" href="./play-lab.html">
+          <span>Play Lab</span>
+          <strong>游戏运行实验</strong>
+          <small>打开本地 generated bundle，检查一条梦境是否能正常运行和试玩。</small>
+        </a>
+        <a class="portal-card" href="./avatar-lab.html">
+          <span>Avatar Lab</span>
+          <strong>角色形象实验</strong>
+          <small>查看主角皮肤、动作状态、身体形态和形象组合，后续角色系统也统一归到这里。</small>
+        </a>
+      </section>
+
+      <section class="lab-map" aria-label="实验室结构">
+        <h2>现在的结构</h2>
+        <pre><code>experiments/nanke-lab/
+├─ index.html       实验室总入口
+├─ play-lab.html    游戏运行实验：打开 generated bundle 并试玩
+└─ avatar-lab.html  角色形象实验：皮肤、动作、形态检查</code></pre>
+      </section>
+
+      <section class="boundary-note">
+        <h2>边界</h2>
+        <p>
+          这个目录只做本地 Lab 聚合，不复制 R4 generator，不修改 DreamBrief，不改变底层运行代码，不改变线上 Cloudflare 产品页面。
+          旧实验页面仍保留在原位置，作为这两个新入口的内部承载页。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

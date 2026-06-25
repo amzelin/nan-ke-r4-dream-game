@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelDream R4 Draft Lab</title>
+    <style>
+      html,
+      body {
+        background: #05070b;
+        color: #dbeafe;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+      }
+
+      main {
+        max-width: 1160px;
+        width: min(100vw, 1160px);
+      }
+
+      .lab-header {
+        align-items: start;
+        display: flex;
+        gap: 18px;
+        justify-content: space-between;
+        margin: 0 2px 12px;
+      }
+
+      .lab-title {
+        color: #eff6ff;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .lab-meta {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+
+      .draft-links {
+        display: block;
+        justify-content: flex-end;
+        min-width: 280px;
+        position: relative;
+        text-align: right;
+        z-index: 5;
+      }
+
+      .skin-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .draft-menu {
+        color: #cbd5e1;
+        display: inline-block;
+        position: relative;
+        text-align: left;
+      }
+
+      .draft-menu-summary {
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        cursor: pointer;
+        display: block;
+        font-size: 12px;
+        list-style: none;
+        max-width: 360px;
+        overflow: hidden;
+        padding: 7px 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .draft-menu-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .draft-menu-summary::after {
+        color: #7dd3fc;
+        content: " v";
+      }
+
+      .draft-menu[open] .draft-menu-summary {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
+      .draft-menu-list {
+        background: rgba(5, 7, 11, 0.98);
+        border: 1px solid rgba(125, 211, 252, 0.28);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+        max-height: min(70vh, 560px);
+        min-width: 360px;
+        overflow: auto;
+        padding: 10px;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+      }
+
+      .draft-group + .draft-group {
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .draft-group-title {
+        color: #eff6ff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .draft-group-description,
+      .draft-group-empty {
+        color: #94a3b8;
+        font-size: 11px;
+        line-height: 1.45;
+        margin-top: 4px;
+      }
+
+      .draft-group-items {
+        display: grid;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .draft-link {
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        color: #cbd5e1;
+        display: block;
+        font-size: 12px;
+        padding: 6px 8px;
+        text-decoration: none;
+      }
+
+      .draft-link.active {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
+      .skin-link {
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        color: #cbd5e1;
+        font-size: 11px;
+        padding: 4px 8px;
+        text-decoration: none;
+      }
+
+      .skin-link.active {
+        border-color: rgba(125, 211, 252, 0.8);
+        color: #e0f2fe;
+      }
+
+      .stage {
+        aspect-ratio: 16 / 9;
+        background: #08101d;
+        border: 1px solid rgba(125, 211, 252, 0.24);
+        box-shadow:
+          0 24px 90px rgba(0, 0, 0, 0.52),
+          0 0 80px rgba(125, 211, 252, 0.08);
+        overflow: hidden;
+        width: 100%;
+      }
+
+      canvas {
+        display: block;
+        height: 100%;
+        image-rendering: pixelated;
+        width: 100%;
+      }
+
+      .caption,
+      .validation,
+      .dream-source {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 10px 2px 0;
+      }
+
+      .validation {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 12px;
+        gap: 8px;
+      }
+
+      .ok {
+        color: #86efac;
+      }
+
+      .warn {
+        color: #fde68a;
+      }
+
+      .bad {
+        color: #fecaca;
+      }
+
+      .warning-item {
+        color: #cbd5e1;
+      }
+
+      .dream-source {
+        border-top: 1px solid rgba(148, 163, 184, 0.22);
+        margin-top: 14px;
+        padding-top: 12px;
+      }
+
+      .dream-source-title {
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .dream-source-text {
+        color: #dbeafe;
+        font-size: 13px;
+        margin: 0;
+        max-height: 120px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 720px) {
+        .lab-header {
+          display: block;
+        }
+
+        .draft-links {
+          margin-top: 10px;
+          min-width: 0;
+          text-align: left;
+        }
+
+        .draft-menu,
+        .draft-menu-summary,
+        .draft-menu-list {
+          width: 100%;
+        }
+
+        .draft-menu-list {
+          min-width: 0;
+          right: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="lab-header">
+        <div>
+          <div class="lab-title" id="draft-title">PixelDream R4 Draft Lab</div>
+          <div class="lab-meta" id="draft-meta">generated drafts only</div>
+          <nav class="skin-links" id="skin-links" aria-label="R4 player skins"></nav>
+        </div>
+        <nav class="draft-links" id="draft-links" aria-label="R4 generated drafts"></nav>
+      </div>
+      <div class="stage">
+        <canvas id="game" width="960" height="540"></canvas>
+      </div>
+      <p class="caption">
+        R4 Draft Lab only loads <code>generated/[slug]/spec.js</code>. A/D move, W/Space jump, S/Down drop, E interact, C/G debug.
+      </p>
+      <div class="validation" id="draft-validation"></div>
+      <section class="dream-source" id="dream-source" hidden>
+        <div class="dream-source-title">用户梦境描述</div>
+        <pre class="dream-source-text" id="dream-source-text"></pre>
+      </section>
+    </main>
+    <script type="module" src="./draft-lab.js?v=20260624-lab-interaction-hints"></script>
+  </body>
+</html>

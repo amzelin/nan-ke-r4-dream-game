@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>角色形象实验 - 南柯实验室</title>
+    <link rel="stylesheet" href="./lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell lab-shell-tool">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Nan Ke Lab / Avatar</p>
+          <h1>角色形象实验</h1>
+          <p class="summary">
+            这里只保留一个用途：查看角色皮肤、动作状态、身体形态和后续角色系统表现。
+          </p>
+        </div>
+        <a class="status-panel status-link" href="./index.html">
+          <span>返回</span>
+          <strong>实验室首页</strong>
+        </a>
+      </header>
+
+      <section class="control-bar" aria-label="角色实验控制">
+        <div class="control-group">
+          <label for="skinSelect">player skin</label>
+          <select id="skinSelect">
+            <option value="default-dreamer">default-dreamer</option>
+            <option value="raincoat-dreamer">raincoat-dreamer</option>
+            <option value="sleepwear-dreamer">sleepwear-dreamer</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="viewer-section">
+        <div class="viewer-meta">
+          <div>
+            <p id="viewerLabel">角色皮肤预览</p>
+            <strong id="viewerPath">../pixel-dream-runtime-r4/player-skin-lab.html</strong>
+          </div>
+          <p id="viewerNote">用于查看主角皮肤、动作状态和不同身体形态下的显示效果。</p>
+        </div>
+        <iframe id="toolFrame" title="角色形象实验视图" src="../pixel-dream-runtime-r4/player-skin-lab.html"></iframe>
+      </section>
+
+      <section class="boundary-note">
+        <h2>边界</h2>
+        <p>
+          这个页面只做角色形象实验入口，不把皮肤逻辑塞进梦境生成，也不修改 generated bundle。
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./avatar-lab.js?v=20260623"></script>
+  </body>
+</html>
