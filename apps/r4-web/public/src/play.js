@@ -25,6 +25,7 @@ const DREAM_SWITCHER_DOCK_QUERY = "(min-width: 1680px) and (pointer: fine)";
 const PLAY_STAGE_ASPECT = 16 / 9;
 const MOBILE_STAGE_HORIZONTAL_MARGIN = 16;
 const MOBILE_STAGE_VERTICAL_RESERVE = 38;
+const MOBILE_FOCUS_MARGIN = 10;
 const R4_CONTROL_BINDINGS = {
   moveLeft: { key: "a", code: "KeyA" },
   moveDown: { key: "s", code: "KeyS" },
@@ -34,6 +35,7 @@ const R4_CONTROL_BINDINGS = {
 };
 
 const canvas = document.querySelector("#game");
+const bodyEl = document.body;
 const pageEl = document.querySelector(".page");
 const playerStageEl = document.querySelector(".player-stage");
 const playerEmptyEl = document.querySelector("#player-empty");
@@ -72,14 +74,17 @@ const dreamSwitcherPanel = document.querySelector("#dream-switcher-panel");
 const dreamSwitcherList = document.querySelector("#dream-switcher-list");
 const dreamSwitcherCount = document.querySelector("#dream-switcher-count");
 const orientationHintEl = document.querySelector("#orientation-hint");
-const fullscreenPlayButton = document.querySelector("#fullscreen-play");
+const mobileFocusButton = document.querySelector("#fullscreen-play");
 const touchControlsEl = document.querySelector("#touch-controls");
+const mobileFocusExitButton = document.querySelector("#mobile-focus-exit");
 
 let activeLoop = null;
 let activeInput = null;
 let dreamRefreshTimer = 0;
 let touchControlsReady = false;
 let generationProgressExpanded = false;
+let mobileGameFocusRequested = false;
+let mobileGameFocusDismissed = false;
 const activeTouchActions = new Set();
 const touchActionButtons = new Map();
 const touchDeviceMedia = window.matchMedia(TOUCH_DEVICE_QUERY);
@@ -1314,29 +1319,41 @@ function initializeOrientationGuide() {
   addMediaChangeListener(touchDeviceMedia, updateMobilePlayLayout);
   addMediaChangeListener(landscapeMedia, updateMobilePlayLayout);
   window.addEventListener("resize", updateMobilePlayLayout);
+  window.addEventListener("orientationchange", updateMobilePlayLayout);
   window.visualViewport?.addEventListener?.("resize", updateMobilePlayLayout);
-  window.visualViewport?.addEventListener?.("scroll", updateMobilePlayLayout);
 
-  fullscreenPlayButton?.addEventListener("click", async () => {
-    await enterFullscreenLandscape();
+  mobileFocusButton?.addEventListener("click", () => {
+    mobileGameFocusDismissed = false;
+    enterMobileGameFocus();
     updateMobilePlayLayout();
   });
-  orientationHintEl?.addEventListener("click", async (event) => {
+  orientationHintEl?.addEventListener("click", (event) => {
     if (event.target?.closest?.("button, a")) {
       return;
     }
-    await enterFullscreenLandscape();
+    mobileGameFocusDismissed = false;
+    enterMobileGameFocus();
     updateMobilePlayLayout();
+  });
+  mobileFocusExitButton?.addEventListener("click", () => {
+    exitMobileGameFocus();
   });
 }
 
 function updateMobilePlayLayout() {
   const isTouch = touchDeviceMedia.matches;
   const isLandscape = landscapeMedia.matches;
-  const shouldShowOrientationHint = isTouch && !isLandscape;
-  const shouldShowTouchControls = isTouch && isLandscape;
+  if (!isLandscape) {
+    mobileGameFocusDismissed = false;
+  }
 
-  updateMobileStageMetrics({ isTouch, isLandscape });
+  const shouldUseMobileFocus = isTouch && !mobileGameFocusDismissed && (isLandscape || mobileGameFocusRequested);
+  const shouldShowOrientationHint = isTouch && !isLandscape && !shouldUseMobileFocus;
+  const shouldShowTouchControls = isTouch && shouldUseMobileFocus;
+
+  bodyEl?.classList.toggle("mobile-game-focus", shouldUseMobileFocus);
+  bodyEl?.classList.toggle("mobile-game-focus-rotated", shouldUseMobileFocus && !isLandscape);
+  updateMobileStageMetrics({ isTouch, isLandscape, isFocused: shouldUseMobileFocus });
   orientationHintEl?.classList.toggle("hidden", !shouldShowOrientationHint);
   if (touchControlsEl) {
     touchControlsEl.hidden = !shouldShowTouchControls;
@@ -1344,14 +1361,17 @@ function updateMobilePlayLayout() {
   if (!shouldShowTouchControls) {
     releaseAllTouchActions();
   }
+  if (shouldUseMobileFocus) {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
 }
 
-function updateMobileStageMetrics({ isTouch, isLandscape }) {
+function updateMobileStageMetrics({ isTouch, isLandscape, isFocused }) {
   if (!playerStageEl) {
     return;
   }
 
-  if (!isTouch || !isLandscape) {
+  if (!isTouch || !isFocused) {
     playerStageEl.style.removeProperty("--play-stage-width");
     playerStageEl.style.removeProperty("--touch-button-size");
     playerStageEl.style.removeProperty("--touch-action-width");
@@ -1364,8 +1384,12 @@ function updateMobileStageMetrics({ isTouch, isLandscape }) {
   const viewport = window.visualViewport || window;
   const viewportWidth = Math.max(0, Number(viewport.width || window.innerWidth) || 0);
   const viewportHeight = Math.max(0, Number(viewport.height || window.innerHeight) || 0);
-  const maxStageWidth = Math.max(320, viewportWidth - MOBILE_STAGE_HORIZONTAL_MARGIN);
-  const maxStageHeight = Math.max(180, viewportHeight - MOBILE_STAGE_VERTICAL_RESERVE);
+  const layoutWidth = isLandscape ? viewportWidth : viewportHeight;
+  const layoutHeight = isLandscape ? viewportHeight : viewportWidth;
+  const horizontalReserve = isLandscape ? MOBILE_STAGE_HORIZONTAL_MARGIN : MOBILE_FOCUS_MARGIN * 2;
+  const verticalReserve = isLandscape ? MOBILE_STAGE_VERTICAL_RESERVE : MOBILE_FOCUS_MARGIN * 2;
+  const maxStageWidth = Math.max(320, layoutWidth - horizontalReserve);
+  const maxStageHeight = Math.max(180, layoutHeight - verticalReserve);
   let stageWidth = Math.min(maxStageWidth, maxStageHeight * PLAY_STAGE_ASPECT);
   let stageHeight = stageWidth / PLAY_STAGE_ASPECT;
 
@@ -1388,20 +1412,21 @@ function updateMobileStageMetrics({ isTouch, isLandscape }) {
   playerStageEl.style.setProperty("--touch-bottom-gap", `${Math.round(bottomGap)}px`);
 }
 
-async function enterFullscreenLandscape() {
-  try {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      await document.documentElement.requestFullscreen();
-    }
-  } catch {
-    // Fullscreen is a best-effort mobile affordance; manual rotation remains the stable path.
-  }
+function enterMobileGameFocus() {
+  mobileGameFocusRequested = true;
+  mobileGameFocusDismissed = false;
+  bodyEl?.classList.add("mobile-game-focus");
+}
 
-  try {
-    await screen.orientation?.lock?.("landscape");
-  } catch {
-    // Some mobile browsers, especially iOS Safari, do not allow orientation lock from web pages.
-  }
+function exitMobileGameFocus() {
+  mobileGameFocusRequested = false;
+  mobileGameFocusDismissed = true;
+  releaseAllTouchActions();
+  bodyEl?.classList.remove("mobile-game-focus");
+  bodyEl?.classList.remove("mobile-game-focus-rotated");
+  updateMobileStageMetrics({ isTouch: touchDeviceMedia.matches, isLandscape: landscapeMedia.matches, isFocused: false });
+
+  updateMobilePlayLayout();
 }
 
 function pressTouchAction(action) {

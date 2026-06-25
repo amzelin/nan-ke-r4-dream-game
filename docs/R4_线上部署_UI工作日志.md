@@ -2261,3 +2261,36 @@ R4 源码里的 `scripts/README.md` 来自稳定提交快照，仍包含历史 `
 
 - 本次同步未改 Cloudflare runner，也未重新部署 runner。
 - 本次同步未改 Supabase schema、R4 generator / bundle engine / prompt / repair / validation / runtime / physics / renderer。
+
+## 2026-06-25 手机沉浸游玩全屏路径收敛
+
+### 目标
+
+- 解决手机试玩时“像是一次触发了很多种全屏模式”的问题。
+- 保留一个明确的手机沉浸入口和一个退出入口，不再让浏览器 fullscreen、方向锁和页面沉浸态同时抢控制权。
+
+### 调整内容
+
+- `apps/r4-web/public/src/play.js`
+  - 将手机“全屏游玩”入口收敛为应用沉浸态，不再调用 `document.documentElement.requestFullscreen()`。
+  - 不再尝试 `screen.orientation.lock("landscape")`，避免和浏览器自身的方向行为叠加。
+  - 保留 `mobile-game-focus` 和 `mobile-game-focus-rotated` 两层页面状态，用于应用内部显示收口。
+  - 保留左上角“退出”按钮，退出后清理触控状态并恢复页面。
+- `apps/r4-web/public/styles.css`
+  - 保留手机沉浸态下的黑底、隐藏信息区、只显示游戏内容和退出按钮的样式。
+- `apps/r4-web/public/play.html`
+  - 保留手机沉浸态退出按钮。
+- `apps/r4-web/public/user-guide.css`
+  - 保留手机粗指针下引导入口隐藏，避免和沉浸模式互相打架。
+
+### 验证
+
+- `node --check apps\r4-web\public\src\play.js` 通过。
+- `node apps\r4-web\scripts\check.mjs` 通过。
+- `npm exec --yes pnpm@10.33.2 -- --filter @dream/r4-web build` 通过。
+- 本地服务 `http://127.0.0.1:8798` 返回 `200`，试玩页可打开。
+
+### 边界
+
+- 未改 R4 生成链路、runner、Supabase、Cloudflare 部署。
+- 本节记录提交前本地验证；最终同步状态以后续 Git commit 和 Cloudflare `/api/health` 验收为准。

@@ -1910,6 +1910,36 @@ h2 {
   display: none;
 }
 
+.mobile-focus-exit {
+  position: absolute;
+  z-index: 9;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 30px;
+  border: 1px solid rgba(244, 244, 239, 0.24);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: rgba(248, 250, 252, 0.92);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 780;
+  line-height: 1;
+  padding: 0 12px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mobile-focus-exit:active {
+  background: rgba(30, 41, 59, 0.72);
+}
+
 .touch-cluster {
   display: flex;
   align-items: flex-end;
@@ -2455,6 +2485,69 @@ h2 {
   .player-stage {
     touch-action: none;
   }
+
+  body.play-page.mobile-game-focus {
+    overflow: hidden;
+    background: #000000;
+  }
+
+  body.play-page.mobile-game-focus::before,
+  body.play-page.mobile-game-focus .topbar,
+  body.play-page.mobile-game-focus .page-header,
+  body.play-page.mobile-game-focus .dream-switcher,
+  body.play-page.mobile-game-focus .generation-progress,
+  body.play-page.mobile-game-focus .player-meta,
+  body.play-page.mobile-game-focus .dream-reading-section,
+  body.play-page.mobile-game-focus .nanke-guide-overlay {
+    display: none;
+  }
+
+  body.play-page.mobile-game-focus .page {
+    display: grid;
+    place-items: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body.play-page.mobile-game-focus .player-panel {
+    position: fixed;
+    z-index: 8000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #000000;
+    box-shadow: none;
+    overflow: hidden;
+    transform-origin: center;
+  }
+
+  body.play-page.mobile-game-focus .player-stage {
+    width: var(--play-stage-width, min(calc(100vw - 16px), 680px));
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    border-color: rgba(244, 244, 239, 0.12);
+    transform: none;
+    transform-origin: center;
+  }
+
+  body.play-page.mobile-game-focus .player-stage canvas {
+    object-fit: contain;
+  }
+
+  body.play-page.mobile-game-focus .mobile-focus-exit {
+    display: inline-flex;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2600,5 +2693,24 @@ h2 {
 @media (pointer: coarse) and (orientation: portrait) {
   .touch-controls {
     display: none;
+  }
+
+  body.play-page.mobile-game-focus .touch-controls {
+    display: flex;
+  }
+
+  body.play-page.mobile-game-focus-rotated .player-stage {
+    transform: none;
+  }
+
+  body.play-page.mobile-game-focus-rotated .player-panel {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
   }
 }
